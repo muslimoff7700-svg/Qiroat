@@ -249,6 +249,13 @@ body.tg .bnav{padding-bottom:max(env(safe-area-inset-bottom),var(--tg-safe-area-
 .opt .tx{display:block;font-size:15px}
 .opts.six{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .voc li.nv{cursor:default}
+.voc li.rd{background:var(--redbg)}
+.repb{margin:10px 0 0;padding:8px 10px;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+.repb .lbl{font-size:14px;color:var(--mut)}
+.repi{width:58px;min-height:34px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:inherit;font-size:17px;text-align:center;-moz-appearance:textfield}
+.repi::-webkit-inner-spin-button,.repi::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.repb .rc{font-size:14px;color:var(--red);font-variant-numeric:tabular-nums}
+.repb .note{flex-basis:100%;margin:0;font-size:13px}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 .lg{font-size:13px;padding:3px 10px;border-radius:8px;border:1px solid var(--rule)}
 .lg.ki,.ck.ki{background:light-dark(#e8eefb,#1d2740);border-color:light-dark(#9db0dc,#4a5e8f)}
@@ -16323,7 +16330,8 @@ const UI = {
   soon: { uz: "Бу мувофиқликлар китобнинг кейинги дарсларида бошланади — тўлиқ версияда қўшилади.", ru: "Эти согласования начинаются в следующих уроках — появятся в полной версии." },
   q_ish: { uz: "Бўш жойга мос ишора исмини қўйинг.", ru: "Вставьте подходящее указательное." }, q_wasl: { uz: "Амр шаклини тўғри ёзинг:", ru: "Выберите правильное написание повеления:" }, q_fil: { uz: "Замирга мос мозий феълни танланг.", ru: "Выберите форму прошедшего, согласную с местоимением." },
   ish_m: { uz: "музаккар — هَذَا", ru: "мужской род — هَذَا" }, ish_f: { uz: "муаннас (ة билан) — هَذِهِ", ru: "женский род (с ة) — هَذِهِ" },
-  listen: { uz: "Тинглаш", ru: "Слушать" }, stopL: { uz: "Тўхтатиш", ru: "Стоп" }, rateT: { uz: "Ўқиш тезлиги", ru: "Скорость чтения" },
+  listen: { uz: "Тинглаш", ru: "Слушать" }, repT: { uz: "Такрорлаш:", ru: "Повторять:" }, repX: { uz: "марта", ru: "раз" }, repAll: { uz: "Ҳаммасини", ru: "Все слова" },
+  repH: { uz: "Сонни ёзиб, сўз ёнидаги 🔊 ни босинг — сўз шунча марта ўқилади. Яна босилса, тўхтайди.", ru: "Введите число и нажмите 🔊 у слова — оно прозвучит столько раз. Повторное нажатие — стоп." }, stopL: { uz: "Тўхтатиш", ru: "Стоп" }, rateT: { uz: "Ўқиш тезлиги", ru: "Скорость чтения" },
   rSlow: { uz: "Секин", ru: "Медленно" }, rMid: { uz: "Ўрта", ru: "Средне" }, rFast: { uz: "Тез", ru: "Быстро" }, voiceT: { uz: "Овоз", ru: "Голос" },
   noVoice: { uz: "Телефонда араб тили овози топилмади. Уни ўрнатиш: Созламалар → Тизим → Тил ва киритиш → Матнни нутққа айлантириш → Google → Овоз маълумотларини ўрнатиш → Араб тили.", ru: "Арабский голос на телефоне не найден. Установка: Настройки → Система → Язык и ввод → Синтез речи → Google → Установить голосовые данные → Арабский." },
   noSpeech: { uz: "Бу браузер овозли ўқишни қўллаб-қувватламайди.", ru: "Этот браузер не поддерживает озвучивание." },
@@ -16930,18 +16938,39 @@ function tgNoSound() {
   return true;
 }
 function canSpeak(key, text) { if (audSrc(key, text)) return true; if (TG && (TG.platform === "android" || TG.platform === "android_x" || !SP.on || !pickVoice()) && tgNoSound()) return false; if (!SP.on) { toast(T("noSpeech")); return false; } if (!pickVoice() && !SP.warned) { SP.warned = true; toast(T("noVoice")); } return true; }
-function say(text) { if (!canSpeak(null, text)) return; stopRead(); if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause(); sayOne(text); }
+function say(text) { if (!canSpeak(null, text)) return; stopRead(); stopRep(); if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause(); sayOne(text); }
 function sentText(s) { const a = s.a.map(tok); return a.map((t, k) => t.p ? (t.p === "–" ? " " : t.p === "||" ? "، " : t.p) : (k > 0 && a[k - 1].j ? "" : " ") + t.w).join("").trim(); }
 function hl(i) { document.querySelectorAll(".sn.rd").forEach((x) => x.classList.remove("rd")); if (i < 0) return;
   const e = document.querySelector(`.sn[data-si="${i}"]`); if (e) { e.classList.add("rd"); e.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
 function readBtn() { return `<button class="chip" data-act="read" aria-pressed="${SP.reading}">${SP.reading ? IC.stop : IC.play}${esc(T(SP.reading ? "stopL" : "listen"))}</button>`; }
 function updReadBtn() { const b = document.querySelector('[data-act="read"]'); if (b) b.outerHTML = readBtn(); }
-function readLesson(l) { if (!l) return; const allA = l.text.every((_, i) => AUD[`s:${l.id}:${i}`]); if (!allA && !canSpeak()) return; if (SP.on) speechSynthesis.cancel(); const tk = ++SP.tok; SP.reading = true; SP.lid = l.id; SP.si = 0;
+function readLesson(l) { if (!l) return; stopRep(); const allA = l.text.every((_, i) => AUD[`s:${l.id}:${i}`]); if (!allA && !canSpeak()) return; if (SP.on) speechSynthesis.cancel(); const tk = ++SP.tok; SP.reading = true; SP.lid = l.id; SP.si = 0;
   const sents = l.text.map(sentText);
   const next = () => { if (tk !== SP.tok || !SP.reading) return; if (SP.si >= sents.length) { stopRead(); return; } hl(SP.si);
     sayOne(sents[SP.si], () => { if (tk !== SP.tok || !SP.reading) return; SP.si++; next(); }, `s:${l.id}:${SP.si}`); };
   next(); updReadBtn(); }
 function stopRead() { if (!SP.reading) return; SP.reading = false; SP.tok++; if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause(); hl(-1); updReadBtn(); }
+
+/* ================= Луғатни ёдлаш: сўзни ўқувчи танлаган сонча такрорлаш ================= */
+const repN = () => Math.min(50, Math.max(1, parseInt(S.rep, 10) || 1));
+const RP = { tk: 0, on: false, all: false, btn: null };
+function repMark(li, k, n) { document.querySelectorAll(".voc li.rd").forEach((x) => x.classList.remove("rd")); if (li) li.classList.add("rd");
+  const c = document.getElementById("repc"); if (c) c.textContent = n ? `${k}/${n}` : ""; }
+function repAllBtn() { const on = RP.on && RP.all; return `<button class="chip" data-act="repall" aria-pressed="${on}">${on ? IC.stop : IC.play}${esc(T(on ? "stopL" : "repAll"))}</button>`; }
+function repBar() { return `<div class="repb row"><span class="lbl">${esc(T("repT"))}</span><button class="chip sm" data-act="repm" aria-label="−1">−</button><input class="repi" type="number" inputmode="numeric" min="1" max="50" value="${repN()}" data-act="rep" aria-label="${esc(T("repT"))}"><button class="chip sm" data-act="repp" aria-label="+1">+</button><span class="lbl">${esc(T("repX"))}</span>${repAllBtn()}<span id="repc" class="rc"></span><p class="note">${esc(T("repH"))}</p></div>`; }
+function setRep(v, inp) { S.rep = Math.min(50, Math.max(1, parseInt(v, 10) || 1)); save(); const e = inp || document.querySelector(".repi"); if (e && e.value !== String(S.rep)) e.value = S.rep; }
+function stopRep() { if (!RP.on) return; RP.on = false; RP.tk++; RP.btn = null; if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause(); repMark(null); const b = document.querySelector('[data-act="repall"]'); if (b) b.outerHTML = repAllBtn(); }
+function playRep(btns, all) {
+  if (!btns.length || !canSpeak(null, btns[0].dataset.say)) return;
+  stopRead(); stopRep(); if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause();
+  const tk = ++RP.tk, n = repN(); let i = 0, k = 0;
+  Object.assign(RP, { on: true, all: !!all, btn: all ? null : btns[0] });
+  const b0 = document.querySelector('[data-act="repall"]'); if (b0) b0.outerHTML = repAllBtn();
+  const step = () => { if (tk !== RP.tk) return; if (i >= btns.length) { stopRep(); return; }
+    const b = btns[i], li = b.closest("li"); repMark(li, k + 1, n);
+    if (all && !k && li) li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    sayOne(b.dataset.say, () => { if (tk !== RP.tk) return; if (++k >= n) { k = 0; i++; } setTimeout(step, k ? 600 : 1100); }); };
+  step(); }
 
 /* ================= Чизиш ================= */
 const app = document.getElementById("app");
@@ -16974,7 +17003,7 @@ function bottomNav() {
   return `<nav class="bnav" aria-label="books">${it.map(([k, n, a]) => `<button data-go="${k}" aria-current="${V.book === k}"><span class="ar" lang="ar">${a}</span>${esc(n)}</button>`).join("")}</nav>`;
 }
 function render() {
-  applySettings(); pgView();
+  stopRep(); applySettings(); pgView();
   let h = "";
   if (V.view === "home") h = renderHome();
   else if (V.view === "qlist") h = renderQList();
@@ -17077,7 +17106,7 @@ function textHTML(l) {
   return h;
 }
 function vocabHTML(l) {
-  return `<p class="note" style="margin:10px 0 0">${esc(T("colors"))}</p><ul class="voc">${l.vocab.map((k) => { const d = D[k], s = d.s || {}; return `<li data-voc="${k}"><button class="ib spk sm" data-say="${esc(d.ar)}" aria-label="${esc(T("listen"))}">${IC.vol}</button><span class="ar">${s.w ? colorLemma(d.ar, s.w) : esc(d.ar)}${d.pl ? ` <span class="pl">(${esc(d.pl)})</span>` : ""}</span><span class="m">${esc(LL(d.uz, d.ru))}${d.f ? `<small class="ar" style="font-size:18px;text-align:start">${esc(d.f)}</small>` : ""}</span></li>`; }).join("")}</ul>`;
+  return `${repBar()}<p class="note" style="margin:10px 0 0">${esc(T("colors"))}</p><ul class="voc">${l.vocab.map((k) => { const d = D[k], s = d.s || {}; return `<li data-voc="${k}"><button class="ib spk sm" data-rep data-say="${esc(d.ar)}" aria-label="${esc(T("listen"))}">${IC.vol}</button><span class="ar">${s.w ? colorLemma(d.ar, s.w) : esc(d.ar)}${d.pl ? ` <span class="pl">(${esc(d.pl)})</span>` : ""}</span><span class="m">${esc(LL(d.uz, d.ru))}${d.f ? `<small class="ar" style="font-size:18px;text-align:start">${esc(d.f)}</small>` : ""}</span></li>`; }).join("")}</ul>`;
 }
 function balHTML(l) {
   return `<p class="note">${esc(T("blNote"))}</p>` + l.bal.map((b) => { const t = BLT[b.t] || {};
@@ -17356,7 +17385,7 @@ function bBody(l) {
   return nm + bBody0(l);
 }
 function bBody0(l) {
-  if (V.tab === "voc") return `<ul class="voc">${l.vocab.map(([a, u, r, fx]) => `<li class="nv"><button class="ib spk sm" data-say="${esc(a.replace(/\s*\(.*?\)\s*/g, " ").trim())}" aria-label="${esc(T("listen"))}">${IC.vol}</button><span class="ar">${esc(a)}</span><span class="m">${esc(LL(u, r))}${fx ? fxMark(fx) : ""}${tsfKeyOf(a) ? `<button class="chip sm tsfb" data-tsf="${tsfKeyOf(a)}">${esc(T("tsfT"))} ›</button>` : ""}</span></li>`).join("")}</ul>`;
+  if (V.tab === "voc") return `${repBar()}<ul class="voc">${l.vocab.map(([a, u, r, fx]) => `<li class="nv"><button class="ib spk sm" data-rep data-say="${esc(a.replace(/\s*\(.*?\)\s*/g, " ").trim())}" aria-label="${esc(T("listen"))}">${IC.vol}</button><span class="ar">${esc(a)}</span><span class="m">${esc(LL(u, r))}${fx ? fxMark(fx) : ""}${tsfKeyOf(a) ? `<button class="chip sm tsfb" data-tsf="${tsfKeyOf(a)}">${esc(T("tsfT"))} ›</button>` : ""}</span></li>`).join("")}</ul>`;
   if (V.tab === "corr") return `<p class="note">${esc(LL("Китобдаги матнга нисбатан янги таклифлар — тасдиқланг.", "Новые предложения относительно текста книги — подтвердите."))}</p>` + l.fix.map((c) => `<div class="cr"><div class="h"><b>•</b><span class="nw">${esc(L(CT.new))}</span></div><p>${arMix(L(c))}</p></div>`).join("");
   if (V.tab === "ex") return bExHTML(l);
   let h = `<h2 class="lt">${esc(lname(V.book, l.n))}. ${esc(L(l.t))}</h2><p class="note" style="margin:0">${esc(T("pageN"))}: ${l.page} · ${esc(T("colors"))}</p>`;
@@ -17873,6 +17902,10 @@ document.addEventListener("click", (e) => {
   if (d.nt) { const j = d.nt.lastIndexOf("#"), toks = NREG[d.nt.slice(0, j)], t = toks && toks[+d.nt.slice(j + 1)]; if (!t) return;
     const [w, c] = t.split("|"); if (!V.peek.has(d.nt) && nDisp(w, c, d.nt) !== w.split("+").join("")) { V.peek.add(d.nt); el.textContent = w.split("+").join(""); el.classList.add("pk"); return; }
     nCard(t, d.nt); return; }
+  if (d.rep !== undefined && el.closest(".voc")) { if (RP.on && RP.btn === el) stopRep(); else playRep([el]); return; }
+  if (d.act === "repall") { if (RP.on && RP.all) stopRep(); else playRep([...document.querySelectorAll(".voc [data-rep]")], true); return; }
+  if (d.act === "repm" || d.act === "repp") { setRep(repN() + (d.act === "repp" ? 1 : -1)); return; }
+  if (d.act === "rep") return;
   if (d.say !== undefined) { say(d.say); return; }
   if (d.act === "read") { if (SP.reading) stopRead(); else readLesson(lessonObj()); return; }
   if (d.fx) { fxSheet(d.fx); return; }
@@ -17902,8 +17935,10 @@ document.addEventListener("input", (e) => {
   const el = e.target;
   if (el.dataset.tr) { const st = TRS[el.dataset.tr] || (TRS[el.dataset.tr] = { v: "" }); st.v = el.value; const b = document.querySelector(`[data-chk="${el.dataset.tr}"]`); if (b) b.disabled = !el.value.trim(); }
   if (el.dataset.sq !== undefined) { V.sq = el.value; el.classList.toggle("lt", !ARX.test(el.value)); const r = document.getElementById("sres"); if (r) r.innerHTML = searchHTML(V.sq); }
+  if (el.dataset.act === "rep" && el.value !== "") { S.rep = Math.min(50, Math.max(1, parseInt(el.value, 10) || 1)); save(); }
   if (el.dataset.act === "fs") { S.fs = +el.value; save(); applySettings(); const v = document.getElementById("fsv"); if (v) v.textContent = S.fs; }
 });
+document.addEventListener("change", (e) => { if (e.target.dataset && e.target.dataset.act === "rep") setRep(e.target.value, e.target); });
 document.addEventListener("focusin", (e) => { if (e.target.classList && e.target.classList.contains("inp")) KB.target = e.target; });
 bd.addEventListener("click", closeSheet);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
