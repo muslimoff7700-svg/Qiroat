@@ -6,6 +6,25 @@
 <title>Мабдаъул қироат · v22 (синов)</title>
 <!-- tg-build: 2 -->
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* Янгиланиш: Telegram WebView эски нусхани кешдан очиб қолмаслиги учун.
+   Сайтдаги index.html нинг Last-Modified санаси очилган нусханикидан (document.lastModified)
+   янгироқ бўлса, янгисини кешга қайта юклаб, саҳифани ?v=... билан бир марта қайта очади. */
+(function () {
+  if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+  var base = location.pathname, mine = Date.parse(document.lastModified);
+  fetch(base, { method: "HEAD", cache: "no-store" }).then(function (r) {
+    var lm = r.ok && Date.parse(r.headers.get("last-modified") || "");
+    if (!lm || !mine || lm <= mine + 2000) return;
+    var v = String(lm / 1000 | 0), q = new URLSearchParams(location.search);
+    try { if (sessionStorage.getItem("qiroat_v") === v) return; sessionStorage.setItem("qiroat_v", v); } catch (x) { return; }
+    q.set("v", v);
+    return fetch(base, { cache: "reload" }).catch(function () {}).then(function () {
+      location.replace(base + "?" + q.toString() + location.hash);
+    });
+  }).catch(function () {});
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
