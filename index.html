@@ -13472,45 +13472,218 @@ function mutInfo(ts, i, prev) {
   for (const k of U) { const x = IR[ts[k].i]; if (!x) continue; if (MUT_Z.test(x.ar)) return { u: U, z: true };
     if (MUT_M.test(x.ar)) { src = k; kind = "m"; break; } if (MUT_T.test(x.ar) && ts[k].tq && kind !== "t") { src = k; kind = "t"; } }
   if (src < 0) return null; const t = ts[src], x = IR[t.i];
-  if (kind === "m") { const af = x.ar.slice(x.ar.search(MUT_M)), m = af.match(/تَقْدِيرُهُ:?\s*(\(?\{tq\}\)?|\([^)]+\)|[^\s،؛)]+)/);
-    return { u: U, g: m ? fill(m[1], t.tq).replace(/[()]/g, "") : null, role: mRole(af) }; }
+  if (kind === "m") { const af = x.ar.slice(x.ar.search(MUT_M)), mb = af.match(/لِمُبْتَدَإٍ مَحْذُوفٍ\s*تَقْدِيرُهُ:?\s*(\(?\{tq\}\)?|\([^)]+\)|[^\s،؛)]+)/), m = mb ? null : af.match(/تَقْدِيرُهُ:?\s*(\(?\{tq\}\)?|\([^)]+\)|[^\s،؛)]+)/);
+    return { u: U, g: m ? fill(m[1], t.tq).replace(/[()]/g, "") : null, role: mRole(af), af, mubM: mb ? fill(mb[1], t.tq).replace(/[()]/g, "") : null }; }
   const want = mNorm(t.tq), k = mFind(ts, want, U, src, mOcc(t.tq)); if (k >= 0) return { u: U, tg: k };
   if (prev) { const k2 = mFind(prev, want, null, prev.length); if (k2 >= 0) return { u: U, tgp: k2 }; }
   return { u: U, g: t.tq.replace(/[()]/g, ""), role: "w" };
 }
-/* all: [{w|p, j}], U — бирлик индекслари, tg — мутааллақ сўз индекси ёки null; g/role — маҳзуф */
-function mutRender(all, U, tg, g, role, none) {
-  const a = U[0], b = U[U.length - 1]; let lo = a, hi = b; if (tg != null) { lo = Math.min(lo, tg); hi = Math.max(hi, tg); }
-  const mid = [], gl = tg == null ? (g || (MROLE[role] || MROLE.x).ar) : null; for (let k = lo; k <= hi; k++) if (k < a || k > b) if (k !== tg) mid.push(k);
-  const showAll = mid.length <= 3; let h = "", ell = false, ut = "";
-  for (let m = a; m <= b; m++) { const y = all[m]; ut += y.p ? (y.p === "||" ? " " : y.p) : y.w + (y.j ? "" : " "); } ut = ut.trim();
+/* all: [{w|p, j}], U — бирлик индекслари, tg — мутааллақ сўз индекси ёки null; g/role — маҳзуф; H — маҳзуфнинг эъробдаги ўрни (v23) */
+function mutStrip(all, U, tg, gl, hk, hv) {
+  const a = U[0], b = U[U.length - 1]; let lo = a, hi = b;
+  for (const k of [tg, hk]) if (k != null) { lo = Math.min(lo, k); hi = Math.max(hi, k); }
+  let mid = 0; for (let k = lo; k <= hi; k++) if ((k < a || k > b) && k !== tg && k !== hk && all[k] && !all[k].p) mid++;
+  const showAll = mid <= 3; let h = "", ell = false, ut = "";
+  const uw = []; for (let m = a; m <= b; m++) uw.push(all[m]);
+  const ws = uw.filter((y) => !y.p).length;
+  if (ws > 4) { let n = 0; for (const y of uw) { if (y.p) continue; ut += y.w + (y.j ? "" : " "); if (++n === 3) break; } ut = ut.trim() + " …"; }
+  else { for (const y of uw) ut += y.p ? (y.p === "||" ? " " : y.p) : y.w + (y.j ? "" : " "); ut = ut.trim(); }
   for (let k = lo; k <= hi; k++) {
-    if (k === a) { if (gl && !none) h += `<span class="mw mg">(${esc(gl)})</span> `; h += `<span class="mw mu">${esc(ut)}</span> `; k = b; continue; }
-    if (k !== tg && !showAll) { if (!ell) { h += '<span class="mw me">…</span> '; ell = true; } continue; }
+    if (k === a) { if (hv) h += `<span class="mw mh mg">(${esc(hv)})</span> `; if (gl) h += `<span class="mw mg">(${esc(gl)})</span> `; h += `<span class="mw mu">${esc(ut)}</span> `; k = b; continue; }
+    if (k !== tg && k !== hk && !showAll) { if (!ell) { h += '<span class="mw me">…</span> '; ell = true; } continue; }
     const z = all[k]; if (!z) continue; if (z.p) { h += `<span class="mw mp">${esc(z.p === "||" ? "·" : z.p)}</span> `; continue; }
-    h += `<span class="mw${k === tg ? " mt" : ""}">${esc(z.w)}</span>${z.j ? "" : " "}`; }
+    h += `<span class="mw${k === tg ? " mt" : ""}${k === hk ? " mh" : ""}">${esc(z.w)}</span>${z.j ? "" : " "}`; }
+  return { h, ut };
+}
+function mutRender(all, U, tg, g, role, none, H) {
+  const gl = tg == null ? (g || (MROLE[role] || MROLE.x).ar) : null;
+  const { h, ut } = mutStrip(all, U, tg, none ? null : gl, H && H.hk != null ? H.hk : null, H && H.hv ? H.hv : null);
   const R = MROLE[role] || MROLE.x, tw = tg != null ? all[tg].w : g;
-  const cap = none ? LL(`«${ut}» — бу ерда жор-мажрур ҳеч нарсага боғланмаган (мутааллақи йўқ): боғланадиган феъл ҳам, хабар ҳам йўқ. Шунинг учун бу калом (жумла) эмас.`, `«${ut}» — здесь оборот ни к чему не относится (нет мута'аллака): нет ни глагола, ни хабара. Поэтому это не калям (не предложение).`)
+  let cap = none ? LL(`«${ut}» — бу ерда жор-мажрур ҳеч нарсага боғланмаган (мутааллақи йўқ): боғланадиган феъл ҳам, хабар ҳам йўқ. Шунинг учун бу калом (жумла) эмас.`, `«${ut}» — здесь оборот ни к чему не относится (нет мута'аллака): нет ни глагола, ни хабара. Поэтому это не калям (не предложение).`)
     : tg != null ? LL(`«${ut}» → «${tw}» га боғланган (мутааллақ).`, `«${ut}» → относится (мута'аллак) к «${tw}».`)
     : role === "w" ? LL(`«${ut}» → (${tw}) га боғланган (мутааллақ); бу сўз гапда тушириб қолдирилган.`, `«${ut}» → относится (мута'аллак) к (${tw}); это слово в предложении опущено.`)
     : role === "v" ? LL(`«${ut}» тушириб қолдирилган феълга боғланган: (${g}).`, `«${ut}» относится к опущенному глаголу: (${g}).`)
     : LL(`«${ut}» ${R.uz} боғланган${g ? `: (${g})` : R.tq ? `; тақдири: ${R.tq}` : ""}.`, `«${ut}» относится ${R.ru}${g ? `: (${g})` : R.tq ? `; такдир: ${R.tq}` : ""}.`);
+  if (H && H.cap) cap += " " + H.cap;
   return `<div class="mtb"><p class="mtl">${esc(LL("Мутааллақ — қаерга боғланган", "Мута'аллак — к чему относится"))}</p>${none ? "" : `<div class="mts" lang="ar" dir="rtl"><svg class="mta" aria-hidden="true"></svg>${h}</div>`}<p class="mtc">${arMix(cap)}</p></div>`;
 }
 function mutCtx(X) { const l = LESSONS.find((x) => x.id === X.li); if (!l || !l.text[X.si]) return null; const ts = l.text[X.si].a.map(tok), prev = X.si > 0 ? l.text[X.si - 1].a.map(tok) : null; return { ts, prev, info: mutInfo(ts, X.ti, prev) }; }
 function mutCard(X) { const c = mutCtx(X); if (!c || !c.info) return ""; const I = c.info;
   if (I.z) return `<div class="mtb"><p class="mtl">${esc(LL("Мутааллақ — қаерга боғланган", "Мута'аллак — к чему относится"))}</p><p class="mtc">${esc(LL("Зоида ҳарфи жар: мутааллақи йўқ — ҳеч нарсага боғланмайди.", "Лишний предлог: мута'аллака нет — ни к чему не относится."))}</p></div>`;
   if (I.tgp != null) { const all = c.prev.concat([{ p: "‖" }], c.ts), off = c.prev.length + 1; return mutRender(all, I.u.map((k) => k + off), I.tgp, null, null); }
-  return mutRender(c.ts, I.u, I.tg != null ? I.tg : null, I.g, I.role); }
-function markMut() { document.querySelectorAll(".w.mtt,.w.mtu").forEach((x) => x.classList.remove("mtt", "mtu")); if (!MUTX) return; const c = mutCtx(MUTX); if (!c || !c.info || c.info.z) return;
+  return mutRender(c.ts, I.u, I.tg != null ? I.tg : null, I.g, I.role, false, I.tg == null ? mutHead(c.ts, I) : null); }
+
+/* ---------- v23: маҳзуф мутааллақнинг эъробдаги ўрни; наът, бадал, таъкид, атф, ҳол, тамйиз, хабар — қайси сўзга тегишли ---------- */
+const R_VB = /^(madi|mudari|mudari_ns|mudari_jz|amr)$/;
+const rC0 = (a) => (a || "").split(/[،؛]/)[0];
+const rX = (ts, k) => (ts[k] && !ts[k].p ? IR[ts[k].i] || null : null);
+const rIsVerb = (x) => !!x && (R_VB.test(x.r || "") || /^(?:\([^)]*\)\s*)?فِعْل\S*\s+(?:مَاضٍ|مُضَارِعٌ|أَمْرٍ|مَبْنِيٌّ)|^(?:\([^)]*\)\s*)?فِعْلُ أَمْرٍ/.test(x.ar || ""));
+const rIsHarf = (x) => !!x && !rIsVerb(x) && (/^(harfjarr|harfnida)$/.test(x.r || "") || (/^(?:\([^)]*\)\s*)?(?:\S+\s+)?حَرْف/.test(rC0(x.ar)) && !/^(?:\([^)]*\)\s*)?(?:اِ?سْم|ضَمِير)/.test(x.ar || "")));
+function rCase(x) { if (!x || rIsVerb(x)) return null; const m = (x.ar || "").match(/مَرْفُوع|مَنْصُوب|مَجْرُور|مَحَلِّ رَفْعٍ|مَحَلِّ نَصْبٍ|مَحَلِّ جَرٍّ/); if (!m) return null; return /رَفْع|مَرْفُوع/.test(m[0]) ? "rf" : /نَصْب|مَنْصُوب/.test(m[0]) ? "ns" : "jr"; }
+const rIsConj = (z, y) => !!z && !z.p && ((y && /حَرْفُ عَطْفٍ/.test(y.ar || "")) || /^(و|ف|ثم|او|ام|بل)$/.test(mNorm(z.w)));
+/* орқага юриш: fn → true (топилди), false (тўхта), undefined (давом) */
+function rBack(ts, from, fn, opt) { const o = opt || {};
+  for (let k = from, n = 0; k >= 0 && n < (o.max || 10); k--) { const z = ts[k]; if (!z) continue;
+    if (z.p) { if (z.p === "||" || (o.comma && (z.p === "،" || z.p === ","))) continue; return -1; }
+    n++; const v = fn(k, rX(ts, k)); if (v === true) return k; if (v === false) return -1; }
+  return -1; }
+function rKind(x) { if (!x) return null; const a = x.ar || "", c0 = rC0(a), r = x.r || "";
+  const jm = a.match(/الْجُمْلَةُ((?:\s+(?!فِي\s)\S+){0,4})\s+فِي مَحَلِّ (رَفْعٍ|نَصْبٍ|جَرٍّ)\s+(نَعْتٌ|حَالٌ|خَبَرٌ|خَبَرُ)/);
+  if (jm && !/بَعْدَ/.test(jm[1])) return { k: jm[3] === "نَعْتٌ" ? "nat" : jm[3] === "حَالٌ" ? "hal" : "khabar", jm: true, cs: jm[2] === "رَفْعٍ" ? "rf" : jm[2] === "نَصْبٍ" ? "ns" : "jr" };
+  if (r === "nat" || /^(?:اسْمٌ\s+)?نَعْتٌ/.test(c0)) return { k: "nat" };
+  if (r === "badal" || /^(?:اسْمٌ\s+)?بَدَلُ?/.test(c0)) return { k: "badal" };
+  if (/الْجَارُّ وَالْمَجْرُورُ بَدَلٌ مِنْ/.test(a)) return { k: "badal", mj: true };
+  if (r === "tawkid" || /(?:^|،\s*)تَوْكِيدٌ/.test(a)) return { k: "tawkid" };
+  if (r === "matuf" || /^(?:اسْمٌ\s+)?مَعْطُوفٌ/.test(c0)) return { k: "atf" };
+  if ((r === "hal" || /(?:^|\s)حَالٌ(?:\s|$)/.test(c0)) && !/مُتَعَلِّق/.test(c0)) return { k: "hal" };
+  if ((r === "tamyiz" || /^تَمْيِيزٌ/.test(c0)) && !/بِـ\(مِنْ\)/.test(a)) return { k: "tamyiz" };
+  if ((/^(khabar|inna_kh|kana_kh)$/.test(r) || /^خَبَرُ?/.test(c0)) && !/مُتَعَلِّق/.test(a)) return { k: "khabar" };
+  return null; }
+const R_KW = { nat: /نَعْتٌ/, badal: /بَدَلُ?/, tawkid: /تَوْكِيدٌ/, atf: /مَعْطُوف/, hal: /حَالٌ/, tamyiz: /تَمْيِيزٌ/, khabar: /خَبَر/ };
+function rSeg(x, kind) { return (x.ar || "").split(/[،؛]/).find((s) => R_KW[kind].test(s)) || ""; }
+function rExplicit(seg, t) {
+  if (/\{tq\}/.test(seg) && t.tq) return t.tq;
+  const m = seg.match(/(?:لِـ|مِنْ|عَلَى|لِ)\s*\(([^)]+)\)/) || seg.match(/خَبَرُ\s*\(([^)]+)\)/) || seg.match(/خَبَرُ\s+(كَانَ|إِنَّ|أَنَّ|لَيْسَ|أَخَذَ|لَيْتَ|صَارَ|كَمْ|لَعَلَّ|لَكِنَّ|كَأَنَّ)(?=\s|$)/);
+  return m ? m[1] : null; }
+function rFindW(ts, want, skip, from, prev) { const w = mNorm(want); if (!w) return null; let k = mFind(ts, w, skip, from, mOcc(want)); if (k >= 0) return { k }; if (prev) { k = mFind(prev, w, null, prev.length, mOcc(want)); if (k >= 0) return { kp: k }; } return null; }
+/* мавсуф: сифатдан олдинги, келишикда мос исм (бошқа сифат ва музофун илайҳни ўтиб) */
+function rMawsuf(ts, a, cs, jm) {
+  return rBack(ts, a - 1, (k, y) => { if (!y) return; if (rIsVerb(y)) return false;
+    if (rIsHarf(y)) { if (mIsNoun(y) && (!cs || cs === "jr")) return true; return; }
+    if (y.r === "nat" || /^(?:اسْمٌ\s+)?نَعْتٌ/.test(rC0(y.ar)) || (jm && /^(mafmutlaq)$/.test(y.r || ""))) return;
+    const c = rCase(y); if (cs && c && c !== cs) return; return true; }, { max: 8 }); }
+/* соҳиби ҳол: олдинги фоил/мафъул/мубтадо…, ёки феълдаги замир */
+function rSahib(ts, a, o) { let pr = false; const op = o || {};
+  const k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (rIsVerb(y)) { pr = true; return true; } if (rIsHarf(y)) return;
+    if (op.subj ? (/^(fail|naib|mubtada|kana_ism|inna_ism)$/.test(y.r || "") || /فَاعِلٌ|مُبْتَدَأٌ|نَائِبُ الْفَاعِلِ/.test(rC0(y.ar)))
+      : (/^(fail|naib|maful|mubtada|kana_ism|inna_ism|badal|matuf|munada|nat)$/.test(y.r || "") || /فَاعِلٌ|مَفْعُولٌ بِهِ|مُبْتَدَأٌ|نَائِبُ الْفَاعِلِ|اسْمُ (?:كَانَ|إِنَّ)/.test(rC0(y.ar)))) return true; }, { max: 12, comma: !!op.comma });
+  if (k < 0) { /* «فِي الْحَدِيقَةِ يَلْعَبُ»: соҳиби ҳол — маҳзуф хабардаги яширин замир */
+    for (let j = a - 1; j >= 0 && !(ts[j].p && ts[j].p !== "||"); j--) { const I = mutInfo(ts, j, null); if (I && I.role === "kh" && !I.tg) return { k: I.u[0], u: I.u, kh: true }; }
+    return null; }
+  let y = rX(ts, k); if (!pr && y && (y.r === "nat" || /^نَعْتٌ/.test(rC0(y.ar)))) { const m = rMawsuf(ts, k, rCase(y)); if (m >= 0) return { k: m }; }
+  return { k, pr }; }
+function rMubtada(ts, a, U, fwd) { let k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (y.r === "mubtada" || y.r === "inna_ism" || y.r === "kana_ism" || /مُبْتَدَأٌ/.test(rC0(y.ar))) return true; }, { max: 25, comma: true });
+  if (k < 0 && fwd) for (let j = U[U.length - 1] + 1; j < ts.length; j++) { const y = rX(ts, j); if (y && (y.r === "mubtada" || /مُبْتَدَأٌ/.test(rC0(y.ar)))) { k = j; break; } }
+  return k; }
+/* жумла чегараси: феълдан олдинги юкламалар (لَا، قَدْ…) билан, кейинги тиниш белгиси ёки «وَ + феъл»гача */
+function rJumla(ts, i) { let a = i, b = i;
+  const isP = (k) => { const y = rX(ts, k); return !!y && rIsHarf(y) && !rIsConj(ts[k], y) && !/جَر|تَوْكِيدٍ وَنَصْبٍ|مُشَبَّهٌ|نَاسِخ|نِدَاءٍ|تَنْبِيهٍ/.test(y.ar || "") && !/^(ان|لان|فان|وان|ليت|لعل|لكن|كان|يا)/.test(mNorm(ts[k].w)); }, vh = rIsVerb(rX(ts, i));
+  while (a > 0 && !ts[a - 1].p && isP(a - 1)) a--;
+  while (b + 1 < ts.length && !ts[b + 1].p) { const z = ts[b + 1], y = rX(ts, b + 1);
+    if (rIsConj(z, y)) { let n = b + 2; while (n < ts.length && !ts[n].p && isP(n)) n++; if (n < ts.length && rIsVerb(rX(ts, n))) break; }
+    if (b + 1 !== i && y && rIsVerb(y) && !isP(b) && !rIsConj(ts[b], rX(ts, b)) && b >= i) break;
+    if (y && /^(munada|harfnida)$/.test(y.r || "")) break;
+    if (vh && b + 1 > i && y && (/^(mubtada|khabar)$/.test(y.r || "") || /ضَمِيرُ فَصْلٍ/.test(y.ar || ""))) break;
+    if (y && rKind(y) && rKind(y).jm && b + 1 !== i) break; b++; }
+  while (b > i && rIsConj(ts[b], rX(ts, b))) b--;
+  const U = []; for (let k = a; k <= b; k++) U.push(k); return U; }
+function relInfo(ts, i, prev) {
+  const t = ts[i], x = rX(ts, i); if (!x) return null; const K = rKind(x); if (!K) return null;
+  const M = mutInfo(ts, i, prev);
+  if (M && (K.k === "khabar" || K.k === "hal" || K.k === "nat") && !K.jm) return null;
+  const U = K.jm ? rJumla(ts, i) : K.mj ? (mutUnit(ts, i) || [i]) : [i], a = U[0];
+  const seg = rSeg(x, K.k), cs = K.jm ? K.cs : rCase(x), R = { k: K.k, jm: !!K.jm, u: U, cs, seg };
+  let ex = rExplicit(seg, t); if (!ex && K.k === "khabar" && !K.jm) { const m = seg.match(/^\s*خَبَرُ[^،؛(]*\(([^)]+)\)/); if (m) ex = m[1]; }
+  if (ex && !(K.k === "tawkid" && /الْمُتَّصِلِ|لِلْكَافِ/.test(seg))) { const f = rFindW(ts, ex, U, a, prev); if (f) return Object.assign(R, f.k != null ? { tg: f.k } : { tgp: f.kp }); }
+  let k = -1;
+  if (K.k === "nat") k = rMawsuf(ts, a, cs, K.jm);
+  else if (K.k === "badal") {
+    if (/اسْمِ الْإِشَارَةِ/.test(seg)) k = rBack(ts, a - 1, (j, y) => ((y && /سْمُ إِشَارَةٍ/.test(y.ar || "")) || /^(هذا|هذه|هؤلاء|ذلك|تلك|اولءك|هذان|هاتان|ذاك|هذي)$/.test(mNorm(ts[j].w)) ? true : undefined), { max: 6 });
+    else if (/وَاوِ الْجَمَاعَةِ/.test(seg)) { k = rBack(ts, a - 1, (j, y) => (y && rIsVerb(y) ? true : undefined), { max: 6, comma: true }); R.pr = "m"; }
+    else if (/مِنَ الضَّمِيرِ/.test(seg)) k = rBack(ts, a - 1, (j, y) => (y && /^ضَمِيرٌ/.test(y.ar || "") ? true : undefined), { max: 4 });
+    else if (/\(أي/.test(seg.replace(/[\u064B-\u0652\u0670]/g, ""))) k = rBack(ts, a - 1, (j) => (/^اي/.test(mNorm(ts[j].w)) ? true : undefined), { max: 4 });
+    else if (/الظَّرْفِ/.test(seg)) k = rBack(ts, a - 1, (j, y) => (y && (y.r === "zarf" || /ظَرْف/.test(y.ar || "")) ? true : undefined), { max: 6, comma: true });
+    else k = rMawsuf(ts, a, cs); R.tf = /تَفْصِيلٍ/.test(seg); }
+  else if (K.k === "tawkid") {
+    if (/لِاسْمِ/.test(seg)) k = rBack(ts, a - 1, (j, y) => (y && /^(inna_ism|kana_ism|la_ism)$/.test(y.r || "") ? true : undefined), { max: 25, comma: true });
+    else if (/الْمُتَّصِلِ|لِلْكَافِ/.test(seg)) { const suf = mNorm(/لِلْكَافِ/.test(seg) ? "ك" : t.tq || ""); if (suf) k = rBack(ts, a - 1, (j, y) => (mNorm(ts[j].w).endsWith(suf) ? true : undefined), { max: 8 }); if (k < 0) k = rBack(ts, a - 1, (j, y) => (y && rIsVerb(y) ? true : undefined), { max: 4 }); R.pr = "m"; }
+    else if (/الْمُسْتَتِرِ/.test(seg)) { k = rBack(ts, a - 1, (j, y) => (y && rIsVerb(y) ? true : undefined), { max: 6 }); R.pr = "s"; }
+    else if (/لَفْظِيٌّ/.test(seg)) { const w = mNorm(t.w); k = rBack(ts, a - 1, (j) => (mNorm(ts[j].w) === w ? true : undefined), { max: 4 }); R.lf = true; }
+    else { k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (rIsVerb(y)) { R.pr = "v"; return true; } if (rIsHarf(y)) return; const c = rCase(y); if (cs && c && c !== cs) return; return true; }, { max: 8 }); } }
+  else if (K.k === "atf") {
+    let cj = -1; for (let c = a - 1, n = 0; c >= 0 && n < 10; c--) { if (ts[c].p) { if (ts[c].p === "||" || ts[c].p === "،") continue; break; } n++; if (rIsConj(ts[c], rX(ts, c))) { cj = c; break; } } R.cj = cj;
+    const step = (from, A) => { const Z = A || ts; let vb = 0; return rBack(Z, from, (j, y) => { if (!y) return; if (rIsVerb(y)) return ++vb > 3 ? false : undefined; if (rIsHarf(y) || rIsConj(Z[j], y)) return mIsNoun(y) && cs === "jr" ? true : undefined; 
+      if (/^(nat|tamyiz|tawkid)$/.test(y.r || "") || (y.r === "badal" && /اسْمِ الْإِشَارَةِ/.test(y.ar || ""))) return; const c2 = rCase(y); if (cs && c2 !== cs) return; return true; }, { max: 22, comma: true }); };
+    k = step(cj >= 0 ? cj - 1 : a - 1); let n = 0; R.ch = 0;
+    if (k < 0 && prev && cj >= 0 && cj === a - 1 && !ts.slice(0, cj).some((z) => !z.p)) { const kp = step(prev.length - 1, prev); if (kp >= 0) { R.tgp = kp; return R; } }
+    while (k >= 0 && n++ < 8) { const y = rX(ts, k), Ky = rKind(y); if (!Ky || Ky.k !== "atf") break; const k2 = step(k - 1); if (k2 < 0) break; k = k2; R.ch++; } }
+  else if (K.k === "hal") {
+    if (/سْمُ اسْتِفْهَامٍ/.test(rC0(x.ar))) { for (let j = i + 1; j < ts.length && !ts[j].p; j++) if (rIsVerb(rX(ts, j))) { k = j; R.pr = "v"; break; } }
+    else { const wv = a > 0 && !ts[a - 1].p && /^و$/.test(mNorm(ts[a - 1].w)); const s = rSahib(ts, wv ? a - 1 : a, { comma: true, subj: K.jm && wv }); if (s) { k = s.k; if (s.pr) R.pr = "v"; if (s.kh) { R.kh = true; R.hu = s.u; } } } }
+  else if (K.k === "tamyiz") k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (rIsVerb(y)) { if (j === a - 1) { R.pr = "v"; return true; } return false; } if (rIsHarf(y)) return; return true; }, { max: 4 });
+  else if (K.k === "khabar") {
+    const mm = (x.ar || "").match(/لِمُبْتَدَإٍ مَحْذُوفٍ\s*تَقْدِيرُهُ:?\s*(\(?\{tq\}\)?|\([^)]+\)|[^\s،؛)]+)/);
+    if (mm) { R.vg = fill(mm[1], t.tq).replace(/[()]/g, ""); return R; }
+    if (x.r === "inna_kh") k = rBack(ts, a - 1, (j, y) => (y && (y.r === "inna_ism" || /^(?:إِنَّ|أَنَّ|لَكِنَّ|لَعَلَّ|لَيْتَ|كَأَنَّ)/.test(ts[j].w)) ? true : undefined), { max: 10, comma: true });
+    else if (x.r === "kana_kh") k = rBack(ts, a - 1, (j, y) => (y && (y.r === "kana_ism" || /نَاقِص|نَاسِخ/.test(y.ar || "")) ? true : undefined), { max: 10, comma: true });
+    else k = rMubtada(ts, a, U, !K.jm);
+    if (k < 0) k = rBack(ts, a - 1, (j, y) => (y && (y.r === "inna_ism" || y.r === "kana_ism" || /نَاقِص|نَاسِخ|مُشَبَّهٌ بِالْفِعْلِ|تَوْكِيدٍ وَنَصْبٍ/.test(y.ar || "") || /^(ان|لان|فان|وان|لكن|لعل|ليت|كان|كنت|كانت|يكون|تكون|صار|ليس)/.test(mNorm(ts[j].w))) ? true : undefined), { max: 6, comma: true }); }
+  if (k < 0) return null; R.tg = k; return R; }
+const RCS = { rf: ["рафъ", "раф'"], ns: ["насб", "насб"], jr: ["жарр", "джарр"] };
+const rCw = (c, ru) => (c && RCS[c] ? RCS[c][ru ? 1 : 0] : "");
+const RTIT = { nat: ["Наът (сифат) — қайси сўзга тегишли", "На'т (определение) — к какому слову"], badal: ["Бадал — қайси сўздан бадал", "Бадаль — от какого слова"], tawkid: ["Таъкид — нимани кучайтиряпти", "Та'кид — что усиливает"],
+  atf: ["Атф — нимага боғланган", "Атф — к чему присоединено"], hal: ["Ҳол — кимнинг ҳолати (соҳиби ҳол)", "Халь — чьё состояние (сахиб аль-халь)"], tamyiz: ["Тамйиз — нимани аниқлаяпти", "Тамйиз — что уточняет"], khabar: ["Хабар — қайси мубтадонинг хабари", "Хабар — к какому мубтада"] };
+function relCap(R, ut, tw) { const c = R.cs, cu = rCw(c), cr = rCw(c, 1), J = R.jm;
+  const jU = J ? ` Бу ерда жумла бутунича ${R.k === "nat" ? "сифат" : R.k === "hal" ? "ҳол" : "хабар"} бўлиб келган; жумла ${cu} ўрнида (маҳаллан ${cu}).` : "";
+  const jR = J ? ` Здесь целое предложение служит ${R.k === "nat" ? "определением" : R.k === "hal" ? "халем" : "хабаром"}; оно в позиции ${cr} (махаллян).` : "";
+  switch (R.k) {
+    case "nat": return LL(`«${ut}» → «${tw}» нинг сифати (наът). Сифат мавсуфига эргашади${c && !J ? `: «${tw}» каби ${cu} ҳолатида` : ""}.${jU}`, `«${ut}» → определение (на'т) к «${tw}». На'т следует за определяемым${c && !J ? `: как и «${tw}», стоит в ${cr}` : ""}.${jR}`);
+    case "badal": if (R.pr === "m") return LL(`«${ut}» → «${tw}» феълидаги замирдан бадал (бадали баъз мин кулл: «уларнинг баъзиси»); ${cu} ҳолатида.`, `«${ut}» → бадаль от местоимения в глаголе «${tw}» (бадаль части от целого); стоит в ${cr}.`);
+      return R.tf ? LL(`«${ut}» → «${tw}» дан бадал (бадали тафсил: уни бирма-бир санаб беради); унга эргашиб ${cu} ҳолатида.`, `«${ut}» → бадаль от «${tw}» (бадаль тафсиль — перечисляет его по частям); следует за ним в ${cr}.`)
+      : LL(`«${ut}» → «${tw}» дан бадал. Бадал мубдалун минҳга эргашади${c ? `: ${cu} ҳолатида` : ""}.`, `«${ut}» → бадаль от «${tw}». Бадаль следует за заменяемым${c ? `: стоит в ${cr}` : ""}.`);
+    case "tawkid": return R.pr === "v" ? LL(`«${ut}» → «${tw}» феълидаги замирни (фоилни) таъкидлаяпти; ${cu} ҳолатида.`, `«${ut}» → усиливает местоимение (фа'иль) в глаголе «${tw}»; стоит в ${cr}.`)
+      : R.pr === "s" ? LL(`«${ut}» → «${tw}» феълидаги яширин замирни таъкидлаяпти (таъкиди лафзий).`, `«${ut}» → усиливает скрытое местоимение в глаголе «${tw}» (та'кид лафзий).`)
+      : R.pr === "m" ? LL(`«${ut}» → «${tw}» даги уланган замирни таъкидлаяпти (таъкиди лафзий).`, `«${ut}» → усиливает слитное местоимение в «${tw}» (та'кид лафзий).`)
+      : R.lf ? LL(`«${ut}» → «${tw}» ни такрорлаб таъкидлаяпти (таъкиди лафзий); унга эргашади.`, `«${ut}» → усиливает «${tw}» повтором (та'кид лафзий); следует за ним.`)
+      : LL(`«${ut}» → «${tw}» ни таъкидлаяпти (таъкиди маънавий); унга эргашиб ${cu} ҳолатида.`, `«${ut}» → усиливает «${tw}» (та'кид ма'нави); следует за ним в ${cr}.`);
+    case "atf": return LL(`«${ut}» → «${tw}» га атф қилинган (боғланган)${R.cjw ? ` «${R.cjw}» ҳарфи орқали` : ""}. Маътуф маътуфун алайҳга эргашади${c ? `: ${cu} ҳолатида` : ""}.${R.ch ? " Бир неча маътуф кетма-кет келса, ҳаммаси биринчисига атф бўлади." : ""}`,
+      `«${ut}» → присоединено (атф) к «${tw}»${R.cjw ? ` союзом «${R.cjw}»` : ""}. Ма'туф следует за ма'туф 'алейхи${c ? `: стоит в ${cr}` : ""}.${R.ch ? " Если ма'туфов несколько подряд, все они присоединены к первому." : ""}`);
+    case "hal": return (R.kh ? LL(`«${ut}» — ҳол. Соҳиби ҳол — маҳзуф хабар ичидаги яширин замир (мубтадога қайтади): «${tw}» шу хабарга боғланган.`, `«${ut}» — халь. Сахиб аль-халь — скрытое местоимение в опущенном хабаре (отсылает к мубтада): «${tw}» относится к этому хабару.`)
+      : R.pr === "v" ? LL(`«${ut}» → соҳиби ҳол — «${tw}» феъли таркибидаги замир (кимнинг ҳолати эканини шу замир билдиради).`, `«${ut}» → сахиб аль-халь — местоимение в составе глагола «${tw}».`)
+      : LL(`«${ut}» → «${tw}» нинг ҳолати; соҳиби ҳол — «${tw}».`, `«${ut}» → состояние «${tw}»; сахиб аль-халь — «${tw}».`)) + LL(J ? jU : " Ҳол доим насб бўлади.", J ? jR : " Халь всегда в насбе.");
+    case "tamyiz": if (R.pr === "v") return LL(`«${ut}» → «${tw}» феълидаги ноаниқликни аниқлаяпти (нисбат тамйизи: нима жиҳатдан эканини билдиради); тамйиз насб бўлади.`, `«${ut}» → уточняет, в каком отношении действует «${tw}» (тамйиз нисбы); тамйиз стоит в насбе.`);
+      return LL(`«${ut}» → «${tw}» ни аниқлаяпти (мумаййаз — «${tw}»); тамйиз насб бўлади.`, `«${ut}» → уточняет «${tw}» (мумайяз — «${tw}»); тамйиз стоит в насбе.`);
+    case "khabar": return R.vg ? LL(`«${ut}» → маҳзуф (тушириб қолдирилган) мубтадо (${R.vg}) нинг хабари; рафъ ҳолатида.`, `«${ut}» → хабар опущенного мубтада (${R.vg}); стоит в раф'е.`)
+      : LL(`«${ut}» → «${tw}» нинг хабари.${J ? jU : c ? ` Хабар ${cu} ҳолатида.` : ""}`, `«${ut}» → хабар к «${tw}».${J ? jR : c ? ` Хабар стоит в ${cr}.` : ""}`);
+  } return ""; }
+function relCtx(X) { const l = LESSONS.find((x) => x.id === X.li); if (!l || !l.text[X.si]) return null; const ts = l.text[X.si].a.map(tok), prev = X.si > 0 ? l.text[X.si - 1].a.map(tok) : null; return { ts, prev, info: relInfo(ts, X.ti, prev) }; }
+function relCard(X) { const c = relCtx(X); if (!c || !c.info) return ""; const R = c.info;
+  let all = c.ts, U = R.u, tg = R.tg != null ? R.tg : null;
+  if (R.tgp != null) { all = c.prev.concat([{ p: "‖" }], c.ts); const off = c.prev.length + 1; U = U.map((k) => k + off); tg = R.tgp; }
+  if (R.cj != null && R.cj >= 0) R.cjw = c.ts[R.cj].w;
+  const { h, ut } = mutStrip(all, U, tg, R.vg || null, null, null), tw = R.kh && R.hu ? R.hu.map((k) => c.ts[k].w).join(" ") : tg != null ? all[tg].w : R.vg;
+  const T2 = RTIT[R.k] || ["", ""];
+  return `<div class="mtb rlb"><p class="mtl">${esc(LL(T2[0], T2[1]))}</p><div class="mts" lang="ar" dir="rtl"><svg class="mta" aria-hidden="true"></svg>${h}</div><p class="mtc">${arMix(relCap(R, ut, tw))}</p></div>`; }
+/* маҳзуф мутааллақнинг ўзи эъробда қаерда: хабар → мубтадо, наът → мавсуф, ҳол → соҳиби ҳол, сила → мавсул */
+function mutHead(ts, I) { if (!I || I.z || !I.u) return null; const U = I.u, a = U[0], af = I.af || "", fw = (k) => ts[k].w;
+  if (I.role === "kh") {
+    if (I.mubM) return { hv: I.mubM, cap: LL(`Бу маҳзуф хабар — маҳзуф мубтадо (${I.mubM}) нинг хабари; рафъ ўрнида.`, `Этот опущенный хабар — хабар опущенного мубтада (${I.mubM}); в позиции раф'а.`) };
+    const nk = (af.match(/خَبَرُ?\s*\(?(كَانَ|إِنَّ|أَنَّ|لَيْسَ|لَكِنَّ|لَعَلَّ|لَيْتَ|كَأَنَّ|صَارَ|أَصْبَحَ)\)?/) || [])[1];
+    if (nk) { const k = mFind(ts, mNorm(nk), U, a, 0), ns = /كَانَ|لَيْسَ|صَارَ|أَصْبَحَ/.test(nk); if (k >= 0) return { hk: k, cap: LL(`Бу маҳзуф хабар — «${fw(k)}» нинг хабари; ${ns ? "насб" : "рафъ"} ўрнида.`, `Этот опущенный хабар — хабар «${fw(k)}»; в позиции ${ns ? "насба" : "раф'а"}.`) }; }
+    let k = -1; ts.forEach((z, j) => { if (U.includes(j) || z.p) return; const y = IR[z.i]; if (y && (y.r === "mubtada" || y.r === "inna_ism" || /مُبْتَدَأٌ/.test(rC0(y.ar))) && (k < 0 || Math.abs(j - a) < Math.abs(k - a))) k = j; });
+    if (k >= 0) { const q = /مُقَدَّمٌ/.test(af) || k > a; return { hk: k, cap: LL(`Бу маҳзуф хабар — «${fw(k)}» (мубтадо) нинг хабари${q ? "; хабар олдинда, мубтадо кейин келган (хабари муқаддам, мубтадои муаххар)" : ""}; рафъ ўрнида.`, `Этот опущенный хабар — хабар к «${fw(k)}» (мубтада)${q ? "; хабар стоит впереди, мубтада — после (хабар мукаддам)" : ""}; в позиции раф'а.`) }; }
+    return { cap: LL("Бу маҳзуф хабар рафъ ўрнида.", "Этот опущенный хабар — в позиции раф'а.") }; }
+  if (I.role === "nt") { const k = rMawsuf(ts, a, null); if (k >= 0) { const c = rCase(rX(ts, k)); return { hk: k, cap: LL(`Бу маҳзуф наът — «${fw(k)}» нинг сифати; унга эргашиб ${c ? rCw(c) + " ўрнида" : "келади"}.`, `Этот опущенный на'т — определение к «${fw(k)}»; следует за ним${c ? ` (в позиции ${rCw(c, 1)})` : ""}.`) }; } return null; }
+  if (I.role === "hl") { const s = rSahib(ts, a); if (s && !s.kh) return { hk: s.k, cap: s.pr ? LL(`Бу маҳзуф ҳол — соҳиби ҳол «${fw(s.k)}» феълидаги замир (фоил); насб ўрнида.`, `Этот опущенный халь — сахиб аль-халь: местоимение (фа'иль) в глаголе «${fw(s.k)}»; в позиции насба.`) : LL(`Бу маҳзуф ҳол — соҳиби ҳол «${fw(s.k)}»; насб ўрнида.`, `Этот опущенный халь — сахиб аль-халь «${fw(s.k)}»; в позиции насба.`) }; return null; }
+  if (I.role === "sl") { const k = rBack(ts, a - 1, (j, y) => (y && /مَوْصُول/.test(y.ar || "") ? true : undefined), { max: 4 }); if (k >= 0) return { hk: k, cap: LL(`Бу маҳзуф сила — «${fw(k)}» (исми мавсул) нинг силаси; силанинг эъробда ўрни йўқ.`, `Это опущенная сила — сила к «${fw(k)}» (относительное местоимение); у силы нет места в и'рабе.`) }; return null; }
+  return null; }
+function markMut() { document.querySelectorAll(".w.mtt,.w.mtu").forEach((x) => x.classList.remove("mtt", "mtu")); if (!MUTX) return;
   const q = (si, k, cl) => { const e = document.querySelector(`[data-w="${MUTX.li}:${si}:${k}"]`); if (e) e.classList.add(cl); };
-  c.info.u.forEach((k) => { if (k !== MUTX.ti) q(MUTX.si, k, "mtu"); }); if (c.info.tg != null) q(MUTX.si, c.info.tg, "mtt"); if (c.info.tgp != null) q(MUTX.si - 1, c.info.tgp, "mtt"); }
-function drawMut() { document.querySelectorAll(".mts").forEach((box, n) => { const sv = box.querySelector("svg.mta"), A = box.querySelector(".mu"), B = box.querySelector(".mt,.mg"); if (!sv) return;
+  const c = mutCtx(MUTX);
+  if (c && c.info && !c.info.z) { c.info.u.forEach((k) => { if (k !== MUTX.ti) q(MUTX.si, k, "mtu"); }); if (c.info.tg != null) q(MUTX.si, c.info.tg, "mtt"); if (c.info.tgp != null) q(MUTX.si - 1, c.info.tgp, "mtt"); }
+  const r = relCtx(MUTX);
+  if (r && r.info) { r.info.u.forEach((k) => { if (k !== MUTX.ti) q(MUTX.si, k, "mtu"); }); if (r.info.tg != null) q(MUTX.si, r.info.tg, "mtt"); if (r.info.tgp != null) q(MUTX.si - 1, r.info.tgp, "mtt"); } }
+function drawMut() { document.querySelectorAll(".mts").forEach((box, n) => { const sv = box.querySelector("svg.mta"); if (!sv) return;
   let fs = parseFloat(getComputedStyle(box).fontSize) || 24; while (box.scrollWidth > box.clientWidth + 1 && fs > 15) { fs -= 1; box.style.fontSize = fs + "px"; }
-  if (!A || !B) { sv.innerHTML = ""; return; } const r0 = box.getBoundingClientRect(), ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect(), W = box.clientWidth, Hh = box.clientHeight;
-  const x1 = ra.left + ra.width / 2 - r0.left, x2 = rb.left + rb.width / 2 - r0.left, y1 = ra.top - r0.top, y2 = rb.top - r0.top, yt = Math.max(3, Math.min(y1, y2) - Math.min(38, 14 + Math.abs(x2 - x1) * 0.2)), id = "mah" + n;
+  const A = box.querySelector(".mu"), B = box.querySelector(".mt") || box.querySelector(".mg:not(.mh)") || box.querySelector(".mg"), C = box.querySelector(".mh"), G = box.querySelector(".mg:not(.mh)");
+  const pairs = []; if (A && B) pairs.push([A, B, 0]); if (G && C && G !== C) pairs.push([G, C, 1]);
+  if (!pairs.length) { sv.innerHTML = ""; return; }
+  const r0 = box.getBoundingClientRect(), W = box.clientWidth, Hh = box.clientHeight, id = "mah" + n; let d = "";
+  pairs.forEach(([P, Q, s]) => { const ra = P.getBoundingClientRect(), rb = Q.getBoundingClientRect();
+    const x1 = ra.left + ra.width / 2 - r0.left, x2 = rb.left + rb.width / 2 - r0.left, y1 = ra.top - r0.top, y2 = rb.top - r0.top, yt = Math.max(3, Math.min(y1, y2) - Math.min(s ? 26 : 38, (s ? 10 : 14) + Math.abs(x2 - x1) * 0.2));
+    d += `<circle cx="${x1}" cy="${y1}" r="3" fill="currentColor"/><path d="M${x1},${y1} C${x1},${yt} ${x2},${yt} ${x2},${y2 - 1}" fill="none" stroke="currentColor" stroke-width="2"${s ? ' stroke-dasharray="5 4"' : ""} marker-end="url(#${id})"/>`; });
   sv.setAttribute("width", W); sv.setAttribute("height", Hh); sv.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
-  sv.innerHTML = `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="${x1}" cy="${y1}" r="3" fill="currentColor"/><path d="M${x1},${y1} C${x1},${yt} ${x2},${yt} ${x2},${y2 - 1}" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#${id})"/>`; }); }
+  sv.innerHTML = `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>${d}`; }); }
 /* «Мабдаун наҳв» гаплари: сўзнинг 3-майдони — (сўз) | ! | ~k ~h ~n ~s | ~(феъл) */
 const NJAR = /^(ish_mj|ma_q_mj|mj_s|ayna_z|ayna)$/, nIsJ = (c) => !!NI[c] && (NI[c].g === "mj" || NI[c].g === "zr" || NJAR.test(c)), nIsH = (cs) => cs.length === 1 && /^hj/.test(cs[0]);
 function nMutPart(codes) { let m = -1; codes.forEach((c, i) => { if (nIsJ(c)) m = i; }); return m; }
@@ -13826,7 +13999,7 @@ function cardHTML(t, dk) {
     { const fn = s.r ? famList(s.r, d.ar).length : 0; if (fn || TSF[dk]) h += `<div class="row" style="margin-top:10px">${TSF[dk] ? `<button class="chip lk" data-ctab="s">${esc(T("tsfT"))} →</button>` : ""}${fn ? `<button class="chip lk" data-ctab="s">${esc(fmt("rootN", { n: fn }))} →</button>` : ""}</div>`; }
   } else if (tab === "n") {
     h += `<div class="irb" lang="ar">${esc(fill(ir.ar, t.tq, t.tk))}</div><p>${arMix(fill(L(ir), t.tq, t.tk))}</p>`;
-    if (t && MUTX) h += mutCard(MUTX);
+    if (t && MUTX) h += mutCard(MUTX) + relCard(MUTX);
     if (ir.r) h += `<dl class="kv"><dt>${esc(T("role"))}</dt><dd><span class="ar" lang="ar">${esc(ROLES[ir.r].ar)}</span> — ${esc(L(ROLES[ir.r]))}</dd></dl>`;
     h += `<p class="mut" style="font-size:13px;margin:12px 0 0">${esc(T("kfBasis"))}:</p>` + ir.k.map(refBtn).join("");
     h += `<div class="row" style="margin-top:12px">${relChip("nahv-2", `${T("nav_n")} · ${lname("nahv", 2)}: ${L(NAHV.lessons[1].t)}`)}</div>`;
