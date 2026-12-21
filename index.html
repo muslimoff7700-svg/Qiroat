@@ -402,6 +402,7 @@ table.cjt tr.on td{background:var(--okbg);color:var(--ink)}
 .txt.poem .hs{display:block;width:auto;height:0}
 .pinfo{margin:8px 0;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--panel);font-size:15px}
 .pinfo summary{cursor:pointer;font-weight:600;color:var(--red)}
+.pinfo summary b{font-weight:700}h4.aut{margin:14px 0 4px;font-size:15px}.blc.au .blt{margin-bottom:2px}.blw.sm{font-size:19px}.txt .vpi{display:block;font:14px/1.5 'Noto Sans',sans-serif;text-align:left;margin:4px 0 12px;padding:6px 10px}.txt .vpi summary{font-weight:500}
 .pinfo p{margin:8px 0 4px}
 .blc{padding:14px 0;border-bottom:1px solid var(--rule)}
 .blw{font-family:var(--arf);direction:rtl;font-size:calc(var(--ar) * .9);line-height:1.8;color:var(--red);text-align:start}
@@ -19444,6 +19445,48 @@ Object.assign(LESSONS.find((l) => l.id === 902), {
   ] }
 });
 
+/* Қироат дарсларидаги шеърлар: шоир ва баҳр (s.pi; бутун дарс шеър бўлса l.pi ҳам) */
+Object.assign(POETS, {
+  jalal: { ar: "مُحَمَّدُ عُثْمَانَ جَلَالٍ", y: [1244, 1316, 1828, 1898], ap: 1, nu: "Муҳаммад Усмон Жалол", nr: "Мухаммад Усман Джалал",
+    uz: "Муҳаммад Усмон Жалол — мисрлик таржимон, адиб ва шоир, Рифоъа ат-Таҳтовийнинг шогирди. Француз шоири Ла Фонтен масалларини араб тилига шеър билан ўгириб, «Ал-Уюн ал-явоқиз фи-л-амсол ва-л-мавоъиз» (الْعُيُونُ الْيَوَاقِظُ فِي الْأَمْثَالِ وَالْمَوَاعِظِ) тўпламини тузган. Мольер комедияларини ҳам араб тилига мослаштирган.",
+    ru: "Мухаммад Усман Джалал — египетский переводчик, литератор и поэт, ученик Рифа'а ат-Тахтави. Переложил арабскими стихами басни Лафонтена в сборнике «аль-'Уйун аль-йаваким фи-ль-амсаль ва-ль-мава'из» (الْعُيُونُ الْيَوَاقِظُ فِي الْأَمْثَالِ وَالْمَوَاعِظِ). Адаптировал для арабской сцены и комедии Мольера." },
+  samawal: { ar: "السَّمَوْأَلُ بْنُ عَادِيَاءَ", nu: "Самавъал ибн Одиё", nr: "ас-Самав'аль ибн 'Адийа",
+    uz: "Самавъал ибн Одиё — жоҳилият даври шоири (VI аср), Таймодаги «Ал-Аблақ» қалъасининг эгаси. Вафодорлиги билан машҳур: Имруъул-Қайс омонат қолдирган совутларни ўғлининг ҳаёти эвазига ҳам топширмаган. «أَوْفَى مِنَ السَّمَوْأَلِ» (Самавъалдан ҳам вафодорроқ) деган мақол шундан қолган. Бу байт унинг машҳур ломиясидан; баъзилар ломияни Абдулмалик ибн Абдураҳим ал-Ҳорисийга нисбат беради.",
+    ru: "Ас-Самав'аль ибн 'Адийа — доисламский поэт (VI в.), владелец крепости аль-Аблак в Тайме. Прославился верностью: не выдал доспехи, оставленные ему Имру-ль-Кайсом, даже ценой жизни сына. Отсюда поговорка «أَوْفَى مِنَ السَّمَوْأَلِ» («вернее ас-Самав'аля»). Бейт — из его знаменитой ламийи; некоторые приписывают её 'Абд аль-Малику ибн 'Абд ар-Рахиму аль-Хариси." },
+  shafii: { ar: "الْإِمَامُ الشَّافِعِيُّ", y: [150, 204, 767, 820], nu: "Имом Шофеъий", nr: "имам аш-Шафи'и",
+    uz: "Муҳаммад ибн Идрис аш-Шофеъий — шофеъий мазҳабининг асосчиси, усулул-фиқҳ илмининг биринчи муаллифларидан. Ғаззада туғилган, Маккада ўсган, Мисрда вафот этган. Тили фасиҳ бўлгани учун тилшунослар ҳам унинг сўзини ҳужжат қилган. Унга нисбат берилган ҳикматли шеърлар «Девон»га жамланган, лекин уларнинг ҳаммаси ҳам ундан экани аниқ эмас.",
+    ru: "Мухаммад ибн Идрис аш-Шафи'и — основатель шафиитского мазхаба, один из первых авторов по основам фикха. Родился в Газе, вырос в Мекке, умер в Египте. Его речь считалась образцом чистоты, языковеды приводили её как довод. Приписываемые ему стихи-назидания собраны в «Диван», но не все они достоверно принадлежат ему." },
+  unknown_q: { ar: "مَجْهُولٌ",
+    uz: "Шоири номаълум: дарсликда номи айтилмаган, ишончли манбаларда ҳам топилмади.",
+    ru: "Автор неизвестен: в учебнике не назван, в надёжных источниках не найден." }
+});
+Object.assign(POETS.mutanabbi, { nu: "Мутанаббий", nr: "аль-Мутанабби" });
+Object.assign(POETS.abutammam, { nu: "Абу Таммом", nr: "Абу Таммам" });
+Object.assign(POETS.abbas, { nu: "Аббос ибн ал-Аҳнаф", nr: "аль-Аббас ибн аль-Ахнаф" });
+Object.assign(POETS.salit, { nu: "Салит ибн Саъд (нисбат берилади)", nr: "Салит ибн Са'д (приписывается)" });
+Object.assign(POETS.jinn, { nu: "номаълум (жинларга нисбат берилади)", nr: "неизвестен (приписывается джиннам)" });
+Object.assign(BAHR, {
+  rajaz_mj: { ar: "مَجْزُوءُ الرَّجَزِ", uz: "Мажзуъ ражаз", ru: "Усечённый раджаз", f: "مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ" },
+  ramal: { ar: "الرَّمَلُ", uz: "Рамал", ru: "Рамаль", f: "فَاعِلَاتُنْ فَاعِلَاتُنْ فَاعِلُنْ" },
+  sari: { ar: "السَّرِيعُ", uz: "Сариъ", ru: "Сари'", f: "مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ فَاعِلُنْ" }
+});
+[
+  [212, null, { p: "jalal", b: "rajaz_mj", uz: "Ла Фонтеннинг «Тулки ва узум» масали асосида ёзилган.", ru: "Написано по басне Лафонтена «Лиса и виноград»." }],
+  [220, null, { p: "unknown_q", b: "ramal" }],
+  [227, null, { p: "jalal", b: "rajaz", uz: "Ла Фонтеннинг «Арслон ва сичқон» масали асосида ёзилган. Шоирнинг асл матнида السَّبْعُ (арслон), дарсликда эса الشِّبْلُ (арслон боласи).", ru: "Написано по басне Лафонтена «Лев и мышь». У поэта — السَّبْعُ (лев), в учебнике — الشِّبْلُ (львёнок)." }],
+  [233, null, { p: "jalal", b: "rajaz", uz: "Ла Фонтеннинг «Кичкина балиқ ва балиқчи» масали асосида ёзилган.", ru: "Написано по басне Лафонтена «Рыбка и рыбак»." }],
+  [306, null, { p: "unknown_q", b: "rajaz", uz: "Бу масал (Ла Фонтеннинг «Каптар ва чумоли»си) Муҳаммад Усмон Жалолда ҳам бор, лекин бошқача матн билан: حَمَامَةٌ كَانَتْ بِنَهْرٍ تَشْرَبُ. Бу матннинг муаллифи аниқланмади.", ru: "Эта басня (Лафонтен, «Голубка и муравей») есть и у Мухаммада Усмана Джалала, но в другом тексте: حَمَامَةٌ كَانَتْ بِنَهْرٍ تَشْرَبُ. Автор этого текста не установлен." }],
+  [316, null, { p: "unknown_q", b: "rajaz" }],
+  [321, null, { p: "unknown_q", b: "rajaz" }],
+  [329, null, { p: "unknown_q", b: "sari" }],
+  [224, [17], { p: "unknown_q", b: "tawil", uz: "Мақол бўлиб кетган байт.", ru: "Бейт, ставший поговоркой." }],
+  [232, [10], { p: "unknown_q", b: "ramal" }],
+  [309, [14, 15], { p: "unknown_q", b: "basit" }],
+  [326, [3], { p: "samawal", b: "tawil" }],
+  [328, [7, 8], { p: "shafii", b: "tawil", uz: "Имом Шофеъийга нисбат берилади, унинг «Девон»ида келади.", ru: "Приписывается имаму аш-Шафи'и, приводится в его «Диване»." }]
+].forEach(([id, sis, pi]) => { const l = LESSONS.find((x) => x.id === id); if (!l) return;
+  (sis || l.text.map((_, i) => i)).forEach((si) => { if (l.text[si]) l.text[si].pi = pi; }); if (!sis) l.pi = pi; });
+
 /* Дарслар тартиби: қисм ва дарс рақами бўйича (2-қисм 1–10-дарслари 11-дарсдан олдин туради) */
 LESSONS.sort((a, b) => ((a.part || 1) * 100 + a.id) - ((b.part || 1) * 100 + b.id));
 
@@ -19533,6 +19576,7 @@ const UI = {
   qNote: { uz: "Синов нусхада: 1-қисм 1–6-дарслар, 3-қисм 5–6-дарслар.", ru: "В пробной версии: ч. 1 — уроки 1–6, ч. 3 — уроки 5–6." },
   nav_q: { uz: "Қироат", ru: "Кыраат" }, nav_b: { uz: "Балоғат", ru: "Балага" }, c_b: { uz: "Балоғат", ru: "Балага" },
   balT: { uz: "Дурусул балоға", ru: "Дурус аль-балага" }, balSub: { uz: "Балоғат дарслари: фасоҳат, маъоний, баён, бадиъ", ru: "Уроки риторики: фасаха, ма'ани, баян, бади'" },
+  balAuto: { uz: "Гапнинг балоғий таҳлили", ru: "Риторический разбор предложения" }, balAutoN: { uz: "Сўзларнинг эъробига қараб автоматик аниқланган.", ru: "Определено автоматически по иърабу слов." },
   balPoet: { uz: "Шоир", ru: "Поэт" }, balBahr: { uz: "Баҳр (вазн)", ru: "Размер (бахр)" }, balFull: { uz: "Тўлиқ байт", ru: "Полный бейт" }, balUnk: { uz: "номаълум", ru: "неизвестен" }, balAppr: { uz: "тахминан", ru: "прибл." },
   balPoems: { uz: "Дарсдаги шеърлар", ru: "Стихи урока" }, balNone: { uz: "Бу сўзга оид балоғат изоҳи йўқ. Гапдаги изоҳлар:", ru: "К этому слову нет риторической заметки. Заметки к предложению:" }, nav_n: { uz: "Наҳв", ru: "Нахв" }, nav_s: { uz: "Сарф", ru: "Сарф" },
   lessons: { uz: "Дарслар", ru: "Уроки" }, sections: { uz: "Бўлимлар", ru: "Разделы" },
@@ -19717,9 +19761,9 @@ function stageWord(t, l, st) {
     case "full": return w;
     case "madd": return dropMadd(w);
     case "sukun": return noSukun(w);
-    case "known": return isKnownW(t, l) ? endOnly(noSukun(w)) : noSukun(w);
-    case "irob": return isNewW(t, l) ? noSukun(w) : endOnly(noSukun(w));
-    case "murab": return isNewW(t, l) ? noSukun(w) : (IR[t.i] && IR[t.i].mu ? endOnly(noSukun(w)) : strip(w, true));
+    case "known": return isKnownW(t, l) ? (irobOnly(t) || endOnly(noSukun(w))) : noSukun(w);
+    case "irob": return isNewW(t, l) ? noSukun(w) : (irobOnly(t) || endOnly(noSukun(w)));
+    case "murab": return isNewW(t, l) ? noSukun(w) : (irobOnly(t) || (IR[t.i] && IR[t.i].mu ? endOnly(noSukun(w)) : strip(w, true)));
     default: return isNewW(t, l) ? noSukun(w) : strip(w, true);
   }
 }
@@ -19728,10 +19772,18 @@ const modeKey = () => { if (V.view === "qles") return V.lid; const bl = BOOKS[V.
 const hMode = () => (S.hm && S.hm[modeKey()]) || (V.view === "qles" && S.hv[V.lid] === false ? "none" : "auto");
 const modeChips = () => { const hm = hMode(), on = hm !== "none"; return `<button class="chip" data-act="hv" aria-pressed="${hm === "auto"}"><span class="ar">${on ? "بَ" : "ب"}</span>${esc(T("hv"))}</button><button class="chip" data-act="irb" aria-pressed="${hm === "irob"}"><span class="ar">ـُ</span>${esc(T("irob"))}</button>`; };
 const hvOn = () => hMode() !== "none";
-function show(t, key) { if (V.peek.has(key)) return t.w; const hm = hMode(); if (hm === "none") return strip(t.w, true); if (hm === "irob") return IR[t.i] && IR[t.i].mu ? endOnly(t.w) : strip(t.w, true); const l = lessonObj(); return l ? stageWord(t, l, stageFor(l)) : t.w; }
+function show(t, key) { if (V.peek.has(key)) return t.w; const hm = hMode(); if (hm === "none") return strip(t.w, true); if (hm === "irob") { const x = IR[t.i]; if (x && (x.mu || x.nm)) { const po = irobOnly(t); if (po) return po; } return x && x.mu ? endOnly(t.w) : strip(t.w, true); } const l = lessonObj(); return l ? stageWord(t, l, stageFor(l)) : t.w; }
 /* Исм ҳолати (фақат кўринадиган эъробли исмлар) */
 const CASE = { mubtada: "rf", khabar: "rf", fail: "rf", maful: "ns", zarf: "ns", mudafilayh: "jr", majrur: "jr" };
-function caseOf(t) { const x = IR[t.i]; if (!x || !x.mu || x.r === "mudari") return null; return x.cs || CASE[x.r] || null; }
+/* Охирига замир уланган сўз (музоф ёки феъл): эъроб белгиси замирдан олдинги ҳарфда. Замир ҳарфлари сонини қайтаради (0 — йўқ) */
+const PRON_SUF = ["هما", "كما", "هم", "هن", "كم", "كن", "ها", "نا", "ه", "ك"];
+function pronSuf(t) { const x = IR[t.i]; if (!x || !(x.mu || x.nm) || /الْمُقَدَّرَةُ|مُقَدَّرَةٌ/.test(x.ar)) return 0;
+  if (!/مُتَّصِل/.test(x.ar) || !/مُضَافٌ|مَفْعُولٌ بِهِ/.test(x.ar)) return 0;
+  const b = strip(t.w).replace(/[+¹²³⁴]/g, ""); const f = PRON_SUF.find((p) => b.endsWith(p) && b.length > p.length + 1); return f ? f.length : 0; }
+function irobOnly(t) { const n = pronSuf(t); if (!n) return null; const cs = clus(t.w.replace(/[¹²³⁴]/g, "")); let k = cs.length, c = 0; while (k > 0 && c < n) { k--; if (cs[k].b !== "+") c++; }
+  const j = k - 1; if (j < 0) return null;
+  return cs.map((x, i) => x.b + (i === j ? x.m.join("") : x.m.filter((m) => m === SHD).join(""))).join(""); }
+function caseOf(t) { const x = IR[t.i]; if (!x || (!x.mu && !(x.nm && pronSuf(t))) || x.r === "mudari") return null; return x.cs || CASE[x.r] || null; }
 const showCases = (l) => lpart(l) < CASE_TO.part || (lpart(l) === CASE_TO.part && l.id <= CASE_TO.n);
 const fill = (s, tq, tk) => s.replace(/\{tq\}/g, (tq || "هُوَ").replace(/[¹²³⁴]/g, "")).replace(/\{tk\}/g, (tk || "…").replace(/_/g, " "));
 function arMix(s) { return esc(s).replace(/([؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?)/g, '<span class="ar" lang="ar">$1</span>'); }
@@ -20350,7 +20402,7 @@ function relHTML(cur) {
 function lessonObj() { return LESSONS.find((l) => l.id === V.lid); }
 function renderLesson() {
   const l = lessonObj();
-  const tabs = [["text", "t_text"], ["voc", "t_voc"], ["ex", "t_ex"]].concat(l.table ? [["tab", "t_tab"]] : []).concat(l.bal ? [["bl", "t_bl"]] : []);
+  const tabs = [["text", "t_text"], ["voc", "t_voc"], ["ex", "t_ex"]].concat(l.table ? [["tab", "t_tab"]] : []).concat(lBal(l) ? [["bl", "t_bl"]] : []);
   if (!tabs.some(([k]) => k === V.tab)) V.tab = "text";
   let h = header(lname("q", l.id), l.ar, `q${lpart(l)}`);
   h += `<div class="ctrl"><div class="ctrlin"><nav class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${V.tab === k}">${esc(T(n))}</button>`).join("")}</nav>${pgBar(`dars-${l.id}`)}</div></div>`;
@@ -20372,12 +20424,14 @@ function textHTML(l) {
     if (I.sc) h += `<div class="scn"><div class="scb" lang="ar">${esc(I.sc.v)}</div><table lang="ar"><tr>${I.sc.f.map(([a]) => `<td>${esc(a)}</td>`).join("")}</tr><tr class="ft">${I.sc.f.map(([, b]) => `<td>${esc(b)}</td>`).join("")}</tr></table></div>`;
     if (I.q) h += `<p>${esc(L(I.q.t))}</p><div class="scq" lang="ar">${I.q.p.map(([a, b]) => `<span>${esc(a)} ~ ${esc(b)}</span>`).join("")}</div>`;
     h += `${I.au ? `<p>${arMix(L(I.au))}</p>` : ""}${(I.k || []).map(refBtn).join("")}</details>`; }
+  if (l.pi) h += poemBox(l.pi);
   h += `<div class="txt ${S.tr ? "lines" : ""}${l.poem ? " poem" : ""}" lang="ar">`;
   l.text.forEach((s, si) => {
     h += `<span class="sn${s.v ? " vs" : ""}" data-si="${si}">${joinTokens(s.a.map(tok), (t, ti) => { const key = `${l.id}:${si}:${ti}`, pk = V.peek.has(key), cs = cc && (on || pk) ? caseOf(t) : null;
       return `<span class="w${pk ? " pk" : ""}${cs ? " cs-" + cs : ""}${V.sel === key ? " on" : ""}" data-w="${key}">${esc(t.ra ? t.w : show(t, key))}</span>${t.ra ? ` <span class="alt" title="${esc(LL("рафъ билан — истиъноф", "с рафом — исти'наф"))}">(${esc(t.ra)})</span>` : ""}`; })}`;
     if (S.tr) h += `<span class="tr">${esc(L(s))}</span>`;
     h += ` </span>`;
+    if (s.pi && !l.pi && !(l.text[si + 1] && l.text[si + 1].pi === s.pi)) h += poemBox(s.pi, "vpi");
   });
   h += `</div><p class="note">${esc(T("pageN"))}: ${l.pages || `${l.page}–${l.page + 1}`} · ${esc(T("hvStage"))}: ${esc(L(HSTG[st]))}</p>`;
   if (l.bal) h += `<div class="row" style="margin:4px 0 8px"><button class="chip lk" data-tab="bl">${esc(fmt("blN", { n: l.bal.length }))} →</button></div>`;
@@ -20387,10 +20441,10 @@ function vocabHTML(l) {
   return `${repBar()}<p class="note" style="margin:10px 0 0">${esc(T("colors"))}</p><ul class="voc">${l.vocab.map((k) => { const d = D[k], s = d.s || {}; return `<li data-voc="${k}"><button class="ib spk sm" data-rep data-say="${esc(d.ar)}" aria-label="${esc(T("listen"))}">${IC.vol}</button><span class="ar">${s.w ? colorLemma(d.ar, s.w) : esc(d.ar)}${d.pl ? ` <span class="pl">(${esc(d.pl)})</span>` : ""}</span><span class="m">${esc(LL(d.uz, d.ru))}${d.f ? `<small class="ar" style="font-size:18px;text-align:start">${esc(d.f)}</small>` : ""}</span></li>`; }).join("")}</ul>`;
 }
 function balHTML(l) {
-  const pm = l.text.filter((s) => s.pi);
-  return `<p class="note">${esc(T("blNote"))}</p>` + l.bal.map((b) => { const t = BLT[b.t] || {};
+  const pm = l.pi ? [] : l.text.filter((s, si) => s.pi && !(l.text[si + 1] && l.text[si + 1].pi === s.pi)).map((s) => { const g = l.text.filter((x) => x.pi === s.pi); return g; });
+  return (l.pi ? `<h3 class="serif" style="font-size:18px;margin:6px 0">${esc(T("poemT"))}</h3>${poemHTML(l.pi)}` : "") + (l.bal ? `<p class="note">${esc(T("blNote"))}</p>` : "") + (l.bal || []).map((b) => { const t = BLT[b.t] || {};
     return `<div class="blc"><div class="blw" lang="ar">${esc(b.w)}</div><div class="blt"><span class="ar" lang="ar">${esc(t.ar || "")}</span> · ${esc(L(t))}</div><p>${arMix(L(b))}</p>${(b.k || []).map(refBtn).join("")}</div>`; }).join("") +
-    (pm.length ? `<h3 class="serif" style="font-size:18px;margin:14px 0 6px">${esc(T("balPoems"))}</h3>` + pm.map((s) => `<div class="ar bv" lang="ar">${s.a.map((a) => a.split("|")[0]).join(" ").replace(/\+ /g, "").split("||").map((x) => `<span>${esc(x.trim())}</span>`).join("")}</div>${poemHTML(s.pi)}`).join("") : "") + relHTML({ book: "qiroat", n: l.id });
+    (pm.length ? `<h3 class="serif" style="font-size:18px;margin:14px 0 6px">${esc(T("balPoems"))}</h3>` + pm.map((g) => g.map((s) => `<div class="ar bv" lang="ar">${s.a.map((a) => a.split("|")[0]).join(" ").replace(/\+ /g, "").split("||").map((x) => `<span>${esc(x.trim())}</span>`).join("")}</div>`).join("") + poemHTML(g[0].pi)).join("") : "") + relHTML({ book: "qiroat", n: l.id });
 }
 function corrHTML(l) { return l.corr.map((c) => `<div class="cr"><div class="h"><b>${/^\d/.test(String(c.n)) ? "№" + esc(c.n) : "•"}</b><span class="${c.t === "new" ? "nw" : ""}">${esc(L(CT[c.t]))}</span></div><p>${arMix(L(c))}</p></div>`).join(""); }
 function gridHTML(l) {
@@ -20433,14 +20487,108 @@ function tokenState(t) {
 }
 function tokWazn(t, d) { const s = (d && d.s) || {}; const ir = t && IR[t.i]; if (s.fw && ir) { if (ir.r === "amr" && s.fw.amr) return s.fw.amr; if (ir.r === "mudari" && s.fw.mud) return s.fw.mud; } return s.fw ? (s.w || null) : s.w; }
 /* «Балоғат» бўлими: гапдаги балоғат изоҳлари ва шеър маълумоти (шоир, баҳр) */
+/* Гапнинг автоматик балоғий таҳлили (эъроб калитларидан): хабар ёки иншо, исмия ёки феълия, хабарнинг таъкид даражаси, тақдим, мажҳул */
+Object.assign(BLT, {
+  khabar_ib: { au: 1, ar: "خَبَرٌ ابْتِدَائِيٌّ", uz: "Ибтидоий хабар (таъкидсиз)", ru: "Сообщение без усиления (ибтида'и)" },
+  khabar_tl: { au: 1, ar: "خَبَرٌ طَلَبِيٌّ", uz: "Талабий хабар (бир таъкид)", ru: "Сообщение с одним усилением (талаби)" },
+  khabar_ink: { au: 1, ar: "خَبَرٌ إِنْكَارِيٌّ", uz: "Инкорий хабар (бир неча таъкид)", ru: "Сообщение с несколькими усилениями (инкари)" },
+  kana_j: { au: 1, ar: "جُمْلَةٌ مَنْسُوخَةٌ بِـ(كَانَ)", uz: "Носих феъл (كَانَ ва сингиллари) кирган жумла", ru: "Предложение с отменяющим глаголом (كَانَ и подобные)" },
+  amr_i: { au: 1, ar: "إِنْشَاءٌ طَلَبِيٌّ: أَمْرٌ", uz: "Иншо: амр (буйруқ)", ru: "Побудительная речь: повеление" },
+  nahy_i: { au: 1, ar: "إِنْشَاءٌ طَلَبِيٌّ: نَهْيٌ", uz: "Иншо: наҳй (қайтариш)", ru: "Побудительная речь: запрещение" },
+  istifham_i: { au: 1, ar: "إِنْشَاءٌ طَلَبِيٌّ: اسْتِفْهَامٌ", uz: "Иншо: истифҳом (сўроқ)", ru: "Побудительная речь: вопрос" },
+  nida_i: { au: 1, ar: "إِنْشَاءٌ طَلَبِيٌّ: نِدَاءٌ", uz: "Иншо: нидо (чақириқ)", ru: "Побудительная речь: обращение" },
+  tamanni_i: { au: 1, ar: "إِنْشَاءٌ طَلَبِيٌّ: تَمَنٍّ", uz: "Иншо: таманни (орзу)", ru: "Побудительная речь: желание (таманни)" },
+  tarajji_i: { au: 1, ar: "إِنْشَاءٌ غَيْرُ طَلَبِيٍّ: تَرَجٍّ", uz: "Иншо: тарожжи (умид)", ru: "Непобудительная речь: надежда (тараджжи)" },
+  qasr_i: { au: 1, ar: "قَصْرٌ بِـ(إِنَّمَا)", uz: "Қаср (إِنَّمَا билан чеклаш)", ru: "Ограничение с إِنَّمَا" },
+  taqdim_i: { au: 1, ar: "تَقْدِيمٌ وَتَأْخِيرٌ", uz: "Тақдим ва таъхир", ru: "Перестановка" },
+  majhul_i: { au: 1, ar: "حَذْفُ الْفَاعِلِ (الْفِعْلُ الْمَجْهُولُ)", uz: "Фоилни тушириш (мажҳул феъл)", ru: "Опущение деятеля (страдательный глагол)" },
+  ismiyya_i: { au: 1, ar: "جُمْلَةٌ اسْمِيَّةٌ", uz: "Исмия жумла", ru: "Именное предложение" },
+  filiyya_i: { au: 1, ar: "جُمْلَةٌ فِعْلِيَّةٌ", uz: "Феълия жумла", ru: "Глагольное предложение" }
+});
+const ABX = {
+  ismiyya_f: ["Лекин хабари феъл бўлгани учун жумла ишнинг янгиланиб туришини ҳам билдиради.", "Но так как сказуемое — глагол, предложение передаёт и обновление действия."],
+  ismiyya_i: ["Жумла исм билан бошланган (мубтадо ва хабар). Исмия жумла ҳукмни собит, барқарор деб билдиради: унда замон ва янгиланиш маъноси йўқ.", "Предложение начинается с имени (подлежащее и сказуемое). Именное предложение утверждает признак как устойчивый, без значения времени и обновления."],
+  filiyya_i: ["Жумла феъл билан бошланган. Феълия жумла иш маълум замонда юз берганини (ёки юз беришини) билдиради; музореъ бўлса, ишнинг янгиланиб, такрорланиб туришини ҳам англатади.", "Предложение начинается с глагола. Глагольное предложение указывает, что действие произошло (или произойдёт) в определённое время; мудари' передаёт также обновление и повторяемость действия."],
+  kana_j: ["Асли исмия жумла, унга носих феъл кирган. Феъл хабарни маълум замонга ёки ҳолатга боғлайди (масалан, كَانَ — ўтмишга).", "По происхождению именное предложение, в которое вошёл отменяющий глагол. Он привязывает сказуемое ко времени или состоянию (например, كَانَ — к прошлому)."],
+  khabar_ib: ["Хабар таъкидсиз келтирилган: тингловчи бу хабардан бехабар (холи зеҳн) деб қаралган.", "Сообщение дано без усилительных средств: слушатель считается не знающим об этом (свободным от сомнения)."],
+  khabar_tl: ["Хабар битта таъкид воситаси ({x}) билан келган: тингловчи иккиланаётган, ишонч истаётган деб қаралган.", "Сообщение дано с одним усилительным средством ({x}): слушатель считается сомневающимся."],
+  khabar_ink: ["Хабар бир неча таъкид воситаси ({x}) билан келган: тингловчи инкор қилаётган деб қаралган. Инкор қанча кучли бўлса, таъкид шунча кўп бўлади.", "Сообщение дано с несколькими усилительными средствами ({x}): слушатель считается отрицающим. Чем сильнее отрицание, тем больше усилений."],
+  amr_i: ["Иншоий жумла: уни рост ёки ёлғон деб бўлмайди. Амр — ишни бажаришни юқоридан туриб талаб қилиш. Контекстга қараб у насиҳат, илтимос ёки дуо маъносида ҳам келади.", "Побудительное предложение: его нельзя назвать истинным или ложным. Повеление — требование действия свысока; по контексту оно может означать совет, просьбу или мольбу."],
+  nahy_i: ["Иншоий жумла: لَا ан-ноҳия ва мажзум музореъ билан ишдан тийилишни талаб қилиш.", "Побудительное предложение: требование воздержаться от действия через запретительное لَا и мудари' в джазме."],
+  istifham_i: ["Иншоий жумла: олдин номаълум бўлган нарсани билишни талаб қилиш. Баъзан сўроқ асл маъносидан чиқиб, инкор, таажжуб ёки ундов маъносини беради.", "Побудительное предложение: требование узнать неизвестное. Иногда вопрос выходит за своё прямое значение и выражает отрицание, удивление или побуждение."],
+  nida_i: ["Иншоий жумла: нидо ҳарфи (يَا ва б.) билан мухотабнинг эътиборини ўзига тортиш.", "Побудительное предложение: призыв внимания собеседника частицей обращения (يَا и др.)."],
+  tamanni_i: ["Иншоий жумла: لَيْتَ билан ҳосил бўлиши жуда қийин ёки мумкин бўлмаган нарсани орзу қилиш.", "Побудительное предложение: желание с لَيْتَ того, что недостижимо или очень трудно достижимо."],
+  tarajji_i: ["لَعَلَّ билан ҳосил бўлиши кутилаётган нарсага умид қилиш. Балоғатда у иншоий жумлага киради.", "Надежда с لَعَلَّ на то, что ожидается. В риторике относится к непобудительной речи (инша)."],
+  qasr_i: ["إِنَّمَا — қаср (чеклаш) воситаси: ҳукмни фақат шу нарсага хослайди ва уни таъкидлайди.", "إِنَّمَا — средство ограничения: закрепляет признак только за этим предметом и усиливает его."],
+  taqdim_i: ["{x} ўз ўрнидан олдинга ўтган. Бу эътиборни шу сўзга қаратиш ёки хослаш (қаср) учун бўлади; баъзан эса наҳв талаби (масалан, мубтадо накира бўлса, хабар олдинга ўтади).", "{x} вынесено вперёд со своего места: чтобы привлечь к нему внимание или для ограничения; иногда это требование грамматики (например, при неопределённом подлежащем сказуемое ставится впереди)."],
+  majhul_i: ["Феъл мажҳул шаклда, фоил тушириб қолдирилган: у маълум, номаълум ёки уни айтишга ҳожат йўқ. Шунда диққат ишнинг ўзига қаратилади.", "Глагол в страдательной форме, деятель опущен: он известен, неизвестен или его незачем называть. Внимание сосредоточено на самом действии."]
+};
+const AB_SKIP = new Set(["و", "ف", "ثم", "بل", "أما", "ألا", "أو", "حتى", "قد", "لقد", "وقد", "فقد", "ولقد"]);
+const AB_VERB = new Set(["madi", "mudari", "mudari_ns", "mudari_jz", "amr"]);
+const AB_QW = new Set(["هل", "أ", "ما", "ماذا", "من", "كيف", "أين", "متى", "كم", "لماذا", "لم", "أي", "أيان", "أنى", "فهل", "وهل", "فما", "وما", "فكيف", "وكيف", "فمن", "ومن", "فأين"]);
+const AB_KANA = new Set(["كان", "يكون", "كن", "صار", "يصير", "أصبح", "يصبح", "أمسى", "يمسي", "أضحى", "ظل", "يظل", "بات", "ليس", "مازال", "مادام", "زال", "يزال", "دام"]);
+function autoBal(l, si) { const s = l && l.text[si]; if (!s) return [];
+  const ts = s.a.map(tok), out = [], sw = (i) => strip(ts[i].w).replace(/[+¹²³⁴]/g, ""), rl = (i) => (IR[ts[i].i] && IR[ts[i].i].r) || null, ar = (i) => (IR[ts[i].i] && IR[ts[i].i].ar) || "";
+  const wd = (a, b) => { let t = "", n = 0; for (let i = a; i <= b; i++) { if (ts[i].p) continue; if (n === 5) { t = t.trim() + " …"; break; } t += ts[i].w + (ts[i].j ? "" : " "); n++; } return t.trim(); };
+  const add = (t, w, x) => { const e = ABX[t]; if (out.some((o) => o.t === t && o.w === w)) return; out.push({ t, w, uz: e[0].replace("{x}", x || ""), ru: e[1].replace("{x}", x || ""), au: 1 }); };
+  const seg = (a, b) => { const C = []; for (let i = a; i <= b; i++) if (!ts[i].p) C.push(i); if (!C.length) return;
+    let hk = 0; while (hk < C.length && !rl(C[hk]) && AB_SKIP.has(sw(C[hk]))) hk++; if (hk >= C.length) return; let h = C[hk];
+    const has = (r) => C.some((i) => rl(i) === r), q = ts.slice(a, b + 1).some((t) => t.p === "؟");
+    let ins = false;
+    const nd = C.slice(0, 4).find((i) => rl(i) === "munada"); if (nd != null && C.slice(0, 4).some((i) => rl(i) === "harfnida" || /^يا|^أي/.test(sw(i)))) { add("nida_i", wd(C[0], nd)); ins = true; }
+    if (q) { add("istifham_i", AB_QW.has(sw(h)) ? ts[h].w.replace(/\+$/, "") : wd(C[0], C[Math.min(C.length - 1, 2)])); return; }
+    const ny = C.findIndex((i, k) => sw(i) === "لا" && C[k + 1] != null && rl(C[k + 1]) === "mudari_jz"); if (ny >= 0) { add("nahy_i", wd(C[ny], C[ny + 1])); return; }
+    const am = C.find((i, k) => rl(i) === "amr" || (rl(i) === "mudari_jz" && k > 0 && /^[وف]?ل$/.test(sw(C[k - 1]))) || /^[وف]?إياك(م|ما|ن)?$/.test(sw(i)));
+    const amNear = am != null && (ins || C.indexOf(am) <= hk + 1);
+    if (amNear) { add("amr_i", ts[am].w); return; }
+    if (ins) return;
+    let hs = sw(h), hr = rl(h); const hq = /^[وف]?إنما$/.test(hs) && !has("inna_ism"), h0 = h;
+    if (hq && C[hk + 1] != null) { h = C[hk + 1]; hs = sw(h); hr = rl(h); }
+    if (/^[وف]?ليت$/.test(hs) && has("inna_ism")) { add("tamanni_i", ts[h].w); return; }
+    if (/^[وف]?لعل$/.test(hs) && has("inna_ism")) { add("tarajji_i", ts[h].w); return; }
+    let ty = null;
+    const kh = C[C.indexOf(h) + 1], innaH = has("inna_ism") && /^[وف]?(إن|أن|لكن|كأن|إنما)$/.test(hs) && /نَّ|نَّ|إِنَّمَا/.test(ts[h].w);
+    if (has("kana_ism") && AB_KANA.has(hs.replace(/^[وف]/, ""))) ty = "kana_j";
+    else if (AB_VERB.has(hr) || hr === "maful" && C.some((i) => AB_VERB.has(rl(i)))) ty = "filiyya_i";
+    else if (hr === "mubtada" || hr === "khabar" || innaH || (/^[وف]?لا$/.test(hs) && has("la_ism")) || C.some((i) => /مُبْتَدَأٌ مُؤَخَّرٌ/.test(ar(i)))) ty = (hr === "mubtada" && kh != null && AB_VERB.has(rl(kh))) ? "ismiyya_f" : "ismiyya_i";
+    else if (!has("mubtada") && C.some((i) => AB_VERB.has(rl(i)))) ty = "filiyya_i";
+    if (!ty) return;
+    if (ty === "ismiyya_f") { add("ismiyya_i", wd(C[0], C[C.length - 1])); out[out.length - 1].uz += " " + ABX.ismiyya_f[0]; out[out.length - 1].ru += " " + ABX.ismiyya_f[1]; }
+    else add(ty, wd(C[0], C[C.length - 1]));
+    if (hq || /^[وف]?إنما$/.test(hs)) add("qasr_i", ts[h0].w);
+    const tq = C.filter((i) => !AB_VERB.has(rl(i)) && !AB_QW.has(sw(i)) && /(?:خَبَرٌ|مَفْعُولٌ بِهِ) مُقَدَّمٌ/.test(ar(i))); if (tq.length) { const i = tq[0]; add("taqdim_i", ts[i].w + (rl(i) === "maful" ? " (" + LL("мафъул", "объект") + ")" : " (" + LL("хабар", "сказуемое") + ")"), ts[i].w); }
+    else { const v = C.find((i) => AB_VERB.has(rl(i))), v2 = C.find((i) => i > v && AB_VERB.has(rl(i))), inV = (i) => i > v && (v2 == null || i < v2), m = C.find((i) => rl(i) === "maful" && inV(i)), f = C.find((i) => rl(i) === "fail" && inV(i)); if (v != null && m != null && f != null && m < f) add("taqdim_i", ts[m].w + " (" + LL("мафъул фоилдан олдин", "объект перед деятелем") + ")", ts[m].w); }
+    const nb = C.find((i) => rl(i) === "naib"); if (nb != null) add("majhul_i", ts[nb].w);
+    const tools = [];
+    if (hq) tools.push("إِنَّمَا");
+    if (innaH && /نَّ|نَّ/.test(ts[h].w)) tools.push(/أ/.test(hs) ? "أَنَّ" : "إِنَّ");
+    if (C.slice(0, 2).some((i) => /^[وف]?أَمَّا$/.test(ts[i].w.replace(/[+]/g, "")))) tools.push("أَمَّا");
+    if (C.slice(0, 2).some((i) => /^(أَلَا|أَمَا)$/.test(ts[i].w))) tools.push(LL("танбеҳ ҳарфи", "частица привлечения внимания"));
+    C.forEach((i, k) => { const w = ts[i].w, x = sw(i);
+      if (/^[وف]?لَ\+?$/.test(w.replace(/[ٰ]/g, "")) || /^[وف]?لقد$/.test(x)) tools.push(LL("лом (لَ)", "лам (لَ)"));
+      if (/^[وف]?(قد|لقد)$/.test(x) && C[k + 1] != null && rl(C[k + 1]) === "madi" && !tools.includes("قَدْ")) tools.push("قَدْ");
+      if (/قَسَمٍ|الْقَسَمِ/.test(ar(i))) tools.push(LL("қасам", "клятва"));
+      if (AB_VERB.has(rl(i)) && /نَّ[َ]?$/.test(w) && /التَّوْكِيدِ/.test(ar(i))) tools.push(LL("таъкид нуни", "нун усиления"));
+      if (/زَائِدٌ|زَائِدَةٌ/.test(ar(i)) && /تَّوْكِيدِ|لِلتَّوْكِيدِ/.test(ar(i))) tools.push(LL("зоида ҳарф", "дополнительная частица"));
+      if (rl(i) === "tawkid" && k > 0 && sw(C[k - 1]) === x) tools.push(LL("такрор (лафзий таъкид)", "повтор (словесное усиление)")); });
+    const tl = uniq(tools); add(tl.length === 0 ? "khabar_ib" : tl.length === 1 ? "khabar_tl" : "khabar_ink", wd(C[0], C[C.length - 1]), tl.join(", "));
+    if (am != null) add("amr_i", ts[am].w);
+  };
+  let a = 0; ts.forEach((t, i) => { if (t.p === ":") { seg(a, i - 1); a = i + 1; } else if (t.p === "." || t.p === "؟" || t.p === "!") { seg(a, i); a = i + 1; } }); seg(a, ts.length - 1);
+  return out; }
 function balOf(X) {
   const l = X && LESSONS.find((x) => x.id === X.li); if (!l) return null; const s = l.text[X.si]; if (!s) return null;
   const sw = strip(s.a.map((a) => a.split("|")[0]).join(" ").replace(/\+ /g, "")).replace(/[¹²³⁴]/g, "");
   const ns = (l.bal || []).filter((b) => b.si === X.si || (b.si == null && sw.includes(strip(b.w))));
-  return ns.length || s.pi ? { ns, pi: s.pi, s } : null;
+  const au = autoBal(l, X.si);
+  return ns.length || s.pi || au.length ? { ns, pi: s.pi, s, au } : null;
 }
 function poetYears(P) { if (!P.y) return ""; const [bh, dh, bg, dg] = P.y, ap = P.ap ? T("balAppr") + " " : "";
   return bh ? `${ap}${bh}–${dh} ${LL("ҳ.", "г. х.")} / ${bg}–${dg} ${LL("м.", "г.")}` : `${ap}${LL("вафоти", "ум.")} ${dh} ${LL("ҳ.", "г. х.")} / ${dg} ${LL("м.", "г.")}`; }
+function lBal(l) { return !!(l.bal || l.text.some((s) => s.pi)); }
+function poemSum(pi) { const P = POETS[pi.p] || POETS.unknown_q, B = BAHR[pi.b], nm = P.nu ? LL(P.nu, P.nr) : T("balUnk");
+  return `${esc(T("balPoet"))}: <b>${esc(nm)}</b>${B ? ` · ${esc(T("balBahr"))}: <b>${esc(L(B))}</b>` : ""}`; }
+function poemBox(pi, cls) { return `<details class="pinfo${cls ? " " + cls : ""}" lang="${S.lang === "ru" ? "ru" : "uz"}" dir="ltr"><summary>${poemSum(pi)}</summary>${poemHTML(pi)}</details>`; }
 function poemHTML(pi) { const P = POETS[pi.p] || POETS.unknown, B = BAHR[pi.b]; const yr = poetYears(P);
   let h = `<div class="blc pm"><dl class="kv"><dt>${esc(T("balPoet"))}</dt><dd><span class="ar" lang="ar">${esc(P.ar)}</span>${yr ? ` <small class="mut">(${esc(yr)})</small>` : ""}</dd>`;
   if (B) h += `<dt>${esc(T("balBahr"))}</dt><dd><span class="ar" lang="ar">${esc(B.ar)}</span> — ${esc(L(B))}<div class="ar bf" lang="ar">${esc(B.f)}</div></dd>`;
@@ -20456,6 +20604,8 @@ function balCard(X, t) { const B = balOf(X); if (!B) return "";
   h += ns.map((b) => { const ty = BLT[b.t] || {};
     return `<div class="blc${hit(b) ? " on" : ""}"><div class="blw" lang="ar">${esc(b.w)}</div><div class="blt"><span class="ar" lang="ar">${esc(ty.ar || "")}</span> · ${esc(L(ty))}</div><p>${arMix(L(b))}</p>${(b.k || []).map(refBtn).join("")}</div>`; }).join("");
   if (B.pi) h += poemHTML(B.pi);
+  if (B.au.length) h += `<h4 class="aut">${esc(T("balAuto"))}</h4><p class="mut" style="font-size:12.5px;margin:0 0 6px">${esc(T("balAutoN"))}</p>` + B.au.map((b) => { const ty = BLT[b.t] || {};
+    return `<div class="blc au"><div class="blt"><span class="ar" lang="ar">${esc(ty.ar || "")}</span> · ${esc(L(ty))}</div><div class="blw sm" lang="ar">${esc(b.w)}</div><p>${arMix(L(b))}</p></div>`; }).join("") + refBtn("db_balagha");
   return h; }
 const relChip = (go, txt) => `<button class="chip lk" data-go="${go}">${esc(txt)} →</button>`;
 function cardHTML(t, dk) {
@@ -20580,7 +20730,7 @@ function balSpan(s, w) { const ts = s.a.map(tok), want = strip(w).replace(/[\s+]
   return null; }
 function balBfQs(l) { const bal = (l.bal || []).filter((b) => BLT[b.t]); if (!bal.length) return [];
   const sw = l.text.map((s) => strip(s.a.map((a) => a.split("|")[0]).join(" ").replace(/\+ /g, "")).replace(/[¹²³⁴]/g, ""));
-  const lt = uniq(bal.map((b) => b.t)), all = Object.keys(BLT);
+  const lt = uniq(bal.map((b) => b.t)), all = Object.keys(BLT).filter((k) => !BLT[k].au);
   const seen = new Set();
   return shuffle(bal.filter((b) => { const z = b.t + "|" + strip(b.w); if (seen.has(z)) return false; seen.add(z); return true; })).slice(0, 10).map((b) => {
     const si = b.si != null ? b.si : sw.findIndex((x) => x.includes(strip(b.w))), s = l.text[si]; const sp = s ? balSpan(s, b.w) : null;
@@ -21162,10 +21312,10 @@ function toolsHTML() {
 /* ---------- Дарсни ўзлаштириш фоизи ---------- */
 function pgParts(key) { let m;
   if ((m = key.match(/^dars-(\d+)$/))) { const l = LESSONS.find((x) => x.id === +m[1]); if (!l) return [];
-    if (l.part === BALP) return ["text", "voc"].concat(l.bq ? ["bq"] : [], l.bx ? ["bx"] : [], l.bal ? ["bf", "bl"] : []);
+    if (l.part === BALP) return ["text", "voc"].concat(l.bq ? ["bq"] : [], l.bx ? ["bx"] : [], l.bal ? ["bf"] : [], lBal(l) ? ["bl"] : []);
     const hw = l.vocab.some((k) => D[k] && D[k].s && D[k].s.w && !D[k].ar.includes(" ") && !D[k].s.fw && !/^ال/.test(strip(D[k].ar)));
     const he = allTokens(l).some((x) => IR[x.t.i] && IR[x.t.i].mu);
-    return ["text", "voc"].concat(l.ex ? ["tr"] : [], he ? ["hr_end"] : [], hw ? ["hr_word"] : [], ["ir"], l.table ? ["tab"] : [], l.bal ? ["bl"] : []); }
+    return ["text", "voc"].concat(l.ex ? ["tr"] : [], he ? ["hr_end"] : [], hw ? ["hr_word"] : [], ["ir"], l.table ? ["tab"] : [], lBal(l) ? ["bl"] : []); }
   if ((m = key.match(/^(nahv|sarf)-(\d+)$/))) { const l = BOOKS[m[1]].lessons.find((x) => x.n === +m[2]); if (!l) return [];
     return ["sum"].concat(l.vocab ? ["voc"] : [], l.ex.map((e) => "e" + (e.extra ? "x" : e.n))); }
   return []; }
