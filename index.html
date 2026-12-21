@@ -21089,7 +21089,15 @@ function rootOf(word, wazn) {
       out.push(a[i][0]); } }
   const r = out.join(""); if (out.length < 3 || /[اى]/.test(r)) return null; return out.join(" ");
 }
-function dSrcs(k) { let ls = LESSONS.filter((l) => l.vocab.includes(k)); if (!ls.length) ls = LESSONS.filter((l) => l.text.some((x) => x.a.some((t) => t.split("|")[1] === k))); return ls.map((l) => `dars-${l.id}`); }
+/* Сўз қайси дарсларда: бир марта тузиладиган индекс (олдин ҳар сўз учун барча матн қайта айланиб, биринчи карточка 10+ сония қотарди) */
+let DSX = null;
+function dSrcs(k) {
+  if (!DSX) { DSX = { v: Object.create(null), t: Object.create(null) };
+    const put = (o, x, src) => { const a = o[x] || (o[x] = []); if (a[a.length - 1] !== src) a.push(src); };
+    LESSONS.forEach((l) => { const src = `dars-${l.id}`; l.vocab.forEach((x) => put(DSX.v, x, src));
+      l.text.forEach((s) => s.a.forEach((t) => { const x = t.split("|")[1]; if (x) put(DSX.t, x, src); })); }); }
+  return (DSX.v[k] || DSX.t[k] || []).slice();
+}
 let RIX = null;
 function rootIndex() {
   if (RIX) return RIX; RIX = {}; const seen = {};
@@ -21291,14 +21299,17 @@ function sIndex() { if (SIX) return SIX; const o = [];
       if (ex.type === "open") ex.items.forEach(([w, sample]) => { put(w); sample.split("،").forEach((p) => { const [a, b] = p.split("=").map((x) => x && x.trim()); put(a, b); }); }); }); });
   return (SIX = o); }
 const fold = (s) => String(s || "").toLowerCase().replace(/[oо]['ʻ’`ʼ]/g, "o").replace(/[gг]['ʻ’`ʼ]/g, "g").replace(/ö/g, "o").replace(/ğ/g, "g").replace(/ş/g, "sh").replace(/ç/g, "ch").replace(/['ʻ’`ʼ]/g, "").replace(/ё/g, "е");
+/* Сўров ва ҳар ёзувнинг нормаллашган матни бир марта ҳисобланади (олдин ҳар ҳарф босилганда минглаб ёзув қайта нормаллашарди) */
+const SQC = { q: null };
 function sScore(e, q) {
-  if (ARX.test(q)) { const qn = norm(q); if (!qn) return 0; const hay = norm(e.ar + " " + (e.ax || "")); if (!hay.includes(qn)) return 0;
+  if (SQC.q !== q) { const ar = ARX.test(q), ql = fold(q.trim()); Object.assign(SQC, { q, ar, qn: ar ? norm(q) : "", qh: ar && HR.test(q) ? normH(q) : null, ql, rx: new RegExp("[\\s|(,]" + ql.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) }); }
+  if (SQC.ar) { const qn = SQC.qn; if (!qn) return 0; const hay = e._n ?? (e._n = norm(e.ar + " " + (e.ax || ""))); if (!hay.includes(qn)) return 0;
     let sc = 1; if ((" " + hay + " ").includes(" " + qn + " ")) sc += 1;
-    if (HR.test(q)) { if (normH(e.ar + " " + (e.ax || "")).includes(normH(q))) sc += 3; }
+    if (SQC.qh != null) { if ((e._h ?? (e._h = normH(e.ar + " " + (e.ax || "")))).includes(SQC.qh)) sc += 3; }
     return sc; }
-  const ql = fold(q.trim()); if (ql.length < 2) return 0;
-  const hay = [e.mu, lat(e.mu || ""), e.mr].map(fold).join(" | "); if (!hay.includes(ql)) return 0;
-  return (" " + hay).match(new RegExp("[\\s|(,]" + ql.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))) ? 2 : 1;
+  const ql = SQC.ql; if (ql.length < 2) return 0;
+  const hay = e._f ?? (e._f = [e.mu, lat(e.mu || ""), e.mr].map(fold).join(" | ")); if (!hay.includes(ql)) return 0;
+  return (" " + hay).match(SQC.rx) ? 2 : 1;
 }
 function searchHTML(q) {
   q = (q || "").trim(); if (!q) return `<p class="note">${esc(T("srHint"))}</p>`;
@@ -21324,7 +21335,9 @@ function toolsHTML() {
 }
 
 /* ---------- Дарсни ўзлаштириш фоизи ---------- */
-function pgParts(key) { let m;
+const PGP = {};
+function pgParts(key) { return PGP[key] || (PGP[key] = pgParts0(key)); }
+function pgParts0(key) { let m;
   if ((m = key.match(/^dars-(\d+)$/))) { const l = LESSONS.find((x) => x.id === +m[1]); if (!l) return [];
     if (l.part === BALP) return ["text", "voc"].concat(l.bq ? ["bq"] : [], l.bx ? ["bx"] : [], l.bal ? ["bf"] : [], lBal(l) ? ["bl"] : []);
     const hw = l.vocab.some((k) => D[k] && D[k].s && D[k].s.w && !D[k].ar.includes(" ") && !D[k].s.fw && !/^ال/.test(strip(D[k].ar)));
@@ -21575,7 +21588,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("input", (e) => {
   const el = e.target;
   if (el.dataset.tr) { const st = TRS[el.dataset.tr] || (TRS[el.dataset.tr] = { v: "" }); st.v = el.value; const b = document.querySelector(`[data-chk="${el.dataset.tr}"]`); if (b) b.disabled = !el.value.trim(); }
-  if (el.dataset.sq !== undefined) { V.sq = el.value; el.classList.toggle("lt", !ARX.test(el.value)); const r = document.getElementById("sres"); if (r) r.innerHTML = searchHTML(V.sq); }
+  if (el.dataset.sq !== undefined) { V.sq = el.value; el.classList.toggle("lt", !ARX.test(el.value)); clearTimeout(V.sqT); V.sqT = setTimeout(() => { const r = document.getElementById("sres"); if (r) r.innerHTML = searchHTML(V.sq); }, 150); }
   if (el.dataset.act === "rep" && el.value !== "") { S.rep = Math.min(50, Math.max(1, parseInt(el.value, 10) || 1)); save(); }
   if (el.dataset.act === "fs") { S.fs = +el.value; save(); applySettings(); const v = document.getElementById("fsv"); if (v) v.textContent = S.fs; }
 });
