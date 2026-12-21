@@ -470,6 +470,18 @@ table.cjt tr.on td{background:var(--okbg);color:var(--ink)}
 .top .tt b{font-size:17px;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:420px){.topin{gap:2px;padding:6px 6px}.top .ib{width:40px;height:40px}.lbtn{padding:0 8px}.lbtn span{display:none}.top .tt b{font-size:16px}}
 .txt .alt{font-size:.72em;opacity:.6;white-space:nowrap}.irb.ira{opacity:.85;font-size:.92em;border-style:dashed}
+/* Йўл кўрсатгич */
+#tour{display:none;position:fixed;inset:0;z-index:100}#tour.on{display:block}
+#tour .tho{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgb(0 0 0 / .62);outline:2px solid #fff;outline-offset:0;transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}
+#tour .tbub{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 16px 12px;box-shadow:0 10px 34px rgb(0 0 0 / .35);transition:top .25s}
+#tour .tbub[data-ar]::before{content:"";position:absolute;left:calc(var(--ax,50%) - 9px);width:18px;height:18px;background:var(--bg);transform:rotate(45deg);border-radius:3px}
+#tour .tbub[data-ar=up]::before{top:-7px}#tour .tbub[data-ar=dn]::before{bottom:-7px}
+#tour .tbh{display:flex;align-items:baseline;gap:8px;position:relative}#tour .tbh b{flex:1;font:700 17px/1.3 "Noto Serif",serif;color:var(--red)}#tour .tbh span{font-size:13px;color:var(--mut)}
+#tour p{margin:6px 0 10px;font-size:15px;line-height:1.5;position:relative}
+#tour .tbd{display:flex;gap:4px;justify-content:center;margin:0 0 10px;flex-wrap:wrap}#tour .tbd i{width:6px;height:6px;border-radius:3px;background:var(--rule)}#tour .tbd i.on{width:16px;background:var(--red)}
+#tour .tbf{display:flex;align-items:center;gap:8px}#tour .tbf .btn{min-height:40px;padding:0 14px;white-space:nowrap;flex:none}#tour .tbf .btn.pv{padding:0 12px;font-size:17px}
+#tour .tbs{border:0;background:none;color:var(--mut);font-size:13px;padding:8px 2px;cursor:pointer;text-decoration:underline;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.set .chip svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -19498,7 +19510,7 @@ Object.entries(IR).forEach(([k, x]) => { if (/^(q_|p_|bi_)/.test(k) && !x.mu && 
 {
 /* ================= Ҳолат ================= */
 const store = (() => { try { const s = localStorage.getItem("mq.v1"); return s ? JSON.parse(s) : {}; } catch (e) { return {}; } })();
-const S = Object.assign({ lang: "uzc", theme: "auto", fs: 30, lv: {}, prev: {}, sh: {}, hv: {}, hm: {}, tr: false, ctab: "m", rate: "0.8", srs: {}, st: {}, er: [], tb: {}, pg: {} }, store);
+const S = Object.assign({ lang: "uzc", theme: "auto", fs: 30, lv: {}, prev: {}, sh: {}, hv: {}, hm: {}, tr: false, ctab: "m", rate: "0.8", srs: {}, st: {}, er: [], tb: {}, pg: {}, tour: {} }, store);
 const save = () => { try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} tgCloudSave(); };
 /* ================= Telegram Mini App ================= */
 const TG = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined && window.Telegram.WebApp.platform !== "unknown") ? window.Telegram.WebApp : null;
@@ -20324,6 +20336,7 @@ function header(title, arT, backTo) {
   return `<header class="top"><div class="topin">${backTo != null ? `<button class="ib" data-go="${backTo}" aria-label="back">${IC.back}</button>` : ""}
   <div class="tt"><b>${esc(title)}</b>${arT ? `<span class="ar">${esc(arT)}</span>` : ""}</div>
   <button class="ib" data-go="qidiruv" aria-label="${esc(T("srT"))}">${IC.srch}</button>
+  <button class="ib" data-tour aria-label="${esc(T("tHelp"))}">${IC.help}</button>
   <button class="lbtn" data-act="langs" aria-label="Тил / Til / Язык">${esc(curLang().short)}<span aria-hidden="true">▾</span></button>
   <button class="ib" data-act="settings" aria-label="${esc(T("settings"))}">${IC.gear}</button></div></header>`;
 }
@@ -20341,7 +20354,7 @@ function render() {
   else if (FV[V.view]) h = FV[V.view]();
   else h = renderBLesson();
   app.innerHTML = h + bottomNav();
-  afterRender(); tgSync();
+  afterRender(); tgSync(); tourAuto();
   if (SP.reading) { if (V.view === "qles" && V.lid === SP.lid && V.tab === "text") hl(SP.si); else stopRead(); }
 }
 
@@ -20660,7 +20673,7 @@ function cardHTML(t, dk) {
   return h;
 }
 let CUR = null;
-function openCard(t, dk) { CUR = { t, dk }; openSheet(cardHTML(t, dk)); }
+function openCard(t, dk) { CUR = { t, dk }; openSheet(cardHTML(t, dk)); tourAuto(); }
 function miniCard(w, wz) {
   const st = stageOf(wz);
   return `<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><button class="ib spk" data-say="${esc(w)}" aria-label="${esc(T("listen"))}">${IC.vol}</button><div class="big" lang="ar">${wz ? colorWazn(w, wz) : esc(w)}</div></div>` +
@@ -20941,7 +20954,8 @@ function settingsHTML() {
   <h3>${esc(T("fsize"))}: <span id="fsv">${S.fs}</span>px</h3><input type="range" min="22" max="48" step="1" value="${S.fs}" data-act="fs" aria-label="${esc(T("fsize"))}">
   <div class="prev" lang="ar">هَذَا كِتَابٌ. أَيْنَ الْقَلَمُ؟</div>
   <h3>${esc(T("rateT"))}</h3><div class="row">${[["0.6", "rSlow"], ["0.8", "rMid"], ["1", "rFast"]].map(([v, n]) => `<button class="chip" data-set="rate" data-val="${v}" aria-pressed="${S.rate === v}">${esc(T(n))}</button>`).join("")}<button class="chip" data-say="هَذَا كِتَابٌ. أَيْنَ الْقَلَمُ؟">${IC.play}${esc(T("listen"))}</button></div>
-  <p class="mut" style="font-size:13px">${esc(T("voiceT"))}: ${SP.on && pickVoice() ? esc(SP.voice.name + " (" + SP.voice.lang + ")") : esc(T(SP.on ? "noVoice" : "noSpeech"))}</p><p class="mut" style="font-size:13px">${esc(T("audNote"))}</p></div>`;
+  <p class="mut" style="font-size:13px">${esc(T("voiceT"))}: ${SP.on && pickVoice() ? esc(SP.voice.name + " (" + SP.voice.lang + ")") : esc(T(SP.on ? "noVoice" : "noSpeech"))}</p><p class="mut" style="font-size:13px">${esc(T("audNote"))}</p>
+  <h3>${esc(T("tHelp").split(":")[0])}</h3><button class="chip" data-tour="reset">${IC.help}${esc(T("tReset"))}</button><p class="mut" style="font-size:13px">${esc(T("tResetN"))}</p></div>`;
 }
 
 /* ================= Йўналиш ================= */
@@ -21365,6 +21379,141 @@ document.addEventListener("click", (e) => {
   if (d.er === "reset") { if (!V.erx) { V.erx = true; render(); return; } S.st = {}; S.er = []; V.erx = false; save(); render(); }
 });
 window.__f = { rnorm, TPI, RUN, V, S, SRI, TSFI, AUD, tsfKeyOf, srsDue, sIndex };
+
+/* ================= Йўл кўрсатгич (биринчи марта: ҳар тугмани ёритиб тушунтиради) ================= */
+IC.help = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><path d="M12 17.2v.1"/></svg>';
+Object.assign(UI, {
+  tHelp: { uz: "Йўриқнома: бу саҳифадаги тугмалар", ru: "Подсказки: кнопки на этой странице" },
+  tNext: { uz: "Кейинги", ru: "Далее" }, tPrev: { uz: "Орқага", ru: "Назад" }, tDone: { uz: "Тушунарли", ru: "Понятно" },
+  tSkip: { uz: "Ўтказиб юбориш", ru: "Пропустить" },
+  tReset: { uz: "Йўриқномани бошидан кўрсатиш", ru: "Показать подсказки заново" },
+  tResetN: { uz: "Илова биринчи марта очилгандагидек: ҳар саҳифада тугмалар ёритилиб, нима қилиши тушунтирилади.", ru: "Как при первом запуске: на каждой странице кнопки подсвечиваются с пояснениями." }
+});
+const TS = (s, uz, ru, tu, tr) => ({ s, x: () => LL(uz, ru), h: tu ? () => LL(tu, tr) : null });
+const TOURS = {
+  home: () => [
+    TS(null, "Илова билан қисқача танишамиз: ҳар бир тугмани ёритиб, нима қилишини кўрсатамиз. Бу бир дақиқа олади. «Кейинги»ни босиб боринг.", "Коротко познакомимся с приложением: подсветим каждую кнопку и покажем, что она делает. Это займёт минуту. Нажимайте «Далее».", "Хуш келибсиз!", "Добро пожаловать!"),
+    TS(".cont", "Охирги очилган дарсингиз. Босинг — тўхтаган жойингиздан давом этасиз. Чизиқ — дарс неча фоиз ўзлаштирилгани.", "Последний открытый урок. Нажмите — продолжите с того же места. Полоска — насколько урок освоен.", "Давом этиш", "Продолжить"),
+    TS(".bk", "Китоблар: «Мабдаъул қироат» 1–3-қисм (ўқиш), «Мабдаун наҳв», «Жаноҳ ут-толиб» (сарф) ва «Дурусул балоға». Китобни босинг — дарслар рўйхати очилади. Бошловчилар «Мабдаъул қироат 1»дан бошласин.", "Книги: «Мабда аль-кыраат» части 1–3 (чтение), «Мабда ан-нахв», «Джанах ат-талиб» (сарф) и «Дурус аль-балага». Нажмите на книгу — откроется список уроков. Начинающим — с «Мабда аль-кыраат 1».", "Китоблар", "Книги"),
+    TS(".bnav", "Пастки панел: китоблар ўртасида бир босишда ўтиш. Қайси китобда турганингиз қизил билан белгиланади.", "Нижняя панель: переход между книгами в одно касание. Текущая книга выделена красным.", "Пастки панел", "Нижняя панель"),
+    TS('.tgrid [data-go="takror"]', "Сўз такрорлаш. Очган дарсларингиз сўзлари шу ерга ўзи қўшилади. Ҳар куни бир неча сўз сўралади: билган сўзингиз кейинроқ (1, 3, 7 … кундан сўнг), билмаганингиз яна бугун қайтади.", "Повторение слов. Слова открытых уроков добавляются сюда сами. Каждый день спрашивается несколько слов: знакомые вернутся позже (через 1, 3, 7 … дней), незнакомые — ещё сегодня.", "Сўз такрорлаш", "Повторение слов"),
+    TS('.tgrid [data-go="sinov"]', "Синовлар: бир неча дарсни қамраган аралаш саволлар. Натижа ва энг яхши балл сақланади.", "Тесты: смешанные вопросы по нескольким урокам. Результат и лучший балл сохраняются.", "Синовлар", "Тесты"),
+    TS('.tgrid [data-go="tahlil"]', "Хатолар таҳлили: машқ ва синовлардаги жавобларингиздан қайси мавзуда кўп адашаётганингизни кўрсатади ва шу мавзуда машқ беради.", "Анализ ошибок: по вашим ответам показывает, в каких темах вы ошибаетесь, и даёт упражнения по ним.", "Хатолар таҳлили", "Анализ ошибок"),
+    TS('.top [data-go="qidiruv"]', "Қидирув: барча китоблардан сўзни арабча ёки маъноси бўйича топади. Арабча клавиатура ҳам бор.", "Поиск: находит слово во всех книгах по-арабски или по значению. Есть арабская клавиатура.", "Қидирув", "Поиск"),
+    TS(".top .lbtn", "Тил: ўзбек (кирилл), ўзбек (лотин) ёки рус тили. Барча изоҳлар танланган тилда чиқади.", "Язык: узбекский (кириллица), узбекский (латиница) или русский. Все пояснения выводятся на выбранном языке.", "Тил", "Язык"),
+    TS('.top [data-act="settings"]', "Созламалар: кундузги ёки тунги кўриниш, араб ҳарфлари ўлчами, ўқиб бериш тезлиги.", "Настройки: дневная или ночная тема, размер арабского шрифта, скорость озвучки.", "Созламалар", "Настройки"),
+    TS(".top [data-tour]", "Шу тугмани босиб, исталган саҳифада йўриқномани қайта кўришингиз мумкин. Ҳар янги саҳифа биринчи марта очилганда ўз йўриқномаси ҳам чиқади.", "Этой кнопкой можно снова посмотреть подсказки на любой странице. При первом открытии каждой новой страницы подсказки появятся сами.", "Йўриқнома", "Подсказки"),
+    TS(null, "Тайёр! Энди китобни танлаб, биринчи дарсни очинг. Илова интернетсиз ишлайди, натижаларингиз шу қурилмада сақланади.", "Готово! Выберите книгу и откройте первый урок. Приложение работает без интернета, ваши результаты сохраняются на этом устройстве.", "Омад!", "Удачи!")
+  ],
+  list: () => [
+    TS(".lrow", "Ҳар қатор — битта дарс: рақами, арабча номи ва мавзуси. Ўнгдаги чизиқ — дарс неча фоиз ўзлаштирилгани. Дарсни босиб очинг.", "Каждая строка — урок: номер, арабское название и тема. Полоска справа — насколько урок освоен. Нажмите, чтобы открыть.", "Дарслар", "Уроки"),
+    TS('.top [aria-label="back"]', "Орқага: бош саҳифага қайтиш.", "Назад: возврат на главную.", "Орқага", "Назад")
+  ],
+  les: () => [
+    TS(".ctrl .tabs", "Дарс бўлимлари: «Матн» — ўқиш матни, «Луғат» — дарсдаги сўзлар, «Машқлар» — топшириқлар, «Жадвал» — қоидалар жадвали (бор дарсларда).", "Разделы урока: «Текст» — текст для чтения, «Словарь» — слова урока, «Упражнения» — задания, «Таблица» — таблица правил (где есть).", "Бўлимлар", "Разделы"),
+    TS(".ctrl .pgl", "Ўзлаштириш: матнни ўқиш, луғатни кўриш ва машқларни ечиш билан ортиб боради.", "Освоение: растёт, когда вы читаете текст, смотрите словарь и решаете упражнения.", "Ўзлаштириш", "Освоение"),
+    TS('#main [data-act="read"]', "Тинглаш: матнни овоз чиқариб ўқиб беради, ўқилаётган гап ёритилади. Яна босилса тўхтайди. Тезлигини созламаларда ўзгартирасиз.", "Слушать: читает текст вслух, текущее предложение подсвечивается. Повторное нажатие — стоп. Скорость меняется в настройках.", "Тинглаш", "Слушать"),
+    TS('#main [data-act="hv"]', "Ҳаракат: дарслар ўтган сари ҳаракатлар аста-секин олиб ташланади, шунда ўзингиз ўқишга ўрганасиз. Бу тугма ҳаракатларни бутунлай ўчиради ёки қайта ёқади.", "Харакаты: с каждым уроком огласовки постепенно убираются, чтобы вы учились читать сами. Эта кнопка полностью скрывает или возвращает огласовки.", "Ҳаракат", "Огласовка"),
+    TS('#main [data-act="irb"]', "Эъроб: фақат сўз охиридаги эъроб белгилари қолади. Шу ҳолда ўқиб, сўзнинг ўқилишини ўзингиз топишга машқ қиласиз.", "Иъраб: остаются только знаки иъраба на концах слов. Так вы тренируетесь сами восстанавливать чтение слова.", "Эъроб", "Иъраб"),
+    TS("#main .hint .sw", "Таржима: ҳар гапнинг остида унинг таржимасини кўрсатади.", "Перевод: показывает перевод под каждым предложением.", "Таржима", "Перевод"),
+    TS("#main .csl", "Исм ҳолати ранг билан белгиланади: рафъ, насб ва жарр. Ҳолатни шу рангдан билиб оласиз.", "Падеж имени выделен цветом: раф', насб и джарр. По цвету видно состояние слова.", "Ранглар", "Цвета"),
+    TS("#main .txt .w", "Сўзни бир марта босинг: ҳаракати яширилган бўлса, кўринади. Яна боссангиз — сўз карточкаси очилади: маъноси, эъроби, сарфи ва балоғати.", "Нажмите слово один раз: скрытые огласовки появятся. Нажмите ещё раз — откроется карточка слова: значение, иъраб, сарф и балага.", "Сўзни босинг", "Нажмите на слово"),
+    TS("#main .rel", "Пастда: шу мавзудаги наҳв ва сарф дарслари ҳамда олдинги / кейинги дарсга ўтиш.", "Внизу: связанные уроки нахва и сарфа и переход к предыдущему / следующему уроку.", "Боғлиқ дарслар", "Связанные уроки")
+  ],
+  voc: () => [
+    TS("#main .repb", "Такрорлаш сони: луғатни тинглаганда ҳар сўз неча марта ўқилишини белгилайди (− ва + тугмалари).", "Число повторов: сколько раз читается каждое слово при прослушивании (кнопки − и +).", "Такрорлаш", "Повторы"),
+    TS('#main [data-act="repall"]', "Барча сўзларни кетма-кет тинглаш. Ёд олиш учун қулай.", "Прослушать все слова подряд. Удобно для заучивания.", "Ҳаммасини тинглаш", "Слушать все"),
+    TS("#main .voc li .spk", "Битта сўзнинг талаффузини эшитиш.", "Произношение одного слова.", "Талаффуз", "Произношение"),
+    TS("#main .voc li[data-voc] .ar", "Сўзни босинг — карточкаси очилади: кўплиги, ўзаги, вазни ва ўзакдош сўзлари. Ҳарф ранглари: қора — ўзак ҳарфлар, қизил — қўшимча (зоида) ҳарфлар.", "Нажмите слово — откроется карточка: множественное число, корень, вазн и однокоренные слова. Цвета: чёрные — корневые буквы, красные — добавочные.", "Сўз карточкаси", "Карточка слова")
+  ],
+  ex: () => [
+    TS("#main .sub", "Машқ турлари: «Таржима» — гапни арабчага ўгириш, «Ҳаракат қўйиш», «Эъробни топиш» ва бошқалар. Керакли турни танланг.", "Виды упражнений: «Перевод» — перевести предложение на арабский, «Огласовка», «Найти иъраб» и другие. Выберите нужный.", "Машқ турлари", "Виды упражнений"),
+    TS("#main .tx .inp", "Жавобингизни шу ерга араб ҳарфлари билан ёзинг. Ҳаракат қўйиш шарт эмас.", "Впишите ответ арабскими буквами. Огласовки ставить не обязательно.", "Жавоб", "Ответ"),
+    TS('#main [data-act="kb"]', "Телефонингизда араб клавиатураси бўлмаса, шу тугма илованинг ўз клавиатурасини очади (ҳаракатлари билан).", "Если на телефоне нет арабской раскладки, эта кнопка откроет встроенную клавиатуру (с огласовками).", "Араб клавиатураси", "Арабская клавиатура"),
+    TS("#main [data-chk]", "Текшириш: жавобингиз тўғри ёки хатолиги ва тўғри жавоб кўрсатилади.", "Проверить: покажет, верен ли ответ, и правильный вариант.", "Текшириш", "Проверить"),
+    TS("#main .q [data-opt]", "Вариантлардан бирини танланг — дарҳол тўғри ёки хато экани ва изоҳи чиқади. Кейин кейинги саволга ўтасиз.", "Выберите вариант — сразу увидите, верно ли, и пояснение. Затем переходите к следующему вопросу.", "Савол", "Вопрос")
+  ],
+  card: () => [
+    TS("#sheet .big", "Сўз тўлиқ ҳаракати билан. Ҳарф ранглари вазнни кўрсатади: қора — ўзак ҳарфлар, қизил — қўшимча ҳарфлар.", "Слово с полной огласовкой. Цвета букв показывают вазн: чёрные — корневые, красные — добавочные.", "Сўз карточкаси", "Карточка слова"),
+    TS("#sheet .spk", "Сўзнинг талаффузини эшитиш.", "Послушать произношение слова.", "Талаффуз", "Произношение"),
+    TS('#sheet [data-ctab="m"]', "Маъно: таржимаси, кўплик ва бошқа шакллари, ибора бўлса — унинг маъноси.", "Значение: перевод, множественное число и другие формы, значение выражения, если есть.", "Маъно", "Значение"),
+    TS('#sheet [data-ctab="n"]', "Наҳв: сўзнинг арабча эъроби ва унинг изоҳи. Стрелкалар сўз гапда қайси сўзга боғланганини кўрсатади (феъл — фоил, музоф — музофун илайҳ, сифат — мавсуф ва ҳ.к.). Пастда — «Кофия»дан асос.", "Нахв: иъраб слова по-арабски с пояснением. Стрелки показывают, с каким словом оно связано (глагол — фа'иль, мудаф — мудаф иляйхи, на'т — мавсуф и т. д.). Внизу — основание из «Кафии».", "Наҳв", "Нахв"),
+    TS('#sheet [data-ctab="s"]', "Сарф: ўзак, вазн, боб, ўзакдош сўзлар ва феълнинг тасрифи.", "Сарф: корень, вазн, баб, однокоренные слова и спряжение глагола.", "Сарф", "Сарф"),
+    TS('#sheet [data-ctab="b"]', "Балоғат: гапнинг тури (хабар ёки иншо), таъкид, тақдим ва бошқа балоғат нуқталари.", "Балага: тип предложения (хабар или иншаа), усиление, предварение и другие риторические моменты.", "Балоғат", "Балага"),
+    TS('#sheet [data-act="close"]', "Карточкани ёпиш. Қоронғи фонни босиш ҳам ёпади.", "Закрыть карточку. Нажатие на тёмный фон тоже закрывает.", "Ёпиш", "Закрыть")
+  ],
+  book: () => [
+    TS(".ctrl .tabs", "«Мазмуни» — қоида матни, «Машқлар» — китобдаги машқлар, «Луғат» — бўлим сўзлари.", "«Содержание» — текст правила, «Упражнения» — упражнения книги, «Словарь» — слова раздела.", "Бўлимлар", "Разделы"),
+    TS('#main [data-act="hv"]', "Мисоллардаги ҳаракатни яшириш ёки кўрсатиш.", "Скрыть или показать огласовки в примерах.", "Ҳаракат", "Огласовка"),
+    TS('#main [data-act="irb"]', "Мисолларда фақат эъроб белгиларини қолдириш.", "Оставить в примерах только знаки иъраба.", "Эъроб", "Иъраб"),
+    TS("#main [data-nt]", "Мисолдаги сўзни босинг — эъроби ва изоҳи чиқади.", "Нажмите слово в примере — появится его иъраб с пояснением.", "Мисоллар", "Примеры"),
+    TS("#main [data-fx]", "✱ белгиси — китобдан фарқли жой: «Кофия» ёки «Шофия»га мослаб тузатилган. Босинг — китобда нима ёзилгани ва сабаби чиқади.", "Знак ✱ — место, исправленное по «Кафии» или «Шафии». Нажмите — увидите, что было в книге и почему.", "✱ белгиси", "Знак ✱"),
+    TS("#main .ref", "Асос: қоида «Кофия» (ёки «Шофия»)нинг қайси бетидан олингани. Босинг — асл матн очилади.", "Основание: страница «Кафии» (или «Шафии»), откуда взято правило. Нажмите — откроется исходный текст.", "Асос", "Основание"),
+    TS("#main .rel", "Боғлиқ дарслар ва олдинги / кейинги бўлимга ўтиш.", "Связанные уроки и переход к предыдущему / следующему разделу.", "Боғлиқ дарслар", "Связанные уроки")
+  ],
+  bex: () => [
+    TS("#main .sub", "Китобдаги машқлар рақами бўйича. Кераклисини танланг.", "Упражнения книги по номерам. Выберите нужное.", "Машқлар", "Упражнения"),
+    TS("#main .tx .inp", "Жавобни араб ҳарфлари билан ёзинг.", "Впишите ответ арабскими буквами.", "Жавоб", "Ответ"),
+    TS('#main [data-act="kb"]', "Илованинг ўз араб клавиатураси.", "Встроенная арабская клавиатура.", "Клавиатура", "Клавиатура"),
+    TS("#main [data-chk]", "Текшириш: жавобингиз китобдаги калит билан солиштирилади.", "Проверить: ответ сравнивается с ключом книги.", "Текшириш", "Проверить"),
+    TS("#main .ck", "Ҳар сўзни босиб, турини белгиланг (исм, феъл ёки ҳарф), кейин «Текшириш»ни босинг.", "Нажимайте на слова и отмечайте тип (имя, глагол или частица), затем нажмите «Проверить».", "Таснифлаш", "Классификация")
+  ],
+  srs: () => [TS(null, "Арабча сўзни кўриб, маъносини эслашга ҳаракат қилинг, кейин «Жавобни кўрсатиш»ни босинг. Сўнг ўзингизни баҳоланг: «Билдим» — сўз кейинроқ қайтади, «Қийин» — тезроқ, «Билмадим» — яна бугун.", "Посмотрите на арабское слово и вспомните значение, затем нажмите «Показать ответ». Потом оцените себя: «Знал» — слово вернётся позже, «Трудно» — скорее, «Не знал» — ещё сегодня.", "Сўз такрорлаш", "Повторение слов")],
+  mx: () => [TS(".wrap .trow", "Синовни танланг. Ҳар бошланганда саволлар аралаштирилади. Ўнгдаги рақам — энг яхши натижангиз.", "Выберите тест. При каждом запуске вопросы перемешиваются. Число справа — ваш лучший результат.", "Синовлар", "Тесты")],
+  st: () => [TS(null, "Машқ ва синовларни ечганингиз сари бу ерда мавзулар бўйича тўғри ва хато жавоблар йиғилади. Заиф мавзу ёнидаги тугма шу мавзуда 10 та савол беради.", "По мере решения упражнений и тестов здесь собираются верные и неверные ответы по темам. Кнопка у слабой темы даёт 10 вопросов по ней.", "Хатолар таҳлили", "Анализ ошибок")],
+  sr: () => [
+    TS("#app .srbox .inp", "Сўзни арабча (ҳаракатсиз ҳам бўлади) ёки ўзбекча/русча маъноси билан ёзинг — натижалар барча китоблардан чиқади.", "Введите слово по-арабски (можно без огласовок) или его значение — результаты из всех книг.", "Қидирув", "Поиск"),
+    TS('#app .srbox [data-act="kb"]', "Араб клавиатураси.", "Арабская клавиатура.", "Клавиатура", "Клавиатура")
+  ]
+};
+const TOUR = { on: false, k: null, i: 0, st: [], el: null };
+function tourKey() {
+  if (sheet.classList.contains("open")) return CUR ? "card" : null;
+  if (V.view === "home") return "home";
+  if (V.view === "qlist" || V.view === "blist") return "list";
+  if (V.view === "qles") return V.tab === "voc" ? "voc" : V.tab === "ex" ? "ex" : "les";
+  if (V.view === "bles") return V.tab === "voc" ? "voc" : V.tab === "ex" ? "bex" : "book";
+  return { takror: "srs", sinov: "mx", tahlil: "st", qidiruv: "sr" }[V.view] || null;
+}
+const tourQ = (s) => { if (!s) return null; const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.width || r.height ? e : null; };
+const tourBox = (() => { const d = document.createElement("div"); d.id = "tour"; d.innerHTML = `<div class="tho"></div><div class="tbub" role="dialog" aria-live="polite"></div>`; document.body.appendChild(d); return d; })();
+function tourStart(k) {
+  const f = TOURS[k]; if (!f) return; const st = f().filter((x) => !x.s || tourQ(x.s)); if (!st.length) return;
+  Object.assign(TOUR, { on: true, k, i: 0, st }); kbToggle(false); tourBox.classList.add("on"); document.body.classList.add("touron"); tourShow();
+}
+function tourStop(done) { if (!TOUR.on) return; if (done !== false) { S.tour = S.tour || {}; S.tour[TOUR.k] = 1; save(); } TOUR.on = false; TOUR.el = null; tourBox.classList.remove("on"); document.body.classList.remove("touron"); }
+function tourShow() {
+  const x = TOUR.st[TOUR.i], n = TOUR.st.length, last = TOUR.i === n - 1; TOUR.el = tourQ(x.s);
+  tourBox.querySelector(".tbub").innerHTML = `<div class="tbh">${x.h ? `<b>${esc(x.h())}</b>` : "<b></b>"}<span>${TOUR.i + 1} / ${n}</span></div><p>${esc(x.x())}</p><div class="tbd">${TOUR.st.map((_, j) => `<i class="${j === TOUR.i ? "on" : ""}"></i>`).join("")}</div>
+  <div class="tbf">${last ? "<span></span>" : `<button class="tbs" data-tr="skip">${esc(T("tSkip"))}</button>`}<span style="flex:1"></span>${TOUR.i ? `<button class="btn gh sm pv" data-tr="prev" aria-label="${esc(T("tPrev"))}">←</button>` : ""}<button class="btn sm" data-tr="next">${esc(T(last ? "tDone" : "tNext"))}${last ? "" : " →"}</button></div>`;
+  if (TOUR.el) { const r = TOUR.el.getBoundingClientRect(), fx = !!TOUR.el.closest(".top,.bnav,.ctrl");
+    if (!fx && (r.top < 70 || r.bottom > innerHeight - 90)) TOUR.el.scrollIntoView({ block: "center", behavior: "instant" }); }
+  tourPos(); requestAnimationFrame(tourPos);
+  const nb = tourBox.querySelector('[data-tr="next"]'); if (nb) nb.focus({ preventScroll: true });
+}
+function tourPos() {
+  if (!TOUR.on) return; const ho = tourBox.querySelector(".tho"), bu = tourBox.querySelector(".tbub"), W = innerWidth, H = innerHeight, bh = bu.offsetHeight;
+  if (!TOUR.el || !document.body.contains(TOUR.el)) { Object.assign(ho.style, { left: W / 2 + "px", top: H / 2 + "px", width: "0px", height: "0px" }); bu.style.top = Math.max(12, (H - bh) / 2) + "px"; bu.removeAttribute("data-ar"); return; }
+  const r = TOUR.el.getBoundingClientRect(), p = 6, L0 = Math.max(4, r.left - p), T0 = Math.max(4, r.top - p), R0 = Math.min(W - 4, r.right + p), B0 = Math.min(H - 4, r.bottom + p);
+  Object.assign(ho.style, { left: L0 + "px", top: T0 + "px", width: Math.max(0, R0 - L0) + "px", height: Math.max(0, B0 - T0) + "px" });
+  let top, ar; if (B0 + 14 + bh <= H - 8) { top = B0 + 14; ar = "up"; } else if (T0 - 14 - bh >= 8) { top = T0 - 14 - bh; ar = "dn"; } else { top = Math.max(8, H - bh - 8); ar = ""; }
+  bu.style.top = top + "px"; if (ar) bu.setAttribute("data-ar", ar); else bu.removeAttribute("data-ar");
+  const bl = bu.getBoundingClientRect().left; bu.style.setProperty("--ax", Math.min(bu.offsetWidth - 22, Math.max(22, (L0 + R0) / 2 - bl)) + "px");
+}
+function tourGo(d) { if (!TOUR.on) return; const j = TOUR.i + d; if (j < 0) return; if (j >= TOUR.st.length) { tourStop(true); setTimeout(tourAuto, 300); return; } TOUR.i = j; tourShow(); }
+function tourAuto() {
+  if (TOUR.on) { if (tourKey() !== TOUR.k) tourStop(false); else return; }
+  const k = tourKey(); if (!k || (S.tour && S.tour[k]) || !TOURS[k]) return;
+  clearTimeout(TOUR.tm); TOUR.tm = setTimeout(() => { if (!TOUR.on && tourKey() === k && !(S.tour && S.tour[k])) tourStart(k); }, k === "card" ? 450 : 500);
+}
+tourBox.addEventListener("click", (e) => { e.stopPropagation(); const b = e.target.closest("[data-tr]");
+  if (!b) { if (!e.target.closest(".tbub")) tourGo(1); return; }
+  const a = b.dataset.tr; if (a === "next") tourGo(1); else if (a === "prev") tourGo(-1); else if (a === "skip") tourStop(true); });
+document.addEventListener("keydown", (e) => { if (!TOUR.on) return; if (e.key === "Escape") tourStop(true); else if (e.key === "ArrowRight" || e.key === "Enter") { e.preventDefault(); tourGo(1); } else if (e.key === "ArrowLeft") tourGo(-1); }, true);
+addEventListener("resize", tourPos); addEventListener("scroll", tourPos, true);
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-tour]"); if (!b) return; e.stopPropagation();
+  if (b.dataset.tour === "reset") { S.tour = {}; save(); closeSheet(); go(""); setTimeout(tourAuto, 100); return; }
+  const k = tourKey(); if (k) tourStart(k); }, true);
 
 /* ================= Ҳодисалар ================= */
 document.addEventListener("click", (e) => {
