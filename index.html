@@ -146,7 +146,7 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.15;margin:0;text-w
 .il{border-inline-start:2px solid var(--red);padding:2px 0 2px 12px;margin:10px 0}
 .il .fl{font-family:var(--arf);font-size:24px;direction:rtl;display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .il .fl i{font-style:normal;color:var(--mut);font-family:"Noto Sans",sans-serif;font-size:16px}
-.il p{margin:4px 0;font-size:14px}
+.il p{margin:4px 0;font-size:14px}.il .ilt,.drv>b,.alt2>b{display:block;font-size:14px;margin:4px 0}.il .fl .ilc{display:inline-flex;gap:4px}.il .ilw{list-style:none;margin:4px 0;padding:0;font-size:14px}.il .ilw li{margin:6px 0;line-height:1.5}.ilg{background:none;border:0;color:var(--red);font:600 14px "Noto Sans",sans-serif;padding:6px 0;cursor:pointer}.drv,.alt2{border:1px solid var(--rule);border-radius:12px;padding:8px 12px;margin:10px 0}.drl{display:flex;gap:12px;align-items:flex-start;justify-content:center}.drw{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:46%}.drw .ar{font-size:26px}.drw small{font-size:13px;color:var(--mut)}.drl>i{font-style:normal;color:var(--mut);padding-top:12px}.alt2 p{margin:4px 0;font-size:14px}
 
 /* exercises */
 .sub{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px}
@@ -407,6 +407,15 @@ table.cjt5 td{white-space:nowrap}
 .cjd{border:1px solid var(--rule);border-radius:10px;margin:8px 0;padding:0 10px}
 .cjd summary{cursor:pointer;padding:9px 2px;font-size:15px}
 .cjd summary .ar{font-size:22px;color:var(--mut);margin-inline-start:6px}
+/* Феъл тусланиши (карточка): ранглар .rt .zd .pf .po */
+:root{--pf:light-dark(#7a2fb0,#c9a0f5);--po:light-dark(#00707f,#4fcbd6)}
+.pf{color:var(--pf)}.po{color:var(--po)}
+.vb .vw{font-family:var(--arf);font-size:23px;line-height:1.5;white-space:nowrap;display:inline-block}
+.vbt td:first-child .ar{font-size:19px;color:var(--ink);white-space:nowrap}.vbt td:first-child .ar.po{color:var(--po)}
+.vbt td small{display:block;font-size:11px;line-height:1.25;color:var(--mut)}
+.vbt td.on{background:var(--panel);box-shadow:inset 0 0 0 2px var(--red);border-radius:8px}
+.vlg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:2px 0 6px}
+.vbn{list-style:none;margin:8px 0;padding:0}.vbn li{padding:5px 0;border-bottom:1px solid var(--rule)}.vbn small{display:block;color:var(--mut)}
 /* ---- 3-қисм: шеър, балоғат, ўзлаштириш фоизи ---- */
 .txt.poem{text-align:center}
 .txt.poem .sn{display:block;padding:6px 0 8px;border-bottom:1px dashed var(--rule)}
@@ -689,8 +698,8 @@ const IR = {
     ru: "Указательное имя (ж. р.), мабни на кясру. Позиция раф': мубтада." },
   hadha_khabar: { r: "khabar", mu: false, k: ["istifham", "ishara", "khabar"],
     ar: "اِسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ خَبَرٌ",
-    uz: "Исми ишора, сукунга мабний; ўрни рафъда — хабар. Олдидаги сўроқ исми (مَا / مَنْ) зарф эмас, шунинг учун у мубтадо, бу эса хабар.",
-    ru: "Указательное имя, мабни на сукун; позиция раф' — хабар. Вопросительное имя перед ним (مَا / مَنْ) не зарф, поэтому оно мубтада, а это — хабар." },
+    uz: "Исми ишора, сукунга мабний; ўрни рафъда — хабар. Мубтадо — олдидаги сўроқ исми (مَا / مَنْ).",
+    ru: "Указательное имя, мабни на сукун; позиция раф' — хабар. Мубтада — вопросительное имя перед ним (مَا / مَنْ)." },
   hadhihi_khabar: { r: "khabar", mu: false, k: ["istifham", "ishara", "khabar"],
     ar: "اِسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ رَفْعٍ خَبَرٌ",
     uz: "Исми ишора (муаннас), касрага мабний; ўрни рафъда — хабар. Мубтадо — олдидаги مَا.",
@@ -707,10 +716,14 @@ const IR = {
     ar: "خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَهُوَ مُضَافٌ",
     uz: "Хабар, марфуъ (замма). Музоф — кейинги сўзга қаратилган, шунинг учун танвинсиз ва ال сиз.",
     ru: "Хабар, в рафе (дамма). Мудаф — связан со следующим словом, поэтому без танвина и артикля." },
-  khabar_hdf: { r: "khabar", mu: true, k: ["hadhf_mub", "khabar"],
-    ar: "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ تَقْدِيرُهُ ({tq})، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ",
-    uz: "Жавобдаги бу сўз — тушиб қолган (маҳзуф) мубтадонинг хабари. Тақдири: ({tq}). Мубтадо саволдан маълум бўлгани учун айтилмаган. Марфуъ, аломати — замма.",
-    ru: "Это слово в ответе — хабар опущенного мубтада. Подразумевается: ({tq}). Мубтада ясен из вопроса, поэтому не назван. В рафе, показатель — дамма." },
+  khabar_hdf_m: { r: "khabar", mu: true, k: ["hadhf_mub", "khabar"],
+    ar: "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ تَقْدِيرُهُ: {tq} (أَوْ: هَذَا)، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ",
+    uz: "Жавобдаги бу сўз — тушиб қолган (маҳзуф) мубтадонинг хабари. Тақдири: {tq} (ёки: هَذَا). Мубтадо саволдан маълум бўлгани учун айтилмаган. Марфуъ, аломати — замма.",
+    ru: "Это слово в ответе — хабар опущенного мубтада. Подразумевается: {tq} (или: هَذَا). Мубтада ясен из вопроса, поэтому не назван. В рафе, показатель — дамма." },
+  khabar_hdf_f: { r: "khabar", mu: true, k: ["hadhf_mub", "khabar"],
+    ar: "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ تَقْدِيرُهُ: {tq} (أَوْ: هَذِهِ)، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ",
+    uz: "Жавобдаги бу сўз — тушиб қолган (маҳзуф) мубтадонинг хабари. Тақдири: {tq} (ёки: هَذِهِ). Мубтадо саволдан маълум бўлгани учун айтилмаган. Марфуъ, аломати — замма.",
+    ru: "Это слово в ответе — хабар опущенного мубтада. Подразумевается: {tq} (или: هَذِهِ). Мубтада ясен из вопроса, поэтому не назван. В рафе, показатель — дамма." },
   ayna: { r: "khabar", mu: false, k: ["ayna", "taqdim_khabar", "istifham", "khabar_jumla"],
     ar: "اِسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ عَلَى الظَّرْفِيَّةِ الْمَكَانِيَّةِ، مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٌ مُقَدَّمٌ",
     uz: "Сўроқ исми «қаерда?», фатҳага мабний. Ўрни насбда — зарфи макон. Маҳзуф сўзга (اِسْتَقَرَّ) боғланиб, хабари муқаддам бўлади: сўроқ сўзи гап бошида туриши шарт, шунинг учун хабар олдинга ўтган.",
@@ -753,8 +766,8 @@ const IR = {
     ru: "Мудаф иляйхи — к нему отнесено предыдущее слово (родительный падеж). В джарре, показатель — кясра." },
   ma_mub: { r: "mubtada", mu: false, k: ["istifham", "amali", "taqdim_mub"],
     ar: "اِسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ",
-    uz: "Сўроқ исми, сукунга мабний. Олдида омил йўқ, ўзи зарф эмас ва кейинида унга амал қиладиган феъл ҳам йўқ — шунинг учун ўрни рафъда: мубтадо. Гап бошида туриши шарт.",
-    ru: "Вопросительное имя, мабни на сукун. Перед ним нет управляющего, оно не зарф и после него нет глагола, действующего на него, — поэтому позиция раф': мубтада. Обязано стоять в начале." },
+    uz: "Сўроқ исми, сукунга мабний. Олдида омил йўқ, кейинида унга амал қиладиган феъл ҳам йўқ — шунинг учун ўрни рафъда. Бу ерда у мубтадо. Гап бошида туриши шарт.",
+    ru: "Вопросительное имя, мабни на сукун. Перед ним нет управляющего, и после него нет глагола, действующего на него, — поэтому его позиция — раф'. Здесь оно мубтада. Обязано стоять в начале." },
   man_jumla: { r: "mubtada", mu: false, k: ["amali", "istifham", "khabar_jumla"],
     ar: "اِسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَالْجُمْلَةُ الْفِعْلِيَّةُ بَعْدَهُ خَبَرُهُ",
     uz: "Сўроқ исми «ким?», сукунга мабний; ўрни рафъда — мубтадо. Кейинги феъл унга амал қилмайди (унинг фоили — مَنْ га қайтадиган яширин هُوَ), шунинг учун феълли жумла унинг хабари бўлади.",
@@ -954,7 +967,7 @@ const LESSONS = [
     { a: ["هَاتِ|hati|hati", "الْكُرَّاسَةَ|kurrasa|maful", "."], uz: "Дафтарни келтир.", ru: "Подай тетрадь." },
     { a: ["هَذَا|hadha|hadha_mub", "وَرَقٌ|waraq|khabar_n", "."], uz: "Бу варақ.", ru: "Это бумага." },
     { a: ["خُذِ|akhadha|amr_kasr", "الْكِتَابَ|kitab|maful", "."], uz: "Китобни ол.", ru: "Возьми книгу." },
-    { a: ["مَا|ma|ma_mub", "هَذِهِ|hadhihi|hadhihi_khabar", "؟", "–", "مِسْطَرَةٌ|mistara|khabar_hdf|هِيَ", "."], uz: "Бу нима? – Чизғич.", ru: "Что это? – Линейка." },
+    { a: ["مَا|ma|ma_mub", "هَذِهِ|hadhihi|hadhihi_khabar", "؟", "–", "مِسْطَرَةٌ|mistara|khabar_hdf_f|هِيَ", "."], uz: "Бу нима? – Чизғич.", ru: "Что это? – Линейка." },
     { a: ["هَاتِ|hati|hati", "قَلَمَ|qalam|maful_mudaf||qalam_hibr", "الْحِبْرِ|hibr|mudafilayh||qalam_hibr", "."], uz: "Сиёҳли ручкани келтир.", ru: "Подай перьевую ручку.", c: [3] },
     { a: ["خُذِ|akhadha|amr_kasr", "الرِّيشَةَ|risha|maful", "."], uz: "Перони ол.", ru: "Возьми перо." },
     { a: ["أَيْنَ|ayna|ayna", "الْكُرَّاسَةُ|kurrasa|mub_muakh", "؟"], uz: "Дафтар қаерда?", ru: "Где тетрадь?" },
@@ -993,7 +1006,7 @@ const LESSONS = [
     { a: ["هَذَا|hadha|hadha_mub", "مَكْتَبُ|maktab|khabar_mudaf||maktab_muallim", "الْمُعَلِّمِ|muallim|mudafilayh||maktab_muallim", "."], uz: "Бу муаллимнинг столи.", ru: "Это стол учителя." },
     { a: ["خُذِ|akhadha|amr_kasr", "الْوَرَقَ|waraq|maful", "."], uz: "Варақни ол.", ru: "Возьми бумагу." },
     { a: ["هَاتِ|hati|hati", "الْمِمْسَحَةَ|mimsaha|maful", "."], uz: "Латтани бер.", ru: "Подай тряпку." },
-    { a: ["مَا|ma|ma_mub", "هَذَا|hadha|hadha_khabar", "؟", "–", "كُرْسِيٌّ|kursi|khabar_hdf|هُوَ", "."], uz: "Бу нима? – Стул.", ru: "Что это? – Стул." },
+    { a: ["مَا|ma|ma_mub", "هَذَا|hadha|hadha_khabar", "؟", "–", "كُرْسِيٌّ|kursi|khabar_hdf_m|هُوَ", "."], uz: "Бу нима? – Стул.", ru: "Что это? – Стул." },
     { a: ["أَيْنَ|ayna|ayna", "الْمِمْحَاةُ|mimhat|mub_muakh", "؟", "–", "هُنَا|huna|huna_hdf|هِيَ", "."], uz: "Ўчирғич қаерда? – Бу ерда.", ru: "Где ластик? – Здесь." },
     { a: ["فَرِيدٌ|farid|mub_n", "يَقْرَأُ|qaraa|mudari_khabar", "الدَّرْسَ|dars|maful", "."], uz: "Фарид дарсни ўқияпти.", ru: "Фарид читает урок." },
     { a: ["هَاتِ|hati|hati", "الْمِمْحَاةَ|mimhat|maful", "."], uz: "Ўчирғични бер.", ru: "Подай ластик." },
@@ -1037,11 +1050,11 @@ const LESSONS = [
     { a: ["خُذِ|akhadha|amr_kasr", "الْكِبْرِيتَ|kibrit|maful", "."], uz: "Гугуртни ол.", ru: "Возьми спички." },
     { a: ["هَاتِ|hati|hati", "الْمِحْفَظَةَ|mihfaza|maful", "."], uz: "Сумкани бер.", ru: "Подай портфель." },
     { a: ["اُدْخُلِ|dakhala|amr_kasr", "الرَّدْهَةَ|radha|dakhala_obj_t|(اُدْخُلِ)", "."], uz: "Даҳлизга кир.", ru: "Войди в прихожую.", c: [5, "s2"] },
-    { a: ["مَا|ma|ma_mub", "هَذَا|hadha|hadha_khabar", "؟", "–", "شُبَّاكٌ|shubbak|khabar_hdf|هُوَ", "."], uz: "Бу нима? – Дераза.", ru: "Что это? – Окно." },
+    { a: ["مَا|ma|ma_mub", "هَذَا|hadha|hadha_khabar", "؟", "–", "شُبَّاكٌ|shubbak|khabar_hdf_m|هُوَ", "."], uz: "Бу нима? – Дераза.", ru: "Что это? – Окно." },
     { a: ["أَيْنَ|ayna|ayna", "الْمِصْبَاحُ|misbah|mub_muakh", "؟"], uz: "Чироқ қаерда?", ru: "Где лампа?" },
     { a: ["هَاتِ|hati|hati", "الْمِبْرَاةَ|mibrat|maful", "."], uz: "Қаламтарошни бер.", ru: "Подай точилку." },
     { a: ["اِقْرَأِ|qaraa|amr_kasr", "الدَّرْسَ|dars|maful", "."], uz: "Дарсни ўқи.", ru: "Читай урок." },
-    { a: ["مَنْ|man|ma_mub", "هَذَا|hadha|hadha_khabar", "؟", "–", "مُعَلِّمٌ|muallim|khabar_hdf|هُوَ", "."], uz: "Бу ким? – Муаллим.", ru: "Кто это? – Учитель." },
+    { a: ["مَنْ|man|ma_mub", "هَذَا|hadha|hadha_khabar", "؟", "–", "مُعَلِّمٌ|muallim|khabar_hdf_m|هُوَ", "."], uz: "Бу ким? – Муаллим.", ru: "Кто это? – Учитель." },
     { a: ["اُدْخُلِ|dakhala|amr_kasr", "الْحُجْرَةَ|hujra|dakhala_obj_t|(اُدْخُلِ)", "."], uz: "Хонага кир.", ru: "Войди в комнату.", c: ["s2"] },
     { a: ["اِفْهَمِ|fahima|amr_kasr", "الدَّرْسَ|dars|maful", "."], uz: "Дарсни фаҳмла.", ru: "Пойми урок." },
     { a: ["اُقْعُدْ|qaada|amr_sukun", "عَلَى|ala|ala", "الْكُرْسِيِّ|kursi|q_mjt|(اُقْعُدْ)", "."], uz: "Курсига ўтир.", ru: "Сядь на стул.", c: ["s2"] },
@@ -1992,7 +2005,7 @@ LESSONS.push(
     QS("أَيْنَ|ayna|ayna سَخَّانَةُ|sakhkhana|mub_muakh_mudaf الْمَاءِ|maa|mudafilayh ؟ – هَاتِ|hati|hati إِبْرِيقَ|ibriq|maful_mudaf الشَّايِ|shay|mudafilayh .", "Сув иситгич қаерда? – Чойнакни бер.", "Где самовар? – Подай чайник."),
     QS("مَنْ|man|man_jumla يَقْرَأُ|qaraa|mudari_khabar فِي|fi|fi الْبَيْتِ|bayt|q_mjt|(يَقْرَأُ) ؟", "Уйда ким ўқияпти?", "Кто читает дома?"),
     QS("مَنْ|man|man_jumla يَأْكُلُ|akala|mudari_khabar الطَّبِيخَ|tabikh|maful ؟", "Ким овқат еяпти?", "Кто ест еду?"),
-    QS("مَا|ma|ma_mub هَذَا|hadha|hadha_khabar فِي|fi|fi الرَّفِّ|raff|mj_hal ؟ – فِنْجَانٌ|fanjan|khabar_hdf|هُوَ .", "Токчадаги бу нима? – Пиёла.", "Что это на полке? – Пиала."),
+    QS("مَا|ma|ma_mub هَذَا|hadha|hadha_khabar فِي|fi|fi الرَّفِّ|raff|mj_hal ؟ – فِنْجَانٌ|fanjan|khabar_hdf_m|هُوَ .", "Токчадаги бу нима? – Пиёла.", "Что это на полке? – Пиала."),
     QS("مَنْ|man|ma_mub هَذَا|hadha|hadha_khabar فِي|fi|fi الْفَصْلِ|fasl|mj_hal ؟", "Синфдаги бу ким?", "Кто это в классе?"),
     QS("هَاتِ|hati|hati الْمِبْرَاةَ|mibrat|maful يَا|ya|ya سَعِيدُ|saeed|munada .", "Эй Саид, қаламтарошни бер.", "Саид, подай точилку."),
     QS("اِشْرَبِ|shariba|amr_kasr الشَّايَ|shay|maful بِ+|bi|bi السُّكَّرِ|sukkar|q_mjt|(اِشْرَبِ) .", "Чойни шакар билан ич.", "Пей чай с сахаром.", [11]),
@@ -8279,7 +8292,7 @@ Object.assign(D, {
   p_raa: DQ("رَأَى", "кўрмоқ", "видеть", { f: "رَأَى، يَرَى، رَ، رُؤْيَةٌ", s: { r: "ر أ ي" } }),
   p_halab: DQ("حَلَبُ", "Ҳалаб (Суриядаги шаҳар)", "Халеб (Алеппо), город в Сирии", { s: { t: "alam", t2: { uz: "ғайри мунсариф: шаҳар номи (атоқли + муаннас)", ru: "неполносклоняемое: название города (собств. + ж. р.)" } } }),
   p_bal: DQ("بَلْ", "балки, аксинча", "напротив, а", { s: { t: "harf" } }),
-  p_khasia: DQ("خَسِئَ", "хор бўлиб қувилмоқ («йўқол!»)", "быть с позором прогнанным («прочь!»)", { f: "خَسَأَ، يَخْسَأُ، اِخْسَأْ، خَسْأٌ", s: { r: "خ س أ" } }),
+  p_khasia: DQ("خَسِئَ", "хор бўлиб қувилмоқ («йўқол!»)", "быть с позором прогнанным («прочь!»)", { f: "خَسِئَ، يَخْسَأُ، اِخْسَأْ، خَسْأٌ", s: { r: "خ س أ" } }),
   p_dhahaba: DQ("ذَهَبَ", "бормоқ, кетмоқ", "идти, уходить", { f: "ذَهَبَ، يَذْهَبُ، اِذْهَبْ، ذَهَابٌ", s: { r: "ذ ه ب", w: "فَعَلَ", bab: "fataha" } }),
   p_ghabiyy: DQ("غَبِيٌّ", "аҳмоқ, нодон", "глупец", { pl: "أَغْبِيَاءُ", s: { r: "غ ب ي", w: "فَعِيلٌ" } }),
   p_tul: DQ("طُولٌ", "узунлик", "длина", { s: { r: "ط و ل", w: "فُعْلٌ", t: "msd" } }),
@@ -9979,7 +9992,7 @@ Object.assign(D, {
   q2c_nazra: DQ("نَظْرَةٌ", "бир қараш", "взгляд", { s: { r: "ن ظ ر", w: "فَعْلَةٌ" } }),
   q2c_wasf: DQ("وَصْفٌ", "васф, таъриф", "описание", { s: { r: "و ص ف", w: "فَعْلٌ", t: "msd" } }),
   q2c_haraba: DQ("هَرَبَ", "қочмоқ", "убегать", { f: "هَرَبَ، يَهْرُبُ، اُهْرُبْ، هَرَبٌ", s: { r: "ه ر ب", w: "فَعَلَ" } }),
-  q2c_hara: DQ("حَارَ", "ҳайрон бўлмоқ", "растеряться", { f: "حَارَ، يَحَارُ، حِرْ، حَيْرَةٌ", s: { r: "ح ي ر", w: "فَعِلَ" } }),
+  q2c_hara: DQ("حَارَ", "ҳайрон бўлмоқ", "растеряться", { f: "حَارَ، يَحَارُ، حَرْ، حَيْرَةٌ", s: { r: "ح ي ر", w: "فَعِلَ" } }),
   q2c_khaif: DQ("خَائِفٌ", "қўрққан", "испуганный", { s: { r: "خ و ف", w: "فَاعِلٌ", t: "fa" } }),
   q2c_atab: DQ("عَطَبٌ", "ўлим, ҳалокат", "гибель", { s: { r: "ع ط ب", w: "فَعَلٌ" } }),
   q2c_buqa: DQ("بُقْعَةٌ", "бир парча ер (ўрин, макон)", "участок, место", { pl: "بِقَاعٌ، بُقَعٌ", s: { r: "ب ق ع", w: "فُعْلَةٌ" } }),
@@ -17296,7 +17309,7 @@ LESSONS.push({
     QS("أَبِي|p_ab|p_mub_y اشْتَرَى|p_ishtara|q_b_madi_a_kh|هُوَ رَطْلًا|ratl|q_maful عِنَبًا|p_inab|p_tamyiz .", "Отам бир қадоқ узум сотиб олди.", "Мой отец купил ратль винограда.", ["q1-20a"]),
     QS("أَبُوكَ|p_ab|q_b_mub_5 اشْتَرَى|p_ishtara|q_b_madi_a_kh|هُوَ بِطِّيخًا|bittikh|q_maful كَبِيرًا|p_kabir|p_nat_ns .", "Отанг катта тарвуз сотиб олди.", "Твой отец купил большой арбуз.", ["q1-20a"]),
     QS("هَذَا|hadha|hadha_mub التُّفَّاحُ|tuffah|q_badal صَغِيرٌ|p_saghir|p_kh جِدًّا|p_jiddan|p_jiddan .", "Бу олма жуда кичкина.", "Эти яблоки очень маленькие."),
-    QS("مَا|ma|ma_mub هَذَا|hadha|hadha_khabar يَا|ya|ya أَخِي|p_akh|q_b_munada_y ؟ – بُرْتُقَالٌ|burtuqal|khabar_hdf|هَذَا يَا|ya|ya أَخِي|p_akh|q_b_munada_y .", "Укажон, бу нима? — Апельсин, акажон.", "Брат, что это? — Апельсин, брат."),
+    QS("مَا|ma|ma_mub هَذَا|hadha|hadha_khabar يَا|ya|ya أَخِي|p_akh|q_b_munada_y ؟ – بُرْتُقَالٌ|burtuqal|khabar_hdf_m|هُوَ يَا|ya|ya أَخِي|p_akh|q_b_munada_y .", "Укажон, бу нима? — Апельсин, акажон.", "Брат, что это? — Апельсин, брат."),
     QS("مِنْ|min|q_hj أَيْنَ|ayna|q_ayna_mj|(أَخَذْتَ) أَخَذْتَهُ|akhadha|p_madi_ta_o ؟ – اِشْتَرَيْتُهُ|p_ishtara|p_madi_tu_o مِنَ|min|min السُّوقِ|p_suq|q_mjt|(اِشْتَرَيْتُ) .", "Уни қаердан олдинг? — Бозордан сотиб олдим.", "Откуда ты его взял? — Купил на базаре."),
     QS("مَنْ|man|man_jumla جَاءَ|p_jaa|q_b_madi_kh|هُوَ إِلَيْكَ|q_ila|q_jd|(جَاءَ) الْيَوْمَ|alyawma|q_zarft|(جَاءَ) يَا|ya|ya صَابِرُ|sabir|munada ؟ – صَاحِبِي|p_sahib|q_b_fail_hdf_y|جَاءَ سَعِيدٌ|saeed|q_b_badal_rf_t|صَاحِبِي .", "Эй Собир, бугун олдингга ким келди? — Ўртоғим Саид.", "Сабир, кто сегодня к тебе приходил? — Мой друг Саид."),
     QS("مَتَى|mata|q_mata_t|(جِئْتَ) جِئْتَ|p_jaa|p_madi_ta إِلَى|q_ila|q_hj هُنَا|huna|q_b_huna_mj|(جِئْتَ) ؟ – اَلْآنَ|p_alan|q_b_alan_t|(جِئْتُ) فَقَطْ|p_faqat|p_faqat .", "Бу ерга қачон келдинг? — Ҳозиргина.", "Когда ты сюда пришёл? — Только что."),
@@ -34446,6 +34459,17 @@ Object.assign(BLT, {
 Object.keys(BLT).forEach((k) => { if (/^(is|hl|ma|ist|tm|nd|dk|hd|tq|tf|ish)_/.test(k) && !/_i$/.test(k)) BLT[k].sp = 1; });
 /* BNO: маъноси яқин турлар — бири жавоб бўлса, иккинчиси нотўғри вариантга қўйилмайди */
 BAB.hasiba = { ar: "حَسِبَ — فَعِلَ يَفْعِلُ", uz: "Ҳасиба боби", ru: "модель «хасиба»" };
+Object.assign(BAB, {
+  karuma: { ar: "كَرُمَ — فَعُلَ يَفْعُلُ", uz: "Карума боби", ru: "модель «карума»" }, samia: BAB.alima,
+  mufaala: { ar: "فَاعَلَ — يُفَاعِلُ", uz: "Муфаъала боби (мазид)", ru: "модель муфа'аля (с приращением)" },
+  tafil: { ar: "فَعَّلَ — يُفَعِّلُ", uz: "Тафъил боби (мазид)", ru: "модель таф'иль (с приращением)" },
+  infial: { ar: "اِنْفَعَلَ — يَنْفَعِلُ", uz: "Инфиъол боби (мазид)", ru: "модель инфи'аль (с приращением)" },
+  iftial: { ar: "اِفْتَعَلَ — يَفْتَعِلُ", uz: "Ифтиъол боби (мазид)", ru: "модель ифти'аль (с приращением)" },
+  istifal: { ar: "اِسْتَفْعَلَ — يَسْتَفْعِلُ", uz: "Истифъол боби (мазид)", ru: "модель истиф'аль (с приращением)" },
+  tafaul: { ar: "تَفَعَّلَ — يَتَفَعَّلُ", uz: "Тафаъъул боби (мазид)", ru: "модель тафа''уль (с приращением)" },
+  tafaaul: { ar: "تَفَاعَلَ — يَتَفَاعَلُ", uz: "Тафоъул боби (мазид)", ru: "модель тафа'уль, تَفَاعُلٌ (с приращением)" },
+  falala: { ar: "دَحْرَجَ — فَعْلَلَ يُفَعْلِلُ", uz: "Рубоъий боби: فَعْلَلَ", ru: "четырёхбуквенная модель فَعْلَلَ" }
+});
 const BNO = Object.fromEntries(`is_nafy is_inkar is_tazim|is_inkar is_nafy is_nahy is_tanbih is_waid|is_tahqir is_tahakkum is_taajjub|is_tahakkum is_tahqir is_inkar|is_taajjub is_inkar is_tahqir|is_tanbih is_inkar is_waid|is_waid is_inkar is_tanbih|is_tazim is_nafy|is_nahy is_inkar
 nd_tahayyur nd_tahassur nd_tadhakkur|nd_tahassur nd_tahayyur nd_tadhakkur|nd_tadhakkur nd_tahassur nd_tahayyur|nd_inhitat nd_ghafil|nd_ghafil nd_inhitat|nd_b2q nd_qarib|dk_taajjub dk_tazim
 hd_tazim hd_taayyun|hd_tahqir hd_inkar|hd_inkar hd_tahqir hd_ikhfa|hd_ikhfa hd_inkar|hd_saj hd_taayyun|hd_wazn hd_taayyun|hd_majhul hd_taayyun|hd_lazim hd_tamim|hd_tamim hd_lazim hd_taayyun|hd_ikhtibar hd_taayyun|hd_taayyun hd_tazim hd_ikhtibar
@@ -38602,19 +38626,6 @@ LESSONS.push(
   vocab: ["b_mutaaddid","b_shabab","b_faragh_b","b_jida","b_mafsada","b_ayy_kamal","b_tafriq","b_ma_mws","b_nawal","b_ghamam","b_sakha","b_badra","b_ayn_dh","b_taqsim","b_imma","b_istifa","b_amin_n","b_irja","b_tayin","b_daym","b_adhall","b_ayr","b_khasf","b_marbut","b_rumma","b_dha_ish","b_shajja","b_ratha","b_ahad","b_mudaf","b_qana","b_iltathama","b_amrad","b_shadda","b_tayy","b_nashr_t","b_ijmal","b_sakana","b_ibtagha","b_sukun","b_raji","b_ibtigha","b_ashraqa","b_duha","b_ishaq","b_irsal","b_ata_bi","b_salih_l","b_tamaththala","b_bayt_sh","b_takahhul","b_kahal","b_musa","b_batala","b_sihr","b_sahir"],
   corr: [{"n":"الطَّيُّ وَالنَّشْرُ","t":"note","uz":"Бу санъат бошқа китобларда اللَّفُّ وَالنَّشْرُ деб ҳам аталади.","ru":"В других книгах эту фигуру называют также اللَّفُّ وَالنَّشْرُ."}] }
 );
-/* Луғатда ишлатилган, лекин рўйхатда йўқ боблар: булар бўлмаса, карточкадаги «Сарф» бўлими очилмайди */
-Object.assign(BAB, {
-  samia: { ar: "سَمِعَ — فَعِلَ يَفْعَلُ", uz: "Самиъа боби", ru: "модель «самиʿа»" },
-  karuma: { ar: "كَرُمَ — فَعُلَ يَفْعُلُ", uz: "Карума боби", ru: "модель «карума»" },
-  falala: { ar: "فَعْلَلَ — يُفَعْلِلُ", uz: "Фаълала боби (рубоъий)", ru: "модель фаʿляля (четырёхбуквенный)" },
-  tafil: { ar: "فَعَّلَ — يُفَعِّلُ", uz: "Тафъил боби (мазид)", ru: "модель тафʿиль (с приращением)" },
-  mufaala: { ar: "فَاعَلَ — يُفَاعِلُ", uz: "Муфоала боби (мазид)", ru: "модель муфаʿаля (с приращением)" },
-  infial: { ar: "اِنْفَعَلَ — يَنْفَعِلُ", uz: "Инфиъол боби (мазид)", ru: "модель инфиʿаль (с приращением)" },
-  iftial: { ar: "اِفْتَعَلَ — يَفْتَعِلُ", uz: "Ифтиъол боби (мазид)", ru: "модель ифтиʿаль (с приращением)" },
-  tafaul: { ar: "تَفَعَّلَ — يَتَفَعَّلُ", uz: "Тафаъъул боби (мазид)", ru: "модель тафаʿʿуль (с приращением)" },
-  tafaaul: { ar: "تَفَاعَلَ — يَتَفَاعَلُ", uz: "Тафоъул боби (мазид)", ru: "модель тафаʿуль (с приращением)" },
-  istifal: { ar: "اِسْتَفْعَلَ — يَسْتَفْعِلُ", uz: "Истифъол боби (мазид)", ru: "модель истифʿаль (с приращением)" }
-});
 /* ---- «Дурусул балоға» 946–963 (112–141-бетлар): китобнинг охиригача ---- */
 Object.assign(BGN, {
   mtl: ["matuf", "rf", "مَعْطُوفٌ عَلَى مَحَلِّ (لَا) مَعَ اسْمِهَا ({tq})", "لَا нинг {tq} билан биргаги ўрнига (рафъ) атф қилинган", "Присоединено к месту لَا вместе с {tq} (раф')", ["atf", "la_jins"]],
@@ -42976,10 +42987,10 @@ function jumPos(ts, a, w) { let pu = "", pk = -1; for (let j = a - 1; j >= 0; j-
   return [`янги гап (жумлаи истиънофия), шунинг учун ${NOMAH[0]}`, `новое предложение (истинафийя), поэтому ${NOMAH[1]}`]; }
 /* сўзнинг ўзи маҳзуф мубтадонинг хабари бўлса (مِسْطَرَةٌ، شَارِبٌ أَبْيَضُ، أُمُّكَ…) */
 function mubCard(X) { const l = LESSONS.find((x) => x.id === X.li); if (!l || !l.text[X.si]) return ""; const ts = l.text[X.si].a.map(tok), t = ts[X.ti], x = t && IR[t.i]; if (!x) return "";
-  const m = fill(x.ar, t.tq, t.tk).match(/^خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ(?:\s*تَقْدِيرُهُ:?\s*\(([^)]+)\))?/); if (!m) return "";
-  const w = (m[1] || "").trim(), e = w ? mubIr(w) : null, J = jumPos(ts, X.ti, w);
+  const m = fill(x.ar, t.tq, t.tk).match(/^خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ(?:\s*تَقْدِيرُهُ:?\s*(?:\(([^)]+)\)|([^\s،؛()]+)\s*\(أَوْ:\s*([^)]+)\)))?/); if (!m) return "";
+  const w = (m[1] || m[2] || "").trim(), w2 = m[3], e = w ? mubIr(w) : null, J = jumPos(ts, X.ti, w);
   return `<div class="mtb"><p class="mtl">${esc(LL("Маҳзуф мубтадо ва жумла", "Опущенный мубтада и предложение"))}</p><p class="mtc">${arMix(w
-    ? LL(`Мубтадо (${w}) тушиб қолган. Унинг эъроби: мубтадо, ${e[0]}. ${w} хабари «${t.w}» билан бирга тўлиқ жумла: у ${J[0]}.`, `Мубтада (${w}) опущен. Его и'раб: мубтада, ${e[1]}. ${w} вместе с хабаром «${t.w}» — полное предложение: оно ${J[1]}.`)
+    ? LL(`Мубтадо ${w2 ? `${w} (ёки: ${w2})` : `(${w})`} тушиб қолган. Унинг эъроби: мубтадо, ${e[0]}. ${w} хабари «${t.w}» билан бирга тўлиқ жумла: у ${J[0]}.`, `Мубтада ${w2 ? `${w} (или: ${w2})` : `(${w})`} опущен. Его и'раб: мубтада, ${e[1]}. ${w} вместе с хабаром «${t.w}» — полное предложение: оно ${J[1]}.`)
     : LL(`Мубтадо тушиб қолган. У хабари «${t.w}» билан бирга тўлиқ жумла: ${J[0]}.`, `Мубтада опущен. Вместе с хабаром «${t.w}» это полное предложение: ${J[1]}.`))}</p></div>`; }
 /* маҳзуф мутааллақнинг ўзи эъробда қаерда: хабар → мубтадо, наът → мавсуф, ҳол → соҳиби ҳол, сила → мавсул */
 function mutHead(ts, I) { if (!I || I.z || !I.u) return null; const U = I.u, a = U[0], af = I.af || "", fw = (k) => ts[k].w;
@@ -43236,10 +43247,11 @@ function relHTML(cur) {
   // cur: {book, n}; боғлиқ дарслар ва олдинги/кейинги
   const chips = [];
   if (cur.book === "qiroat") {
-    const r = { 1: { n: 1, s: 1 }, 2: { n: 2, s: 2 }, 3: { n: 2, s: 2 }, 4: { n: 3, s: 3 }, 5: { n: 3, s: 4 }, 6: { n: 4, s: 4 }, 14: { s: 9 }, 18: { s: 12 }, 24: { s: 13 }, 26: { s: 10 }, 33: { s: 15 }, 38: { s: 8 }, 305: { n: 4, s: 3 }, 306: { n: 4, s: 4 }, 312: { n: 5, s: 4 } }[cur.n] || {};
+    const r = { 1: { n: 1, s: 1 }, 2: { n: 2, s: 2, x: [["nahv", 29], ["sarf", 26], ["sarf", 27]] }, 3: { n: 2, s: 2 }, 4: { n: 3, s: 3 }, 5: { n: 3, s: 4 }, 6: { n: 4, s: 4 }, 8: { x: [["nahv", 29]] }, 14: { s: 9 }, 18: { s: 12 }, 24: { s: 13 }, 26: { s: 10 }, 33: { s: 15 }, 38: { s: 8 }, 305: { n: 4, s: 3 }, 306: { n: 4, s: 4 }, 312: { n: 5, s: 4 } }[cur.n] || {};
     if (r.n && !NAHV.lessons.some((x) => x.n === r.n)) r.n = 0; if (r.s && !SARF.lessons.some((x) => x.n === r.s)) r.s = 0;
     if (r.n) { const l = NAHV.lessons.find((x) => x.n === r.n); chips.push([`nahv-${r.n}`, `${T("nav_n")} · ${lname("nahv", r.n)}: ${L(l.t)}`]); }
     if (r.s) { const l = SARF.lessons.find((x) => x.n === r.s); chips.push([`sarf-${r.s}`, `${T("nav_s")} · ${lname("sarf", r.s)}: ${L(l.t)}`]); }
+    (r.x || []).forEach(([b, n]) => { const l = BOOKS[b].lessons.find((x) => x.n === n); if (l) chips.push([`${b}-${n}`, `${T(b === "nahv" ? "nav_n" : "nav_s")} · ${lname(b, n)}: ${L(l.t)}`]); });
   } else {
     const l = BOOKS[cur.book].lessons.find((x) => x.n === cur.n); const r = l.rel || {};
     if (r.q) chips.push([`dars-${r.q}`, lname("q", r.q)]);
@@ -43287,7 +43299,7 @@ function textHTML(l) {
     h += ` </span>`;
     if (s.pi && !l.pi && !(l.text[si + 1] && l.text[si + 1].pi === s.pi)) h += poemBox(s.pi, "vpi");
   });
-  h += `</div><p class="note">${esc(T("pageN"))}: ${l.pages || `${l.page}–${l.page + 1}`} · ${esc(T("hvStage"))}: ${esc(L(HSTG[st]))}</p>`;
+  h += `</div><p class="note">${esc(T("pageN"))}: ${l.pages || `${l.page}–${l.page + 1}`} · ${esc(T("hvStage"))}: ${esc(L(HSTG[st]))}</p>` + lntHTML(l);
   if (l.bal) h += `<div class="row" style="margin:4px 0 8px"><button class="chip lk" data-tab="bl">${esc(fmt("blN", { n: l.bal.length }))} →</button></div>`;
   return h;
 }
@@ -43503,10 +43515,11 @@ function cardHTML(t, dk) {
   } else if (tab === "n") {
     h += `<div class="irb" lang="ar">${esc(fill(ir.ar, t.tq, t.tk))}</div><p>${arMix(fill(L(ir), t.tq, t.tk))}</p>`;
     if (t.ra) h += `<div class="irb ira" lang="ar">${esc(`وَيَجُوزُ: (${t.ra}) بِالرَّفْعِ عَلَى الِاسْتِئْنَافِ، فَتَكُونُ الْجُمْلَةُ اسْتِئْنَافِيَّةً لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ`)}</div><p>${arMix(LL(`Қавс ичидаги (${t.ra}) — рафъ билан ўқилиши ҳам жоиз: унда бу буйруқнинг жавоби эмас, янги гап (истиъноф) бўлади ва эъробда ўрни бўлмайди.`, `В скобках (${t.ra}) — допустимо и чтение с рафом: тогда это не ответ на повеление, а новое предложение (исти'наф), не имеющее места в и'рабе.`))}</p>`;
+    if (t && MUTX) h += istAlt(MUTX);
     if (t && MUTX) h += mutCard(MUTX) + relCard(MUTX) + mubCard(MUTX) + amlCard(MUTX);
     if (ir.r) h += `<dl class="kv"><dt>${esc(T("role"))}</dt><dd><span class="ar" lang="ar">${esc(ROLES[ir.r].ar)}</span> — ${esc(L(ROLES[ir.r]))}</dd></dl>`;
     h += `<p class="mut" style="font-size:13px;margin:12px 0 0">${esc(T("kfBasis"))}:</p>` + ir.k.map(refBtn).join("");
-    h += `<div class="row" style="margin-top:12px">${relChip("nahv-2", `${T("nav_n")} · ${lname("nahv", 2)}: ${L(NAHV.lessons[1].t)}`)}</div>`;
+    h += `<div class="row" style="margin-top:12px">${refChips("nahv", nahvRefs(ir))}</div>`;
   } else {
     h += `<dl class="kv">`;
     if (s.r) h += `<dt>${esc(T("root"))}</dt><dd class="ar" lang="ar">${esc(s.r)}</dd>`;
@@ -43515,20 +43528,22 @@ function cardHTML(t, dk) {
     const st = stageOf(s.fw ? s.w : s.w);
     if (st && s.r) h += `<dt>${esc(T("stage"))}</dt><dd>${esc(L(st))}</dd>`;
     if (s.t || s.t2) h += `<dt>${esc(T("type"))}</dt><dd>${esc([s.t && L(TY[s.t]), s.t2 && L(s.t2)].filter(Boolean).join("; "))}</dd>`;
-    if (BAB[s.bab]) h += `<dt>${esc(T("bab"))}</dt><dd><span class="ar" lang="ar">${esc(BAB[s.bab].ar)}</span> · ${esc(L(BAB[s.bab]))}</dd>`;
+    if (BAB[s.bab]) h += `<dt>${esc(T("bab"))}</dt><dd><span class="ar" lang="ar">${esc(BAB[s.bab].ar)}</span> · ${arMix(L(BAB[s.bab]))}</dd>`;
     if (d.f) h += `<dt>${esc(T("forms"))}</dt><dd class="ar" lang="ar">${esc(d.f)}</dd>`;
     if (t) { const x = tokenState(t); if (x) h += `<dt>${esc(T("here"))}</dt><dd>${arMix(x)}</dd>`; }
     h += `</dl>`;
     if (s.w) h += `<p class="mut" style="font-size:13px">${esc(T("colors"))}</p>`;
-    const form = t && IR[t.i] ? (IR[t.i].r === "amr" ? "amr" : "x") : null;
+    const ir0 = t && IR[t.i], form = !ir0 ? null : ir0.r === "amr" ? "amr" : /^mudari|فِعْلٌ مُضَارِعٌ/.test((ir0.r || "") + (ir0.ar || "")) ? "mud" : "madi";
     (s.il || []).filter((x) => !x.f || x.f === "pl" || !t || x.f === form).forEach((x) => {
-      h += `<div class="il"><div class="fl" lang="ar"><span>${esc(x.a)}</span><i>←</i><span class="red">${esc(x.b)}</span>${x.f === "pl" ? `<i>(${esc(T("plOf"))})</i>` : ""}</div><p>${arMix(L(x))}</p>${refBtn(x.k)}</div>`;
+      h += `<div class="il"><div class="fl" lang="ar"><span>${esc(x.a)}</span><i>←</i><span class="red">${esc(x.b)}</span>${x.f === "pl" ? `<i>(${esc(T("plOf"))})</i>` : ""}</div><p>${arMix(L(x))}</p>${ilOld(dk, x)}${refBtn(x.k)}</div>`;
     });
+    h += ilHTML(dk, t) + drvHTML(dk);
     (s.k || []).forEach((k) => { h += refBtn(k); });
     if (!d.s) h += `<p class="mut">${esc(T("noSarf"))}</p>`;
+    h += vbHTML(dk, t);
     if (TSF[dk]) h += tsfTable(dk);
     if (s.r && !(d.ar || "").includes(" ")) h += famHTML(s.r, d.ar);
-    if (s.w) h += `<div class="row" style="margin-top:12px">${relChip("sarf-1", `${T("nav_s")} · ${lname("sarf", 1)}: ${L(SARF.lessons[0].t)}`)}${relChip("sarf-2", `${T("nav_s")} · ${lname("sarf", 2)}: ${L(SARF.lessons[1].t)}`)}</div>`;
+    h += `<div class="row" style="margin-top:12px">${refChips("sarf", sarfRefs(dk, t))}</div>`;
   }
   return h;
 }
@@ -43702,6 +43717,362 @@ function cjCode(v, t, i) { const c = cjInfo(v).c || {}, [k, p] = t.split("."), s
   const m = {}; s.split(" ").forEach((x) => { const [a, b] = x.split(":"); m[a] = b.split("+"); }); if (m[i]) return m[i];
   const zero = CJ0.includes(i) && /^(jhd|nhy|amr|am2)$/.test(k), suf = k === "madi" ? MSUF[i] : k === "am2" || (k === "amr" && !p && ASUF[i]) ? ASUF[i] : k === "mud" || k === "nfy" ? USUF[i] : CJN[i];
   return (zero ? m.Z || m.C : suf[0] === "ْ" ? m.C : m.V) || []; }
+/* >>vb */
+/* ================= Луғатдаги феълларнинг тусланиши (карточка, «Сарф») =================
+   Асослар D[k].f («мозий، музореъ، амр، масдар») ва ўзакдан ўзи тузилади (vbSpec), шаклларни cjF беради.
+   hzFix — ҳамзанинг ёзилиш ўрни; vbObj — мафъул замирини улаш. Нотўғри чиқса, VBX га шакли қўлда ёзилади. */
+const VW = /[\u064B-\u0650]/, uvw = (c) => (c.match(/[َُِْ]/) || [""])[0], unv = (c) => c.replace(/[\u064B-\u0650\u0652]/g, ""), jn = (a) => a.join("");
+const wv = (c, v) => unv(c) + v;
+/* ҳамза ўрни: олдинги ва ўз ҳаракатининг кучлисига қараб (касра > замма > фатҳа > сукун) */
+function hzFix(w) { let a = []; clusters(nf(w)).forEach((c) => { if (c[0] === "آ") a.push("أَ", "ا"); else a.push(c); });
+  a = a.map((c, i) => { if (!/[أإؤئء]/.test(c[0])) return c; const own = (c.match(/[\u064B-\u0650\u0652]/) || [""])[0], v = { "ً": "َ", "ٌ": "ُ", "ٍ": "ِ" }[own] || own, last = i === a.length - 1; let p = "";
+    if (i) { const q = a[i - 1], qv = uvw(q), qq = i > 1 ? uvw(a[i - 2]) : ""; p = q[0] === "ا" && !qv ? "A" : q[0] === "و" && (!qv || qv === "ْ") ? (qq === "ُ" ? "U" : "W") : q[0] === "ي" && (!qv || qv === "ْ") ? (i === 2 && qv && v === "َ" ? "َ" : "I") : qv || "ْ"; }
+    let L; if (!i) L = v === "ِ" ? "إ" : "أ"; else if (last) L = { "َ": "أ", "ُ": "ؤ", "ِ": "ئ" }[p] || "ء";
+    else if (v === "ِ" || p === "ِ" || p === "I") L = "ئ"; else if (v === "ُ") L = p === "U" || p === "W" ? "ء" : "ؤ"; else if (p === "ُ") L = "ؤ"; else if (v === "َ") L = p === "A" || p === "U" || p === "W" ? "ء" : "أ"; else L = "أ";
+    return L + c.slice(1); });
+  return nf(jn(a).replace(/أَا/g, "آ")); }
+const VBX = { q2b_ana: null };
+const vbW = (x) => nf(String(x || "").trim().split(/[\s(=—]/)[0]);
+function vbParts(k) { const d = D[k]; if (VBX[k] === null || !d || !d.f) return null; const f = VBX[k] || d.f, p = f.replace(/\([^)]*\)/g, "").split("،").map(vbW), M = p[0], U = p[1];
+  if (!M || !/^[يت][َُ]/.test(U || "") || !/([َ]ّ?|[اى])$/.test(M) || /ة/.test(M)) return null; let A = p[2] || ""; if (!A || !/^[ء-ي]/.test(A) || /[\u064B-\u064D]ّ?$/.test(A) || /^ـ/.test(A) || /[ةىا]$/.test(A) || /^[يت]َ.*ُ$/.test(A)) A = null; return [M, U, A]; }
+/* Мажҳул асослари */
+const vbPM = (st, pen) => { const c = clusters(st).flatMap((x) => x[0] === "آ" ? ["أَ", "ا"] : [x]), n = c.length; for (let i = 0; i < n; i++) { const v = uvw(c[i]); if (v && v !== "ْ") c[i] = wv(c[i], i === pen + n ? "ِ" : "ُ"); else if (i && uvw(c[i - 1]) === "ُ" && /^[اي]ْ?$/.test(c[i]) || c[i] === "وْ" && uvw(c[i - 1] || "") === "ُ") c[i] = "و"; } return jn(c); };
+const vbPU = (st, w, nq) => { let s = st.replace(/^[َُ]/, ""); if (w) s = "و" + s; const c = clusters(s); return "ُ" + jn(c.map((x, i) => { const v = uvw(x); if (v && v !== "ْ") return wv(x, "َ"); return i && /^[وي]$/.test(x) && !(nq && i === c.length - 1) ? "ا" : x; })); };
+const VBC = {};
+function vbSpec(k) { if (k in VBC) return VBC[k]; VBC[k] = null; const P = vbParts(k); if (!P) return null; const [M, U, A] = P, s = (D[k].s || {}), r = String(s.r || "").split(" "), m = clusters(M), u = clusters(U.slice(1)), id = "@" + k, one = m.length <= 3 && !/^(اِ|أَ.ْ)/.test(M);
+  /* U.slice(1) — музореъ ҳарфисиз; биринчи бўлак — унинг ҳаракати */
+  const us = U.slice(1), last = m[m.length - 1], ul = clusters(U).pop(), uc = clusters(U), f5 = one && /^[وي]$/.test(r[0]) && !/[وي]/.test(uc[1] ? uc[1][0] : "") && r[0] === "و";
+  const reg = (o) => { CJV[id] = Object.assign({ uz: D[k].uz, ru: D[k].ru, c: {} }, o); return (VBC[k] = { id, amr: !!A, M, U, A, one }); };
+  if (/^[يوىا]$/.test(ul) || /^[ىا]$/.test(last)) { /* ноқис */
+    const cut = (x) => { const c = clusters(x); c.pop(); const z = c.pop(); return jn(c) + z.replace(/[َُِ]/, ""); }, pv = uvw(m[m.length - 2] || "");
+    const mt = /^[ىا]$/.test(last) ? (last === "ا" && ul === "و" ? "A" : "a") : pv === "ِ" ? "i" : "u", ut = { ي: "i", و: "u" }[ul] || "a", ms = cut(M), ust = us[0] + cut(us.slice(1));
+    const q = { m: [ms, mt], u: [ust, ut], a: [A ? A.replace(/هْ$/, "").replace(/[َُِ](ّ?)$/, "$1").replace(/ّ[َُِ]$/, "ّ") : "", ut], lm: r[r.length - 1] || "ي" };
+    q.pm = [vbPM(ms, 99), "i"]; q.pu = [vbPU(ust, f5, 1), "a"]; return reg({ nq: q }); }
+  const cutv = (x) => x.replace(/[َُِْ](?=ّ?$)/, ""), M1 = cutv(M), U1 = cutv(us); let st;
+  if (last.includes(SHD) && ul.includes(SHD)) { /* музоъаф */
+    const C = last[0], two = (cs, v, f1) => { const c = cs.slice(0, -1), pre = c[c.length - 1], bf = c[c.length - 2]; const sh = f1 || (pre[0] !== "ا" && c.length > 1 && /[َُِ]/.test(uvw(bf || ""))); if (!sh) return [jn(c) + C + v + C, 0]; const pvw = uvw(pre); c[c.length - 1] = wv(pre, "ْ"); return [jn(c) + C + pvw + C, 1]; };
+    const f1 = m.length === 2, uv = uvw(uc[1]), mv = s.w && /فَعِلَ/.test(s.w) ? "ِ" : s.w && /فَعُلَ/.test(s.w) ? "ُ" : uv === "َ" ? "ِ" : "َ";
+    const M2 = f1 ? jn(m.slice(0, 1)) + C + mv + C : two(m, "َ")[0], ucs = clusters(U), tw = two(ucs, /^يَتَ/.test(U) ? "َ" : "ِ", f1), U2 = tw[0].slice(1), iv = /^أَ/.test(M) && !f1;
+    const nb = U1.slice(1), n2 = U2.slice(1), A1 = f1 || m[1] === "ا" ? nb : (iv ? "أَ" : /^تَ/.test(M) ? "" : "اِ") + nb, A2 = f1 ? (uv === "ُ" ? "اُ" : "اِ") + n2 : m[1] === "ا" ? n2 : (iv ? "أَ" : /^تَ/.test(M) ? "" : "اِ") + n2;
+    const sh = !f1 && two(m, "َ")[1]; st = { m: [M1, M2], u: [U1, U2], a: A ? [A1, A2] : null, pm: [vbPM(M1, sh ? -2 : 99), vbPM(M2, -2)], pu: [vbPU(U1), vbPU(U2)] }; }
+  else if (m.length > 2 && m[m.length - 2] === "ا" && /^[اوي]$/.test(uc[uc.length - 2])) { /* ажваф */
+    const L = uc[uc.length - 2], f1 = m.length === 3, C = cutv(last), h = m.slice(0, -2), hp = h[h.length - 1], M2 = jn(h.slice(0, -1)) + (f1 ? wv(hp, L === "و" ? "ُ" : "ِ") : hp) + C;
+    const sh = (x) => { const c = clusters(x); c.splice(c.length - 2, 1); return jn(c); }, U2 = us[0] + sh(U1.slice(1)), pm = (y) => vbPM(jn(h) + "X", -2).replace("X", (y ? "ي" : "") + C);
+    let a = null; if (A) { const A2 = cutv(A), c = clusters(A2); c.splice(c.length - 1, 0, L); a = [jn(c), A2]; }
+    st = { m: [M1, M2], u: [U1, U2], a, pm: [pm(1), pm(0)], pu: [vbPU(U1), vbPU(U1).replace(/ا(?=.$)/, "")] }; }
+  else { const a = A && cutv(A); st = { m: [M1, M1], u: [U1, U1], a: a && [a, a], pm: [vbPM(M1, -2), vbPM(M1, -2)], pu: [vbPU(U1, f5), vbPU(U1, f5)] }; }
+  Object.values(st).forEach((x) => { if (x) x.forEach((y, i) => { x[i] = cjSh(y); }); }); CJC[id] = st; return reg({}); }
+/* 14 шакл; t: madi mud nsb jhd am2 + .p */
+function vbF(k, t) { const v = vbSpec(k); if (!v || (/^am/.test(t) && !v.amr)) return null; const f = cjF(v.id, t); if (t === "am2" && /ْ$/.test(v.A)) f[6] = v.A; return f.map((x) => x && hzFix(cjHz(x.replace(/^ل[َ-ْ]?[ماَن]ْ? /, ""))).replace(/ْءَ$/, "ْأَ")); }
+/* Мафъул замирлари. Феъл ва замир бир шахсда бўлмайди (كَتَبْتُنِي эмас) */
+const VOB = ["هُ", "هُمَا", "هُمْ", "هَا", "هُمَا", "هُنَّ", "كَ", "كُمَا", "كُمْ", "كِ", "كُمَا", "كُنَّ", "ي", "نَا"];
+const vbPer = (i) => (i < 6 ? 3 : i < 12 ? 2 : 1);
+function vbObj(w, i, o) { if (!w || (vbPer(i) === vbPer(o) && vbPer(i) !== 3)) return null; let b = nf(w), p = o === 12 ? "نِي" : VOB[o];
+  if (/وا$/.test(b) || /وْا$/.test(b)) b = b.slice(0, -1); else if (/تُمْ$/.test(b)) b = b.slice(0, -1) + "ُو"; else if (/ى$/.test(b)) b = b.slice(0, -1) + "ا";
+  if (/^ه[ُ]/.test(p) && /(ِ|ِي|َيْ)$/.test(b)) p = "هِ" + p.slice(2);
+  if (/نْ$/.test(b) && p[0] === "ن") return nf(hzFix(b.slice(0, -1)) + "ّ" + p.slice(1));
+  return hzFix(b + "\u0001" + p).replace("\u0001", ""); }
+/* Лозим (ўтимсиз) феъллар: мафъул замирлари жадвали чиқмайди */
+const VBL = new Set("b_istahala b_kamula b_ladha b_asfara b_sala b_naa b_tabaada b_daa_n b_fatia b_ishtahara b_adhnaba b_iltaza b_tashattata b_izwarra b_sakha_v b_tamarrada b_ihtadama b_nawwara b_tatawala b_hala_d b_daja b_tayaqqaza b_sauba b_sadda_d b_sala_y qaada nama saha q_sara q_barada q_inkhafada q_saqata q_takawwana q_hadatha q_jamada q_inhadara q_nazala q_marra q_irtawa q_haddaqa q_naja q_dana q_aflata q_salima p_tatayara p_baqiya p_awda p_saa p_talia p_raha p_khasia p_mata p_hazina p_tasabaqa p_ittafaqa p_ittakala p_jara p_tawana p_farrata p_istamarra p_istayqaza p_khaba p_nadima p_hasuna p_inbagha p_ishtaghala p_asha p_ghalita p_rabada p_safara p_intalaqa p_taqaddama p_laqa p_wajaba p_iqtada p_ittaaza p_ada p_qaruba p_hasala p_waqafa p_makatha p_azama q2b_tadalla q2b_raqqa q2b_tahayyaa q2b_ana q2b_fata q2b_dara q2b_hafaza q2b_tanazaa q2b_rajaha q2b_talasha q2b_ajila q2b_ishtaqa q2b_ightarra q2c_imtanaa q2c_ittasakha q2c_aththara q2c_idtajaa q2c_haraba q2c_hara q2c_inbara q2c_rabada q2c_ihtaraka q2c_rataa q2c_tarannama q2c_hazala q2c_khatara q2c_raqasa q2c_arada_lahu q2c_la_taskunu q2c_lam_taqdir q2c_raqada q2c_tish q2c_intabaha q2c_anna q2c_khajila q2c_sharaa q2c_ghatasa q2c_iftakhara q2c_sahha q2c_hanua q2c_hayiya q2d_tabia q2d_halla q2d_buda q2d_jadda q2d_awmada q2d_tahajja q2e_maa q2e_inkhadaa q2e_tarawwaha q2e_istaqama q2e_inhana q2e_ikhtabaa q2e_thaqqala q2e_ihtala q2e_harwala q2e_tasaffa q2e_takhallasa q2e_dabba q2e_faragha q2e_tahattama q2e_qafaza q2e_imtalaa q2e_tafakkara q2e_habila q2e_taraa q2e_asifa q2e_nama q2e_waazaba q2e_taassafa q2e_ikhtafa q2e_sahula q2f_ibtaada q2f_infarada q2f_awa q2f_walla q2f_afrakha q2f_adraka_f q2f_ajaza q2f_ightaza q2f_sawwata q2f_ladhdha q2f_istaana q2f_tabarrada q2f_jathama q2f_nashifa q2f_habba q2f_intashara q2f_izdahama q2f_bana q2f_nataqa q2f_ayiya q2f_harima q2f_istahaba q2f_tasayaha q2f_takhasama q2f_tamasaka q2f_taradaya q_istawla q_inbagha q_takhallafa q_tafarrasa q_tamma q_adhina q_fariha q_alamma q_mada_a q_tanawaba q_mustalqi q_fatina q_sala q_nafadha q_inqataa q_ahassa q_dana_v q_khatara q_halaka q_afa_an q_aqama q_tashajjaa q_ihtazza q_hajama q_nafara q_tafarraqa q_jasara q_jaa q_kamana q_wathaba q_ihtamma q_daqa q_intafaa q_ijtamaa q_wafa_v q_rafaqa q_abta q_taghadda q_ghadiba q_aqbala q_shakka q_ghariqa q_inqalaba q_inharafa q_dara q_daaba q_salla q_sallama q_ashsha q_taqawwata q_tamia q_sabata q_dafia q_kathura q_jaffa q_zala q_ihtaja q_farrakha q_saffa q_qawiya sabaha sakata atisha iltafata istaraha tawaddaa takallama hana ijtahada nabata taashsha aftara talaa gharaba nadija tala qasura ightasala ishtadda safara marida q_jala q_awshaka q_awala q_ishtaala q_bariha q_iktafa q_tasarakha q_dajira q_ghala q_taajjaba q_irtaa q_samaha q_sadaqa q_intaha q_amada q_ashara_v q_inhara q_kabura q_saghura q_asraa q_lahatha q_kada q_dhaba q_taba q_shabia q_istaqarra q_bata q_jalasa q_salaha_v q_ada_v q_taawwaja q_iltaffa q_haba q_nahada q_qadara_v q_tamazzaqa q_faniya q_athmara q_insarafa q_qada_m q_waqaa q_ihtakama q_imtaza q_walaja q_faha q_majmaja q_kasila q_taraddada q_baraza q_iqtata q_khadaa q_mada q_izdada q_tashawara q_asbaha q_nafida q_istajara q_ghara q_haja q_idtaraba q_yaisa q_zahara_v q_inthana q_ikhtalafa q_inhala q_bala_v q_tamakkana q_raqiya q_taghadhdha q_halla_b q_saa q_taallaqa q_dafaa q_hadara q_tabaddada q_tawassala q_jaza_v q_dalla q_itana q_harra q_qaliqa q_tafa q_tahaqqaqa q_aqarra q_sabara q_tawaada q_irtaba q_arraja q_tahawana q_najaha q_qanata q_tafa_w q_danisa q_nashaa q_saruha q_qabuha q_taladhdhadha q_imtisas q_tayassara q_istanasa q_ashkala q_intaqama q_inqada q_dama q_bada_v q_istadara q_lana q_ghasa q_istatala q_ightadha q_jalla q_iltasaqa q_ishtabaka q_irtabaka q_khalasa q_qafaza q_awa q3a_qadima q3a_ittafaqa_l q3a_tahayyara q3a_talattafa q3a_dhahila q3a_ayqana q3a_jaala_sh q3a_hatala q3a_hanna q3a_labitha q3a_hama q3a_takahraba q3a_inqadda q3a_tawaqqafa q3a_ittajaha q3a_ajmaa q3a_ashara_ala q3a_ijtaraa q3a_tasaddaqa q3b_tawajjaa q3b_taba_n q3b_takarrama q3b_awghala q3b_tawara q3b_sadaha q3b_taghanna q3b_laha q3b_khashuna q3b_qataa_t q3b_qalla q3b_nahala q3b_tawarada q3b_tawakkaa q3b_anifa q3b_istahya q3b_inqada q3b_tawassala q3b_irtadaa q3b_iddahana q3b_tamattaa q3b_iltadhdha q3b_tarashshaha q3b_imtazaja q3b_aliqa q3b_talabbada q3b_istadda q3b_adarra q3b_tawallada q3b_tafashsha q3b_wasikha q3b_amsa q3b_ishmaazza q3b_ariqa q3c_zaha q3c_ladha q3c_tanaqqala q3c_jarua q3c_raba q3c_faraqa q3c_tahawwala q3c_adbara q3c_jada q3c_aqbala_ala q3c_athra q3c_istanama q3c_naba q3d_abshara q3d_saida q3d_izdana q3d_haqura q3d_aghara q3d_itamada q3d_tahaddama q3d_injala q3d_iltaffa q3d_athara q3d_irtafaa q3d_ihtata q3d_tabayyana q3d_ada_neg q3d_fataka q3d_taallafa q3d_indamma q3d_ama q3d_taahhaba q3d_tajammaa q3d_ittasala q3d_tashabbatha q3d_tanazzala q3d_taaqaba q3d_tadhabdhaba q3d_intaqala q3d_taghatta q3d_rahala q3d_baliya q3d_halafa q3d_warada q3d_amiya q3d_naqqa q3d_daa_y q3d_ghassa q3d_adha q3d_hamma_bi q3d_istahaqqa_m q3d_shahida_b q3d_qama_bi q3e_thabata q3e_tawaqafa q3e_takallama q3e_shaa q3e_waqafa q3e_raghiba_ila q3e_tafarrasa q3e_ahsana_bi q3e_faha q3e_laha q3e_ghada q3e_raha q3e_naha q3e_adhina q3e_intaha q3e_intasaba q3e_iqtada q3e_itadhara q3e_tatayyaba q3e_hasala_ala q3e_rashada q3e_safa q3e_hamiya q3e_tamia q3e_dama q3e_safala q3e_faza q3e_ibtaada q3e_taba p_saraha p_nabaha p_qadara p_taakhkhara p_istaadda p_mala p_inkasara p_zahafa p_iqtaraba p_tamawata p_taharraka p_ghaba_v p_hamasa p_ajiba p_shakha p_dauf p_tamarada p_fakkara p_intabaqa b_afsaha b_bana b_jafakha b_iqtadara b_intaha b_inhasara b_aqama b_wahana b_zahaqa b_injala b_tadayana b_zala b_itadhara b_qadima b_imtanaa b_intaha2 b_aslama b_shafaa b_tazallama b_saha b_alamma b_taarada b_taatta b_taayyana b_taallaqa b_istawa b_sadara b_tabba b_amana b_inaqada b_karaba b_zalla b_dama b_qania b_baria b_ittayyara b_khafiya b_taqaddama b_tafarraa b_insahaba b_ikhtassa b_aqsama b_inqasama b_abitha b_anita b_ashraka b_basama b_ihtajja b_ikhtalata b_inhatta b_irtaqa b_ishtamala b_istahzaa b_itamma b_jazia b_kabira b_kafara b_khada b_khala_ila b_qahqaha b_safaha b_shahida b_taaddada b_taarrada b_taassa b_tafawata b_tahawa b_tanafara b_tanaqasa b_tasaqata b_tasawwara b_tazayada b_wafa_v b_waswasa b_rabiha b_tasabbaba b_ittalaa b_azuma b_shata b_wadaha b_tahawwala b_tabadara b_baraka_v b_zafira b_taaththara b_ghada_n b_istatrada b_iltathama b_shadda b_sakana b_ashraqa b_batala rakada kharaja q_rajaa p_dahika p_shaqqa p_kana p_dhahaba p_tara p_laiba p_masha p_sara p_qama p_tawajjaha p_farra p_sarakha q2b_gharrada q2e_iltaqa q_adala_bi q_shaara q_taakkada q3a_itada q3a_ghaniya q3b_dhawa p_tanaffasa p_ihtala b_iqtasara b_hama b_ramaza b_abbara b_sarraha b_ata_bi b_taradda q3d_duhisha b_adala_an q_ahata".split(" "));
+function vbTr(k) { const v = !VBL.has(k) && vbSpec(k); return !!v && !/^.ُ/.test(nf(v.M)); }
+/* Ранглар: ўзак — қора, зоида ҳарф — .zd (қизил), фоил замири — .pf (бинафша), мафъул замири — .po (феруза) */
+const VSC = { madi: [0, 1, 2, "r", "r1", 1, 1, 3, 2, 1, 3, 2, 1, 2], mud: [0, "1r", "1r", 0, "1r", 1, 0, "1r", "1r", "1r", "1r", 1, 0, 0], jz: [0, 1, 2, 0, 1, 1, 0, 1, 2, 1, 1, 1, 0, 0] };
+const vhm = (c) => (/[أإؤئءآ]/.test(c) ? "ء" : c), vwk = (c) => /[اىوي]/.test(c);
+/* Асосдаги ҳарфларни ўзак билан охиридан бошлаб солиштиради */
+function vbStem(cs, r) { let j = r.length - 1; const o = [], ok = (c, k) => { const x = vhm(c[0]), y = vhm(r[k]); return x === y || (vwk(y) && vwk(x) && !(k === 0 && x === "ا")); };
+  for (let i = cs.length - 1; i >= 0; i--) { const c = cs[i]; let k = j; while (k > 0 && !ok(c, k) && (vwk(r[k]) || vhm(r[k]) === "ء")) k--;
+    if (k >= 0 && ok(c, k)) { o[i] = "rt"; j = k - 1; if (c.includes(SHD) && j >= 0 && r[j] === r[j + 1]) j--; } else o[i] = r.length ? "zd" : ""; }
+  return o; }
+function vbPaint(k, w, t, i, o) { const cs = clusters(nf(w)), r = String((D[k].s || {}).r || "").split(" ").filter(Boolean), kn = t.split(".")[0], n = cs.length, cl = Array(n).fill(""); let e = n;
+  if (o != null) { const c = o === 12 ? 2 : clusters(VOB[o]).length; for (let q = n - c; q < n; q++) cl[q] = "po"; if (o === 12) cl[n - 2] = "zd"; e = n - c; }
+  let s = VSC[kn === "madi" ? "madi" : kn === "mud" ? "mud" : "jz"][i]; if (o != null && kn !== "madi" && s === 2) s = 1; if (o != null && kn === "madi") s = i === 2 ? 1 : i === 8 ? 3 : s;
+  String(s === 0 ? "" : typeof s === "number" ? "p".repeat(s) : s.replace(/1/g, "p")).split("").reverse().forEach((x) => { e--; if (e >= 0) cl[e] = x === "p" ? "pf" : "zd"; });
+  let b = 0; if (kn !== "madi" && kn !== "am2") { cl[0] = "zd"; b = 1; }
+  const m = vbStem(cs.slice(b, Math.max(b, e)), cs[e] && cs[e].includes(SHD) ? r.slice(0, -1) : r); m.forEach((x, q) => { cl[b + q] = x; });
+  return cs.map((c, q) => cl[q] ? `<span class="${cl[q]}">${esc(c)}</span>` : esc(c)).join(""); }
+/* Гапдаги шакл жадвалнинг қайси катагида: [[замон, шахс, мафъул замири?]] */
+const vbSk = (w) => nf(w).replace(/^ا[َُِ]/, "ا").replace(/[\u064B-\u0650\u0652]$/, "");
+function vbHere(k, t) { if (!t || !t.w || t.d !== k) return []; const z = vbSk(t.w), ir = IR[t.i] || {}, ar = fill(ir.ar || "", t.tq, t.tk), pas = /لِلْمَجْهُولِ/.test(ar), o = [], T4 = ir.r === "amr" ? ["am2"] : ir.r === "madi" || /^فِعْلٌ مَاضٍ/.test(ar) ? ["madi"] : ir.r === "mudari_ns" || /مَنْصُوبٌ/.test(ar) ? ["nsb", "mud"] : ir.r === "mudari_jz" || /مَجْزُومٌ/.test(ar) ? ["jhd", "mud"] : ["mud", "madi", "am2", "nsb", "jhd"];
+  for (const q of T4) { const f = vbF(k, q + (pas ? ".p" : "")); if (!f) continue; const tr = vbTr(k) && !pas; f.forEach((w, i) => { if (!w) return; if (vbSk(w) === z) o.push([q, i, null]); else if (tr && t.w.length > w.length) for (let b = 0; b < 14; b++) { const x = b !== 4 && b !== 10 && vbObj(w, i, b); if (x && vbSk(x) === z) o.push([q, i, b]); } }); if (o.length) break; }
+  if (o.length > 1) { const p = (ar.match(/\((?:هُوَ|هِيَ|أَنْتَ|أَنَا|نَحْنُ)\)/) || [""])[0].slice(1, -1), g = p ? o.filter(([, i]) => nf(PERS[i][0]) === nf(p)) : ar.includes("ضَمِيرٌ") ? o : o.filter(([, i]) => i < 6); if (g.length) return g.map((x) => [...x, pas]); }
+  return o.map((x) => [...x, pas]); }
+const VLG = (o) => `<p class="vlg"><span class="rt">■ ${esc(LL("ўзак", "корень"))}</span><span class="zd">■ ${esc(LL("қўшилган ҳарф", "добавочная буква"))}</span><span class="pf">■ ${esc(LL("ким қилди", "кто сделал"))}</span>${o ? `<span class="po">■ ${esc(LL("кимни / нимани", "кого / что"))}</span>` : ""}</p>`;
+function vbTable(k, ts, here, pre) { const F = ts.map((t) => vbF(k, t)), H = ts.map((t) => pre && pre[t] || L(TNS[t.replace(/^am2$/, "amr")])), on = (t, i) => here.some(([a, b, , p]) => b === i && a + (p ? ".p" : "") === t);
+  return `<div class="jtw"><table class="jtb vbt"><thead><tr><th></th>${ts.map((t, q) => F[q] ? `<th>${arMix(H[q])}</th>` : "").join("")}</tr></thead><tbody>${PERS.map((p, i) => `<tr><td><span class="ar" lang="ar">${esc(p[0])}</span><small>${esc(LL(p[3], p[4]))}</small></td>${ts.map((t, q) => F[q] ? `<td${on(t, i) ? ' class="on"' : ""}>${F[q][i] ? `<span class="vw" lang="ar" dir="rtl">${vbPaint(k, F[q][i], t, i)}</span>` : "—"}</td>` : "").join("")}</tr>`).join("")}</tbody></table></div>`; }
+const VOU = [["уни (эр)", "его"], ["улар икковини", "их двоих"], ["уларни (эр)", "их (м.)"], ["уни (аёл)", "её"], null, ["уларни (аёл)", "их (ж.)"], ["сени (эр)", "тебя (м.)"], ["сизлар иккингизни", "вас двоих"], ["сизларни (эр)", "вас (м.)"], ["сени (аёл)", "тебя (ж.)"], null, ["сизларни (аёл)", "вас (ж.)"], ["мени", "меня"], ["бизни", "нас"]];
+function vbObjTable(k, here) { const ts = ["madi", "mud", "am2"], F = ts.map((t) => vbF(k, t)), P = [0, 0, 6], cell = (t, w, i, o) => { const x = w && vbObj(w, i, o); return x ? `<span class="vw" lang="ar" dir="rtl">${vbPaint(k, x, t, i, o)}</span>` : "—"; };
+  let h = `<div class="jtw"><table class="jtb vbt"><thead><tr><th></th>${ts.map((t, q) => F[q] ? `<th>${esc(L(TNS[t]))} <span class="ar" lang="ar">(${PERS[P[q]][0]})</span></th>` : "").join("")}</tr></thead><tbody>${VOU.map((u, o) => u && `<tr><td><span class="ar po" lang="ar">ـ${esc(o === 12 ? "نِي" : VOB[o])}</span><small>${esc(LL(u[0], u[1]))}</small></td>${ts.map((t, q) => F[q] ? `<td${here.some(([a, b, c]) => a === t && b === P[q] && c === o) ? ' class="on"' : ""}>${cell(t, F[q][P[q]], P[q], o)}</td>` : "").join("")}</tr>`).filter(Boolean).join("")}</tbody></table></div>`;
+  const N = [], add = (t, i, o, uz, ru) => { const f = vbF(k, t), w = f && f[i], x = w && vbObj(w, i, o); if (x) N.push(`<li><span class="vw" lang="ar" dir="rtl">${vbPaint(k, w, t, i)} + ${o === 12 ? "ي" : VOB[o]} ← ${vbPaint(k, x, t, i, o)}</span><small>${arMix(LL(uz, ru))}</small></li>`); };
+  if (/ى$/.test(F[0][0])) add("madi", 0, 0, "ى замир олдидан ا ёзилади", "перед местоимением ى пишется как ا");
+  add("madi", 2, 0, "вовдан кейинги алиф ёзилмайди", "алиф после و не пишется"); add("madi", 8, 0, "تُمْ дан кейин و қўшилади", "после تُمْ добавляется و"); add("madi", 0, 12, "«мени» дан олдин ҳимоя нуни: نِ", "перед «меня» — защитный нун: نِ");
+  if (/ي$/.test(F[1][0])) add("mud", 0, 0, "ي ёки касрадан кейин ـهُ эмас, ـهِ", "после ي или кясры — ـهِ, а не ـهُ"); else if (F[2]) add("am2", 9, 0, "ي ёки касрадан кейин ـهُ эмас, ـهِ", "после ي или кясры — ـهِ, а не ـهُ");
+  return h + `<ul class="vbn">${N.join("")}</ul>`; }
+function vbHTML(k, t) { const v = vbSpec(k); if (!v) return ""; const here = vbHere(k, t), a = vbF(k, "madi"), x = (ti, ex, body) => `<details class="cjd"><summary><b>${esc(ti)}</b> <span class="ar" lang="ar">${esc(ex)}</span></summary>${body}</details>`; const u = vbF(k, "mud"), tr = vbTr(k);
+  let h = `<div class="vb"><h3 class="nih">${esc(LL("Феълнинг тусланиши", "Спряжение глагола"))}</h3>` + x(LL("Замирлар бўйича", "По лицам"), `${a[0]}، ${a[1]}، ${a[2]}…`, VLG() + vbTable(k, ["madi", "mud", "am2"], here));
+  if (tr) h += x(LL("Мафъул замирлари билан", "С местоимениями-дополнениями"), `${vbObj(a[0], 0, 0)}، ${vbObj(a[0], 0, 3)}…`, VLG(1) + vbObjTable(k, here));
+  h += x(LL("لَنْ ва لَمْ дан кейин", "После لَنْ и لَمْ"), `لَمْ ${vbF(k, "jhd")[0]}`, VLG() + vbTable(k, ["nsb", "jhd"], here, { nsb: LL("Мансуб (لَنْ)", "Насб (لَنْ)"), jhd: LL("Мажзум (لَمْ)", "Джазм (لَمْ)") }));
+  if (tr) h += x(LL("Мажҳул (ким қилгани айтилмайди)", "Страдательный залог"), `${vbF(k, "madi.p")[0]}، ${vbF(k, "mud.p")[0]}`, VLG() + vbTable(k, ["madi.p", "mud.p"], here, { "madi.p": LL("Мозий", "Мади"), "mud.p": LL("Музореъ", "Мудари'") }));
+  return h + `</div>`; }
+/* ================= Иллат ҳарфи ўзгаришлари: асл шакл ва қонун рамзлари =================
+   ilPath(асл, ҳозирги) — RUL қонунларини кетма-кет қўллаб, айнан ҳозирги шаклга етса, рамзларини қайтаради; етмаса null (ҳеч нарса ёзилмайди). */
+const ILW = (c) => c === "و" || c === "ي";
+function ilArr(w) { const o = [], cs = clusters(nf(w)); for (let i = 0; i < cs.length; i++) { const c = cs[i], tn = (c.match(/[ًٌٍ]/) || [""])[0], v = tn ? { "ً": "َ", "ٌ": "ُ", "ٍ": "ِ" }[tn] : (c.match(/[َُِ]/) || [""])[0]; let l = vhm(c[0]); if (l === "ى") l = "ا"; if (c[0] === "آ") { o.push(["ء", "َ"], ["ا", ""]); continue; }
+    if (c.includes(SHD)) o.push([l, ""]); o.push([l, v]); if (tn) { o.push(["ن", "", 1]); if (tn === "ً" && /^[اى]$/.test(cs[i + 1] || "")) i++; } } return o; }
+const ilKey = (a) => a.map((x) => x[0] + x[1]).join("|").replace(/\|ن$/, (m) => m);
+function ilNext(a) { const o = [], n = a.length, put = (k, f) => { const b = a.map((x) => x.slice()); if (f(b) !== false) o.push([k, b]); };
+  for (let i = 1; i < n; i++) { const [c, v] = a[i], [pc, pv] = a[i - 1], w = ILW(c), end = i === n - 1 || (i === n - 2 && a[n - 1][2]), nx = a[i + 1];
+    if (w && v && pv === "َ") put("l1", (b) => { b[i] = ["ا", "", 0, 1]; });
+    if (w && v && !pv && pc !== "ا" && !(ILW(pc) && i > 1 && a[i - 2][1])) put(v === "َ" || (v === "ِ" && c === "و") ? "l2" : "s2", (b) => { b[i - 1][1] = v; b[i] = [v === "َ" ? "ا" : v === "ِ" ? "ي" : "و", "", 0, 1]; });
+    if (w && end && (v === "ُ" || v === "ِ") && (pv === "ِ" || pv === "ُ")) put("s1", (b) => { b[i][1] = ""; });
+    if (w && v === "ِ" && pv === "ُ") put("s3", (b) => { b[i - 1][1] = "ِ"; b[i][1] = ""; });
+    if (w && ILW(pc) && !pv && (c === "و" || pc === "و") && !(c === "و" && pc === "و")) put("l8", (b) => { b[i][0] = b[i - 1][0] = "ي"; if (i > 1 && b[i - 2][1] === "ُ") b[i - 2][1] = "ِ"; });
+    if ((c === "ا" || c === "ي") && !v && pv === "ُ") put("l3", (b) => { b[i][0] = "و"; });
+    if (c === "و" && !v && pv === "ِ" && !(nx && nx[0] === "و")) put("l4", (b) => { b[i][0] = "ي"; });
+    if (c === "و" && v && pv === "ِ" && i >= 2 && i >= n - 3) put("l5", (b) => { b[i][0] = "ي"; });
+    if (c === "و" && i >= 3 && i >= n - 3 && pv !== "ُ" && pv && pc !== "ا") put("l6", (b) => { b[i][0] = "ي"; });
+    if (w && pc === "ا" && i >= 3 && (end || (i === n - 3 && a[i + 1][0] === "ة"))) put("l7", (b) => { b[i][0] = "ء"; });
+    if (w && v === "ِ" && pc === "ا" && !end) put("hf", (b) => { b[i][0] = "ء"; });
+    if (c === "ء" && !v && pc === "ء" && pv) put("l10", (b) => { b[i][0] = { "َ": "ا", "ُ": "و", "ِ": "ي" }[pv]; });
+    if (w && !v && nx && nx[0] === "ت" && i === 1) put("l11", (b) => { b[i][0] = "ت"; });
+    if ((w || c === "ا") && !v && nx && !nx[1]) put(c === "ا" ? "f2" : "f1", (b) => { b.splice(i, 1); });
+    if (c === "و" && !v && i === 1 && nx && /[ِ]/.test(nx[1])) put("f5", (b) => { b.splice(i, 1); });
+    if (c === "ء" && v && !pv && pc === "ر") put("f6", (b) => { b[i - 1][1] = v; b.splice(i, 1); });
+    if (nx && nx[0] === c && v && nx[1] && c !== "ا") { if (pv || pc === "ا") put("g1", (b) => { b[i][1] = ""; }); else put("g2", (b) => { b[i - 1][1] = v; b[i][1] = ""; }); } }
+  return o; }
+function ilPath(x, y) { const t = ilKey(ilArr(y)), s = ilArr(x); if (ilKey(s) === t) return [];
+  const e = s.length - (s[s.length - 1][2] ? 2 : 1), W = s[e]; /* охирги و аввал ي га айланади: касрадан кейин — ل5, 4-ўринда — ل6 */
+  if (W && W[0] === "و" && W[1] && e > 1) { const pv = s[e - 1][1], k = pv === "ِ" ? "l5" : pv === "َ" && e >= 3 ? "l6" : ""; if (k) { W[0] = "ي"; const z = ilRun(s, t); return z && [k, ...z]; } }
+  return ilRun(s, t); }
+function ilRun(s, t) { if (ilKey(s) === t) return []; let q = [[s, []]]; const seen = new Set([ilKey(s)]);
+  for (let d = 0; d < 4; d++) { const nq = []; for (const [a, p] of q) for (const [k, b] of ilNext(a)) { const z = ilKey(b); if (seen.has(z)) continue; seen.add(z); if (z === t) return [...p, k]; nq.push([b, [...p, k]]); } q = nq; }
+  return null; }
+/* Вазнга ўзакни қўйиб, асл шаклни ёзади */
+function ilAsl(w, r) { let j = 0; const o = clusters(nf(w)).map((c) => { const i = "فعل".indexOf(c[0]); if (i < 0) return c; const k = i < 2 ? i : 2 + (r.length > 3 ? j++ : 0); return (r[k] === "ء" ? "أ" : r[k]) + c.slice(1); }); return hzFix(o.join("")); }
+const ILV = [["فَعَلَ", "يَفْعُلُ", "يَفْعِلُ", "يَفْعَلُ"], ["فَعِلَ", "يَفْعَلُ", "يَفْعِلُ"], ["أَفْعَلَ", "يُفْعِلُ"], ["فَعَّلَ", "يُفَعِّلُ"], ["فَاعَلَ", "يُفَاعِلُ"], ["تَفَعَّلَ", "يَتَفَعَّلُ"], ["تَفَاعَلَ", "يَتَفَاعَلُ"], ["اِفْتَعَلَ", "يَفْتَعِلُ"], ["اِنْفَعَلَ", "يَنْفَعِلُ"], ["اِسْتَفْعَلَ", "يَسْتَفْعِلُ"], ["فَعُلَ", "يَفْعُلُ"]];
+const ILP = ["فُعْلٌ", "فَعْلٌ", "أَفْعَالٌ", "فُعُولٌ", "فِعَالٌ", "مَفَاعِلُ", "مَفَاعِيلُ", "فَوَاعِلُ", "فَعَائِلُ", "أَفْعِلَةٌ", "أَفْعِلَاءُ", "أَفَاعِلُ", "فُعَلٌ", "فُعُلٌ", "فِعَلٌ", "فَعَالِلُ", "فَعَلَةٌ", "فُعَلَةٌ", "أَفْعُلٌ", "فِعْلَانٌ", "فَعَالِيلُ"];
+const ilWd = (x) => nf(String(x || "").split(/[،\s(]/)[0]);
+/* Сўздаги ҳамма ўзгаришлар: [{a — асл, b — ҳозирги, p — рамзлар, f: "pl"|"u"|"am"}] */
+function ilAuto(k) { const d = D[k], s = d && d.s; if (!s || !s.r) return []; const r = s.r.split(" ").map((c) => vhm(c)), o = [], weak = r.some((c) => ILW(c) || c === "ء") || r[1] === r[2]; if (!weak || r.length !== 3) return [];
+  const add = (a, b, f) => { const p = a && b && ilPath(a, b); if (p && p.length) { o.push({ a, b, p, f }); return 1; } return p ? 2 : 0; };
+  if (d.f && vbSpec(k)) { const P = vbParts(k), c0 = ILV.filter((v) => !s.w || !/^فَع/.test(s.w) || v[0] === nf(s.w)), V = c0.concat(ILV); let v0 = null, fa;
+    for (const v of V) { const a = ilAsl(v[0], r), z = ilPath(a, P[0]); if (z) { v0 = v; fa = z; break; } } if (!v0) return [];
+    if (fa.length) { o.push({ a: ilAsl(v0[0], r), b: P[0], p: fa }); }
+    const us = v0.slice(1); if (us.length > 1) { const w = r[1] === "و" || r[2] === "و" ? 0 : 1; if (w && us.length === 3) us.unshift(us.splice(1, 1)[0]); }
+    for (const u of us) { const a = ilAsl(u, r); let z = ilPath(a, P[1]); if (!z) continue; if (z.length) { o.push({ a, b: P[1], p: z, f: "u" }); } break; }
+    if (!o.some((x) => x.f === "u") && r[0] === "و" && /^يَ/.test(P[1]) && clusters(P[1]).length === 3) { const a = hzFix(P[1].replace(/^يَ/, "يَوْ")); if (P[1][2] !== "و") o.push({ a, b: P[1], p: ["f5"], f: "u" }); }
+    if (P[2]) { const A = P[2], m3 = v0[0].length < 7 && /^فَ[ع][َُِ]ل/.test(v0[0]); let a = null, p = null;
+      if (r[2] !== r[1] && ILW(r[2]) && !/[ويى]$/.test(A)) { a = A.replace(/([َُِ])ّ?$/, (m, x) => m + { "َ": "ى", "ُ": "و", "ِ": "ي" }[x]); p = ["f0"]; if (m3 && r[0] === "و") a = null; if (r[1] === "ء" && clusters(A).length === 1) { a = "اِرْأَى"; p = ["f6", "f0"]; } }
+      else if (ILW(r[1]) && ILW(r[2]) === false && r[1] !== r[2] && clusters(vbF(k, "am2")[7]).length > clusters(A).length + 1) { const c = clusters(vbF(k, "am2")[7]); c.pop(); a = jn(c).replace(/[َُِ]?$/, "ْ"); p = [/ا/.test(a.slice(2)) && !/^ا/.test(a) ? "f2" : "f1"]; if (/ا.ْ$/.test(a)) p = ["f2"]; }
+      else if (m3 && r[0] === "و" && clusters(A).length === 2) { a = "اِوْ" + A; p = ["f5"]; }
+      if (a) o.push({ a: hzFix(a), b: A, p, f: "am" }); }
+    return o; }
+  if (s.w && !/\s/.test(d.ar)) { const w = /^ال/.test(d.ar) ? "" : s.w, tr = ilWd(d.ar); if (w && s.t !== "alam") { const dn = /[ٌ]$/.test(tr) || /[ًٍ]/.test(tr); add(ilAsl(w.replace(/ُ$/, dn ? "ٌ" : "ُ"), r), tr); } }
+  const pl = ilWd(d.pl); if (pl && !/^ال|[َُِ]?ات[ٌُ]$|ونَ$/.test(pl)) for (const w0 of ILP) { const tn = /[ًٌٍ]/.test(pl), w = tn ? w0.replace(/ُ$/, "ٌ") : w0; if (!tn && /ٌ$/.test(w0)) continue; const a = ilAsl(w, r), z = ilPath(a, pl); if (z && z.length && z.length < 4 && !(w0 === "مَفَاعِلُ" && z.includes("hf"))) { o.push({ a: tn ? hzFix(ilAsl(w0, r)) : a, b: pl, p: z, f: "pl" }); break; } if (z) break; }
+  return o; }
+/* Алифдан кейинги و، ي → ء (исми фоил, فَوَاعِلُ): RUL да рамзи йўқ, 22-дарсда айтилган */
+const ILH = { uz: "Зоида алифдан кейин келган касрали و ёки ي ҳамзага айланади.", ru: "و или ي с кясрой после добавочного алифа превращается в хамзу." };
+const ILM = { hati: ["f0"], taala: ["f0"], maa: ["l1"] };
+const ilRow = (x) => { const h = x.p.map(rulChip).join(""); return `<div class="fl" lang="ar"><span>${esc(x.a)}</span><i>←</i><span class="red">${esc(x.b)}</span>${x.f === "pl" ? `<i>(${esc(T("plOf"))})</i>` : ""}<span class="ilc">${h}</span></div>`; };
+const ilWhy = (ps) => [...new Set(ps)].map((k) => { const r = RUL[k], n = r ? r.n : 22, go = `<button class="lk ilg" data-go="sarf-${n}">${esc(LL(`Сарф, ${n}-дарс`, `Сарф, урок ${n}`))}</button>`; return `<li>${r ? rulChip(k) : ""} ${arMix(r ? L(r.s) : L(ILH))} · ${go}</li>`; }).join("");
+function ilHTML(k, t) { const s = D[k] && D[k].s; if (!s) return ""; const have = new Set((s.il || []).map((x) => nf(x.b.split(" ")[0]))), a = ilAuto(k).filter((x) => !have.has(nf(x.b))); if (!a.length) return "";
+  return `<div class="il"><b class="ilt">${esc(LL("Бу шакл қандай ҳосил бўлган", "Как получилась эта форма"))}</b>${a.map(ilRow).join("")}<ul class="ilw">${ilWhy(a.flatMap((x) => x.p))}</ul></div>`; }
+/* Қўлда ёзилган изоҳ (s.il) остига қонун рамзлари */
+function ilOld(k, x) { const a = x.a.split(" ")[0], b = x.b.split(" ")[0], f = (y) => ilPath(y, b), p = !x.f && ILM[k] || f(a) || f(a.replace(/ُ$/, "ٌ")) || []; return p.length ? `<ul class="ilw">${ilWhy(p)}</ul>` : ""; }
+/* ================= Сўзнинг тури, ясалиши ва тегишли дарслар ================= */
+Object.assign(TY, { sifa: { uz: "сифати мушаббаҳа — доимий сифат", ru: "сифа мушаббаха — постоянное качество" }, tafdil: { uz: "исми тафзил — «…роқ, энг …»", ru: "исм тафдиль — «более…, самый…»" }, nisba: { uz: "исми мансуб — бирор нарсага нисбат берилган", ru: "относительное имя (исм мансуб)" }, muba: { uz: "муболаға сийғаси — кўп қилувчи ёки касб эгаси", ru: "форма усиления — делающий много или по профессии" }, tasg: { uz: "исми тасғир — кичрайтирилган шакл", ru: "уменьшительная форма (исм тасгир)" }, zarf: { uz: "зарф — ўрин ёки пайт билдирувчи исм", ru: "зарф — имя места или времени" }, ishara: { uz: "исми ишора — кўрсатиш исми", ru: "указательное имя" } });
+TY.fa = TY.if = TY.fail; TY.mf = TY.maful;
+/* Тури берилмаган ёки хато берилган сўзлар: DT(тур, калитлар) */
+const DT = (t, ks) => ks.split(" ").forEach((k) => { if (D[k] && D[k].s) D[k].s.t = t; });
+DT("nisba", "q_ramadi q_hadidi q_ifriqi q_asyawi"); DT("jamid", "q3b_tunbur"); DT("ala", "q2b_mishjab q2c_mishjab q_mijdaf");
+DT("makan", "q2f_markaba markab musalla q2c_mawqid q_madhhab q_manzil q_mahall q_maghara q_mawat q_mawa q_majlis q_mahfil q3c_mabda q3c_manhaj q3d_mamarr q3e_mahkama q3b_malhan b_maqam b_masdar");
+DT("msd", "p_masala p_maram q_mashaqqa q_marifa p_manfaa p_maisha q3d_mamat b_mantiq q3d_maqdura b_makruma q3d_madhaq q3d_matlab q3a_maqsad b_marifa");
+DT("sifa", "p_kathir ghaniyy p_faqir p_qalil p_kabir p_saghir q_tawil q_qasir p_qadim q_jadid rafi wadi p_jamil qabih ladhidh dayyiq kaslan p_atshan q_karim bakhil rakhis p_qarib p_nazif p_wasikh p_shadid p_baid marid sahih shuja jaban qawiyy daif sadiq hulw murr nashit sakhiyy sab sahl q_abyad p_aswad ahmar asfar akhdar q_azraq tabib aduww");
+DT("tafdil", "ala_a asfal q_akbar aghla arkhas ahabbu p_asghar"); DT("muba", "tabbakh hallaq khayyat fallah najjar ghaffar rahim"); DT("tasg", "ubayd buhayra junayna"); DT("fail", "p_sahib sahiba ghal mushin mutaakhkhiran raib");
+/* Макон ва олат исмларида қоида (Аш-Шофия) ҳаммасида бир хил чиқсин */
+Object.values(D).forEach((d) => { const s = d.s; if (!s || !s.w) return; const w = nf(s.w), k = s.t === "ala" && /^مِفْعَ(ا?لٌ|لَةٌ)$/.test(w) ? "sh_ala" : s.t === "makan" && /^مَفْع[َِ]ل(َةٌ|ٌ)$/.test(w) ? "sh_makan" : ""; if (k && !(s.k || []).includes(k)) s.k = [k].concat(s.k || []); });
+/* Турдан дарсга: «Жаноҳ ут-толиб» дарси */
+const TYS = { fail: 22, fa: 22, if: 22, maful: 23, mf: 23, sifa: 24, tafdil: 25, muba: 25, makan: 26, ala: 27, tasg: 28, nisba: 29, jamid: 21, masdar: 21, msd: 21, jins: 20, wahda: 20, jam: 20, ruba: 2, ishara: 3, harf: 3, mabni: 3 };
+/* Ясалиши: "калит;асос;асос маъноси uz|ru;ясалган сўз маъноси uz|ru". Берилмаган исми фоил/мафъулда луғатдаги ўша ўзакли феълдан ўзи топади (drvAuto) */
+const DRV = {}; const DR = (s) => s.trim().split("\n").forEach((l) => { const [ks, a, m, x] = l.split(";"), [mu, mr] = m.split("|"), [xu, xr] = x.split("|"); ks.trim().split(" ").forEach((k) => { DRV[k] = { a, m: { uz: mu, ru: mr }, x: { uz: xu, ru: xr } }; }); });
+DR(`b_qadin;قَضَى;ҳукм қилди|вершил суд;ҳукм қилувчи|вершащий, решающий
+b_mafruq_j;فَرَقَ;ажратди|разделил;ажратилган|разделённый
+b_aid;عَادَ;(беморни) кўргани борди|навестил (больного);кўргани борувчи|навещающий
+b_afin_n;عَفَا;эҳсон сўраб келди|пришёл за милостью;эҳсон сўраб келувчи|ищущий милости
+b_khalis;خَلَصَ;соф бўлди|стал чистым;соф, тоза|чистый, беспримесный`);
+DR(`mistara;سَطَرَ;чизиқ тортди|провёл черту;чизиқ тортадиган асбоб|то, чем проводят черту
+mihbara;حِبْرٌ;сиёҳ|чернила;сиёҳ солинадиган идиш|сосуд для чернил
+mimhat;مَحَا;ўчирди|стёр;ўчирадиган нарса|то, чем стирают
+mimsaha;مَسَحَ;артди|вытер;артадиган нарса|то, чем вытирают
+mibrat;بَرَى;йўнди|заточил;йўнадиган асбоб|то, чем затачивают
+miqlama;قَلَمٌ;қалам|ручка;қалам солинадиган идиш|футляр для ручек
+mihfaza;حَفِظَ;сақлади|хранил;нарса сақланадиган сумка|то, в чём хранят
+misbah;صُبْحٌ;тонг, ёруғлик|утро, свет;ёритадиган асбоб|то, чем освещают
+sakhkhana;سَخَّنَ;иситди|нагрел;иситадиган асбоб|то, чем нагревают
+miswak;سَاكَ;ишқалади (тишини)|чистил (зубы);тиш тозалайдиган чўп|то, чем чистят зубы
+p_minqar;نَقَرَ;чўқиди|клюнул;чўқийдиган аъзо|то, чем клюют
+p_minshafa;نَشَّفَ;қуритди|вытер насухо;қуритадиган нарса|то, чем вытираются
+q2f_misfat;صَفَّى;сузди|процедил;сузадиган асбоб|то, чем процеживают
+q2f_mitrad;طَرَدَ;қувди|гнал;ов қувиладиган қурол|оружие для погони за дичью
+mumlaha;مِلْحٌ;туз|соль;туз солинадиган идиш|сосуд для соли
+milaqa;لَعِقَ;ялади|лизнул;овқат ейдиган асбоб|то, чем едят
+miqass;قَصَّ;қирқди|резал;қирқадиган асбоб|то, чем режут
+minshar;نَشَرَ;арралади|пилил;арралайдиган асбоб|то, чем пилят
+mitraqa;طَرَقَ;урди, қоқди|ударил;урадиган асбоб|то, чем бьют
+miknasa;كَنَسَ;супурди|подмёл;супурадиган асбоб|то, чем подметают
+mikhraz;خَرَزَ;терини тешиб тикди|шил кожу;тери тешадиган асбоб|то, чем прокалывают кожу
+miftah;فَتَحَ;очди|открыл;очадиган асбоб|то, чем открывают
+mizalla;ظِلٌّ;соя|тень;соя берадиган нарса|то, что даёт тень
+mirat;رَأَى;кўрди|видел;ўзини кўрадиган нарса|то, в чём видят себя
+mindada;نَضَدَ;тахлади|складывал;нарса тахлаб қўйиладиган буюм|то, на что складывают вещи
+mibrad;بَرَدَ;эговлади|подпилил;эговлайдиган асбоб|то, чем подпиливают
+mijrafa;جَرَفَ;куради|сгрёб;курайдиган асбоб|то, чем сгребают
+mizan;وَزَنَ;тортди (оғирлигини)|взвесил;оғирлик тортадиган асбоб|то, чем взвешивают
+mihrath;حَرَثَ;ер ҳайдади|вспахал;ер ҳайдайдиган асбоб|то, чем пашут
+minjal;نَجَلَ;ўрди|жал;ўрадиган асбоб|то, чем жнут
+mihashsh;حَشَّ;ўт ўрди|косил;ўт ўрадиган асбоб|то, чем косят
+tallasa;طَلَسَ;ўчирди|стёр;ўчирадиган нарса|то, чем стирают
+nashshafa;نَشَّفَ;қуритди|высушил;сиёҳни шимадиган нарса|то, что впитывает чернила
+q_mijdhaf;جَذَفَ;эшкак эшди|грёб;эшкак эшиладиган асбоб|то, чем гребут
+q_mijdaf;جَدَفَ;эшкак эшди|грёб;эшкак эшиладиган асбоб|то, чем гребут
+q_mirwaha;رَوَّحَ;елпиди|обмахивал;елпийдиган нарса|то, чем обмахиваются
+madrasa;دَرَسَ;ўқиди, дарс қилди|учился;ўқиладиган жой|место, где учатся
+maktab;كَتَبَ;ёзди|писал;ёзиладиган жой|место, где пишут
+q3d_maktab_i;كَتَبَ;ёзди|писал;ёзув ишлари қилинадиган жой|место, где ведут письменные дела
+maqad;قَعَدَ;ўтирди|сел;ўтириладиган жой|место, где сидят
+q_majra;جَرَى;оқди|тёк;оқадиган жой|место, где течёт
+q_mathwa;ثَوَى;турди, қўнди|пребывал;туриладиган жой|место пребывания
+q_mawrid;وَرَدَ;сувга келди|пришёл к воде;сувга келинадиган жой|место, куда приходят за водой
+p_maghrib;غَرَبَ;ботди|зашло (солнце);қуёш ботадиган пайт ва томон|время и сторона заката
+p_makhzan;خَزَنَ;омборга қўйди|сложил на хранение;нарса сақланадиган жой|место хранения
+q2f_makman;كَمَنَ;яширинди|притаился;яшириниладиган жой|место, где прячутся
+q2f_mafsil;فَصَلَ;ажратди|отделил;ажралиш жойи|место соединения (разделения) костей
+q2f_mabit;بَاتَ;тунади|переночевал;туналадиган жой|место ночлега
+q_mawdi;وَضَعَ;қўйди|положил;қўйиладиган жой|место, куда кладут
+q_maskan;سَكَنَ;яшади|жил;яшаладиган жой|место, где живут
+matbakh;طَبَخَ;пиширди|готовил;овқат пишириладиган жой|место, где готовят
+masjid;سَجَدَ;сажда қилди|совершил саджду;сажда қилинадиган жой|место, где совершают саджду
+maktaba;كِتَابٌ;китоб|книга;китоблар турадиган жой|место, где хранят книги
+mahatta;حَطَّ;тушди, юк туширди|остановился, сгрузил;тўхтаб тушиладиган жой|место остановки
+mustashfa;اِسْتَشْفَى;шифо истади|искал исцеления;шифо изланадиган жой|место, где ищут исцеления
+madin;عَدَنَ;бир жойда турди|пребывал;маъдан турадиган жой|место, где залегает руда
+musalla;صَلَّى;намоз ўқиди|совершил намаз;намоз ўқиладиган жой|место для намаза
+markab q2f_markaba;رَكِبَ;минди|ехал верхом;миниладиган нарса|то, на чём ездят
+q3a_madiq;ضَاقَ;торайди|стал узким;торайган жой|узкое место
+q3a_mashhad;شَهِدَ;гувоҳ бўлди, кўрди|был свидетелем;кўринадиган жой, манзара|то, что видно
+q3a_mashrab;شَرِبَ;ичди|пил;сув ичиладиган жой|место, где пьют
+q3a_munqalab;اِنْقَلَبَ;қайтди|вернулся;қайтиладиган жой|место возвращения
+q3a_makhraj;خَرَجَ;чиқди|вышел;чиқиладиган жой|место выхода
+q3b_mawqi;وَقَعَ;тушди|упал, оказался;тушадиган жой|место, где что-либо находится
+q3b_manfadh;نَفَذَ;тешиб ўтди|проник;ўтиладиган жой|место, где проходят насквозь
+q3b_maqarr;قَرَّ;ўрнашди|обосновался;ўрнашиладиган жой|место пребывания
+q3c_maqtal;قَتَلَ;ўлдирди|убил;ўлдирадиган жой|место, ранение в которое смертельно
+q3d_mamun;أَمِنَ;омон бўлди|был в безопасности;омонлик жойи|безопасное место
+q3d_mabnan;بَنَى;қурди|построил;қурилган нарса|то, что построено
+q3d_maqbara;قَبَرَ;дафн қилди|похоронил;дафн қилинадиган жой|место погребения
+q3d_matam;طَعِمَ;еди|ел;овқатланиладиган жой|место, где едят
+q3e_mawqif;وَقَفَ;тўхтади|остановился;тўхталадиган жой|место, где стоят
+q3e_malja;لَجَأَ;паноҳ излади|искал убежища;паноҳ топиладиган жой|место, где ищут убежища
+b_maqam_y b_maqam;قَامَ;турди|стоял;туриладиган жой, ўрин|место, где стоят
+b_mabhath;بَحَثَ;текширди|исследовал;текшириладиган мавзу|то, что исследуют
+b_mahatt;حَطَّ;тушди|опустился;тушадиган жой|место, куда опускаются
+b_marji;رَجَعَ;қайтди|вернулся;қайтиладиган жой|место возвращения
+b_majma;جَمَعَ;йиғди|собрал;йиғиладиган жой|место сбора
+q2c_mawqid;وَقَدَ;ёнди|горел;ўт ёқиладиган жой|место, где горит огонь
+q_madhhab;ذَهَبَ;борди|пошёл;бориладиган йўл|путь, по которому идут
+q_manzil;نَزَلَ;тушди, қўнди|остановился;қўниб яшаладиган жой|место, где останавливаются
+q_mahall;حَلَّ;келиб тушди|поселился;тушиладиган жой|место, где поселяются
+q_maghara;غَارَ;ичкарига кирди|углубился;ичкарига кирган жой|углубление в земле
+q_mawa q_mawat;أَوَى;паноҳ топди|нашёл приют;паноҳ топиладиган жой|место приюта
+q_majlis;جَلَسَ;ўтирди|сел;ўтириладиган жой|место, где сидят
+q_mahfil;حَفَلَ;тўпланди|собрался;одам тўпланадиган жой|место собрания
+q3c_mabda;بَدَأَ;бошлади|начал;бошланиш жойи|место начала
+q3c_manhaj;نَهَجَ;йўлдан юрди|шёл по пути;юриладиган йўл|путь, по которому идут
+q3d_mamarr;مَرَّ;ўтди|прошёл;ўтиладиган жой|место прохода
+q3e_mahkama;حَكَمَ;ҳукм қилди|судил;ҳукм қилинадиган жой|место, где судят
+b_masdar;صَدَرَ;чиқди|вышел;чиқиш жойи|место, откуда исходит
+q_ramadi;رَمَادٌ;кул|пепел;кул рангли|пепельный
+q_hadidi;حَدِيدٌ;темир|железо;темирдан қилинган|железный
+q_ifriqi;إِفْرِيقِيَا;Африка|Африка;Африкага мансуб|африканский
+q_asyawi;آسِيَا;Осиё|Азия;Осиёга мансуб|азиатский
+tabbakh;طَبَخَ;пиширди|готовил;кўп пиширадиган: ошпаз|тот, кто готовит: повар
+hallaq;حَلَقَ;соч олди|брил;соч оладиган: сартарош|тот, кто бреет: парикмахер
+khayyat;خَاطَ;тикди|шил;кийим тикадиган: тикувчи|тот, кто шьёт: портной
+fallah;فَلَحَ;ер ҳайдади|возделывал землю;ер ҳайдайдиган: деҳқон|тот, кто пашет: земледелец
+najjar;نَجَرَ;ёғоч йўнди|тесал дерево;ёғоч йўнадиган: дурадгор|тот, кто тешет: плотник
+ubayd;عَبْدٌ;қул, банда|раб;кичик банда|маленький раб
+buhayra;بَحْرٌ;денгиз|море;кичик денгиз: кўл|маленькое море: озеро
+junayna;جَنَّةٌ;боғ|сад;кичик боғ|маленький сад
+q_makan;كَانَ;бўлди|был;бирор нарса бўладиган жой|место, где что-либо находится
+ghaffar;غَفَرَ;кечирди|простил;кўп кечирувчи|много прощающий
+rahim;رَحِمَ;раҳм қилди|помиловал;кўп раҳм қилувчи|много милующий
+q3b_malhan;لَهَا;ўйнади, кўнгил очди|развлекался;кўнгил очиладиган жой|место развлечения
+q3c_mawtin;وَطَنَ;яшаб қолди|поселился;яшаладиган жой|место проживания
+q3d_mahad;عَهِدَ;билди, ўрганиб қолди|знал, привык;ўрганиб қолинган жой|привычное место
+b_markaz;رَكَزَ;ерга қадади|воткнул в землю;қадалган жой, ўрта|место, где воткнуто; центр
+q2f_azmi;عَظْمٌ;суяк|кость;суякка оид|костный
+q3d_damawi;دَمٌ;қон|кровь;қонга оид|кровяной
+q3d_harbi;حَرْبٌ;уруш|война;урушга оид|военный
+q3d_tini;طِينٌ;лой|глина;лойдан қилинган|глиняный
+q3d_misri;مِصْرُ;Миср|Египет;мисрлик|египетский
+b_aqli;عَقْلٌ;ақл|разум;ақлга оид|относящийся к разуму
+b_arabi;عَرَبٌ;араблар|арабы;арабларга оид|арабский
+b_hissi;حِسٌّ;сезги|чувство;сезгига оид|чувственный
+b_yaquti;يَاقُوتٌ;ёқут|яхонт;ёқутга ўхшаш|яхонтовый
+b_zabarjadi;زَبَرْجَدٌ;забаржад|хризолит;забаржадга ўхшаш|хризолитовый
+q_sakin b_sakin;سَكَنَ;яшади|жил;яшовчи|живущий
+q_shari_j;شَرَعَ;қонун чиқарди|издал закон;қонун чиқарувчи|издающий закон
+b_hasib;حَسَبَ;ҳисоблади|считал;ҳисобловчи|считающий
+b_raghib;رَغِبَ;хоҳлади|желал;хоҳловчи|желающий
+b_mustaar;اِسْتَعَارَ;орият олди|взял взаймы;орият олинган|взятый взаймы
+b_athir;عَثَرَ;қоқилди|споткнулся;қоқилувчи|спотыкающийся
+b_manshur;نَشَرَ;ёйди|развернул;ёйилган|развёрнутый
+p_musallim;سَلَّمَ;салом берди|поприветствовал;салом берувчи|приветствующий
+q2b_taish;طَاشَ;енгилтаклик қилди|вёл себя легкомысленно;енгилтак|легкомысленный
+q_mustalqi;اِسْتَلْقَى;чалқанча ётди|лёг на спину;чалқанча ётган|лежащий на спине
+b_mustafad;اِسْتَفَادَ;фойда олди|извлёк пользу;олинган, фойдаланилган|извлечённый
+q_munqalib;اِنْقَلَبَ;ағдарилди|перевернулся;ағдарилган|перевёрнутый
+q_tali;تَلَا;кетидан келди|следовал;кейинги|следующий
+q_hafiz;حَفِظَ;сақлади, ёдлади|хранил, выучил;сақловчи, ёдловчи|хранящий, знающий наизусть
+q3d_mahfuz;حَفِظَ;сақлади|хранил;сақланган|сохранённый
+b_sahir;سَحَرَ;сеҳр қилди|околдовал;сеҳргар|колдун
+q2f_khali_z;خَلَا;ўтиб кетди|прошёл, минул;ўтган|минувший
+q_qadir;قَدَرَ;қодир бўлди|был в силах;қодир|способный`);
+/* Луғатдаги феъл бошқа маънода: ясалиши кўрсатилмайди */
+"q3e_maqsura q3b_qasir b_qasir q3e_naiba q3d_raqin b_jarin b_jari q3e_jariya q_qati_t".split(" ").forEach((k) => { DRV[k] = null; });
+let DVI = null;
+/* Сулосий мужаррадми: мозийда уч ҳарф, музореъ يَـ билан */
+const vbMuj = (k) => { const P = vbParts(k); return ilArr(P[0]).length === 3 && /^يَ/.test(P[1]); };
+const DVP = { "فَاعِلٌ": /^.َ.[َُِ].َ$/, "مُفَعِّلٌ": "فَعَّلَ", "مُفْعِلٌ": "أَفْعَلَ", "مُفَاعِلٌ": "فَاعَلَ", "مُفْتَعِلٌ": "اِفْتَعَلَ", "مُنْفَعِلٌ": "اِنْفَعَلَ", "مُتَفَعِّلٌ": "تَفَعَّلَ", "مُتَفَاعِلٌ": "تَفَاعَلَ", "مُسْتَفْعِلٌ": "اِسْتَفْعَلَ", "مَفْعُولٌ": 1, "مُفَعَّلٌ": "فَعَّلَ", "مُفْعَلٌ": "أَفْعَلَ", "مُفْتَعَلٌ": "اِفْتَعَلَ", "مُسْتَفْعَلٌ": "اِسْتَفْعَلَ", "مُفَاعَلٌ": "فَاعَلَ" };
+function drvOf(k) { if (k in DRV) return DRV[k]; const s = D[k] && D[k].s; if (!s || !s.r || !s.w || !/^(fail|fa|if|maful|mf)$/.test(s.t || "")) return null; const w = nf(s.w).replace(/َةٌ$/, "ٌ"), z = DVP[w]; if (!z) return null;
+  if (!DVI) { DVI = {}; for (const q in D) if (D[q].f && D[q].s && D[q].s.r && vbSpec(q)) (DVI[D[q].s.r] = DVI[D[q].s.r] || []).push(q); }
+  const r = s.r.split(" ").map(vhm), one = typeof z !== "string", q = (DVI[s.r] || []).find((x) => { const m = nf(vbParts(x)[0]); return one ? vbMuj(x) && ["فَعَلَ", "فَعِلَ", "فَعُلَ"].some((v) => ilPath(ilAsl(v, r), m)) && !/^.ُ/.test(m) : !!ilPath(ilAsl(z, r), m); }); if (!q) return null;
+  return { a: vbParts(q)[0], m: D[q], x: D[k] }; }
+function drvHTML(k) { const v = drvOf(k); if (!v) return ""; const g = (y) => y.replace(/^\([^)]*\)\s*/, "").split(/[;(]/)[0].replace(/,\s*$/, "").trim() || y, m = (x) => { const o = { uz: g(x.uz), ru: g(x.ru) }; if (x === v.m && x.f) { o.uz = o.uz.split(",")[0].replace(/моқ$/, "ди"); o.ru = o.ru.split(",")[0]; } return esc(L(o)); }, w = D[k].ar;
+  return `<div class="drv"><b>${esc(LL("Қандай ясалган", "Как образовано"))}</b><div class="drl" dir="rtl"><span class="drw"><span class="ar" lang="ar">${esc(v.a)}</span><small dir="ltr">${m(v.m)}</small></span><i>←</i><span class="drw"><span class="ar" lang="ar">${D[k].s.w ? colorLemma(w, D[k].s.w) : esc(w)}</span><small dir="ltr">${m(v.x)}</small></span></div></div>`; }
+/* Сўзнинг ўз дарслари: сарф */
+function sarfRefs(k, t) { const d = D[k] || {}, s = d.s || {}, o = [], r = String(s.r || "").split(" "), put = (n) => { if (n && !o.includes(n)) o.push(n); };
+  if (d.f && vbSpec(k)) { put(vbMuj(k) ? 6 : 7); const w = (c) => /^[وي]$/.test(c), ir = t && IR[t.i]; if (r.length === 3) { if (w(r[2]) && (w(r[1]) || w(r[0]))) put(17); else if (w(r[2])) put(16); else if (w(r[1])) put(15); else if (w(r[0])) put(14); else if (r[1] === r[2]) put(12); } if (ir && /لِلْمَجْهُولِ/.test(ir.ar)) put(8); if (ir && ir.r === "amr") put(10); return o; }
+  put(TYS[s.t]); if (t && d.pl && t.w && strip(t.w).includes(strip(ilWd(d.pl))) && strip(t.w) !== strip(d.ar)) put(20); if (!o.length) put(s.w ? 9 : 3); return o; }
+/* …ва наҳв: эъроб изоҳидаги ўринга қараб */
+const NRF = [[/نَائِبُ فَاعِلٍ|نَائِبُ الْفَاعِلِ/, 13], [/^فَاعِلٌ|رَفْعٍ فَاعِلٌ/, 12], [/لَا النَّافِيَةِ لِلْجِنْسِ/, 28], [/اسْمُ \(?(إِنَّ|أَنَّ|كَأَنَّ|لَكِنَّ|لَعَلَّ|لَيْتَ)/, 28], [/خَبَرُ \(?(إِنَّ|أَنَّ|كَأَنَّ|لَكِنَّ|لَعَلَّ|لَيْتَ)/, 16]];
+const NRR = { mubtada: 14, khabar: 14, fail: 12, naib: 13, maful: 18, mudafilayh: 29, majrur: 29, harfjarr: 29, zarf: 21, munada: 26, harfnida: 26, badal: 34, nat: 31, matuf: 32, tawkid: 33, hal: 24, tamyiz: 25, mafmutlaq: 19, mafullih: 20, kana_ism: 15, kana_kh: 27, inna_ism: 28, inna_kh: 16, la_ism: 28, mustathna: 23, mudari: 10, mudari_ns: 8, mudari_jz: 9, amr: 5, madi: 5, bayan: 34 };
+function nahvRefs(ir) { const a = ir.ar || "", o = [], put = (n) => { if (n && !o.includes(n)) o.push(n); }; const h = NRF.find(([x]) => x.test(a)); if (h && !/^(mudari|madi|amr)/.test(ir.r || "")) put(h[1]); if (!h || h[1] !== 13 || ir.r !== "fail") put(NRR[ir.r]);
+  if (/مَفْعُولٌ مَعَهُ/.test(a)) put(22); if (ir.r === "mudafilayh" || /مُضَافٌ(?! إِلَيْهِ)/.test(a)) put(29); if (!ir.r) put(/^(وَ?حَرْفُ جَرٍّ|حَرْفُ جَرٍّ)/.test(a) ? 29 : /^(الْ)?حَرْفُ|^حَرْفٌ|^[^\s]+ حَرْف/.test(a) ? 35 : /مُضَافٌ/.test(a) ? 29 : 0); if (!o.length) put(2); return o; }
+const refChips = (b, ns) => ns.map((n) => { const l = BOOKS[b].lessons.find((x) => x.n === n); return l ? relChip(`${b}-${n}`, `${T(b === "nahv" ? "nav_n" : "nav_s")} · ${lname(b, n)}: ${L(l.t)}`) : ""; }).join("");
+/* «مَا هَذَا؟» — сўроқ исми билан маърифа исм: икки эъроб жоиз */
+const IST = new Set(["مَا", "مَنْ", "مَنِ"]);
+function istAlt(M) { const l = M && LESSONS.find((x) => x.id === M.li); if (!l || !l.text[M.si]) return ""; const ts = l.text[M.si].a.map(tok);
+  for (const i of [M.ti, M.ti - 1]) { const q = ts[i], z = ts[i + 1]; if (!q || q.p || !z || z.p || !IST.has(nf(q.w))) continue; const a = IR[q.i], b = IR[z.i]; if (!a || !b || !/اسْتِفْهَام/.test(a.ar) || /فَصْل|ظَرْف/.test(b.ar) || !/^(mubtada|khabar)$/.test(b.r || "") || (a.r === b.r) || /هُنَا/.test(z.w)) continue; if (!/^(mubtada|khabar)$/.test(a.r || "")) continue;
+    const m = a.r === "mubtada", first = i === M.ti, ar = m ? (first ? `خَبَرٌ مُقَدَّمٌ، وَ(${z.w}) مُبْتَدَأٌ مُؤَخَّرٌ` : `مُبْتَدَأٌ مُؤَخَّرٌ، وَ(${q.w}) خَبَرٌ مُقَدَّمٌ`) : (first ? `مُبْتَدَأٌ، وَ(${z.w}) خَبَرُهُ` : `خَبَرٌ، وَ(${q.w}) مُبْتَدَأٌ`);
+    const U = m ? `${q.w} — олдинга ўтган хабар, ${z.w} эса кейинга қолган мубтадо.` : `${q.w} — мубтадо, ${z.w} эса унинг хабари.`, R = m ? `${q.w} — хабар, вынесенный вперёд, а ${z.w} — отложенный мубтада.` : `${q.w} — мубтада, а ${z.w} — его хабар.`;
+    return `<div class="alt2"><b>${esc(LL("Иккинчи эъроби ҳам бор", "Возможен и второй и'раб"))}</b><div class="irb ira" lang="ar">${esc("وَيَجُوزُ: " + ar)}</div><p>${arMix(LL(U + ` ${m ? "Биринчиси — Сибавайҳнинг йўли" : "Бу — Сибавайҳнинг йўли"}. ${z.w} маърифа бўлгани учун иккаласи ҳам тўғри, маъно ўзгармайди.`, R + ` ${m ? "Первый разбор — путь Сибавайхи." : "Это — путь Сибавайхи."} Так как ${z.w} — определённое, верны оба, смысл не меняется.`))}</p></div>`; }
+  return ""; }
+/* Дарс матни остидаги қисқа изоҳлар: LNT[дарс] = [{h, uz, ru, go}] */
+const LNT = { 2: [
+  { h: NT("Изофа: مَكْتَبُ الْمُعَلِّمِ", "Идафа: مَكْتَبُ الْمُعَلِّمِ"), uz: "Икки исм ёнма-ён келиб, «кимнинг? ниманинг?» маъносини берса, бу — изофа: مَكْتَبُ الْمُعَلِّمِ — «муаллимнинг столи».{¶}Биринчи сўз — музоф. Унда танвин ҳам, ال ҳам бўлмайди: مَكْتَبٌ → مَكْتَبُ.{¶}Иккинчи сўз — музофун илайҳ. У доим мажрур, бу ерда касра олган: الْمُعَلِّمُ → الْمُعَلِّمِ.{¶}Матндаги бошқа мисоллар: مَقْعَدُ التِّلْمِيذِ — «ўқувчининг партаси», عَبْدُ اللهِ — «Аллоҳнинг бандаси».", ru: "Если два имени стоят рядом и отвечают на вопрос «чей? чего?» — это идафа: مَكْتَبُ الْمُعَلِّمِ — «стол учителя».{¶}Первое слово — мудаф. У него нет ни танвина, ни ال: مَكْتَبٌ → مَكْتَبُ.{¶}Второе слово — мудаф иляйхи. Оно всегда в джарре, здесь — с кясрой: الْمُعَلِّمُ → الْمُعَلِّمِ.{¶}Другие примеры из текста: مَقْعَدُ التِّلْمِيذِ — «парта ученика», عَبْدُ اللهِ — «раб Аллаха».", go: ["nahv", 29] },
+  { h: NT("Жой номи مَـ, асбоб номи مِـ", "Имя места مَـ, имя орудия مِـ"), uz: "Сўз бошидаги م нинг ҳаракатига қаранг.{¶}مَـ (фатҳа) — иш бўладиган жой: مَكْتَبٌ — ёзиладиган жой (كَتَبَ — ёзди), مَقْعَدٌ — ўтириладиган жой (قَعَدَ — ўтирди), مَدْرَسَةٌ — ўқиладиган жой (دَرَسَ — ўқиди).{¶}مِـ (касра) — иш қилинадиган асбоб: مِسْطَرَةٌ — чизғич (سَطَرَ — чизиқ тортди), مِمْسَحَةٌ — латта (مَسَحَ — артди), مِمْحَاةٌ — ўчирғич (مَحَا — ўчирди).", ru: "Смотрите на огласовку م в начале слова.{¶}مَـ (фатха) — место действия: مَكْتَبٌ — место, где пишут (كَتَبَ — писал), مَقْعَدٌ — место, где сидят (قَعَدَ — сел), مَدْرَسَةٌ — место, где учатся (دَرَسَ — учился).{¶}مِـ (кясра) — орудие действия: مِسْطَرَةٌ — линейка (سَطَرَ — провёл черту), مِمْسَحَةٌ — тряпка (مَسَحَ — вытер), مِمْحَاةٌ — ластик (مَحَا — стёр).", go: ["sarf", 26, 27] }] };
+const lntHTML = (l) => (LNT[l.id] || []).map((p) => `<details class="pinfo"><summary>${arMix(L(p.h))}</summary>${L(p).split("{¶}").map((x) => `<p>${arMix(x)}</p>`).join("")}<div class="row">${refChips(p.go[0], p.go.slice(1))}</div></details>`).join("");
+/* <<vb */
 const CJP = [{ uz: "3-шахс, эр", ru: "3 л., м. р." }, { uz: "3-шахс, аёл", ru: "3 л., ж. р." }, { uz: "2-шахс, эр", ru: "2 л., м. р." }, { uz: "2-шахс, аёл", ru: "2 л., ж. р." }, { uz: "1-шахс", ru: "1 л." }];
 function cjCell(v, t, i, f, tr) { if (i == null || !f[i]) return "—"; return `<span class="jw" lang="ar" dir="rtl" data-jw="${esc(f[i])}" data-jz="">${esc(f[i])}</span>${cjCode(v, t, i).map(rulChip).join("")}${((CJFX[`${v}.${t}`] || {})[i] || "").split(" ").filter(Boolean).map(fxMark).join("")}${tr ? `<small>${esc(L(tr[i]))}</small>` : ""}`; }
 function cjTab(v, t, tr) { const f = cjF(v, t), H = [LL("Шахс", "Лицо"), LL("Муфрад", "Ед. ч."), LL("Тасния", "Дв. ч."), LL("Жамъ", "Мн. ч.")];
@@ -44277,6 +44648,7 @@ function renderStats() {
 /* ---------- Қидирув ---------- */
 let SIX = null;
 const nsText = (s) => s.split(" ").map((t) => t.split("|")[0].split("+").join("")).join(" ");
+const L0 = (s) => String(s || "").replace(/[{}~¶]/g, "");
 function sIndex() { if (SIX) return SIX; const o = [];
   Object.entries(D).forEach(([k, d]) => { const ls = dSrcs(k); if (!ls.length) return;
     o.push({ g: "dict", ar: d.ar, ax: [d.pl, d.f].filter(Boolean).join(" "), wz: d.s && d.s.w, mu: d.uz, mr: d.ru, src: ls[0], act: `data-voc="${k}"` }); });
@@ -44284,6 +44656,7 @@ function sIndex() { if (SIX) return SIX; const o = [];
     l.text.forEach((s, si) => o.push({ g: "text", ar: sentText(s), mu: s.uz, mr: s.ru, src: `dars-${l.id}`, act: `data-sgo="dars-${l.id}|text|${si}"` })); });
   NAHV.lessons.forEach((l) => { const src = `nahv-${l.n}`;
     o.push({ g: "les", ar: l.ar, mu: l.t.uz, mr: l.t.ru, src, act: `data-go="${src}"` });
+    l.sum.forEach((p) => { if (p.h) o.push({ g: "nahv", ar: l.ar, mu: L0(p.h.uz), mr: L0(p.h.ru), src, act: `data-sgo="${src}|sum"` }); });
     (l.vocab || []).forEach(([a, u, r]) => o.push({ g: "nahv", ar: a, mu: u, mr: r, src, act: tsfKeyOf(a) ? `data-tsf="${tsfKeyOf(a)}"` : `data-sgo="${src}|voc"` }));
     l.sum.forEach((p) => (String(p.uz).match(/\{@(\w+)\}/g) || []).forEach((mm) => { const id = mm.slice(2, -1); if (NS[id]) o.push({ g: "nahv", ar: nsText(NS[id]), src, act: `data-sgo="${src}|sum"` }); }));
     l.ex.forEach((ex, ei) => { if (ex.extra) return; (ex.items || []).forEach((it) => { const t = typeof it === "string" ? parseCls(it).map((x) => x.w).join(" ") : Array.isArray(it) ? it[0] : null; if (t) o.push({ g: "nahv", ar: t, src, act: `data-sgo="${src}|ex|${ei}"` }); }); }); });
