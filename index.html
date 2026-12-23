@@ -44387,11 +44387,44 @@ function setView(h) {
   else { V.view = "home"; V.book = null; }
   afterSetView();
 }
-function route() { setView(curHash()); closeSheet(); kbToggle(false); render(); window.scrollTo(0, 0); }
+/* «Орқага»: ҳавола орқали ўтилганда келинган жой (саҳифа, бўлим, варақ ўрни, очиқ карточка) BK га ёзилади */
+let BK = [];
+const bkOpen = () => [...app.querySelectorAll("details,.ref")];
+function bkPush() {
+  const o = sheet.classList.contains("open"), sh = sheet.querySelector(".shin");
+  BK.push({ h: V.h, tab: V.tab, ex: V.ex, hr: V.hr, ag: V.ag, bex: V.bex, rv: V.rv, run: V.view === "sinovx" ? RUN["mx-" + V.mx] : null, peek: [...V.peek], y: window.scrollY,
+    op: bkOpen().map((x) => (x.tagName === "DETAILS" ? x.open : x.classList.contains("open"))),
+    sh: o ? { html: sh.innerHTML, y: sh.scrollTop, cur: CUR, mut: MUTX, sel: V.sel, lang: S.lang } : null });
+  if (BK.length > 30) BK.shift();
+}
+/* Босилган тугмага қараб: пастки меню ва бош саҳифа карточкалари — янги бошланиш, олдинги/кейинги дарс — ўзгаришсиз, қолгани — ҳавола */
+function navTo(h, el) {
+  if (el.getAttribute("aria-label") === "back") { const b = BK.pop(); if (b) { V.bk = b; h = b.h; } }
+  else if (el.closest(".bnav,.bk,.cont")) BK = [];
+  else if (!el.closest(".pn") && h !== V.h) bkPush();
+  go(h);
+}
+function bkState(b) {
+  ["tab", "ex", "hr", "ag", "bex", "rv"].forEach((k) => { V[k] = b[k]; });
+  V.peek.clear(); b.peek.forEach((k) => V.peek.add(k)); if (b.run) RUN["mx-" + V.mx] = b.run;
+}
+function bkShow(b) {
+  const op = bkOpen(); if (op.length === b.op.length) op.forEach((x, i) => { if (x.tagName === "DETAILS") x.open = b.op[i]; else if (b.op[i]) { x.classList.add("open"); x.firstElementChild.lastElementChild.textContent = "−"; } });
+  window.scrollTo(0, b.y);
+  const c = b.sh; if (!c || (c.lang !== S.lang && !c.cur)) return;
+  CUR = c.cur; MUTX = c.mut; V.sel = c.sel; openSheet(c.lang === S.lang ? c.html : cardHTML(c.cur.t, c.cur.dk)); sheet.querySelector(".shin").scrollTop = c.y;
+  const w = c.sel && document.querySelector(`[data-w="${c.sel}"]`); if (w) w.classList.add("on"); markMut();
+}
+function goView(h) {
+  const b = V.bk; V.bk = null; V.nav = false; V.h = h; setView(h); if (b) bkState(b); else if (["home", "qlist", "blist"].includes(V.view)) BK = [];
+  closeSheet(); kbToggle(false); render(); if (b) bkShow(b); else window.scrollTo(0, 0);
+}
+function route() { const h = curHash(), t = BK[BK.length - 1]; if (!V.nav && h !== V.h && t && t.h === h) V.bk = BK.pop(); goView(h); }
 function go(h) {
-  if (curHash() === h) { route(); return; }
+  if (curHash() === h) { goView(h); return; }
+  V.nav = true;
   try { location.hash = h; } catch (e) {}
-  setTimeout(() => { if (curHash() !== h) { setView(h); closeSheet(); render(); window.scrollTo(0, 0); } }, 30);
+  setTimeout(() => { if (curHash() !== h) goView(h); }, 30);
 }
 function reMain() { const m = document.getElementById("main"); if (!m) { render(); return; } m.innerHTML = V.view === "qles" ? lessonBody(lessonObj()) : bBody(bLesson()); }
 
@@ -44824,7 +44857,7 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-srs],[data-tsf],[data-sgo],[data-er]"); if (!el) return; const d = el.dataset;
   if (d.srs !== undefined) { srsAct(d.srs); return; }
   if (d.tsf) { CUR = null; openSheet(tsfCard(d.tsf)); return; }
-  if (d.sgo) { const [h, tab, x] = d.sgo.split("|"); V.pend = { tab: tab || null, flash: tab === "text" ? +x : null, bex: tab === "ex" ? +x : null }; go(h); return; }
+  if (d.sgo) { const [h, tab, x] = d.sgo.split("|"); V.pend = { tab: tab || null, flash: tab === "text" ? +x : null, bex: tab === "ex" ? +x : null }; navTo(h, el); return; }
   if (d.er === "reset") { if (!V.erx) { V.erx = true; render(); return; } S.st = {}; S.er = []; V.erx = false; save(); render(); }
 });
 window.__f = { rnorm, TPI, RUN, V, S, SRI, TSFI, AUD, tsfKeyOf, srsDue, sIndex };
@@ -44968,7 +45001,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-to
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-nt],[data-say],[data-fx],[data-act],[data-go],[data-lang],[data-lv],[data-tab],[data-w],[data-voc],[data-ctab],[data-ref],[data-ex],[data-hr],[data-ag],[data-bex],[data-run],[data-chk],[data-corr],[data-set],[data-jw],[data-ck],[data-clschk],[data-rul]");
   if (!el) return; const d = el.dataset;
-  if (d.go !== undefined) { go(d.go); return; }
+  if (d.go !== undefined) { navTo(d.go, el); return; }
   if (d.act === "langs") { langSheet(); return; }
   if (d.lang) { const inList = !!el.closest(".llist"); S.lang = d.lang; save(); render(); if (inList) closeSheet(); else if (sheet.classList.contains("open") && CUR) openSheet(cardHTML(CUR.t, CUR.dk)); return; }
   if (d.act === "settings") { CUR = null; openSheet(settingsHTML()); return; }
