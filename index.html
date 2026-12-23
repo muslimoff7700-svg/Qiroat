@@ -411,7 +411,12 @@ table.jtb{border-collapse:collapse;font-size:13px;line-height:1.35;min-width:100
 table.jtb th{font-weight:600;color:var(--mut);text-align:start;padding:6px;border-bottom:2px solid var(--ink);white-space:nowrap}
 table.jtb td{padding:5px 6px;border-bottom:1px solid var(--rule);vertical-align:middle}
 table.jtb td:first-child{color:var(--mut);font-size:12px}
-table.hsn td,table.hsn th{text-align:center;padding:6px 2px}table.hsn td:first-child{color:inherit;font-size:13px}table.hsn tr:nth-child(3) td{border-bottom:2px solid var(--mut)}.hsnb .jtw{margin:8px 0}.hsnb p{margin:8px 0 4px;font-size:14px}.hsl{margin:4px 0;padding-inline-start:18px;font-size:14px}.hsl li{margin:4px 0}.hs-a{color:light-dark(#1f7a3d,#7fd39a)}.hs-h{color:light-dark(#1f5fa8,#8fbcf5)}.hs-q{color:light-dark(#a85a00,#f0b26a)}.hs-m{color:var(--red)}.hs-x{color:var(--mut)}
+table.jtb.hsn{border-collapse:separate;border-spacing:5px;table-layout:fixed;width:100%;margin:0}table.hsn th{text-align:center;padding:4px 0;border:0;font-size:14px;color:var(--ink)}
+table.hsn .hgr td{text-align:center;padding:8px 0 2px;border:0;font-size:14px;font-weight:600;color:var(--ink)}.hsn .hgr .ar{font-size:20px}
+table.hsn td.hc{text-align:center;padding:4px 0 7px;border:1.5px solid var(--hc);border-radius:10px;background:color-mix(in srgb,var(--hc) 9%,transparent)}
+.hsn .hx{display:block;font-family:var(--arf);font-size:min(6.6cqw,27px);line-height:1.9;color:var(--ink);white-space:nowrap}.hsn .hx b{color:var(--hc)}.hsn .hg{display:inline-block;padding:1px min(2.2cqw,8px);border-radius:9px;background:var(--hc);color:var(--bg);font-size:min(3.8cqw,12px);font-weight:600}
+.hsnb{container-type:inline-size}.hsnb .jtw{margin:8px 0;padding:0;overflow-x:clip;overflow-y:visible}.hsnb p{margin:8px 0 4px;font-size:14px}.hsnb>p .ar,.hsl .ar{font-weight:700;font-size:1.45em;color:var(--red)}.hsl{margin:4px 0;padding-inline-start:18px;font-size:14px}.hsl li{margin:6px 0}.hsl li>b{color:var(--hc)}
+.hs-a{--hc:light-dark(#1f7a3d,#7fd39a)}.hs-h{--hc:light-dark(#1f5fa8,#8fbcf5)}.hs-q{--hc:light-dark(#a85a00,#f0b26a)}.hs-m{--hc:var(--red)}.hs-x{--hc:light-dark(#6b4fa0,#c3aef0)}.hsl li .ar{color:var(--hc)}
 table.jtb .jw{font-size:21px;line-height:1.4;display:inline-block}
 table.cjt{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
 table.cjt td{padding:3px 6px;border-bottom:1px solid var(--rule);vertical-align:middle}
@@ -45004,9 +45009,10 @@ const NTM = { "الذي": [0, 0], "التي": [0, 1], "اللذان": [1, 0], "�
 const natMb = (w, ar) => /مَحَلِّ (رَفْعٍ|نَصْبٍ|جَرٍّ) (نَعْتٌ|صِفَةٌ)|، نَعْتٌ لِـ.*مَحَلِّ إِعْرَابِهِ/.test(ar) && !/جُمْلَة|مُتَعَلِّق/.test(ar) && NTM[strip(w)];
 /* Сифат ва маъмулининг 18 ҳолати (HSN): наҳв 31-бўлим, 17-дарс изоҳи ва наът карточкаси. me — шу сўзнинг ўзи сабабий наът */
 function hsnHTML(me) { const p = (x) => `<p>${bMix(x)}</p>`, W = HSN.flat().map((x) => x.split("|"));
-  const cell = (x) => { const [a, t] = x.split("|"); return `<td><span class="jw" lang="ar" dir="rtl">${esc(a)}</span><br><b class="hs-${t}">${esc(L(HSNT[t]))}</b></td>`; };
-  const tb = `<div class="jtw"><table class="jtb hsn"><thead><tr>${[LL("рафъ", "раф"), LL("насб", "насб"), LL("жарр", "джарр")].map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${HSN.map((r) => `<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const li = (t, uz, ru) => `<li><b class="hs-${t}">${esc(L(HSNT[t]))} (${W.filter((x) => x[1] === t).length})</b> — ${bMix(LL(uz, ru))}</li>`;
+  const cell = (x) => { const [a, t] = x.split("|"); const [q, n] = a.split(" "); return `<td class="hc hs-${t}"><span class="hx" lang="ar" dir="rtl">${esc(q)} <b>${esc(n)}</b></span><span class="hg">${esc(L(HSNT[t]))}</span></td>`; };
+  const grp = (uz, ru) => `<tr class="hgr"><td colspan="3">${bMix(LL(uz, ru))}</td></tr>`, rows = (a) => a.map((r) => `<tr>${r.map(cell).join("")}</tr>`).join("");
+  const tb = `<div class="jtw"><table class="jtb hsn"><thead><tr>${[LL("рафъ", "раф"), LL("насб", "насб"), LL("жарр", "джарр")].map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${grp("Сифат ال сиз", "Определение без ال")}${rows(HSN.slice(0, 3))}${grp("Сифат ال ли", "Определение с ال")}${rows(HSN.slice(3))}</tbody></table></div>`;
+  const li = (t, uz, ru) => `<li class="hs-${t}"><b>${esc(L(HSNT[t]))} (${W.filter((x) => x[1] === t).length})</b> — ${bMix(LL(uz, ru))}</li>`;
   return `<div class="hsnb">${p(LL("Ҳаммасининг маъноси бир: «юзи чиройли». Сифат ال ли ёки ال сиз (2), кейинги исм замирли, ال ли ёки иккаласисиз (3), эъроби рафъ, насб ёки жарр (3): 2 × 3 × 3 = **18**.", "Смысл у всех один: «красивый лицом». Определение с ال или без (2); следующее имя с местоимением, с ال или без обоих (3); его падеж — раф‘, насб или джарр (3): 2 × 3 × 3 = **18**."))}${tb}
     ${p(LL("**Тоифаси** мавсуфга қайтадиган замирлар сонига қараб белгиланади:", "**Разряд** зависит от числа местоимений, возвращающихся к мавсуфу:"))}<ul class="hsl">
     ${li("a", "замир битта, айнан керагича. Ё исмда (وَجْهُهُ), ё сифатнинг ичида яширин (حَسَنُ الْوَجْهِ).", "местоимение одно, ровно сколько нужно: либо в имени (وَجْهُهُ), либо скрыто в определении (حَسَنُ الْوَجْهِ).")}
