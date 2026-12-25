@@ -1,4 +1,4 @@
-# «Ж:» қаторларини Hanafi овозида ёзади: ҳар ибора NT марта ўқитилади, сўз охири энг тўлиқ чиққани олинади.
+# Эъроб қаторлари («сўз: …») учун кейин irob_ar.py ни юргизинг. «Ж:» қаторларини Hanafi овозида ёзади: ҳар ибора NT марта ўқитилади, сўз охири энг тўлиқ чиққани олинади.
 # DARS=dars-02 NT=12 python3 ovoz_ar.py   (tanlov.json да бори қайта ёзилмайди; қайта ёздириш учун ўша қаторни ўчиринг)
 # Керак: pip install numpy praat-parselmouth, ffmpeg
 import re,math,shutil,random
@@ -28,6 +28,14 @@ def full(t):
     v=b[-1];s=b[:-1]
     if s.endswith('ة'): s=s[:-1]+'ت'
     return s+{'ُ':'ُو','َ':'َا','ِ':'ِي','ٌ':'ُنْ','ٍ':'ِنْ','ً':'َنْ'}[v]+p
+# «сўз: эъроб» — сўз алоҳида ўқилади (охири тўлиқ), эъроб эса вергулларда тўхтамай, қўшиб ўқилади: ҳаракатлар қисқа, табиий чиқади
+AMR=('خُذِ','هَاتِ')   # чўзилса «хузий», «ҳотий» (муаннас) бўлиб кетади
+# экрандаги ёзув ўзгармайди, фақат ўқитилиши: аслича берилса, «а» ўрнига «у/о» чиққан (фойдаланувчи эътирози)
+OQ={'لِالْتِقَاءِ':'لِلْتِقَآءِ','الْمَكَانِيَّةِ':'الْمَكَاانِيَّةِ'}
+def ayt(t):
+    for a,b in OQ.items(): t=t.replace(a,b)
+    if ': ' in t: h,b=t.split(': ',1);return (h if h in AMR else full(h).rstrip('.'))+'، '+full(b.replace('،',''))
+    q=t.split('، ');return '، '.join(full(x).rstrip('.') if i<len(q)-1 else full(x) for i,x in enumerate(q))
 def kind(t):
     b=t.rstrip('.؟');return {'ُ':'u','َ':'a','ِ':'i','ٌ':'n','ا':'n' if b.endswith('ًا') else 'a'}.get(b[-1],'x')   # x: охири ўлчанмайди, фақат баландлик
 def score(w,k):
@@ -49,19 +57,22 @@ def meas(w,a=None,b=None):
     if not ts:return None
     m=lambda f:int(np.nanmedian([f(t) for t in ts]));return dict(F0=m(p.get_value_at_time),F1=m(lambda t:F.get_value_at_time(1,t)),F2=m(lambda t:F.get_value_at_time(2,t)),d=round(len(ts)*.01,2))
 
+# узун эъроб ўртасидаги ортиқча тўхташлар (0.35 сониядан ошгани), жами сония
+def tuxt(w):
+    I=parselmouth.Sound(w).to_intensity(time_step=.01);b=I.values[0]>I.values.max()-32;q=np.flatnonzero(b);d=np.diff(q)*.01;return float(sum(x-.35 for x in d if x>.35))
 if __name__=="__main__":
     os.makedirs(X,exist_ok=True);os.makedirs(P+'ovoz',exist_ok=True);v=os.environ.get('OVOZ','hanafi');NT=int(os.environ.get('NT','10'))
     N=json.load(open(P+'tanlov.json')) if os.path.exists(P+'tanlov.json') else {}
     # рўйхат («،» билан) битта нафасда ўқилади: сўзлар оҳанги бир хил чиқсин
     U=[t for t in dict.fromkeys(t for _,k,t,_ in S if k=='A') if t not in N and not all(x in N for x in t.split('، '))]
-    say=lambda t:'، '.join(full(x).rstrip('.') if i<len(t.split('، '))-1 else full(x) for i,x in enumerate(t.split('، ')))
+    say=ayt
     J=[(t,s) for t in U for s in range(1,NT+1)];M=MODELS['v2']
     with ThreadPoolExecutor(5) as e: R=dict(zip(J,e.map(lambda j:gen(v,M[0],say(j[0]),seed=j[1],**M[1]),J)))
     for t in U:
         c=[]
         for s in range(1,NT+1):
             r=R[t,s];m=r and meas(r[0])
-            if m: c.append((score(r[0],kind(t))[0]-4*abs(math.log2(m['F0']/125)),s,r[0]))   # 125 Гц: дарсдаги ўртача баландлик
+            if m: c.append((score(r[0],kind(t))[0]-(2*tuxt(r[0]) if ': ' in t else 0)-4*abs(math.log2(m['F0']/125)),s,r[0]))   # 125 Гц: дарсдаги ўртача баландлик
         if not c: print('ЁЗИЛМАДИ',t);continue
         c.sort(reverse=True);f='A'+os.path.basename(c[0][2])[:-4]+'.json';shutil.copy(c[0][2][:-4]+'.json',P+'ovoz/'+f);N[t]=f;print(t,'вариант',c[0][1],round(c[0][0],2))
     json.dump(N,open(P+'tanlov.json','w'),ensure_ascii=False,indent=1)

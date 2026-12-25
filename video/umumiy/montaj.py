@@ -1,10 +1,10 @@
 # Бўлакларни битта овозга йиғади ва ҳар ҳарфнинг вақтини чиқаради (chiqish/ovoz.raw, chiqish/vaqt.json). DARS=dars-01 python3 montaj.py
 import json,subprocess,array,base64,math
 from concurrent.futures import ThreadPoolExecutor
-from ovoz_uz import S,fn,P,say
+from ovoz_uz import S,ZB,fn,P,say
 SR=44100;FPS=25
 import os,re
-B=json.load(open(P+'tanlov.json'));os.makedirs(P+'chiqish',exist_ok=True);Z=S[-1][0]
+B=json.load(open(P+'tanlov.json'));os.makedirs(P+'chiqish',exist_ok=True);Z=ZB
 def wt(t,al):
     # экрандаги матннинг ҳар ҳарфи учун вақт: сўзма-сўз мослаш (ўқитилган матн охири бошқача ёзилган)
     a=''.join(al['characters']);c=al['character_start_times_seconds'];src=[(m.start(),m.end()) for m in re.finditer(r'\S+',a)];dst=[(m.start(),m.end()) for m in re.finditer(r'\S+',t)]
@@ -52,7 +52,8 @@ def bell(t,f,v=.13,dur=1.1):
         x=i/SR;y=sum(m*math.sin(2*math.pi*f*k*x)*math.exp(-x*(3.2+k*1.5)) for k,m in((1,1),(2.01,.4),(3.02,.18)))*min(1,x/.004)
         if a+i<len(pcm):pcm[a+i]=max(-32700,min(32700,int(pcm[a+i]+y*v*19660)))
 # қўнғироқча товушлари: [бўлим, ўзбекча гап рақами, сўз, кечикиш, частота, баландлик, узунлик]
-for s,n,w,o,f,v,d in (json.load(open(P+'jarang.json')) if os.path.exists(P+'jarang.json') else []): bell(at([e for e in ev if e['s']==s and e['k']=='U'][n],w)+o,f,v,d)
+for s,n,w,o,f,v,d in (json.load(open(P+'jarang.json')) if os.path.exists(P+'jarang.json') else []):
+    if any(e['s']==s for e in ev): bell(at([e for e in ev if e['s']==s and e['k']=='U'][n],w)+o,f,v,d)
 open(P+'chiqish/ovoz.raw','wb').write(pcm.tobytes());print(len(ev),ev[-1]['e'])
 for e in ev:
     if e['k']=='U': print(e['s'],round(len(e['t'])/e['d'],1),end='; ')
