@@ -13,25 +13,40 @@ ZB=sec  # охирги бўлим (хулоса)
 if os.environ.get('BOLIM'): S=[x for x in S if str(x[0]) in os.environ['BOLIM'].split(',')]
 # ёзилиши билан ўқилиши фарқ қиладиган гаплар (масалан, «тои» ўзбекча «о» билан чиқиши учун лотинча): сўзлар сони бир хил бўлсин
 SAY=json.load(open(P+'oqilishi.json')) if os.path.exists(P+'oqilishi.json') else {}
-say=lambda t:SAY.get(t,t)
+# «-ни» ва изофадаги «и» «билан» даги каби қисқа ўқилсин (фойдаланувчи танлаган): гап лотинча, шу «и» эса нуқтасиз «ı» билан берилади.
+# oqilishi.json да "*и": "ı" бўлса ишлайди (1-видеонинг тайёр овозига тегмаслик учун)
+QI=SAY.pop('*и','')
+KI=re.compile(r"((?:\b(?!яъни\b|қани\b)[а-яёўқғҳ]+н|\bфеъл|\bисм(?=и ишора)|\bзарф(?=и макон)))и\b",re.I)
+LT=dict(zip('абвгдезийклмнопрстуфхъэўқғҳ',['a','b','v','g','d','e','z','i','y','k','l','m','n','o','p','r','s','t','u','f','x','ʼ','e','oʻ','q','gʻ','h']));LT.update({'ж':'j','ч':'ch','ш':'sh','ё':'yo','ю':'yu','я':'ya','ц':'ts','ь':''})
+def lot(t):
+    o='';b=' '
+    for c in t:
+        l=c.lower();x='ye' if l=='е' and not (b.isalpha() and b not in 'аеёиоуэюяўъ') else LT.get(l,c);o+=x[:1].upper()+x[1:] if c!=l else x;b=l
+    return o
+def say(t):
+    if t in SAY: return SAY[t]
+    return lot(KI.sub(lambda m:m[1]+QI,t)) if QI and KI.search(t) else t
 fn=lambda k,t:P+'ovoz/'+k+hashlib.md5((VO[k][0]+say(t)).encode()).hexdigest()[:12]+'.json'
-# изофадаги «и» («феъли амр») «қаламни», «-нинг» даги каби қисқа ўзбекча «и» бўлсин: 4 марта ёздириб, энг яқини олинади
-IZ=re.compile(r'(?:феъли амр|исми ишора|зарфи макон)');BET=4
+# қисқа «ı» ни ўлчайди: F2 1650 дан ошса, чўзиқ «ӣ» га ўхшаб қолган; шунда яна ёздирилади (кўпи билан BET марта), энг яхшиси олинади
+BET=3
 def izo(f):
     import parselmouth,numpy as np
-    d=json.load(open(f));al=d['alignment'];t=''.join(al['characters']);w=f+'.wav'
+    d=json.load(open(f));al=d['alignment'];w=f+'.wav'
     subprocess.run(["ffmpeg","-v","error","-y","-i","pipe:0","-ac","1","-ar","22050",w],input=base64.b64decode(d['audio_base64']),check=True)
     F=parselmouth.Sound(w).to_formant_burg(time_step=.005,maximum_formant=5000);os.remove(w);q=[]
-    for m in IZ.finditer(t.lower()):
-        i=t.index(' ',m.start())-1;a,b=al['character_start_times_seconds'][i],al['character_end_times_seconds'][i];x=np.linspace(a+(b-a)*.2,b-(b-a)*.2,9)
-        g=lambda n:float(np.nanmedian([F.get_value_at_time(n,y) for y in x]));q.append(max(0,g(1)-430)+max(0,1950-g(2))/3)   # ўзбекча «и»: F1 ≈ 410, F2 ≈ 2000–2400
-    return max(q)
+    for c,a,b in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']):
+        if c==QI: q.append(round(float(np.nanmedian([F.get_value_at_time(2,y) for y in np.linspace(a+(b-a)*.2,b-(b-a)*.2,9)]))))
+    return q
 def one(j):
     k,t=j;f=fn(k,t)
     if os.path.exists(f): return 0
-    if not IZ.search(say(t).lower()): return yoz(k,t,f)
-    V=[f'{f}.{n}' for n in range(1,BET+1)];c=sum(yoz(k,t,v,n) for n,v in enumerate(V,1));V=[v for v in V if os.path.exists(v)]
-    if V: q=sorted((round(izo(v)),v) for v in V);print('изофа «и»си',t[:40],[x for x,_ in q]);os.rename(q[0][1],f);[os.remove(v) for _,v in q[1:]]
+    if not QI or QI not in say(t): return yoz(k,t,f)
+    V=[];c=0
+    for n in range(1,BET+1):
+        v=f'{f}.{n}';c+=yoz(k,t,v,n)
+        if os.path.exists(v): q=izo(v);V.append((sum(max(0,x-1650) for x in q),n,v,q))
+        if V and min(V)[0]==0: break
+    if V: V.sort();print('«ı»',t[:40],V[0][3],f'({len(V)} марта)',flush=True);os.rename(V[0][2],f);[os.remove(v[2]) for v in V[1:]]
     return c
 def yoz(k,t,f,seed=None):
     b=json.dumps({"text":say(t),"model_id":"eleven_v4","language_code":VO[k][1],**({"seed":seed} if seed else {})},ensure_ascii=False)
