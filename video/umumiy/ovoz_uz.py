@@ -41,7 +41,7 @@ def izo(f):
     for c,a,b in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']):
         if c==QI: q.append(round(float(np.nanmedian([F.get_value_at_time(2,y) for y in np.linspace(a+(b-a)*.2,b-(b-a)*.2,9)]))))
     return q
-# «mafuulun» нинг «а/у» узунлиги ва «ф» ёнидаги «ҳ» га ўхшаш шовқин, «işora» да «ш» дан кейинги нафас бўшлиғи (мс): 45 гача — меъёр
+# «maf-ʼuulun» да товушлар тартиби ва узунлиги, «işora» да «ш» дан кейинги нафас бўшлиғи (мс): 45 гача — меъёр
 def shov(f):
     import parselmouth,numpy as np
     d=json.load(open(f));al=d['alignment'];C=''.join(al['characters']);A=al['character_start_times_seconds'];B=al['character_end_times_seconds'];w=f+'.wav'
@@ -55,14 +55,15 @@ def shov(f):
             P2=np.abs(np.fft.rfft(v*np.hanning(len(v)),1024))**2;h=np.fft.rfftfreq(1024,1/22050);k=h>700;o.append(((P2[k]*h[k]).sum()/(P2[k].sum()+1e-12),I.get_value(y),p.get_value_at_time(y)>0))
         return o
     F=s.to_formant_burg(time_step=.005,maximum_formant=5000)
-    for m in re.finditer('mafuul',C,re.I):   # «маҳбуб» каби: «а» қисқа (45–100 мс), «у» чўзиқ (130 мс дан), «ф» ёнида «ҳ» йўқ
-        a=A[m.start()];n=int((B[m.end()-1]-a)/.005);o=fr(a,B[m.end()-1],.005);f=[i for i,z in enumerate(o) if z[0]>4300 and not z[2]]
+    for m in re.finditer("maf-ʼuul",C,re.I):   # «мафъулун»: «а» қисқа, «ф», кейин «ъ» (арабча ع каби 40–130 мс бўғиқ овоз), кейин чўзиқ «у» (130 мс дан)
+        a=A[m.start()];n=int((B[m.end()-1]-a)/.005);o=fr(a,B[m.end()-1],.005);f=[i for i,z in enumerate(o) if z[0]>3500 and not z[2]]
         if not f: q.append(300);continue
-        g=lambda k,i:F.get_value_at_time(k,a+i*.005);mx=max(z[1] for z in o)
-        va=5*sum(1 for i in range(f[0]) if o[i][1]>mx-9 and g(1,i)>450);vu=5*sum(1 for i in range(f[-1]+1,len(o)) if o[i][2] and o[i][1]>mx-12 and g(1,i)<480 and g(2,i)<1500)
-        h=5*sum(1 for z in o[8:f[0]] if not z[2]);k=f[-1]+1
-        while k<len(o) and not (o[k][2] and o[k][1]>mx-12): k+=1
-        h+=5*(k-f[-1]-1);print('   мафъулун: а',va,'у',vu,'нафас',h);q.append(45+max(0,45-va)+max(0,va-100)+max(0,130-vu)+max(0,h-20))
+        g=lambda k,i:F.get_value_at_time(k,a+i*.005);mx=max(z[1] for z in o);v=[i for i in range(f[0]) if o[i][1]>mx-9 and g(1,i)>450]
+        if not v: q.append(300);continue
+        va=5*len(v);old=5*(f[0]-v[-1]-1);k=f[-1]+1;ayn=0   # old — «ф» дан олдинги бўғилиш: катта бўлса, «маъфулун» эшитилади
+        while k<len(o) and not (o[k][2] and o[k][1]>mx-10): ayn+=5;k+=1
+        vu=5*sum(1 for i in range(k,len(o)) if o[i][2] and o[i][1]>mx-12)
+        print('   мафъулун: а',va,'ф дан олдин',old,'ъ',ayn,'у',vu);q.append(45+max(0,45-va)+max(0,va-100)//2+2*max(0,old-20)+2*max(0,40-ayn)+max(0,ayn-130)+max(0,130-vu))
     for m in re.finditer('işora',C,re.I):
         o=fr(A[m.start()]-.06,B[m.start()+3]);k=[i for i,z in enumerate(o) if z[0]>2600 and not z[2]]
         if not k: q.append(200);continue
@@ -75,7 +76,7 @@ def qisq(f,mq=.085):
     import parselmouth,numpy as np
     d=json.load(open(f));al=d['alignment'];A=al['character_start_times_seconds'];B=al['character_end_times_seconds'];C=''.join(al['characters']);R=44100
     x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","pipe:0","-ac","1","-ar",str(R),"-f","f32le","-"],input=base64.b64decode(d['audio_base64']),capture_output=True,check=True).stdout,dtype='<f4').copy()
-    for m in re.finditer('mafuul',C,re.I):
+    for m in re.finditer('maf-ʼuul',C,re.I):
         s=parselmouth.Sound(x.astype(float),R);F=s.to_formant_burg(time_step=.005,maximum_formant=5000);I=s.to_intensity(time_step=.005);p=s.to_pitch(time_step=.005);a=A[m.start()]
         T=np.arange(a,A[m.start()+2]+.03,.005);mx=max(I.get_value(y) for y in T);v=[y for y in T if p.get_value_at_time(y)>0 and I.get_value(y)>mx-9 and F.get_value_at_time(1,y)>450]
         if not v or v[-1]-v[0]<.1: continue
@@ -87,6 +88,22 @@ def qisq(f,mq=.085):
             for j,y in enumerate(L): L[j]=round(y if y<i/R else max(i/R,y-g),3)
         print('   «а» қисқарди:',round(1000*g),'мс, тўлқин ўхшашлиги',round(o,3))
     d['audio_base64']=base64.b64encode(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ar",str(R),"-ac","1","-i","-","-b:a","192k","-f","mp3","-"],input=x.astype('<f4').tobytes(),capture_output=True,check=True).stdout).decode();json.dump(d,open(f,'w'),ensure_ascii=False)
+# f1 даги гапнинг боши (c1 гача) + f2 нинг давоми (c2 дан) → chiq: икки гап бир хил бошланса, тўғри ўқилган бошини иккинчисига улайди. Улаш жойи — сўзлар орасидаги энг жим нуқта
+def ula(f1,c1,f2,c2,chiq,txt,tan=.3):
+    import numpy as np
+    R=44100;Y=[]
+    for f in (f1,f2):
+        d=json.load(open(f));Y.append((d['alignment'],np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","pipe:0","-ac","1","-ar",str(R),"-f","f32le","-"],input=base64.b64decode(d['audio_base64']),capture_output=True,check=True).stdout,dtype='<f4')))
+    K='character_start_times_seconds';E='character_end_times_seconds';(A,x),(B,y)=Y;i=''.join(A['characters']).index(c1)+len(c1);j=''.join(B['characters']).index(c2)
+    rms=lambda v:float(np.sqrt((v[np.abs(v)>.01]**2).mean()))
+    def jim(v,a,b):   # [a,b] даги энг жим 20 мс нинг ўртаси
+        w=int(.02*R);T=range(int(a*R),max(int(a*R)+1,int(b*R)-w),220);return (min(T,key=lambda k:float((v[k:k+w]**2).sum()))+w//2)/R
+    p=jim(x,A[E][i-1]-.02,A[K][i+1]+.05);q=jim(y,B[E][j-3]-.02,B[K][j]+.02)
+    n=int(.008*R);u=x[:int(p*R)].copy();v=y[int(q*R):].copy()*(rms(x[:int(p*R)])/rms(y));u[-n:]*=np.linspace(1,0,n);v[:n]*=np.linspace(0,1,n)
+    # тўхташ tan с бўлиши учун орасига жимлик қўшилади
+    j2=max(0,tan-(p-A[E][i-1])-(B[K][j]-q));z=np.concatenate([u,np.zeros(int(j2*R),'<f4'),v]);g=p+j2-q;C=A['characters'][:i]+[',',' ']+B['characters'][j:]
+    al={'characters':C,K:A[K][:i]+[round(p,3),round(p,3)]+[round(t+g,3) for t in B[K][j:]],E:A[E][:i]+[round(p,3),round(p+j2,3)]+[round(t+g,3) for t in B[E][j:]]};assert ''.join(C)==txt,''.join(C)
+    json.dump({'audio_base64':base64.b64encode(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ar",str(R),"-ac","1","-i","-","-b:a","192k","-f","mp3","-"],input=np.clip(z,-1,1).astype('<f4').tobytes(),capture_output=True,check=True).stdout).decode(),'alignment':al},open(chiq,'w'),ensure_ascii=False);print('уланди:',round(p,2),'+',round(j2,2),'+',round(q,2))
 def one(j):
     k,t=j;f=fn(k,t)
     if os.path.exists(f): return 0
@@ -96,7 +113,7 @@ def one(j):
         v=f'{f}.{n}';c+=yoz(k,t,v,n)
         if os.path.exists(v): q=izo(v);z=shov(v);V.append((sum(max(0,x-1650) for x in q)+5*sum(max(0,x-45) for x in z),n,v,q+z))
         if V and min(V)[0]==0: break
-    if V: V.sort();print('«ı»',t[:40],V[0][3],f'({len(V)} марта)',flush=True);os.rename(V[0][2],f);'mafuul' in say(t).lower() and qisq(f);[os.remove(v[2]) for v in V[1:]]
+    if V: V.sort();print('«ı»',t[:40],V[0][3],f'({len(V)} марта)',flush=True);os.rename(V[0][2],f);'maf-ʼuul' in say(t).lower() and qisq(f);[os.remove(v[2]) for v in V[1:]]
     return c
 def yoz(k,t,f,seed=None):
     b=json.dumps({"text":say(t),"model_id":"eleven_v4","language_code":VO[k][1],**({"seed":seed} if seed else {})},ensure_ascii=False)
