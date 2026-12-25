@@ -22,7 +22,7 @@ def BL(t):   # ўқитиладиган бўлаклар; эъробнинг о�
 T=list(dict.fromkeys(t for _,k,t,_ in SC if k=='A' and not all(x in N for x in QS(t))));U=list(dict.fromkeys(y for t in T for x in QS(t) if x not in N for y in BL(x)))
 def tay(u):   # ўқитиладиган матнлар
   b=u.rstrip(':').replace('هَذَا','هَٰذَا').replace('هَذِهِ','هَٰذِهِ');p='،' if b[-1]=='،' else '';b=b.rstrip('،')
-  if b in O.AMR: return [b+'.',b[:-1]+'ِي.']
+  if b in O.AMR: return [b+'.']   # чўзилса, «хузий», «ҳотий» (муаннас) бўлиб кетади
   if 'اللهِ' in b: return ['عَبْدُ اللهِ.','عَبْدُ اللَّٰهِ.','عَبْدُ اللّٰهِي.','عَبْدُ ٱللَّٰهِ.','عَبْدُ اللَّاهِي.','عَبْدُ الله.','عَبْدُاللهِ.']
   if b.startswith('ال'): b='اَ'+b[1:]
   f=O.full(re.sub('يٌّ([.؟]?)$',r'يُّنْ\1',b)+('' if b[-1] in '.؟' else '.'))
@@ -73,12 +73,16 @@ def g(j):
   try: return g0(j)
   except Exception as e: print('ХАТО',j,repr(e)[:150]);return j,None
 K='character_start_times_seconds';E='character_end_times_seconds'
+def baland(x,R):   # охирги ҳаракат (130 мс) паст айтилган бўлса, чўққидан −18 дБ гача кўтаради (кўпи билан 6 дБ)
+  n=int(.02*R);v=np.array([20*np.log10(np.sqrt((x[i:i+n]**2).mean())+1e-6) for i in range(0,len(x)-n,n)]);m=v.max();e=np.flatnonzero(v>m-28)[-1]+1;l=np.median(v[max(0,e-5):e]);g=min(6,max(0,m-18-l))
+  if g<.5: return x
+  a=e*n-int(.13*R);y=np.ones(len(x),'<f4');k=int(.03*R);y[a:]=10**(g/20);y[a-k:a]=np.linspace(1,10**(g/20),k);return x*y
 def qosh(q,tan=.45,ora=' – '):   # савол ва жавоб: орасида tan с тўхташ, охирлари кесилмайди
   import base64,subprocess
   o=np.zeros(0,'<f4');C=[];A=[];B=[];R=44100
   for n,f in enumerate(q):
     d=json.load(open(f));al=d['alignment'];x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","pipe:0","-ac","1","-ar",str(R),"-f","f32le","-"],input=base64.b64decode(d['audio_base64']),capture_output=True,check=True).stdout,dtype='<f4')
-    l=np.flatnonzero(np.abs(x)>.012);a=max(0,l[0]-int(.04*R));z=min(len(x),l[-1]+int(.2*R));x=x[a:z].copy();x*=.08/np.sqrt((x[np.abs(x)>.01]**2).mean());m=int(.12*R);x[-m:]*=np.linspace(1,0,m)[:len(x[-m:])]
+    l=np.flatnonzero(np.abs(x)>.012);a=max(0,l[0]-int(.04*R));z=min(len(x),l[-1]+int(.2*R));x=x[a:z].copy();x*=.08/np.sqrt((x[np.abs(x)>.01]**2).mean());x=baland(x,R);m=int(.12*R);x[-m:]*=np.linspace(1,0,m)[:len(x[-m:])]
     if n: g=len(o)/R;C+=list(ora);A+=[g]*len(ora);B+=[g]*len(ora);o=np.concatenate([o,np.zeros(int(tan*R),'<f4')])
     s=len(o)/R-a/R;C+=al['characters'];A+=[round(max(0,t+s),3) for t in al[K]];B+=[round(max(0,t+s),3) for t in al[E]];o=np.concatenate([o,x])
   b=subprocess.run(["ffmpeg","-v","error","-f","f32le","-ar",str(R),"-ac","1","-i","-","-b:a","192k","-f","mp3","-"],input=np.clip(o,-1,1).astype('<f4').tobytes(),capture_output=True,check=True).stdout
