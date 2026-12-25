@@ -13,6 +13,7 @@ def band(f,ms=.09):
   s=parselmouth.Sound(f+'.wav');I=s.to_intensity(time_step=.005);v=I.values[0];e=I.xs()[v>v.max()-20][-1];x=s.values[0];a=x[int((e-ms)*22050):int(e*22050)]
   P=np.abs(np.fft.rfft(a*np.hanning(len(a)),4096))**2;h=np.fft.rfftfreq(4096,1/22050);E=lambda l,u:10*np.log10(P[(h>l)&(h<u)].sum()+1e-15)
   return E(500,1100)-E(150,450)
+TB=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/bolak.json'))   # тасдиқланган эъроб бўлаклари: {бўлак: [матн, уруғ]}, кейинги дарсларда ҳам айнан шу овоз
 N=json.load(open(P+'tanlov.json')) if os.path.exists(P+'tanlov.json') else {}
 ir=lambda t:len(IR.bol(t))>1          # эъроб қатори
 QS=lambda t:[t] if ir(t) else t.split('، ')   # tanlov.json даги калитлар
@@ -23,17 +24,25 @@ T=list(dict.fromkeys(t for _,k,t,_ in SC if k=='A' and not all(x in N for x in Q
 def tay(u):   # ўқитиладиган матнлар
   b=u.rstrip(':').replace('هَذَا','هَٰذَا').replace('هَذِهِ','هَٰذِهِ');p='،' if b[-1]=='،' else '';b=b.rstrip('،')
   if b in O.AMR: return [b+'.']   # чўзилса, «хузий», «ҳотий» (муаннас) бўлиб кетади
+  if b=='اللهِ': return ['أَللَّاهِي.','اَللّٰهِي.','أَللَّٰهِي.']
+  if 'أَيْنَ عَبْدُ اللهِ' in b: return ['أَيْنَ عَبْدُ اللَّاهِي؟','أَيْنَ عَبْدُ اللّٰهِي؟']
   if 'اللهِ' in b: return ['عَبْدُ اللهِ.','عَبْدُ اللَّٰهِ.','عَبْدُ اللّٰهِي.','عَبْدُ ٱللَّٰهِ.','عَبْدُ اللَّاهِي.','عَبْدُ الله.','عَبْدُاللهِ.']
   if b.startswith('ال'): b='اَ'+b[1:]
   f=O.full(re.sub('يٌّ([.؟]?)$',r'يُّنْ\1',b)+('' if b[-1] in '.؟' else '.'))
-  if 'الْمَدْرَسَةِ' in b: return [f,'فِي الْمَدْرَسَةِ.','فِي الْمَدْرَسَتِ.','فِلْمَدْرَسَتِي.']
-  if 'الدَّرْسَ.' in b: return [f,'أَ'+f[2:],'أَتِّلْمِيذُ يَقْرَأُ الدَّرْسَا.','أَتِّلْمِيذُ يَقْرَأُ الدَّرْسَ.']
+  if b.startswith('فِي الْمَدْرَسَةِ'): return [f,'فِي الْمَدْرَسَةِ.','فِي الْمَدْرَسَتِ.','فِلْمَدْرَسَتِي.']
+  if b.startswith('التِّلْمِيذُ يَقْرَأُ الدَّرْسَ'.replace('ال','اَل',1)): return [f,'أَ'+f[2:],'أَتِّلْمِيذُ يَقْرَأُ الدَّرْسَا.','أَتِّلْمِيذُ يَقْرَأُ الدَّرْسَ.']
   q=[f]+([f.replace('اَل','أَل',1)] if b[:2]=='اَ' else [])
   if IR.oq(b)!=b: q.append(O.full(IR.oq(b)+('' if b[-1]=='.' else '.')))
   # «سَبُّورَتُنْ» ҳамма уруғда «с…уратун» бўлиб чиққан («сабб» тушган): тои марбутали сўзда иккинчи ёзуви ҳам синалади
   if ' ' not in b and b.endswith('ةٌ'): q=[b+'.'] if 'بُّور' in b else q+[b+'.']
   elif re.search('ةُ[.؟]?$',b) and len(b.split())<3: q+=[re.sub('تُو([.؟])$',r'ةُو\1',x) for x in q]
+  if re.search('لْمِم.*ةُ[؟]?$',b): q+=[x.replace('الْمِم','الْمِيم').replace('أَلْمِم','أَلْمِيم').replace('اَلْمِم','اَلْمِيم') for x in q]   # «миммҳот» да «и» тушиб қолади
   return [x[:-1]+p if p else x for x in q]
+def mim(F,p,I,mx,b,t0):   # «الْمِمْحَاةُ» даги «ми» нинг «и» си, мс: биринчи жарангсиз ундошдан олдинги 330 мс ичида
+  g=F.get_value_at_time;vo=lambda y:p.get_value_at_time(y)>0;y=b+t0
+  while y<b+1.4 and any(vo(y+k) for k in(0,.015,.03,.045)): y+=.005
+  q=[(g(1,t),g(2,t),I.get_value(t)-mx) for t in np.arange(y-.33,y-.01,.005)];k=next((i for i,x in enumerate(q) if x[0]<330),len(q))+8
+  return sum(5 for a,c,i in q[k:] if 285<a<440 and c>1650 and i>-12)
 def olch(a):
   (u,t,s),f=a;r=Z.olch(f);sn,al=Z.och(f)
   F=sn.to_formant_burg(time_step=.005,maximum_formant=5000);I=sn.to_intensity(time_step=.005);p=sn.to_pitch(time_step=.005,pitch_floor=60,pitch_ceiling=300)
@@ -41,7 +50,7 @@ def olch(a):
   g=lambda x:(F.get_value_at_time(1,x),F.get_value_at_time(2,x))
   vo=[y for y in np.arange(b,e,.005) if p.get_value_at_time(y)>0];e0=e;e=vo[-1] if vo and e-vo[-1]<.15 else e
   nz=band(f)>-21   # бурун товушидан кейинги «у»: F1 ва F2 қўшилиб кетади, спектрдан ажратилади
-  c=u.rstrip('.؟:،');k={'ُ':'u','َ':'a','ِ':'i','ا':'a'}.get(c[-1],'n') if not c.endswith('ًا') else 'n';o=0
+  c=u.rstrip('.؟:،');k={'ُ':'u','َ':'a','ِ':'i','ا':'a','ي':'i'}.get(c[-1],'n') if not c.endswith('ًا') else 'n';o=0
   if k!='n':   # охирги ҳаракатнинг ҳақиқий узунлиги, мс
     mis=0;y=e
     while y>b and mis<4:
@@ -62,8 +71,9 @@ def olch(a):
   j+=max(0,L[0]-o)/12+max(0,o-L[1])/40
   if u.startswith('ال'): j+=max(0,430-r['bosh'][0])/40+max(0,r['bosh'][1]-1850)/100
   if 'الله' in u:
-    q=[y for y in np.arange(b,e,.005) if I.get_value(y)>mx-14 and (g(y)[0] or 0)>480 and y>b+.18]
+    q=[y for y in np.arange(b,e,.005) if I.get_value(y)>mx-14 and (g(y)[0] or 0)>480 and y>(b+.55*(e-b) if 'أَيْنَ' in u else b+.18)]
     r['alloh']=(5*len(q),*(int(np.median([g(y)[n] for y in q])) if q else 0 for n in(0,1)));j=max(0,130-5*len(q))/15+max(0,r['alloh'][2]-1300)/60+max(0,80-o)/12+(3 if r['oxir']>0 else 0)
+  if 'الْمِم' in u: r['mim']=mim(F,p,I,mx,b,.5 if u.startswith('هَاتِ') else .15);j+=max(0,50-r['mim'])/5
   j+=4*abs(np.log2(max(r['med'],1)/128)) if r['med'] else 9
   q=np.flatnonzero(v>mx-32);r['tx']=round(float(sum(x*.005-.15 for x in np.diff(q) if x*.005>.15)),2);j+=12*r['tx']   # бўлак ичидаги ортиқча тўхташ
   r['uzun']=e0-b;r['j']=round(float(j),2);return r
@@ -94,16 +104,17 @@ def sozla(al):   # «فِلْمَدْرَسَتِي» → «فِي الْمَد�
   i=''.join(al['characters']).index('فِلْ')+2;t=al[K][i];al['characters'][i:i]=list('ي ا');al[K][i:i]=[t]*3;al[E][i:i]=[t]*3
 if __name__=='__main__':
   os.makedirs(O.X,exist_ok=True)
-  W=sys.argv[1].split('|') if len(sys.argv)>1 else [];J=[(u,t,s) for u in U for t in (tay(u) if 'الله' not in u else ['عَبْدُ اللَّاهِي.','عَبْدُ اللّٰهِي.']) for s in range(1,(30 if len(tay(u))==1 else 16)+1 if u in W else 9 if len(tay(u))>1 else 13)]
+  W=sys.argv[1].split('|') if len(sys.argv)>1 else [];J=[(u,t,s) for u in U if u not in TB for t in (tay(u) if 'الله' not in u or 'أَيْنَ' in u or u[-1]==':' else ['عَبْدُ اللَّاهِي.','عَبْدُ اللّٰهِي.']) for s in range(1,(30 if len(tay(u))==1 else 16)+1 if u in W else 9 if len(tay(u))>1 else 13)]
   J=list(dict.fromkeys(J))
   with ThreadPoolExecutor(4) as e: R=[x for x in e.map(g,J) if x[1]]
   with ProcessPoolExecutor(4) as e: Q=[x for x in e.map(me,R) if x[1]]
-  print(len(J),len(Q));D={}
+  print(len(J),len(Q));D={u:[(*TB[u],g0((u,*TB[u]))[1],0)] for u in U if u in TB}
   for u in U:
+    if u in TB: continue
     q=[x for x in Q if x[0][0][0]==u];md=np.median([x[1]['uzun'] for x in q])
     for x in q: x[1]['j']=round(x[1]['j']+3*abs(float(np.log2(x[1]['uzun']/md))),2)   # тезлиги одатдагидек
     q.sort(key=lambda x:x[1]['j']);D[u]=[(a[0][1],a[0][2],a[1],r['j']) for a,r in q[:6]];print('\n'+u)
-    for a,r in q[:3 if 'الله' not in u else 5]: print('  ',a[0][1],a[0][2],r['j'],'охирги',r['ox'],'бош',r['bosh'],'F0',r['med'],r['oxir'],'тўхт',r['tx'],'чўзиқ',r['chuziq'],r.get('alloh',''),'|',Z.qator(r))
+    for a,r in q[:3 if 'الله' not in u else 5]: print('  ',a[0][1],a[0][2],r['j'],'охирги',r['ox'],'бош',r['bosh'],'F0',r['med'],r['oxir'],'тўхт',r['tx'],'чўзиқ',r['chuziq'],r.get('alloh',''),r.get('mim',''),'|',Z.qator(r))
   for t in T:
     for x in QS(t):
       if x in N: continue
