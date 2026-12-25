@@ -1,10 +1,10 @@
 # Бўлакларни битта овозга йиғади ва ҳар ҳарфнинг вақтини чиқаради (chiqish/ovoz.raw, chiqish/vaqt.json). DARS=dars-01 python3 montaj.py
 import json,subprocess,array,base64,math
 from concurrent.futures import ThreadPoolExecutor
-from ovoz_uz import S,fn,P,say
+from ovoz_uz import S,ZB,fn,P,say
 SR=44100;FPS=25
 import os,re
-B=json.load(open(P+'tanlov.json'));os.makedirs(P+'chiqish',exist_ok=True);Z=S[-1][0]
+B=json.load(open(P+'tanlov.json'));os.makedirs(P+'chiqish',exist_ok=True);Z=ZB
 def wt(t,al):
     # экрандаги матннинг ҳар ҳарфи учун вақт: сўзма-сўз мослаш (ўқитилган матн охири бошқача ёзилган)
     a=''.join(al['characters']);c=al['character_start_times_seconds'];src=[(m.start(),m.end()) for m in re.finditer(r'\S+',a)];dst=[(m.start(),m.end()) for m in re.finditer(r'\S+',t)]

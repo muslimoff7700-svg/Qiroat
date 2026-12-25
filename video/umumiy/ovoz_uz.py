@@ -8,6 +8,9 @@ for l in open(P+'ssenariy.txt'):
     if re.match(r'^\d+\. ',l): sec+=1
     m=re.match(r'^([ДЖ]): (.*?)(?:\s+\[танаффус (\d+) с\])?$',l)
     if m: k='U' if m[1]=='Д' else 'A';S.append((sec,k,m[2],float(m[3]) if m[3] else (.45 if k=='U' else .7)))
+ZB=sec  # охирги бўлим (хулоса)
+# BOLIM=7 (ёки 3,4,5): фақат шу бўлимлар — намуна учун
+if os.environ.get('BOLIM'): S=[x for x in S if str(x[0]) in os.environ['BOLIM'].split(',')]
 # ёзилиши билан ўқилиши фарқ қиладиган гаплар (масалан, «тои» ўзбекча «о» билан чиқиши учун лотинча): сўзлар сони бир хил бўлсин
 SAY=json.load(open(P+'oqilishi.json')) if os.path.exists(P+'oqilishi.json') else {}
 say=lambda t:SAY.get(t,t)
