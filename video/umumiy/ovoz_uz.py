@@ -32,7 +32,7 @@ def say(t):
     return lot(SR.sub(lambda m:(lambda x:x[:1].upper()+x[1:] if m[0][0].isupper() else x)(SZ[m[1].lower()]),t) if SR else t)
 fn=lambda k,t:P+'ovoz/'+k+hashlib.md5((VO[k][0]+say(t)).encode()).hexdigest()[:12]+'.json'
 # қисқа «ı» ни ўлчайди: F2 1650 дан ошса, чўзиқ «ӣ» га ўхшаб қолган; шунда яна ёздирилади (кўпи билан BET марта), энг яхшиси олинади
-BET=int(os.environ.get('BET','3'))
+BET=int(os.environ.get('BET','3'));URUG=int(os.environ.get('URUG','0'))   # URUG=8 — бошқа уруғлардан бошлаб (олдингилари ёқмаса)
 def izo(f):
     import parselmouth,numpy as np
     d=json.load(open(f));al=d['alignment'];w=f+'.wav'
@@ -109,7 +109,7 @@ def one(j):
     if os.path.exists(f): return 0
     if say(t)==t: return yoz(k,t,f)
     V=[];c=0
-    for n in range(1,BET+1):
+    for n in range(1+URUG,BET+1+URUG):
         v=f'{f}.{n}';c+=yoz(k,t,v,n)
         if os.path.exists(v): q=izo(v);z=shov(v);V.append((sum(max(0,x-1650) for x in q)+5*sum(max(0,x-45) for x in z),n,v,q+z))
         if V and min(V)[0]==0: break
