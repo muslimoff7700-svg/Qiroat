@@ -28,7 +28,8 @@ const st=(p,t0,t1,o={})=>add('stroke',p,t0,t1,o),rc=(e)=>{const r=e.getBoundingC
 const at=(e,s)=>{const i=e.t.indexOf(s);if(i<0)console.error('AT '+s);return e.st+(e.c?e.c[Math.max(0,i)]:e.d*Math.max(0,i)/e.t.length)};
 function dots(lb,t0,t1,y){const e=T(`${lb} <span class=dt>●</span> <span class=dt>●</span> <span class=dt>●</span>`,540,y,46,{col:GN});fade(e,t0);e.querySelectorAll('.dt').forEach((d,i)=>add('dot',d,t0+(t1-t0)*i/3,t0+(t1-t0)*i/3+.01));return e}
 function pic(k,y,h,t0){const v=IM[k],e=T(v,540,y,h*.82,{css:`height:${h}px;line-height:${h}px;`});const s=e.querySelector('svg');if(s)s.style.height=h+'px';add('pop',e,t0,t0+.4);return e}
-function head(s){T(`<span style="color:${GD}">—</span> Мабдаул қироат <span style="background:${GD};color:#fff;border-radius:30px;padding:2px 18px;font-size:.75em">1</span> <span style="color:${GD}">—</span>`,540,150,44);T(s,540,218,34,{col:GR})}
+// Дарс рақами dars.html да: <script>var KITOB={qism:1,dars:2}</script>
+function head(s){const n=(x)=>`<span style="background:${GD};color:#fff;border-radius:30px;padding:2px 20px;font-size:.8em">${x}</span>`;T(`Мабдаул қироат ${n(KITOB.qism+'-қисм')} ${n(KITOB.dars+'-дарс')}`,540,146,46);T(s,540,218,34,{col:GR})}
 function link(a,b,t0,y0){const A=rc(a),B=rc(b),y=y0;const d=`M${A.cx} ${y}Q${(A.cx+B.cx)/2} ${y-70} ${B.cx} ${y}`;const p=P(d,GD,4,0,'1 12');fade(p,t0);for(const c of[A,B]){const q=P(`M${c.cx} ${y}l.1 0`,GD,15);fade(q,t0)}}
 function sent(s,y,sz,t0,t1){const e=T(words(s),540,y,sz,{c:'a',mx:1000});wr(e,t0,t1);return{e,w:[...e.querySelectorAll('.wd')]}}
 const gold=(w,t)=>add('gold',w.querySelector('.lc'),t,t+.4);
