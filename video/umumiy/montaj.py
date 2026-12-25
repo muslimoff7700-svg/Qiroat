@@ -32,7 +32,7 @@ def load(j):
     r=subprocess.run(["ffmpeg","-v","error","-i","pipe:0","-af",f"loudnorm=I=-17:TP=-1.5,aresample={SR}","-ac","1","-f","s16le","pipe:1"],input=base64.b64decode(d['audio_base64']),capture_output=True,check=True).stdout
     a=array.array('h',r);W=441;loud=[i for i in range(0,len(a)-W,W) if max(map(abs,a[i:i+W]))>450]
     i0=max(0,loud[0]-int(.05*SR));i1=min(len(a),loud[-1]+int(.12*SR));c=al['character_start_times_seconds']
-    ok=''.join(al['characters'])==say(t);c=c if say(t)==t else wt(t,al)
+    ok=''.join(al['characters']).replace(' ','')==say(t).replace(' ','');c=c if say(t)==t else wt(t,al)
     return j,(a[i0:i1],[round(max(0,x-i0/SR),3) for x in c] if ok else None)
 J={(k,t) for _,k,t,_ in S}
 with ThreadPoolExecutor(4) as ex: C=dict(ex.map(load,J))
