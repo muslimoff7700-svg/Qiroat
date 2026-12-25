@@ -43,6 +43,12 @@ def mim(F,p,I,mx,b,t0):   # «الْمِمْحَاةُ» даги «ми» ни�
   while y<b+1.4 and any(vo(y+k) for k in(0,.015,.03,.045)): y+=.005
   q=[(g(1,t),g(2,t),I.get_value(t)-mx) for t in np.arange(y-.33,y-.01,.005)];k=next((i for i,x in enumerate(q) if x[0]<330),len(q))+8
   return sum(5 for a,c,i in q[k:] if 285<a<440 and c>1650 and i>-12)
+def tm(sn,al):   # «ـَةُ/ـَتُ» даги «т» нинг ёпилиш чуқурлиги, дБ (меъёри 18 дан юқори): «الْمِمْحَاةُو» да «т» йўқолиб, 5 чиққан
+  C=''.join(al['characters']);A=al['character_start_times_seconds'];B=al['character_end_times_seconds'];I=sn.to_intensity(minimum_pitch=200,time_step=.0025);o=99
+  for m in re.finditer('[َاآ]([تة])[َُِ]',C):
+    if C[:m.start()].endswith('ه'): continue   # هَاتِ
+    i=m.start(1);v=np.nan_to_num(np.array([I.get_value(k) for k in np.arange(A[i]-.09,B[i]+.09,.0025)]));n=len(v);j=int(n*.2)+int(v[int(n*.2):int(n*.8)].argmin());o=min(o,min(v[max(0,j-28):j+1].max(),v[j:j+44].max())-v[j])
+  return float(o)
 def olch(a):
   (u,t,s),f=a;r=Z.olch(f);sn,al=Z.och(f)
   F=sn.to_formant_burg(time_step=.005,maximum_formant=5000);I=sn.to_intensity(time_step=.005);p=sn.to_pitch(time_step=.005,pitch_floor=60,pitch_ceiling=300)
@@ -76,6 +82,7 @@ def olch(a):
   if 'الْمِم' in u: r['mim']=mim(F,p,I,mx,b,.5 if u.startswith('هَاتِ') else .15);j+=max(0,50-r['mim'])/5
   j+=4*abs(np.log2(max(r['med'],1)/128)) if r['med'] else 9
   q=np.flatnonzero(v>mx-32);r['tx']=round(float(sum(x*.005-.15 for x in np.diff(q) if x*.005>.15)),2);j+=12*r['tx']   # бўлак ичидаги ортиқча тўхташ
+  r['tm']=tm(sn,al);j+=max(0,16-r['tm'])   # «т» тушиб қолмаганми
   r['uzun']=e0-b;r['j']=round(float(j),2);return r
 def me(a):
   try: return a,olch(a)
