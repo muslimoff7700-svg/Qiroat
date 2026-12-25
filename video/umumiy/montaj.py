@@ -15,8 +15,8 @@ def wt(t,al):
     return o
 def cut(b,af):
     r=subprocess.run(["ffmpeg","-v","error","-i","pipe:0","-af",af+f",aresample={SR}","-ac","1","-f","s16le","pipe:1"],input=b,capture_output=True,check=True).stdout
-    a=array.array('h',r);W=441;loud=[i for i in range(0,len(a)-W,W) if max(map(abs,a[i:i+W]))>350]
-    i0=max(0,loud[0]-int(.05*SR));i1=min(len(a),loud[-1]+int(.12*SR));z=a[i0:i1];n=int(.06*SR)
+    a=array.array('h',r);W=441;loud=[i for i in range(0,len(a)-W,W) if max(map(abs,a[i:i+W]))>250]
+    i0=max(0,loud[0]-int(.05*SR));i1=min(len(a),loud[-1]+int(.3*SR));z=a[i0:i1];n=int(.18*SR)   # охири кесилмасин, секин сўнсин
     for i in range(n): z[-1-i]=int(z[-1-i]*i/n)
     return z,i0/SR
 def loadA(j):
