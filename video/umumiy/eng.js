@@ -86,5 +86,6 @@ function frame(t){const s=SC.find(s=>t>=s.a-1e-6&&t<s.b-1e-6)||SC[SC.length-1];
   else if(i.type==='dim')e.style.opacity=p;
   else if(i.type==='hi')e.style.color=t>=i.t0&&t<i.t1?GD:NV;
   else if(i.type==='dot')e.style.opacity=p>0?1:.22;}
- const h=$('hg');if(hx){h.style.display='';h.style.opacity=1-hx[2];h.setAttribute('transform',`translate(${hx[0].toFixed(1)} ${(hx[1]+hx[2]*60).toFixed(1)}) scale(1.05)`);key+='H'+hx.map(x=>x.toFixed(2))}else h.style.display='none';
+ // ўнг қўл: енги пастки ўнгдан келади, ручка учи чап юқорига қарайди
+ const h=$('hg');if(hx){h.style.display='';h.style.opacity=1-hx[2];h.setAttribute('transform',`translate(${hx[0].toFixed(1)} ${(hx[1]+hx[2]*60).toFixed(1)}) scale(-1.05,1.05) rotate(24)`);key+='H'+hx.map(x=>x.toFixed(2))}else h.style.display='none';
  return key}

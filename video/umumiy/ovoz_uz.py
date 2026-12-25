@@ -18,7 +18,7 @@ SAY=json.load(open(P+'oqilishi.json')) if os.path.exists(P+'oqilishi.json') else
 QI=SAY.pop('*и','')
 # "*сўз": {"ишора": "işora"} — сўз (қўшимчаси билан ҳам) шундай ёзиб ўқитилади, бундай гап бутунлай лотинча берилади
 SZ=SAY.pop('*сўз',{});SR=re.compile(r'\b('+'|'.join(sorted(SZ,key=len,reverse=True))+')',re.I) if SZ else None
-KI=re.compile(r"((?:\b(?!яъни\b|қани\b)[а-яёўқғҳ]+н|\bфеъл|\bисм(?=и ишора)|\bзарф(?=и макон)))и\b",re.I)
+KI=re.compile(r"((?:\b(?!яъни\b|қани\b)[а-яёўқғҳ]+н|\bфеъл|\bисм(?=и ишора)|\bзарф(?=и макон)|\bҳарф(?=и жар)))и\b",re.I)
 LT=dict(zip('абвгдезийклмнопрстуфхъэўқғҳ',['a','b','v','g','d','e','z','i','y','k','l','m','n','o','p','r','s','t','u','f','x','ʼ','e','oʻ','q','gʻ','h']));LT.update({'ж':'j','ч':'ch','ш':'sh','ё':'yo','ю':'yu','я':'ya','ц':'ts','ь':''})
 def lot(t):
     o='';b=' '
