@@ -14,12 +14,16 @@
 
 ## Тузилиш
 
-- Бутун илова **битта файл**: `index.html` (≈3 MB). Йиғиш (build) йўқ, кутубхона ҳам йўқ.
+- Илова тўртта файл, ҳаммаси илдизда. Йиғиш (build) йўқ, кутубхона ҳам йўқ:
+  - `index.html` (≈50 KB) — CSS, юкланиш экрани (`.boot`) ва юклагич. `data.js` (≈12 MB) — маълумотлар. `app.js` (≈1,6 MB) — интерфейс. `sw.js` — кеш.
+  - **Тез очилиш:** илгари ҳаммаси битта файлда эди ва тўлиқ ўқилгунча экран оппоқ турарди. Скрипт ёки ташқи ҳаволани `<head>` га қўйма: чизишни тўхтатади (шрифтлар ҳам шунинг учун `media="print"` билан). Юклагич тартиби: Telegram SDK → `data.js` → `app.js`.
+  - `?v=` рақами саҳифанинг `Last-Modified` санасидан ўзи қўйилади, қўлда ўзгартирма. Саҳифа очилгач, `keep()` файлларни кешга (`caches`, `qiroat`) олади; `sw.js` скриптларни кешдан, `index.html` ни аввал тармоқдан беради. Янги файл қўшилса, юклагичдаги `own` ва `sw.js` га ҳам қўш.
+  - Бош саҳифа чизилганда ҳамма дарсни айланадиган ҳисоб қўшма (`bookPct`, `srsDue` фақат ўқувчида ёзув бўлса ҳисоблайди).
 - `main` бранчидан GitHub Pages орқали автоматик чиқарилади. Merge'дан 1–2 дақиқа ўтиб Telegram'да кўринади.
 - Ўз-ўзини янгилаш: `<head>` даги кичик скрипт сайтдаги `Last-Modified`ни `document.lastModified` билан солиштиради; эски нусха очилган бўлса, бир марта `?v=...` билан қайта очади (`location.hash` сақланади). Илова фондан қайтганда (`visibilitychange`, дақиқада бир марта) яна текширади, лекин ўзи очмайди: `.upd` тугмаси чиқади. `file://` да ишламайди.
 - Ишлаш тартиби: алоҳида бранчда ишла → push → фойдаланувчидан сўраб pull request оч → фойдаланувчи ўзи merge қилади.
 
-### Биринчи `<script>`: маълумотлар
+### `data.js`: маълумотлар
 - `D`: луғат (`DQ(...)`). `IR`: эъроб ёзувлари, `{ r, mu, cs, k, ar, uz, ru }`.
   - `IP(r, mu, cs, k, ar, uz, ru)` ёзувни яратади.
   - Файл охирроғида `IR.x = C("x", {...})` ёзувни қайта ёзади: кейингиси устун.
@@ -63,7 +67,7 @@
 - `ph`: ибора калити. `tk`: тақдир шарт, сўзлар `_` билан ажратилади.
 - `ra`: амрдан кейинги мажзум музореънинг рафъ шакли. Матнда «أَغْسِلْ (أَغْسِلُ)» бўлиб чиқади, карточкада истиъноф изоҳи қўшилади.
 
-### Иккинчи `<script>`: интерфейс
+### `app.js`: интерфейс
 - Бутун скрипт `{ … }` блоки ичида. Шунинг учун унинг `const`лари (`V`, `fill`, `render`, `show`…) `page.evaluate` дан кўринмайди. `function` эълонлари эса глобал (`tok`, `strip`, `mutInfo`, `relInfo`, `amlInfo`, `rKind`, `aKind`…).
 - Тил: `L(obj)`, `LL(uz, ru)`, `T(uiKey)`. `uzl` (лотин) кириллдан `lat()` билан автоматик ясалади.
 - Ҳаракатни босқичма-босқич камайтириш: `HSCHED`, `show()`.
@@ -222,7 +226,7 @@ const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(), p = await b.newPage();
   await p.route('**telegram.org/**', (r) => r.abort());
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto('file://' + process.cwd() + '/index.html'); await p.waitForTimeout(1500);
+  await p.goto('file://' + process.cwd() + '/index.html'); await p.waitForSelector('.bnav');
   const st = await p.evaluate(() => { const o = {};
     for (const l of LESSONS) l.text.forEach((s, si) => { const ts = s.a.map(tok), prev = si ? l.text[si - 1].a.map(tok) : null;
       ts.forEach((z, i) => { if (z.p) return; const x = IR[z.i]; if (!x) return;
