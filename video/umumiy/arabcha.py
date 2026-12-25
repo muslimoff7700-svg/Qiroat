@@ -30,6 +30,9 @@ def tay(u):   # ўқитиладиган матнлар
   if 'الدَّرْسَ.' in b: return [f,'أَ'+f[2:],'أَتِّلْمِيذُ يَقْرَأُ الدَّرْسَا.','أَتِّلْمِيذُ يَقْرَأُ الدَّرْسَ.']
   q=[f]+([f.replace('اَل','أَل',1)] if b[:2]=='اَ' else [])
   if IR.oq(b)!=b: q.append(O.full(IR.oq(b)+('' if b[-1]=='.' else '.')))
+  # «سَبُّورَتُنْ» ҳамма уруғда «с…уратун» бўлиб чиққан («сабб» тушган): тои марбутали сўзда иккинчи ёзуви ҳам синалади
+  if ' ' not in b and b.endswith('ةٌ'): q=[b+'.'] if 'بُّور' in b else q+[b+'.']
+  elif re.search('ةُ[.؟]?$',b) and len(b.split())<3: q+=[re.sub('تُو([.؟])$',r'ةُو\1',x) for x in q]
   return [x[:-1]+p if p else x for x in q]
 def olch(a):
   (u,t,s),f=a;r=Z.olch(f);sn,al=Z.och(f)
