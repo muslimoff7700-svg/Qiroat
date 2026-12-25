@@ -251,6 +251,7 @@ body.kbon{padding-bottom:330px}
 .kbon .bnav{display:none}
 /* Telegram: орқага — Telegram тугмаси */
 body.tg .top .ib[aria-label=back]{display:none}
+body.tg .top [data-uy]{display:none}
 body.tg .bnav{padding-bottom:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
 .bk{display:grid;gap:2px;width:100%;text-align:start;border:1px solid var(--rule);border-radius:16px;background:var(--bg);padding:14px 16px;margin:12px 0;cursor:pointer}
 .bk:hover{background:var(--panel)}
@@ -43466,6 +43467,9 @@ Object.entries(IR).forEach(([k, x]) => { if (/^(q_|p_|bi_)/.test(k) && !x.mu && 
 const store = (() => { try { const s = localStorage.getItem("mq.v1"); return s ? JSON.parse(s) : {}; } catch (e) { return {}; } })();
 const S = Object.assign({ lang: "uzc", theme: "auto", fs: 30, lv: {}, prev: {}, sh: {}, hv: {}, hm: {}, tr: false, ctab: "m", rate: "0.8", srs: {}, st: {}, er: [], tb: {}, pg: {}, tour: {} }, store);
 const save = () => { try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} tgCloudSave(); };
+/* Ботдаги «Дарслар» саҳифаси: илова шу ердан очилади, бош саҳифадаги ‹ шунга қайтаради */
+const UY = "https://muslimoff7700-svg.github.io/kofiya/tanlov.html";
+const goUy = () => location.replace(UY);
 /* ================= Telegram Mini App ================= */
 const TG = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined && window.Telegram.WebApp.platform !== "unknown") ? window.Telegram.WebApp : null;
 const tgV = (v) => { try { return !!TG && TG.isVersionAtLeast(v); } catch (e) { return false; } };
@@ -43495,7 +43499,7 @@ if (TG) {
   tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d); try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
   if (tgV("6.1")) TG.BackButton.onClick(() => {
     if (document.querySelector("#sheet.open")) { closeSheet(); return; }
-    const b = document.querySelector('.top .ib[aria-label=back]'); if (b) b.click(); else history.back();
+    const b = document.querySelector('.top .ib[aria-label=back]'); if (b) b.click(); else goUy();
   });
   if (tgV("6.1")) TG.onEvent("themeChanged", () => { if (typeof applySettings === "function") applySettings(); });
   document.addEventListener("click", (e) => {
@@ -43507,7 +43511,7 @@ if (TG) {
 function tgSyncLater() { setTimeout(tgSync, 0); }
 function tgSync() {
   if (!TG || !tgV("6.1")) return;
-  const show = !!document.querySelector("#sheet.open") || !!document.querySelector('.top .ib[aria-label=back]');
+  const show = !!document.querySelector("#sheet.open") || !!document.querySelector('.top .ib[aria-label=back],.top [data-uy]');
   try { show ? TG.BackButton.show() : TG.BackButton.hide(); } catch (e) {}
 }
 function tgColors() {
@@ -44775,7 +44779,7 @@ const curLang = () => LANGS.find((x) => x.k === S.lang) || LANGS[0];
 function langSheet() { CUR = null;
   openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(T("langT"))}</h2></div><div class="llist">${LANGS.map((x) => `<button data-lang="${x.k}" aria-pressed="${S.lang === x.k}"><span>${esc(x.name)}</span>${S.lang === x.k ? "<b>✓</b>" : ""}</button>`).join("")}</div>`); }
 function header(title, arT, backTo) {
-  return `<header class="top"><div class="topin">${backTo != null ? `<button class="ib" data-go="${backTo}" aria-label="back">${IC.back}</button>` : ""}
+  return `<header class="top"><div class="topin">${backTo != null ? `<button class="ib" data-go="${backTo}" aria-label="back">${IC.back}</button>` : `<button class="ib" data-uy aria-label="Дарслар">${IC.back}</button>`}
   <div class="tt"><b>${esc(title)}</b>${arT ? `<span class="ar">${esc(arT)}</span>` : ""}</div>
   <button class="ib" data-go="qidiruv" aria-label="${esc(T("srT"))}">${IC.srch}</button>
   <button class="ib" data-tour aria-label="${esc(T("tHelp"))}">${IC.help}</button>
@@ -48847,9 +48851,10 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-to
 
 /* ================= Ҳодисалар ================= */
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-nt],[data-say],[data-fx],[data-lnt],[data-act],[data-go],[data-lang],[data-lv],[data-tab],[data-w],[data-voc],[data-ctab],[data-ref],[data-ex],[data-hr],[data-ag],[data-bex],[data-run],[data-chk],[data-corr],[data-set],[data-jw],[data-ck],[data-clschk],[data-rul]");
+  const el = e.target.closest("[data-nt],[data-say],[data-fx],[data-lnt],[data-act],[data-go],[data-uy],[data-lang],[data-lv],[data-tab],[data-w],[data-voc],[data-ctab],[data-ref],[data-ex],[data-hr],[data-ag],[data-bex],[data-run],[data-chk],[data-corr],[data-set],[data-jw],[data-ck],[data-clschk],[data-rul]");
   if (!el) return; const d = el.dataset;
   if (d.go !== undefined) { navTo(d.go, el); return; }
+  if (d.uy !== undefined) { goUy(); return; }
   if (d.act === "langs") { langSheet(); return; }
   if (d.lang) { const inList = !!el.closest(".llist"); S.lang = d.lang; save(); render(); if (inList) closeSheet(); else if (sheet.classList.contains("open") && CUR) openSheet(cardHTML(CUR.t, CUR.dk)); return; }
   if (d.act === "settings") { CUR = null; openSheet(settingsHTML()); return; }
