@@ -16,7 +16,7 @@ function grid(R,y,col,t0){const E=[],W=470,H=142;['Тури','Мўъраб / м�
   E.push(fade(rr(x,yy,W,H,GR,3),t0+i*.08),fade(T(`${i+1}. ${n}`,x+W/2,yy+12,32,{col:GR}),t0+i*.08));
   if(R[i]){const[v,t]=R[i];E.push(fade(T(v,x+W/2,yy+60,46,{col,mx:W-40}),t),st(rr(x,yy,W,H,col,4),t,t+.4))}});return E}
 Object.assign(B,{
- g5:([a,o,u1,i1,u2,i2],s)=>{head('Матн эъроби · 5/14');pic('pen',285,150,a.st);
+ g5:([a,o,u1,v1,i1,u2,i2],s)=>{const A1=(z)=>at(u1.t.includes(z)?u1:v1,z);head('Матн эъроби · 5/14');pic('pen',285,150,a.st);
   const x=sent(a.t,390,190,a.st,a.st+Math.max(1,a.d)),E=rc(x.e),yb=E.y+E.h,W=x.w.map(rc);
   fade(T('Қаламни ол.',540,yb+76,56,{col:BR}),o.st);
   const k=at(o,'феълия'),ft=at(o,'феъл билан'),yq=yb+190;
@@ -26,20 +26,20 @@ Object.assign(B,{
   const foc=(i,t,col)=>[st(rr(W[i].x-3,E.y+E.h*.12,W[i].w+8,E.h*.8,col,5),t,t+.5,{hand:1})];
   const role=(i,s2,t,col)=>fade(T(s2,Math.max(200,Math.min(880,W[i].cx)),yb+2,38,{col,mx:440}),t);
   // 1-сўз: хузи
-  foc(0,u1.st+.05,GD);role(0,'феъл',at(u1,'буйруқ'),GD);
-  const end1=u2.st-.15,fo=at(u1,'Фоили');
-  const g1=grid([['феъл: буйруқ (амр)',at(u1,'буйруқ')],['мабний: сукунга',at(u1,'сукунга')],['феъл; фоили яширин',fo],['касраси эъроб эмас',at(u1,'биринчисига касра')]],yq,GD,u1.st+.2);outs(g1,end1);
-  const y1=yq+345,q=at(u1,'Бошидаги'),z=at(u1,'Икки сокинни'),ks=at(u1,'биринчисига касра'),eA=fo-.15,L=[];
+  foc(0,u1.st+.05,GD);role(0,'феъл',A1('буйруқ'),GD);
+  const end1=u2.st-.15,fo=A1('Фоили');
+  const g1=grid([['феъл: буйруқ (амр)',A1('буйруқ')],['мабний: сукунга',A1('сукунга')],['феъл; фоили яширин',fo],['касраси эъроб эмас',A1('биринчисига касра')]],yq,GD,u1.st+.2);outs(g1,end1);
+  const y1=yq+345,q=A1('Бошидаги'),z=A1('Икки сокинни'),ks=A1('биринчисига касра'),eA=fo-.15,L=[];
   add('gold',x.w[0].querySelector('.lc'),q,q+.4,{});
   const h1=T('Сирли касра қаердан келди?',540,y1-22,48,{css:AP});L.push(fade(h1,q));
   const A=T(`<span style="font-weight:700">خُ<span class=s1>ذْ</span></span>`,860,y1+35,112,{c:'a'}),Pl=T('+',690,y1+90,72,{col:GR}),Bb=T(`<span style="color:${GR}">ا</span><span class=s2 style="font-weight:700">لْ</span>قَلَمَ`,450,y1+35,112,{c:'a'});
-  const t1=at(u1,'Феълнинг охири'),t2=at(u1,'кейинги сўз');L.push(fade(A,t1-.1),fade(Pl,t2-.1),fade(Bb,t2-.1));
+  const t1=A1('Феълнинг охири'),t2=A1('кейинги сўз');L.push(fade(A,t1-.1),fade(Pl,t2-.1),fade(Bb,t2-.1));
   add('gold',A.querySelector('.s1'),t1+.3,t1+.6,{col:JR});add('gold',Bb.querySelector('.s2'),t2+.4,t2+.7,{col:JR});
   L.push(fade(T('сокин',860,y1+225,38,{col:JR}),t1+.4),fade(T('сокин',450,y1+225,38,{col:JR}),t2+.6));
   L.push(fade(T('Икки сокин кетма-кет ўқилмайди',540,y1+290,44,{col:BR}),z));
   const C=T(`خُ<span style="color:${GD};font-weight:700">ذِ</span> الْقَلَمَ`,540,y1+325,118,{c:'a'});L.push(fade(C,ks));add('pop',C,ks,ks+.35);outs(L,eA);
   // яширин фоил
-  const M=[dash(290,y1+75,500,240,fo,NV),fade(T('Фоили яширин',540,y1-15,52,{css:AP}),fo),wr(T('(أَنْتَ)',540,y1+60,140,{c:'a'}),fo+.3,fo+1,{hand:0}),fade(T('«сен»',540,y1+335,56,{col:BR}),at(u1,'«сен»'))];outs(M,i1.st-.25);
+  const M=[dash(290,y1+75,500,240,fo,NV),fade(T('Фоили яширин',540,y1-15,52,{css:AP}),fo),wr(T('(أَنْتَ)',540,y1+60,140,{c:'a'}),fo+.3,fo+1,{hand:0}),fade(T('«сен»',540,y1+335,56,{col:BR}),A1('«сен»'))];outs(M,i1.st-.25);
   const b1=irBox(i1,y1+20,520,GD,i1.st-.15);outs(b1,end1);
   // 2-сўз: ал-қалама
   foc(1,u2.st+.05,NB);role(1,'мафъулун биҳ',at(u2,'мафъулун'),NB);const mn=at(u2,'Мансуб'),fh=at(u2,'фатҳа');add('gold',x.w[1].querySelector('.lc'),fh,fh+.4,{col:NB});
