@@ -32,7 +32,7 @@ if (TG) {
   if (tgV("7.7")) try { TG.disableVerticalSwipes(); } catch (e) {}
   if (!store.lang) { const lc = ((TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.language_code) || "").toLowerCase(); if (lc === "ru") S.lang = "ru"; }
   const hasLocal = Object.keys(store).length > 0;
-  tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d); try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
+  tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d, S.lp ? { lang: S.lang, lp: 1 } : {}); try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
   if (tgV("6.1")) TG.BackButton.onClick(() => {
     if (document.querySelector("#sheet.open")) { closeSheet(); return; }
     const b = document.querySelector('.top .ib[aria-label=back]'); if (b) b.click(); else goUy();
@@ -1669,6 +1669,12 @@ const LANGS = [
 const curLang = () => LANGS.find((x) => x.k === S.lang) || LANGS[0];
 function langSheet() { CUR = null;
   openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(T("langT"))}</h2></div><div class="llist">${LANGS.map((x) => `<button data-lang="${x.k}" aria-pressed="${S.lang === x.k}"><span>${esc(x.name)}</span>${S.lang === x.k ? "<b>✓</b>" : ""}</button>`).join("")}</div>`); }
+/* Биринчи очилишда бир марта: тил танлаш саҳифаси (S.lp — танланган). Кейин тепадаги тил тугмасидан (langSheet) ўзгаради */
+function renderLang() {
+  return `<header class="top"><div class="topin"><button class="ib" data-uy aria-label="Дарслар">${IC.back}</button></div></header><div class="wrap lang1"><div class="hero"><div class="ar" lang="ar">مَبْدَأُ الْقِرَاءَةِ</div></div>
+  <h1><span>Тилни танланг</span><span lang="uz-Latn">Tilni tanlang</span><span lang="ru">Выберите язык</span></h1>
+  <div class="llist">${LANGS.map((x) => `<button data-lang="${x.k}" lang="${x.k === "ru" ? "ru" : x.k === "uzl" ? "uz-Latn" : "uz-Cyrl"}"><span>${esc(x.name)}</span></button>`).join("")}</div></div>`;
+}
 function header(title, arT, backTo) {
   return `<header class="top"><div class="topin">${backTo != null ? `<button class="ib" data-go="${backTo}" aria-label="back">${IC.back}</button>` : `<button class="ib" data-uy aria-label="Дарслар">${IC.back}</button>`}
   <div class="tt"><b>${esc(title)}</b>${arT ? `<span class="ar">${esc(arT)}</span>` : ""}</div>
@@ -1682,7 +1688,9 @@ function bottomNav() {
   return `<nav class="bnav" aria-label="books">${it.map(([k, n, a]) => `<button data-go="${k}" aria-current="${V.book === k}"><span class="ar" lang="ar">${a}</span>${esc(n)}</button>`).join("")}</nav>`;
 }
 function render() {
-  stopRep(); applySettings(); pgView();
+  stopRep(); applySettings();
+  if (!S.lp) { app.innerHTML = renderLang(); tgSync(); return; }
+  pgView();
   let h = "";
   if (V.view === "home") h = renderHome();
   else if (V.view === "qlist") h = renderQList();
@@ -5694,6 +5702,7 @@ const TOURS = {
 };
 const TOUR = { on: false, k: null, i: 0, st: [], el: null };
 function tourKey() {
+  if (!S.lp) return null;
   if (sheet.classList.contains("open")) return CUR ? "card" : null;
   if (V.view === "home") return "home";
   if (V.view === "qlist" || V.view === "blist") return "list";
@@ -5749,7 +5758,7 @@ document.addEventListener("click", (e) => {
   if (d.mz) { mzSheet(d.mz); return; }
   if (d.uy !== undefined) { goUy(); return; }
   if (d.act === "langs") { langSheet(); return; }
-  if (d.lang) { const inList = !!el.closest(".llist"); S.lang = d.lang; save(); render(); if (inList) closeSheet(); else if (sheet.classList.contains("open") && CUR) openSheet(cardHTML(CUR.t, CUR.dk)); return; }
+  if (d.lang) { const inList = !!el.closest(".llist"); const first = !S.lp; S.lang = d.lang; S.lp = 1; save(); render(); if (first) { window.scrollTo(0, 0); return; } if (inList) closeSheet(); else if (sheet.classList.contains("open") && CUR) openSheet(cardHTML(CUR.t, CUR.dk)); return; }
   if (d.act === "settings") { CUR = null; openSheet(settingsHTML()); return; }
   if (d.act === "close") { closeSheet(); return; }
   if (d.act === "kb") { const inp = el.closest(".tx")?.querySelector(".inp"); KB.target = inp; kbToggle(true); inp && inp.focus(); return; }
