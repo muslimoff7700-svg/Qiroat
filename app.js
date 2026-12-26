@@ -2,6 +2,9 @@
 /* ================= Ҳолат ================= */
 const store = (() => { try { const s = localStorage.getItem("mq.v1"); return s ? JSON.parse(s) : {}; } catch (e) { return {}; } })();
 const S = Object.assign({ lang: "uzc", theme: "auto", fs: 30, lv: {}, prev: {}, sh: {}, hv: {}, hm: {}, tr: false, ctab: "m", rate: "0.8", srs: {}, st: {}, er: [], tb: {}, pg: {}, tour: {} }, store);
+/* Илова: BAL (index.html) — «Дурусул балоға» (?kitob=balogat), акс ҳолда «Мабдаъул қироат». Хотира (S) умумий; охирги дарс ва якуний синов натижаси ҳар иловада ўзиники */
+const LASTK = BAL ? "lastb" : "last", MXALL = BAL ? "allb" : "all";
+if (/^dars-9\d\d$/.test(S.last || "")) { S.lastb = S.lastb || S.last; delete S.last; }
 const save = () => { try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} tgCloudSave(); };
 /* Ботдаги «Дарслар» саҳифаси: илова шу ердан очилади, бош саҳифадаги ‹ шунга қайтаради */
 const UY = "https://muslimoff7700-svg.github.io/kofiya/tanlov.html";
@@ -152,7 +155,7 @@ const UI = {
 };
 Object.assign(UI, {
   t_bl: { uz: "Балоғат", ru: "Риторика" }, poemT: { uz: "Шеър ҳақида", ru: "О стихотворении" }, infoT: { uz: "Матн ҳақида", ru: "О тексте" },
-  blNote: { uz: "Балоғат ва фасоҳат илмига оид ўринлар (истиора, киноя, жинос ва б.). Бу ерда фақат ишора қилинди — тўлиқ ўрганиш кейинги босқичда.", ru: "Места, относящиеся к риторике (исти'ара, кинайа, джинас и др.). Здесь лишь указание — подробно на следующем этапе." },
+  blNote: { uz: "Балоғат ва фасоҳат илмига оид ўринлар (истиора, киноя, жинос ва б.). Бу ерда фақат ишора қилинди — тўлиқ ўрганиш «Дурусул балоға» китобида.", ru: "Места, относящиеся к риторике (исти'ара, кинайа, джинас и др.). Здесь лишь указание — подробно в книге «Дурус аль-балага»." },
   blN: { uz: "Балоғатга оид ўринлар: {n}", ru: "Риторические фигуры: {n}" },
   partN: { uz: "{n}-қисм", ru: "Часть {n}" }, qSubN: { uz: "Ўқиш, {n}-қисм", ru: "Чтение, часть {n}" },
   ayTr: { uz: "Оятлар таржимаси — Алоуддин Мансур (quranenc.com). Қавс ичидаги изоҳлар таржимонники, «...» — ташлаб кетилган жой, «сўзма-сўз» — ўзимизнинг изоҳ.", ru: "Узбекский перевод аятов — Алоуддин Мансур (quranenc.com); русский — смысловой, наш." },
@@ -167,13 +170,13 @@ Object.assign(UI, {
 });
 const T = (k) => L(UI[k]);
 const qPartOf = (id) => (id > 100 ? Math.floor(id / 100) : 1);
-/* 9-қисм — «Дурусул балоға» (LESSONS ичида, лекин алоҳида китоб сифатида кўрсатилади) */
+/* 9-қисм — «Дурусул балоға»: алоҳида илова (?kitob=balogat, BAL); дарслари balogat.js да */
 const QAD = ["", "١", "٢", "٣"];
 const qArT = (p) => p === BALP ? "دُرُوسُ الْبَلَاغَةِ" : `مَبْدَأُ الْقِرَاءَةِ ${QAD[p] || p}`;
 const qTit = (p) => p === BALP ? T("balT") : `${T("qT")} ${p}`;
 const qSubT = (p) => p === BALP ? T("balSub") : fmt("qSubN", { n: p });
 const qNav = (p) => p === BALP ? T("nav_b") : `${T("nav_q")} ${p}`;
-const lname = (b, n) => b === "q" ? `${qNav(qPartOf(n))} · ` + (S.lang === "ru" ? `урок ${n % 100}` : L(`${n % 100}-дарс`)) : b === "nahv" ? (S.lang === "ru" ? `Раздел ${n}` : L(`${n}-бўлим`)) : (S.lang === "ru" ? `Урок ${n}` : L(`${n}-дарс`));
+const lname = (b, n) => b === "q" ? (BAL ? "" : `${qNav(qPartOf(n))} · `) + (S.lang === "ru" ? `урок ${n % 100}` : L(`${n % 100}-дарс`)) : b === "nahv" ? (S.lang === "ru" ? `Раздел ${n}` : L(`${n}-бўлим`)) : (S.lang === "ru" ? `Урок ${n}` : L(`${n}-дарс`));
 
 /* ================= Араб матни ================= */
 const HR = /[ً-ْٰ]/, isH = (c) => HR.test(c), SHD = "ّ";
@@ -246,6 +249,9 @@ const lpart = (l) => l.part || 1, lord = (l) => lpart(l) * 100 + l.id;
 function stageFor(l) { const n = l.id % 100, r = HSCHED.find(([p, a, b]) => p === lpart(l) && n >= a && n <= b); return r ? r[3] : (lpart(l) === 1 || lpart(l) === 3 || lpart(l) === BALP ? "full" : "none"); }
 const FIRST = {};
 LESSONS.forEach((l) => (l.vocab || []).forEach((k) => { if (!(k in FIRST) || FIRST[k] > lord(l)) FIRST[k] = lord(l); }));
+/* Балоғат иловасида фақат «Дурусул балоға»: рўйхат, қидирув, синов ва сўз такрорлаш шу дарслардан. «Наҳв» ва «Сарф» бўлимлари фақат сўз карточкасидаги ҳаволадан очилади */
+if (BAL) LESSONS.splice(0, LESSONS.length, ...LESSONS.filter((l) => l.part === BALP));
+const TBOOKS = BAL ? [] : [["nahv", NAHV], ["sarf", SARF]];
 const isNewW = (t, l) => !!t.d && FIRST[t.d] === lord(l), isKnownW = (t, l) => !!t.d && FIRST[t.d] != null && FIRST[t.d] < lord(l);
 const FAT = "َ", DAM = "ُ", KAS = "ِ", SUK = "ْ";
 function clus(w) { const o = []; for (const c of w) { if (isH(c) && o.length) o[o.length - 1].m.push(c); else o.push({ b: c, m: [] }); } return o; }
@@ -1671,7 +1677,7 @@ function langSheet() { CUR = null;
   openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(T("langT"))}</h2></div><div class="llist">${LANGS.map((x) => `<button data-lang="${x.k}" aria-pressed="${S.lang === x.k}"><span>${esc(x.name)}</span>${S.lang === x.k ? "<b>✓</b>" : ""}</button>`).join("")}</div>`); }
 /* Биринчи очилишда бир марта: тил танлаш саҳифаси (S.lp — танланган). Кейин тепадаги тил тугмасидан (langSheet) ўзгаради */
 function renderLang() {
-  return `<header class="top"><div class="topin"><button class="ib" data-uy aria-label="Дарслар">${IC.back}</button></div></header><div class="wrap lang1"><div class="hero"><div class="ar" lang="ar">مَبْدَأُ الْقِرَاءَةِ</div></div>
+  return `<header class="top"><div class="topin"><button class="ib" data-uy aria-label="Дарслар">${IC.back}</button></div></header><div class="wrap lang1"><div class="hero"><div class="ar" lang="ar">${BAL ? qArT(BALP) : "مَبْدَأُ الْقِرَاءَةِ"}</div></div>
   <h1><span>Тилни танланг</span><span lang="uz-Latn">Tilni tanlang</span><span lang="ru">Выберите язык</span></h1>
   <div class="llist">${LANGS.map((x) => `<button data-lang="${x.k}" lang="${x.k === "ru" ? "ru" : x.k === "uzl" ? "uz-Latn" : "uz-Cyrl"}"><span>${esc(x.name)}</span></button>`).join("")}</div></div>`;
 }
@@ -1684,7 +1690,8 @@ function header(title, arT, backTo) {
   <button class="ib" data-act="settings" aria-label="${esc(T("settings"))}">${IC.gear}</button></div></header>`;
 }
 function bottomNav() {
-  const it = qParts().filter((p) => p !== BALP).map((p) => [`q${p}`, qNav(p), `قِرَاءَة ${QAD[p]}`]).concat([["nahv", T("nav_n"), "نَحْو"], ["sarf", T("nav_s"), "صَرْف"]]).concat(qParts().includes(BALP) ? [[`q${BALP}`, T("nav_b"), "بَلَاغَة"]] : []);
+  if (BAL) return `<nav class="bnav" aria-label="books">${BBOB.map((b, i) => `<button data-go="bob-${i + 1}" aria-current="${V.book === `bob-${i + 1}`}"><span class="ar" lang="ar">${b.nar}</span>${esc(L(b.nav))}</button>`).join("")}</nav>`;
+  const it = qParts().map((p) => [`q${p}`, qNav(p), `قِرَاءَة ${QAD[p]}`]).concat([["nahv", T("nav_n"), "نَحْو"], ["sarf", T("nav_s"), "صَرْف"]]);
   return `<nav class="bnav" aria-label="books">${it.map(([k, n, a]) => `<button data-go="${k}" aria-current="${V.book === k}"><span class="ar" lang="ar">${a}</span>${esc(n)}</button>`).join("")}</nav>`;
 }
 function render() {
@@ -1707,28 +1714,46 @@ function render() {
 function bookPct(go) { let ks = [];
   const m = go.match(/^q(\d+)$/);
   if (m) ks = LESSONS.filter((l) => lpart(l) === +m[1]).map((l) => `dars-${l.id}`);
+  else if (/^bob-/.test(go)) ks = bobLes(+go.slice(4)).map((l) => `dars-${l.id}`);
   else if (BOOKS[go]) ks = BOOKS[go].lessons.map((l) => `${go}-${l.n}`);
   if (!ks.some((k) => S.pg[k])) return 0;
   return Math.round(ks.reduce((a, k) => a + pgPct(k), 0) / ks.length); }
 function bookCard(go, ar, t, sub, note) { const p = bookPct(go);
   return `<button class="bk" data-go="${go}"><span class="ar" lang="ar">${esc(ar)}</span><b>${esc(t)}</b><span class="mut">${esc(sub)}</span><small>${esc(note)}</small>${p ? `<span class="pgm${p >= 100 ? " ok" : ""}"><span class="tk"><i style="width:${p}%"></i></span><b>${p}%</b></span>` : ""}</button>`; }
+/* «Дурусул балоға» иловасининг бўлимлари (китоб тартибида): a–b — дарс рақамлари. Манзили #bob-1 … #bob-6 */
+const BBOB = [
+  { a: 1, b: 2, ar: "الْفَصَاحَةُ وَالْبَلَاغَةُ", nar: "مُقَدِّمَة", nav: { uz: "Кириш", ru: "Введение" }, t: { uz: "Кириш", ru: "Введение" }, sub: { uz: "Фасоҳат ва балоғат нима", ru: "Что такое фасаха и балага" } },
+  { a: 3, b: 33, ar: "عِلْمُ الْمَعَانِي", nar: "مَعَانٍ", nav: { uz: "Маъоний", ru: "Ма'ани" }, t: { uz: "Маъоний илми", ru: "Наука ма'ани" }, sub: { uz: "Гапни вазиятга мослаш: хабар ва иншо, зикр ва ҳазф, қаср, васл ва фасл, ийжоз ва итноб", ru: "Соответствие речи ситуации: хабар и инша, упоминание и опущение, каср, васль и фасль, иджаз и итнаб" } },
+  { a: 34, b: 41, ar: "عِلْمُ الْبَيَانِ", nar: "بَيَان", nav: { uz: "Баён", ru: "Баян" }, t: { uz: "Баён илми", ru: "Наука баян" }, sub: { uz: "Ташбеҳ, мажоз, истиора ва киноя", ru: "Сравнение, маджаз, исти'ара и кинайа" } },
+  { a: 42, b: 52, ar: "عِلْمُ الْبَدِيعِ", nar: "بَدِيع", nav: { uz: "Бадиъ", ru: "Бади'" }, t: { uz: "Бадиъ илми", ru: "Наука бади'" }, sub: { uz: "Сўз безаклари: маънавий ва лафзий санъатлар", ru: "Украшения речи: смысловые и словесные фигуры" } },
+  { a: 53, b: 56, ar: "الْخَاتِمَةُ", nar: "خَاتِمَة", nav: { uz: "Хотима", ru: "Итог" }, t: { uz: "Хотима", ru: "Заключение" }, sub: { uz: "Сўз ўғирлиги, иқтибос, тазмин, чиройли бошлаш ва тугатиш", ru: "Заимствования, иктибас, тадмин, красивое начало и конец" } },
+  { a: 57, b: 63, ar: "تَنْبِيهٌ", nar: "تَنْبِيه", nav: { uz: "Такрор", ru: "Повтор" }, t: { uz: "Такрорлаш саволлари", ru: "Вопросы для повторения" }, sub: { uz: "Бутун китоб бўйича мисоллар, жавоблари билан", ru: "Примеры по всей книге, с ответами" } }
+];
+const bobLes = (n) => { const b = BBOB[n - 1]; return LESSONS.filter((l) => l.part === BALP && l.id % 100 >= b.a && l.id % 100 <= b.b); };
+const bobOf = (id) => "bob-" + (BBOB.findIndex((b) => id % 100 <= b.b) + 1);
+/* Дарснинг китоби (пастки панел ва «орқага»): балоғатда — бўлими */
+const lesBook = (id) => BAL ? bobOf(id) : `q${qPartOf(id)}`;
 function renderHome() {
+  if (BAL) return header(qTit(BALP), "", null) + `<div class="wrap"><div class="hero"><div class="ar">${qArT(BALP)}</div><p class="mut">${esc(T("balSub"))}</p></div>
+  ${contHTML()}
+  ${BBOB.map((b, i) => bookCard(`bob-${i + 1}`, b.ar, L(b.t), L(b.sub), rangeLbl("qiroat", 900 + b.a, 900 + b.b))).join("")}
+  ${toolsHTML()}
+  <p class="note">${esc(T("ayTr"))}</p><p class="note">${esc(T("offline"))}</p></div>`;
   return header(T("home"), "", null) + `<div class="wrap"><div class="hero"><div class="ar">مَبْدَأُ الْقِرَاءَةِ</div><p class="red" style="font-weight:600">${esc(T("proto"))}</p></div>
   ${contHTML()}
-  ${qParts().filter((p) => p !== BALP).map((p) => bookCard(`q${p}`, qArT(p), qTit(p), qSubT(p), qNoteN(p))).join("")}
+  ${qParts().map((p) => bookCard(`q${p}`, qArT(p), qTit(p), qSubT(p), qNoteN(p))).join("")}
   ${bookCard("nahv", NAHV.ar, L(NAHV.t), L(NAHV.sub), L(NAHV.note))}
   ${bookCard("sarf", SARF.ar, L(SARF.t), L(SARF.sub), L(SARF.note))}
-  ${qParts().includes(BALP) ? bookCard(`q${BALP}`, qArT(BALP), qTit(BALP), qSubT(BALP), qNoteN(BALP)) : ""}
   ${toolsHTML()}
   <p class="note">${esc(T("offline"))}</p></div>`;
 }
 const qParts = () => uniq(LESSONS.map(lpart)).sort();
 function qNoteN(p) { const ns = LESSONS.filter((l) => lpart(l) === p).map((l) => l.id % 100); return fmt("qNoteN", { a: Math.min(...ns), b: Math.max(...ns) }); }
 function renderQList() {
-  const p = V.qp || 1;
-  return header(qTit(p), "", "") + `<div class="wrap"><div class="hero sm"><div class="ar">${esc(qArT(p))}</div><p class="mut">${esc(qSubT(p))}</p></div>
-  <div class="sec"><h2>${esc(T("lessons"))}</h2>${LESSONS.filter((l) => lpart(l) === p).map((l) => `<button class="lrow" data-go="dars-${l.id}"><span class="n">${l.id % 100}</span><span class="ar">${esc(l.ar)}</span><span class="tp">${esc(L(l.topic))}</span>${pgMini(`dars-${l.id}`)}</button>`).join("")}</div>
-  <p class="note">${esc(qNoteN(p))}</p>${p === BALP ? `<p class="note">${esc(T("ayTr"))}</p>` : ""}</div>`;
+  const p = V.qp || 1, B = BAL && BBOB[V.bob - 1];
+  return header(B ? L(B.t) : qTit(p), "", "") + `<div class="wrap"><div class="hero sm"><div class="ar">${esc(B ? B.ar : qArT(p))}</div><p class="mut">${esc(B ? L(B.sub) : qSubT(p))}</p></div>
+  <div class="sec"><h2>${esc(T("lessons"))}</h2>${(B ? bobLes(V.bob) : LESSONS.filter((l) => lpart(l) === p)).map((l) => `<button class="lrow" data-go="dars-${l.id}"><span class="n">${l.id % 100}</span><span class="ar">${esc(l.ar)}</span><span class="tp">${esc(L(l.topic))}</span>${pgMini(`dars-${l.id}`)}</button>`).join("")}</div>
+  ${B ? "" : `<p class="note">${esc(qNoteN(p))}</p>`}</div>`;
 }
 function renderBList() {
   const B = BOOKS[V.book];
@@ -1747,7 +1772,7 @@ function relHTML(cur) {
     (r.x || []).forEach(([b, n]) => { const l = BOOKS[b].lessons.find((x) => x.n === n); if (l) chips.push([`${b}-${n}`, `${T(b === "nahv" ? "nav_n" : "nav_s")} · ${lname(b, n)}: ${L(l.t)}`]); });
   } else {
     const l = BOOKS[cur.book].lessons.find((x) => x.n === cur.n); const r = l.rel || {};
-    if (r.q) chips.push([`dars-${r.q}`, lname("q", r.q)]);
+    if (r.q && !BAL) chips.push([`dars-${r.q}`, lname("q", r.q)]);
     if (r.n && NAHV.lessons.some((y) => y.n === r.n)) { const x = NAHV.lessons.find((y) => y.n === r.n); chips.push([`nahv-${r.n}`, `${T("nav_n")} · ${lname("nahv", r.n)}: ${L(x.t)}`]); }
     if (r.s && SARF.lessons.some((y) => y.n === r.s)) { const x = SARF.lessons.find((y) => y.n === r.s); chips.push([`sarf-${r.s}`, `${T("nav_s")} · ${lname("sarf", r.s)}: ${L(x.t)}`]); }
   }
@@ -1765,7 +1790,7 @@ function renderLesson() {
   const l = lessonObj();
   const tabs = [["text", "t_text"], ["voc", "t_voc"], ["ex", "t_ex"]].concat(l.table ? [["tab", "t_tab"]] : []).concat(lBal(l) ? [["bl", "t_bl"]] : []);
   if (!tabs.some(([k]) => k === V.tab)) V.tab = "text";
-  let h = header(lname("q", l.id), l.ar, `q${lpart(l)}`);
+  let h = header(lname("q", l.id), l.ar, lesBook(l.id));
   h += `<div class="ctrl"><div class="ctrlin"><nav class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${V.tab === k}">${esc(T(n))}</button>`).join("")}</nav>${pgBar(`dars-${l.id}`)}</div></div>`;
   return h + `<div class="wrap" id="main">${lessonBody(l)}</div>`;
 }
@@ -1804,7 +1829,7 @@ function vocabHTML(l) {
 }
 function balHTML(l) {
   const pm = l.pi ? [] : l.text.filter((s, si) => s.pi && !(l.text[si + 1] && l.text[si + 1].pi === s.pi)).map((s) => { const g = l.text.filter((x) => x.pi === s.pi); return g; });
-  return (l.pi ? `<h3 class="serif" style="font-size:18px;margin:6px 0">${esc(T("poemT"))}</h3>${poemHTML(l.pi)}` : "") + (l.bal ? `<p class="note">${esc(T("blNote"))}</p>` : "") + (l.bal || []).map((b) => { const t = BLT[b.t] || {};
+  return (l.pi ? `<h3 class="serif" style="font-size:18px;margin:6px 0">${esc(T("poemT"))}</h3>${poemHTML(l.pi)}` : "") + (l.bal && !BAL ? `<p class="note">${esc(T("blNote"))}</p>` : "") + (l.bal || []).map((b) => { const t = BLT[b.t] || {};
     return `<div class="blc"><div class="blw" lang="ar">${esc(b.w)}</div><div class="blt"><span class="ar" lang="ar">${esc(t.ar || "")}</span> · ${esc(L(t))}</div><p>${arMix(L(b))}</p>${(b.k || []).map(refBtn).join("")}</div>`; }).join("") +
     (pm.length ? `<h3 class="serif" style="font-size:18px;margin:14px 0 6px">${esc(T("balPoems"))}</h3>` + pm.map((g) => g.map((s) => `<div class="ar bv" lang="ar">${s.a.map((a) => a.split("|")[0]).join(" ").replace(/\+ /g, "").split("||").map((x) => `<span>${esc(x.trim())}</span>`).join("")}</div>`).join("") + poemHTML(g[0].pi)).join("") : "") + relHTML({ book: "qiroat", n: l.id });
 }
@@ -4165,7 +4190,7 @@ const lnk = (h, n) => h.replace(/((\d)-(?:қисм|qism)(?:да|da)?[ ,(]{1,3}|�
   if (id === n || !LESSONS.some((l) => l.id === id)) return m; const at = LKN[`${n}:${id}`], i = at ? LNT[id].findIndex((x) => x.at === at) : -1;
   return `${pre || ""}<button class="lkd" ${i >= 0 ? noteGo(id, i) : `data-go="dars-${id}"`}>${t}</button>`; });
 Object.entries(LNT).forEach(([n, a]) => a.forEach((p) => { p.ls = +n; }));
-const qRefs = (b, n) => { const a = Object.keys(LNT).map(Number).sort((x, y) => x - y).flatMap((id) => LNT[id].map((p, i) => [id, i, p])).filter(([, , p]) => [p.go, p.go2].some((g) => g && g[0] === b && g.slice(1).includes(n)));
+const qRefs = (b, n) => { if (BAL) return ""; const a = Object.keys(LNT).map(Number).sort((x, y) => x - y).flatMap((id) => LNT[id].map((p, i) => [id, i, p])).filter(([, , p]) => [p.go, p.go2].some((g) => g && g[0] === b && g.slice(1).includes(n)));
   return a.length ? `<details class="pinfo qrf"><summary>${esc(LL("Қироат дарсларида", "В уроках чтения"))} (${a.length})</summary>${a.map(([id, i, p]) => `<button class="qrr" ${noteGo(id, i)}><small>${esc(lname("q", id))}</small><span>${arMix(L(p.h))}</span></button>`).join("")}</details>` : ""; };
 const lntBody = (p) => p.vrl ? `${L(p).split("{¶}").map((x) => `<p>${lnk(bMix(x), p.ls)}</p>`).join("")}${(p.k || []).map(refBtn).join("")}${vrnList()}` : p.hsn ? hsnHTML() + `${lntGo(p)}` : `${L(p).split("{¶}").map((x) => `<p>${lnk(bMix(x), p.ls)}</p>`).join("")}${(p.k || []).map(refBtn).join("")}${lntGo(p)}`;
 const lntHTML = (l) => (LNT[l.id] || []).map((p, i) => `<details class="pinfo" data-ln="${i}"><summary>${arMix(L(p.h))}</summary>${lntBody(p)}</details>`).join("");
@@ -5107,10 +5132,11 @@ function setView(h) {
   let m;
   if (h === "janoh-1") h = "sarf-1";
   if (fView(h)) return;
-  if ((m = h.match(/^dars-(\d+)$/)) && LESSONS.some((l) => l.id === +m[1])) { if (V.view !== "qles" || V.lid !== +m[1]) { V.lid = +m[1]; V.tab = "text"; V.peek.clear(); } V.view = "qles"; V.book = `q${qPartOf(+m[1])}`; }
+  if ((m = h.match(/^dars-(\d+)$/)) && LESSONS.some((l) => l.id === +m[1])) { if (V.view !== "qles" || V.lid !== +m[1]) { V.lid = +m[1]; V.tab = "text"; V.peek.clear(); } V.view = "qles"; V.book = lesBook(+m[1]); }
   else if ((m = h.match(/^(nahv|sarf)-(\d+)$/)) && BOOKS[m[1]].lessons.some((l) => l.n === +m[2])) { if (V.view !== "bles" || V.book !== m[1] || V.lid !== +m[2]) { V.tab = "sum"; V.bex = 0; } V.view = "bles"; V.book = m[1]; V.lid = +m[2]; }
-  else if (h === "qiroat" || ((m = h.match(/^q(\d)$/)) && qParts().includes(+m[1]))) { V.qp = m ? +m[1] : 1; V.view = "qlist"; V.book = `q${V.qp}`; }
-  else if (h === "nahv" || h === "sarf") { V.view = "blist"; V.book = h; }
+  else if (BAL && (m = h.match(/^bob-([1-6])$/))) { V.bob = +m[1]; V.view = "qlist"; V.book = h; }
+  else if (!BAL && (h === "qiroat" || ((m = h.match(/^q(\d)$/)) && qParts().includes(+m[1])))) { V.qp = m ? +m[1] : 1; V.view = "qlist"; V.book = `q${V.qp}`; }
+  else if (!BAL && (h === "nahv" || h === "sarf")) { V.view = "blist"; V.book = h; }
   else { V.view = "home"; V.book = null; }
   afterSetView();
 }
@@ -5126,6 +5152,7 @@ function bkPush() {
 }
 /* Босилган тугмага қараб: пастки меню ва бош саҳифа карточкалари — янги бошланиш, олдинги/кейинги дарс — ўзгаришсиз, қолгани — ҳавола */
 function navTo(h, el) {
+  { const m = h.match(/^dars-(\d+)$/); if (m && !LESSONS.some((l) => l.id === +m[1])) { location.href = location.pathname + (+m[1] > 900 ? "?kitob=balogat" : "") + "#" + h; return; } } /* дарси иккинчи иловада */
   if (el.getAttribute("aria-label") === "back") { const b = BK.pop(); if (b) { V.bk = b; h = b.h; } }
   else if (el.closest(".bnav,.bk,.cont")) BK = [];
   else if (!el.closest(".pn") && h !== V.h) bkPush();
@@ -5178,6 +5205,9 @@ Object.assign(UI, {
   dirAr: { uz: "Арабча → маъно", ru: "Арабский → значение" }, dirM: { uz: "Маъно → арабча", ru: "Значение → арабский" },
   srsMore: { uz: "Батафсил", ru: "Подробнее" },
   mxT: { uz: "Синовлар", ru: "Тесты" }, mxSub: { uz: "Бир неча дарсни қамраган аралаш саволлар", ru: "Смешанные вопросы по нескольким урокам" },
+  mxAllB: { uz: "Якуний синов — бутун китоб", ru: "Итоговый тест — вся книга" },
+  srSubB: { uz: "Китобдан: арабча ёки маъноси", ru: "По книге: по-арабски или по значению" },
+  srHintB: { uz: "Арабча ҳаракатли ёки ҳаракатсиз (اِسْتِعَارَةٌ / استعارة), уч ҳарфли ўзак (شبه), маъноси (ўхшатиш) ёки санъат номи (киноя) бўйича қидиринг. Дарслар, луғат ва машқларнинг ҳаммасидан қидирилади.", ru: "Можно искать по-арабски с огласовками или без (اِسْتِعَارَةٌ / استعارة), по корню (شبه), по значению (сравнение) или по названию фигуры (кинайа). Поиск идёт по урокам, словарю и упражнениям." },
   mxAll: { uz: "Якуний синов — барча китоблар", ru: "Итоговый тест — все книги" }, mxQn: { uz: "{n} та савол", ru: "вопросов: {n}" },
   mxBest: { uz: "энг яхши", ru: "лучший" }, mxLast: { uz: "охирги", ru: "последний" }, mxNew: { uz: "ҳали ечилмаган", ru: "ещё не пройден" },
   mxBad: { uz: "Хатолар мавзулар бўйича", ru: "Ошибки по темам" }, mxPerfect: { uz: "Барчаси тўғри! Баракалла.", ru: "Всё верно! Отлично." },
@@ -5193,6 +5223,7 @@ Object.assign(UI, {
   srPh: { uz: "Сўз ёки маъно ёзинг…", ru: "Введите слово или значение…" },
   srHint: { uz: "Арабча ҳаракатли ёки ҳаракатсиз (كِتَابٌ / كتاب), уч ҳарфли ўзак (كتب), маъноси (китоб) ёки қоида номи (ҳамза ёзилиши) бўйича қидиринг. Дарслар, луғат, қоидалар ва машқларнинг ҳаммасидан қидирилади.", ru: "Можно искать по-арабски с огласовками или без (كِتَابٌ / كتاب), по корню (كتب), по значению (книга) или по названию правила (написание хамзы). Поиск идёт по урокам, словарю, правилам и упражнениям." },
   srNo: { uz: "Ҳеч нарса топилмади", ru: "Ничего не найдено" },
+  srG_dictB: { uz: "Луғат", ru: "Словарь" }, srG_textB: { uz: "Дарс матнлари", ru: "Тексты уроков" },
   srG_root: { uz: "Ўзак", ru: "Корень" }, srG_dict: { uz: "Луғат (Қироат)", ru: "Словарь (Кыраат)" }, srG_text: { uz: "Қироат матнлари", ru: "Тексты Кыраат" },
   srG_nahv: { uz: "Наҳв", ru: "Нахв" }, srG_sarf: { uz: "Сарф (Жаноҳ)", ru: "Сарф (Джанах)" }, srG_les: { uz: "Дарслар", ru: "Уроки" }, srG_note: { uz: "Қоида ва изоҳлар", ru: "Правила и примечания" }, srG_ex: { uz: "Машқлар", ru: "Упражнения" },
   rootFam: { uz: "Шу ўзакдан келган сўзлар", ru: "Однокоренные слова" }, rootN: { uz: "Ўзакдош сўзлар: {n} та", ru: "Однокоренных: {n}" },
@@ -5344,7 +5375,7 @@ const SRI = [0, 1, 3, 7, 16, 35, 80];
 let SRSI_ = null;
 function SRSI() { if (SRSI_) return SRSI_; const o = {};
   LESSONS.forEach((l) => l.vocab.forEach((k) => { const d = D[k]; if (d && !o["d:" + k]) o["d:" + k] = { ar: d.ar, dk: k, src: `dars-${l.id}`, m: () => LL(d.uz, d.ru), x: d.pl || "" }; }));
-  NAHV.lessons.forEach((l) => (l.vocab || []).forEach(([a, u, r]) => { const id = "n:" + a; if (!o[id]) o[id] = { ar: a, src: `nahv-${l.n}`, m: () => LL(u, r), get tk() { return tsfKeyOf(a); } }; }));
+  if (!BAL) NAHV.lessons.forEach((l) => (l.vocab || []).forEach(([a, u, r]) => { const id = "n:" + a; if (!o[id]) o[id] = { ar: a, src: `nahv-${l.n}`, m: () => LL(u, r), get tk() { return tsfKeyOf(a); } }; }));
   return (SRSI_ = o); }
 function srsAdd(src) { let n = 0; Object.entries(SRSI()).forEach(([id, it]) => { if (it.src === src && !S.srs[id]) { S.srs[id] = { b: 0, d: DAY() }; n++; } }); if (n) save(); return n; }
 const srsDue = () => { const t = DAY(); if (!Object.values(S.srs).some((x) => x.d <= t)) return []; const I = SRSI(); return Object.keys(S.srs).filter((id) => I[id] && S.srs[id].d <= t); };
@@ -5397,20 +5428,19 @@ const MXB = 5;
 function rangeLbl(b, a, z) { if (b === "qiroat") { a %= 100; z %= 100; return a === z ? (S.lang === "ru" ? `урок ${a}` : L(`${a}-дарс`)) : (S.lang === "ru" ? `уроки ${a}–${z}` : L(`${a}–${z}-дарслар`)); }
   if (a === z) return lname(b, a);
   if (S.lang === "ru") return `${b === "nahv" ? "разделы" : "уроки"} ${a}–${z}`; return L(`${a}–${z}-${b === "nahv" ? "бўлимлар" : "дарслар"}`); }
-function allSrcs() { return LESSONS.map((l) => `dars-${l.id}`).concat(NAHV.lessons.map((l) => `nahv-${l.n}`), SARF.lessons.map((l) => `sarf-${l.n}`)); }
+function allSrcs() { return LESSONS.map((l) => `dars-${l.id}`).concat(TBOOKS.flatMap(([b, B]) => B.lessons.map((l) => `${b}-${l.n}`))); }
 function mxDef(id) { let m;
   if ((m = id.match(/^q(\d+)$/))) { const a = +m[1], ls = LESSONS.filter((l) => l.id >= a && l.id < a + MXB); if (!ls.length) return null;
-    return { id, srcs: ls.map((l) => `dars-${l.id}`), ag: qPartOf(a) === 1, n: 15, t: () => `${qNav(qPartOf(ls[0].id))}: ${rangeLbl("qiroat", ls[0].id, ls[ls.length - 1].id)}` }; }
+    return { id, srcs: ls.map((l) => `dars-${l.id}`), ag: qPartOf(a) === 1, n: 15, t: () => `${BAL ? "" : qNav(qPartOf(ls[0].id)) + ": "}${rangeLbl("qiroat", ls[0].id, ls[ls.length - 1].id)}` }; }
   if ((m = id.match(/^([ns])(\d+)$/))) { const b = m[1] === "n" ? "nahv" : "sarf", a = +m[2], ls = BOOKS[b].lessons.filter((l) => l.n >= a && l.n < a + MXB); if (!ls.length) return null;
     return { id, srcs: ls.map((l) => `${b}-${l.n}`), n: 12, t: () => `${T(b === "nahv" ? "nav_n" : "nav_s")}: ${rangeLbl(b, ls[0].n, ls[ls.length - 1].n)}` }; }
-  if (id === "all") return { id, srcs: allSrcs(), ag: true, n: 24, t: () => T("mxAll") };
-  if ((m = id.match(/^tp-(\w+)$/)) && TPI[m[1]]) return { id, srcs: allSrcs(), ag: true, tp: m[1], n: 10, t: () => `${T("mxTp")}: ${L(TPI[m[1]])}` };
+  if (id === MXALL) return { id, srcs: allSrcs(), ag: !BAL, n: 24, t: () => T(BAL ? "mxAllB" : "mxAll") };
+  if ((m = id.match(/^tp-(\w+)$/)) && TPI[m[1]]) return { id, srcs: allSrcs(), ag: !BAL, tp: m[1], n: 10, t: () => `${T("mxTp")}: ${L(TPI[m[1]])}` };
   return null; }
 function mxDefs() { const o = [];
   uniq(LESSONS.map(lpart)).forEach((p) => { const ls = LESSONS.filter((l) => lpart(l) === p); for (let i = 0; i < ls.length; i += MXB) o.push(mxDef(`q${ls[i].id}`)); });
-  for (let i = 0; i < NAHV.lessons.length; i += MXB) o.push(mxDef(`n${NAHV.lessons[i].n}`));
-  for (let i = 0; i < SARF.lessons.length; i += MXB) o.push(mxDef(`s${SARF.lessons[i].n}`));
-  o.push(mxDef("all")); return o.filter(Boolean); }
+  TBOOKS.forEach(([b, B]) => { for (let i = 0; i < B.lessons.length; i += MXB) o.push(mxDef(`${b[0]}${B.lessons[i].n}`)); });
+  o.push(mxDef(MXALL)); return o.filter(Boolean); }
 function clsLine(line, ti) { return parseCls(line).map((x, i) => i === ti ? `<span class="tg">${esc(x.w)}</span>` : esc(x.w)).join(" "); }
 function clsQs(ex) { const c = [];
   ex.items.forEach((line, si) => parseCls(line).forEach((t, ti) => { if (t.c) c.push({ si, ti, t }); }));
@@ -5445,7 +5475,7 @@ function mxEnd(id, R) {
 function renderMxList() {
   let h = header(T("mxT"), "", "") + `<div class="wrap"><p class="note" style="margin-top:12px">${esc(T("mxSub"))}</p>`;
   mxDefs().forEach((df) => { const r = S.tb[df.id];
-    h += `<button class="trow" data-go="sinov-${df.id}"><span class="ti">${df.id === "all" ? IC.chart : IC.test}</span><span class="tt2"><b>${esc(df.t())}</b><small>${esc(fmt("mxQn", { n: df.n }))} · ${r ? `${esc(T("mxLast"))}: ${r.last}% · ${esc(T("mxBest"))}: ${r.best}%` : esc(T("mxNew"))}</small></span>${r ? `<span class="bdg${r.best >= 80 ? " ok" : ""}">${r.best}%</span>` : ""}</button>`; });
+    h += `<button class="trow" data-go="sinov-${df.id}"><span class="ti">${df.id === MXALL ? IC.chart : IC.test}</span><span class="tt2"><b>${esc(df.t())}</b><small>${esc(fmt("mxQn", { n: df.n }))} · ${r ? `${esc(T("mxLast"))}: ${r.last}% · ${esc(T("mxBest"))}: ${r.best}%` : esc(T("mxNew"))}</small></span>${r ? `<span class="bdg${r.best >= 80 ? " ok" : ""}">${r.best}%</span>` : ""}</button>`; });
   return h + `<p class="note">${esc(T("mxNote"))}</p></div>`;
 }
 function renderMx() {
@@ -5454,17 +5484,21 @@ function renderMx() {
 }
 
 /* ---------- Хатолар таҳлили ---------- */
+/* Ҳисоб (S.st, S.er) умумий: балоғат мавзуси фақат балоғат иловасида, қолгани «Мабдаъул қироат»да кўринади */
+const myTp = (tp) => (tp === "bal") === BAL;
+const srcOk = (s) => !/^dars-/.test(s) || LESSONS.some((l) => l.id === +s.slice(5));
 function renderStats() {
   let h = header(T("erT"), "", "") + `<div class="wrap">`;
-  const rows = Object.entries(S.st).filter(([tp]) => TPI[tp]).map(([tp, x]) => ({ tp, ok: x.ok, no: x.no, all: x.ok + x.no, r: x.no / Math.max(1, x.ok + x.no), src: x.src || {} }));
+  const rows = Object.entries(S.st).filter(([tp]) => TPI[tp] && myTp(tp)).map(([tp, x]) => ({ tp, ok: x.ok, no: x.no, all: x.ok + x.no, r: x.no / Math.max(1, x.ok + x.no), src: x.src || {} }));
   const total = rows.reduce((s, x) => s + x.all, 0);
   if (total < 5) h += `<div class="fb ok"><p style="margin:0">${esc(T("erFew"))}</p></div>`;
   const weak = rows.filter((x) => x.no >= 2 && x.r >= 0.3).sort((a, b) => b.r - a.r || b.no - a.no);
   if (total >= 5 && !weak.length) h += `<div class="fb ok"><b>✓ ${esc(T("erGood"))}</b></div>`;
-  weak.slice(0, 3).forEach((x) => { const srcs = Object.entries(x.src).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s]) => s);
+  weak.slice(0, 3).forEach((x) => { const srcs = Object.entries(x.src).filter(([s]) => srcOk(s)).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s]) => s);
     h += `<div class="erb warn"><div class="erh"><b>⚠ ${esc(L(TPI[x.tp].w))}</b><span class="red">${x.no} / ${x.all}</span></div><p class="mut" style="margin:4px 0;font-size:13px">${esc(T("erRev"))}</p><div class="row">${srcs.map((s) => relChip(s, srcLabel(s))).join("")}${x.tp !== "imlo" ? `<button class="chip lk" data-go="sinov-tp-${x.tp}">${esc(T("erDo"))} →</button>` : ""}</div>${(TPI[x.tp].k || []).slice(0, 1).map(refBtn).join("")}</div>`; });
   if (rows.length) h += `<div class="sec"><h2>${esc(T("erAll"))}</h2>${rows.sort((a, b) => b.r - a.r).map((x) => `<div class="strow"><div class="sth"><span>${esc(L(TPI[x.tp]))}</span><span class="mut">${esc(fmt("erOkN", { a: x.ok, b: x.no }))}</span></div><div class="bar"><i style="width:${Math.round((100 * x.ok) / Math.max(1, x.all))}%"></i></div></div>`).join("")}</div>`;
-  if (S.er.length) h += `<div class="sec"><h2>${esc(T("erRecent"))}</h2>${S.er.slice(0, 10).map((e) => `<div class="srow"><span class="ar" lang="ar" style="font-size:22px">${esc(e.w)}</span><span class="mut" style="font-size:13px">${esc(TPI[e.tp] ? L(TPI[e.tp]) : "")}${e.s ? " · " + esc(srcLabel(e.s)) : ""}</span></div>`).join("")}</div>`;
+  const er = S.er.filter((e) => myTp(e.tp) && srcOk(e.s || ""));
+  if (er.length) h += `<div class="sec"><h2>${esc(T("erRecent"))}</h2>${er.slice(0, 10).map((e) => `<div class="srow"><span class="ar" lang="ar" style="font-size:22px">${esc(e.w)}</span><span class="mut" style="font-size:13px">${esc(TPI[e.tp] ? L(TPI[e.tp]) : "")}${e.s ? " · " + esc(srcLabel(e.s)) : ""}</span></div>`).join("")}</div>`;
   if (total) h += `<div class="row" style="margin-top:18px"><button class="btn gh sm" data-er="reset">${esc(T(V.erx ? "erReset2" : "erReset"))}</button></div>`;
   return h + `</div>`;
 }
@@ -5494,7 +5528,7 @@ function sIndex() { if (SIX) return SIX; const o = [];
     if (l.ex) l.ex.items.forEach((it, i) => o.push({ g: "ex", ar: it.k[0], al: it.k.slice(1), mu: it.uz, mr: it.ru, src, sub: () => T("e_tr"), act: `data-sgo="${src}|ex|tr:${i}"` }));
     (l.bq || []).forEach((q) => o.push({ g: "ex", ar: "", mu: q.uz, mr: q.ru, tx: () => [[q.eu].concat(q.o.map((x) => nt2(x)[0] && [].concat(x)[0])).join(" "), [q.er].concat(q.o.map((x) => [].concat(x)[1] || [].concat(x)[0])).join(" ")], src, sub: () => T("e_bq"), act: `data-sgo="${src}|ex|bq"` }));
     if (l.bx) l.bx.items.forEach((x) => o.push({ g: "ex", ar: qzPlain(x.ar || ""), mu: x.uz || "", mr: x.ru || "", tx: () => [L0(x.eu), L0(x.er)], src, sub: () => T("e_bx"), act: `data-sgo="${src}|ex|bx"` })); });
-  ISHQ.forEach(([p, q]) => { const [d, si] = p.split(":"), a = q.ay.replace(/[[\]<>]/g, ""); o.push({ g: "note", ar: a, mu: `Иштиғол: Қуръондан мисол (${q.s.uz})`, mr: `Иштигаль: пример из Корана (${q.s.ru})`, src: `dars-${d}`, act: `data-sgo="dars-${d}|text|${si}"` }); });
+  if (!BAL) ISHQ.forEach(([p, q]) => { const [d, si] = p.split(":"), a = q.ay.replace(/[[\]<>]/g, ""); o.push({ g: "note", ar: a, mu: `Иштиғол: Қуръондан мисол (${q.s.uz})`, mr: `Иштигаль: пример из Корана (${q.s.ru})`, src: `dars-${d}`, act: `data-sgo="dars-${d}|text|${si}"` }); });
   /* Китоб машқлари: гаплар (irb, sp), таснифлаш, вариантли саволлар */
   const exAdd = (l, src, sf) => l.ex.forEach((ex, ei) => { const seen = new Set(), sub = () => exSub(ex), act = `data-sgo="${src}|ex|${ei}"`;
     const put = (ar, mu, mr, al) => { ar = String(ar || "").trim(); if (!ar || seen.has(ar)) return; seen.add(ar); o.push({ g: "ex", ar, al, mu, mr, src, sub, act }); };
@@ -5504,12 +5538,12 @@ function sIndex() { if (SIX) return SIX; const o = [];
     if (ex.type === "cls") ex.items.forEach((s) => put(parseCls(s).map((x) => x.w).join(" ")));
     else if (!sf) (ex.items || []).forEach((it) => { if (typeof it === "string") return put(raw(it)); if (!Array.isArray(it)) return; const m = it.find((x) => x && x.uz && x.ru) || {}, s2 = typeof it[1] === "string" && ARX.test(it[1]) ? it[1] : "";
       put(qzPlain(String(it[0])), m.uz || (ex.type === "qz" ? it[2] : ""), m.ru || (ex.type === "qz" ? it[3] : ""), s2 ? [s2.replace(/¦.*/, "")] : null); }); });
-  NAHV.lessons.forEach((l) => { const src = `nahv-${l.n}`;
+  if (!BAL) NAHV.lessons.forEach((l) => { const src = `nahv-${l.n}`;
     o.push({ g: "les", ar: l.ar, mu: l.t.uz, mr: l.t.ru, src, act: `data-go="${src}"` }); sums(l, src);
     (l.vocab || []).forEach(([a, u, r]) => o.push({ g: "nahv", ar: a, mu: u, mr: r, src, act: tsfKeyOf(a) ? `data-tsf="${tsfKeyOf(a)}"` : `data-sgo="${src}|voc"` }));
     l.sum.forEach((p, i) => (String(p.uz).match(/\{@(\w+)\}/g) || []).forEach((mm) => { const id = mm.slice(2, -1); if (NS[id]) o.push({ g: "nahv", ar: nsText(NS[id]), src, act: `data-sgo="${src}|sum|${i}"` }); }));
     exAdd(l, src); });
-  SARF.lessons.forEach((l) => { const src = `sarf-${l.n}`; o.push({ g: "les", ar: l.ar, mu: l.t.uz, mr: l.t.ru, src, act: `data-go="${src}"` }); sums(l, src);
+  if (!BAL) SARF.lessons.forEach((l) => { const src = `sarf-${l.n}`; o.push({ g: "les", ar: l.ar, mu: l.t.uz, mr: l.t.ru, src, act: `data-go="${src}"` }); sums(l, src);
     const put = (w, wz, mu, mr, fx) => { if (w) o.push({ g: "sarf", ar: w, wz, mu, mr, fx, src, act: `data-jw="${esc(w)}" data-jz="${esc(wz || "")}"` }); };
     l.ex.forEach((ex) => { if (ex.lines) ex.lines.forEach((g) => g.items.forEach((it) => (ex.type === "rw" ? put(it[1], it[0]) : put(it[0], it[1]))));
       if (ex.type === "st") ex.items.forEach(([w, wz, mu, mr]) => put(w, wz, mu, mr));
@@ -5561,7 +5595,7 @@ function sWarm() { if (SWM) return; SWM = 1; let i = 0; const step = () => { con
     if (e.tx) { const b = e._b2 ||= e.tx(); e._bn ??= " " + norm(b[0]) + " "; e["_t" + J] ??= sHay(T1(b[0], b[1])); } }
   if (i < o.length) setTimeout(step, 8); }; setTimeout(step, 250); }
 function searchHTML(q) {
-  q = (q || "").trim(); if (!q) return `<p class="note">${esc(T("srHint"))}</p>`;
+  q = (q || "").trim(); if (!q) return `<p class="note">${esc(T(BAL ? "srHintB" : "srHint"))}</p>`;
   let h = ""; const qn = ARX.test(q) ? rnorm(norm(q).replace(/\s/g, "")) : "";
   if (V.sqk !== q) { V.sqk = q; V.sqx = {}; }
   if (qn && !HR.test(q) && qn.length >= 3 && qn.length <= 4 && rootIndex()[qn]) h += `<div class="sec"><h2>${esc(T("srG_root"))}: <span class="ar" lang="ar">${esc(rSp(qn))}</span></h2><div class="rfam">${rootIndex()[qn].map(famChip).join("")}</div></div>`;
@@ -5569,7 +5603,7 @@ function searchHTML(q) {
   go(q);
   if (!n) { const y = sNear(q); if (y) { h += `<p class="note">${esc(LL("Айнан шундай сўз топилмади. Яқин ёзилгани:", "Точного совпадения нет. Близкое написание:"))} ${ARX.test(y) ? `<span class="ar" lang="ar">${esc(y)}</span>` : y.split(" ").map((x) => esc(x) + "…").join(" ")}</p>`; go(y); } }
   (ARX.test(q) || Math.max(0, ...(res.note || []).map((z) => z[0])) < 2 ? ["les", "dict", "text", "nahv", "sarf", "ex", "note"] : ["les", "note", "dict", "text", "nahv", "sarf", "ex"]).forEach((g) => { const a = res[g]; if (!a) return; a.sort((x, y) => y[0] - x[0]); const N = V.sqx[g] ? 200 : 8;
-    h += `<div class="sec"><h2>${esc(T("srG_" + g))} <span class="mut">(${a.length})</span></h2>${a.slice(0, N).map(([, e, hit, sn]) => {
+    h += `<div class="sec"><h2>${esc(T("srG_" + g + (BAL && (g === "dict" || g === "text") ? "B" : "")))} <span class="mut">(${a.length})</span></h2>${a.slice(0, N).map(([, e, hit, sn]) => {
       const m = e.mu || e.mr ? LL(e.mu || "", e.mr || "") : "", src = `<small>${esc(srcLabel(e.src))}${e.sub ? ` · ${esc(e.sub())}` : ""}${e.wz ? ` · <span class="ar" lang="ar">${esc(e.wz)}</span>` : ""}</small>`;
       if (!e.ar) return `<button class="sr nt" ${e.act}><b>${arMix(m)}</b>${sn ? `<span class="m">${arMix(LL(sn, sn))}</span>` : ""}${src}</button>`;
       return `<button class="sr" ${e.act}><span class="ar" lang="ar">${e.wz && !e.ar.includes(" ") ? colorWazn(e.ar, e.wz) : esc(hit || e.ar)}</span>${m ? `<span class="m">${esc(m)}</span>` : ""}${src}</button>`; }).join("")}${a.length > N ? `<button class="btn gh sm srmore" data-sqx="${g}">${esc(LL(`Яна ${Math.min(a.length, 200) - N} та`, `Ещё ${Math.min(a.length, 200) - N}`))}</button>` : ""}</div>`; });
@@ -5583,7 +5617,7 @@ function renderSearch() { sWarm();
 function toolsHTML() {
   const n = srsDue().length;
   const row = (go, ic, t, sub, badge) => `<button class="trow" data-go="${go}"><span class="ti">${ic}</span><span class="tt2"><b>${esc(t)}</b><small>${esc(sub)}</small></span>${badge ? `<span class="bdg">${badge}</span>` : ""}</button>`;
-  return `<div class="sec"><h2>${esc(T("tools"))}</h2><div class="tgrid">${row("takror", IC.rep, T("srsT"), n ? fmt("srsDueN", { n }) : T("srsNone"), n || "")}${row("sinov", IC.test, T("mxT"), T("mxSub"))}${row("tahlil", IC.chart, T("erT"), T("erSub"))}${row("qidiruv", IC.srch, T("srT"), T("srSub"))}</div></div>`;
+  return `<div class="sec"><h2>${esc(T("tools"))}</h2><div class="tgrid">${row("takror", IC.rep, T("srsT"), n ? fmt("srsDueN", { n }) : T("srsNone"), n || "")}${row("sinov", IC.test, T("mxT"), T("mxSub"))}${row("tahlil", IC.chart, T("erT"), T("erSub"))}${row("qidiruv", IC.srch, T("srT"), T(BAL ? "srSubB" : "srSub"))}</div></div>`;
 }
 
 /* ---------- Дарсни ўзлаштириш фоизи ---------- */
@@ -5616,7 +5650,7 @@ function pgOpen(l, ex) { const id = `${V.book}${l.n}-${exKey(ex)}`;
 function pgCls(l, id) { const ex = l.ex[V.bex], st = CLS[id]; if (!ex || !st) return;
   const sum = st.reduce((a, s, si) => { if (!s.done) return a; const toks = parseCls(ex.items[si]).filter((t) => t.c); const ok = parseCls(ex.items[si]).filter((t, ti) => t.c && s.lab[ti] === t.c).length; return a + (toks.length ? ok / toks.length : 1); }, 0);
   pgSet(`${V.book}-${l.n}`, "e" + exKey(ex), sum / st.length); }
-function contHTML() { const k = S.last; if (!k || !pgParts(k).length) return ""; let ar = "", m;
+function contHTML() { const k = S[LASTK]; if (!k || !pgParts(k).length) return ""; let ar = "", m;
   if ((m = k.match(/^dars-(\d+)$/))) ar = (LESSONS.find((x) => x.id === +m[1]) || {}).ar || "";
   else if ((m = k.match(/^(nahv|sarf)-(\d+)$/))) ar = (BOOKS[m[1]].lessons.find((x) => x.n === +m[2]) || {}).ar || "";
   return `<button class="cont" data-go="${k}"><span class="ct"><small>${esc(T("cont"))}</small><b>${esc(srcLabel(k))}</b>${pgMini(k)}</span><span class="ar" lang="ar">${esc(ar)}</span><i aria-hidden="true">›</i></button>`; }
@@ -5629,7 +5663,7 @@ function fView(h) { let m;
   return false; }
 function afterSetView() {
   if (V.view === "qles") srsAdd(`dars-${V.lid}`); else if (V.view === "bles" && V.book === "nahv") srsAdd(`nahv-${V.lid}`);
-  { const c = curSrc(); if (c && S.last !== c) { S.last = c; save(); } }
+  { const c = curSrc(); if (c && S[LASTK] !== c && !(BAL && V.view === "bles")) { S[LASTK] = c; save(); } }
   if (V.pend) { if (V.pend.tab) V.tab = V.pend.tab; if (V.pend.bex != null) V.bex = V.pend.bex; if (V.pend.ex) { const [a, b] = V.pend.ex.split(":"); V.ex = a; if (b) V.ftx = +b; } V.flash = V.pend.flash; V.fnote = V.pend.note; V.pend = null; }
 }
 function afterRender() {
@@ -5645,7 +5679,7 @@ document.addEventListener("click", (e) => {
   if (d.tsf) { CUR = null; openSheet(tsfCard(d.tsf)); return; }
   if (d.sgo) { const [h, tab, x] = d.sgo.split("|"); V.pend = { tab: tab === "note" ? "text" : tab || null, flash: tab === "text" ? +x : null, note: tab === "note" || (tab === "sum" && x) ? x : null, bex: tab === "ex" && !isNaN(x) ? +x : null, ex: tab === "ex" && isNaN(x) ? x : null }; navTo(h, el); return; }
   if (d.sqx) { V.sqx[d.sqx] = 1; const r = document.getElementById("sres"); if (r) r.innerHTML = searchHTML(V.sq); return; }
-  if (d.er === "reset") { if (!V.erx) { V.erx = true; render(); return; } S.st = {}; S.er = []; V.erx = false; save(); render(); }
+  if (d.er === "reset") { if (!V.erx) { V.erx = true; render(); return; } Object.keys(S.st).filter(myTp).forEach((k) => delete S.st[k]); S.er = S.er.filter((e) => !myTp(e.tp)); V.erx = false; save(); render(); }
 });
 window.__f = { rnorm, TPI, RUN, V, S, SRI, TSFI, AUD, tsfKeyOf, srsDue, sIndex };
 
@@ -5663,16 +5697,16 @@ const TOURS = {
   home: () => [
     TS(null, "Илова билан қисқача танишамиз: ҳар бир тугмани ёритиб, нима қилишини кўрсатамиз. Бу бир дақиқа олади. «Кейинги»ни босиб боринг.", "Коротко познакомимся с приложением: подсветим каждую кнопку и покажем, что она делает. Это займёт минуту. Нажимайте «Далее».", "Хуш келибсиз!", "Добро пожаловать!"),
     TS(".cont", "Охирги очилган дарсингиз. Босинг — тўхтаган жойингиздан давом этасиз. Чизиқ — дарс неча фоиз ўзлаштирилгани.", "Последний открытый урок. Нажмите — продолжите с того же места. Полоска — насколько урок освоен.", "Давом этиш", "Продолжить"),
-    TS(".bk", "Китоблар: «Мабдаъул қироат» 1–3-қисм (ўқиш), «Мабдаун наҳв», «Жаноҳ ут-толиб» (сарф) ва «Дурусул балоға». Китобни босинг — дарслар рўйхати очилади. Бошловчилар «Мабдаъул қироат 1»дан бошласин.", "Книги: «Мабда аль-кыраат» части 1–3 (чтение), «Мабда ан-нахв», «Джанах ат-талиб» (сарф) и «Дурус аль-балага». Нажмите на книгу — откроется список уроков. Начинающим — с «Мабда аль-кыраат 1».", "Китоблар", "Книги"),
+    TS(".bk", "Китоблар: «Мабдаъул қироат» 1–3-қисм (ўқиш), «Мабдаун наҳв» ва «Жаноҳ ут-толиб» (сарф). Китобни босинг — дарслар рўйхати очилади. Бошловчилар «Мабдаъул қироат 1»дан бошласин.", "Книги: «Мабда аль-кыраат» части 1–3 (чтение), «Мабда ан-нахв» и «Джанах ат-талиб» (сарф). Нажмите на книгу — откроется список уроков. Начинающим — с «Мабда аль-кыраат 1».", "Китоблар", "Книги"),
     TS(".bnav", "Пастки панел: китоблар ўртасида бир босишда ўтиш. Қайси китобда турганингиз қизил билан белгиланади.", "Нижняя панель: переход между книгами в одно касание. Текущая книга выделена красным.", "Пастки панел", "Нижняя панель"),
     TS('.tgrid [data-go="takror"]', "Сўз такрорлаш. Очган дарсларингиз сўзлари шу ерга ўзи қўшилади. Ҳар куни бир неча сўз сўралади: билган сўзингиз кейинроқ (1, 3, 7 … кундан сўнг), билмаганингиз яна бугун қайтади.", "Повторение слов. Слова открытых уроков добавляются сюда сами. Каждый день спрашивается несколько слов: знакомые вернутся позже (через 1, 3, 7 … дней), незнакомые — ещё сегодня.", "Сўз такрорлаш", "Повторение слов"),
     TS('.tgrid [data-go="sinov"]', "Синовлар: бир неча дарсни қамраган аралаш саволлар. Натижа ва энг яхши балл сақланади.", "Тесты: смешанные вопросы по нескольким урокам. Результат и лучший балл сохраняются.", "Синовлар", "Тесты"),
     TS('.tgrid [data-go="tahlil"]', "Хатолар таҳлили: машқ ва синовлардаги жавобларингиздан қайси мавзуда кўп адашаётганингизни кўрсатади ва шу мавзуда машқ беради.", "Анализ ошибок: по вашим ответам показывает, в каких темах вы ошибаетесь, и даёт упражнения по ним.", "Хатолар таҳлили", "Анализ ошибок"),
-    TS('.top [data-go="qidiruv"]', "Қидирув: барча китоблардан сўзни арабча ёки маъноси бўйича топади. Арабча клавиатура ҳам бор.", "Поиск: находит слово во всех книгах по-арабски или по значению. Есть арабская клавиатура.", "Қидирув", "Поиск"),
+    TS('.top [data-go="qidiruv"]', "Қидирув: " + (BAL ? "китобдан" : "барча китоблардан") + " сўзни арабча ёки маъноси бўйича топади. Арабча клавиатура ҳам бор.", "Поиск: находит слово " + (BAL ? "в книге" : "во всех книгах") + " по-арабски или по значению. Есть арабская клавиатура.", "Қидирув", "Поиск"),
     TS(".top .lbtn", "Тил: ўзбек (кирилл), ўзбек (лотин) ёки рус тили. Барча изоҳлар танланган тилда чиқади.", "Язык: узбекский (кириллица), узбекский (латиница) или русский. Все пояснения выводятся на выбранном языке.", "Тил", "Язык"),
     TS('.top [data-act="settings"]', "Созламалар: кундузги ёки тунги кўриниш, араб ҳарфлари ўлчами, ўқиб бериш тезлиги.", "Настройки: дневная или ночная тема, размер арабского шрифта, скорость озвучки.", "Созламалар", "Настройки"),
     TS(".top [data-tour]", "Шу тугмани босиб, исталган саҳифада йўриқномани қайта кўришингиз мумкин. Ҳар янги саҳифа биринчи марта очилганда ўз йўриқномаси ҳам чиқади.", "Этой кнопкой можно снова посмотреть подсказки на любой странице. При первом открытии каждой новой страницы подсказки появятся сами.", "Йўриқнома", "Подсказки"),
-    TS(null, "Тайёр! Энди китобни танлаб, биринчи дарсни очинг. Илова интернетсиз ишлайди, натижаларингиз шу қурилмада сақланади.", "Готово! Выберите книгу и откройте первый урок. Приложение работает без интернета, ваши результаты сохраняются на этом устройстве.", "Омад!", "Удачи!")
+    TS(null, (BAL ? "Тайёр! Энди 1-дарсни очинг." : "Тайёр! Энди китобни танлаб, биринчи дарсни очинг.") + " Илова интернетсиз ишлайди, натижаларингиз шу қурилмада сақланади.", (BAL ? "Готово! Откройте урок 1." : "Готово! Выберите книгу и откройте первый урок.") + " Приложение работает без интернета, ваши результаты сохраняются на этом устройстве.", "Омад!", "Удачи!")
   ],
   list: () => [
     TS(".lrow", "Ҳар қатор — битта дарс: рақами, арабча номи ва мавзуси. Ўнгдаги чизиқ — дарс неча фоиз ўзлаштирилгани. Дарсни босиб очинг.", "Каждая строка — урок: номер, арабское название и тема. Полоска справа — насколько урок освоен. Нажмите, чтобы открыть.", "Дарслар", "Уроки"),
@@ -5733,15 +5767,18 @@ const TOURS = {
   mx: () => [TS(".wrap .trow", "Синовни танланг. Ҳар бошланганда саволлар аралаштирилади. Ўнгдаги рақам — энг яхши натижангиз.", "Выберите тест. При каждом запуске вопросы перемешиваются. Число справа — ваш лучший результат.", "Синовлар", "Тесты")],
   st: () => [TS(null, "Машқ ва синовларни ечганингиз сари бу ерда мавзулар бўйича тўғри ва хато жавоблар йиғилади. Заиф мавзу ёнидаги тугма шу мавзуда 10 та савол беради.", "По мере решения упражнений и тестов здесь собираются верные и неверные ответы по темам. Кнопка у слабой темы даёт 10 вопросов по ней.", "Хатолар таҳлили", "Анализ ошибок")],
   sr: () => [
-    TS("#app .srbox .inp", "Сўзни арабча (ҳаракатсиз ҳам бўлади) ёки ўзбекча/русча маъноси билан ёзинг — натижалар барча китоблардан чиқади.", "Введите слово по-арабски (можно без огласовок) или его значение — результаты из всех книг.", "Қидирув", "Поиск"),
+    TS("#app .srbox .inp", "Сўзни арабча (ҳаракатсиз ҳам бўлади) ёки ўзбекча/русча маъноси билан ёзинг — натижалар " + (BAL ? "китобнинг ҳамма дарсларидан" : "барча китоблардан") + " чиқади.", "Введите слово по-арабски (можно без огласовок) или его значение — результаты " + (BAL ? "из всех уроков книги" : "из всех книг") + ".", "Қидирув", "Поиск"),
     TS('#app .srbox [data-act="kb"]', "Араб клавиатураси.", "Арабская клавиатура.", "Клавиатура", "Клавиатура")
   ]
 };
 const TOUR = { on: false, k: null, i: 0, st: [], el: null };
+/* Балоғат иловасининг бош саҳифаси: умумий қадамлар, фақат бўлимлар ва пастки панел изоҳи бошқа */
+TOURS.homeb = () => TOURS.home().map((x) => x.s === ".bk" ? TS(".bk", "Китоб бўлимлари: кириш, маъоний, баён, бадиъ, хотима ва такрорлаш саволлари. Бўлимни босинг — дарслари очилади. Дарсларни тартиб билан, 1-дарсдан бошланг.", "Разделы книги: введение, ма'ани, баян, бади', заключение и вопросы для повторения. Нажмите на раздел — откроются его уроки. Идите по порядку, с урока 1.", "Бўлимлар", "Разделы")
+  : x.s === ".bnav" ? TS(".bnav", "Пастки панел: бўлимлар ўртасида бир босишда ўтиш. Қайси бўлимда турганингиз қизил билан белгиланади.", "Нижняя панель: переход между разделами в одно касание. Текущий раздел выделен красным.", "Пастки панел", "Нижняя панель") : x);
 function tourKey() {
   if (!S.lp) return null;
   if (sheet.classList.contains("open")) return CUR ? "card" : null;
-  if (V.view === "home") return "home";
+  if (V.view === "home") return BAL ? "homeb" : "home";
   if (V.view === "qlist" || V.view === "blist") return "list";
   if (V.view === "qles") return V.tab === "voc" ? "voc" : V.tab === "ex" ? "ex" : "les";
   if (V.view === "bles") return V.tab === "voc" ? "voc" : V.tab === "ex" ? "bex" : "book";
