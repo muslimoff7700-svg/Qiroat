@@ -31,7 +31,7 @@ def full(t):
 # «сўз: эъроб» — сўз алоҳида ўқилади (охири тўлиқ), эъроб эса вергулларда тўхтамай, қўшиб ўқилади: ҳаракатлар қисқа, табиий чиқади
 AMR=('خُذِ','هَاتِ')   # чўзилса «хузий», «ҳотий» (муаннас) бўлиб кетади
 # экрандаги ёзув ўзгармайди, фақат ўқитилиши: аслича берилса, «а» ўрнига «у/о» чиққан (фойдаланувчи эътирози)
-OQ={'لِالْتِقَاءِ':'لِلْتِقَآءِ','الْمَكَانِيَّةِ':'الْمَكَاانِيَّةِ'}
+OQ={'لِالْتِقَاءِ':'لِلْتِقَآءِ','الْمَكَانِيَّةِ':'الْمَكَاانِيَّةِ','عَبْدُ اللهِ':'عَبْدُ اللَّهِ'}
 def ayt(t):
     for a,b in OQ.items(): t=t.replace(a,b)
     if ': ' in t: h,b=t.split(': ',1);return (h if h in AMR else full(h).rstrip('.'))+'، '+full(b.replace('،',''))
@@ -69,10 +69,10 @@ if __name__=="__main__":
     J=[(t,s) for t in U for s in range(1,NT+1)];M=MODELS['v2']
     with ThreadPoolExecutor(5) as e: R=dict(zip(J,e.map(lambda j:gen(v,M[0],say(j[0]),seed=j[1],**M[1]),J)))
     for t in U:
-        c=[]
+        c=[];dm=float(np.median([parselmouth.Sound(R[t,s][0]).duration for s in range(1,NT+1) if R[t,s]] or [1]))   # одатдагидан узун чиққани — такрор ёки ортиқча тўхташ
         for s in range(1,NT+1):
             r=R[t,s];m=r and meas(r[0])
-            if m: c.append((score(r[0],kind(t))[0]-(2*tuxt(r[0]) if ': ' in t else 0)-4*abs(math.log2(m['F0']/125)),s,r[0]))   # 125 Гц: дарсдаги ўртача баландлик
+            if m: c.append((score(r[0],kind(t))[0]-2*tuxt(r[0])-3*max(0,parselmouth.Sound(r[0]).duration/dm-1.25)-4*abs(math.log2(m['F0']/125)),s,r[0]))   # 125 Гц: дарсдаги ўртача баландлик
         if not c: print('ЁЗИЛМАДИ',t);continue
         c.sort(reverse=True);f='A'+os.path.basename(c[0][2])[:-4]+'.json';shutil.copy(c[0][2][:-4]+'.json',P+'ovoz/'+f);N[t]=f;print(t,'вариант',c[0][1],round(c[0][0],2))
     json.dump(N,open(P+'tanlov.json','w'),ensure_ascii=False,indent=1)

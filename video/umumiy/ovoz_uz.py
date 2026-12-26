@@ -18,7 +18,9 @@ SAY=json.load(open(P+'oqilishi.json')) if os.path.exists(P+'oqilishi.json') else
 QI=SAY.pop('*и','')
 # "*сўз": {"ишора": "işora"} — сўз (қўшимчаси билан ҳам) шундай ёзиб ўқитилади, бундай гап бутунлай лотинча берилади
 SZ=SAY.pop('*сўз',{});SR=re.compile(r'\b('+'|'.join(sorted(SZ,key=len,reverse=True))+')',re.I) if SZ else None
-KI=re.compile(r"((?:\b(?!яъни\b|қани\b)[а-яёўқғҳ]+н|\bфеъл|\bисм(?=и ишора)|\bзарф(?=и макон)))и\b",re.I)
+# "*эга": [ўзаклар] — эгалик «-и/-си» («охири», «мубтадоси», «хабарига») ҳам шундай қисқа «ı»
+EG=SAY.pop('*эга',None);EG=re.compile(r'\b('+'|'.join(sorted(EG,key=len,reverse=True))+r')(с?)и(?=(?:да|дан|га|н[иı]|нинг|даги|ники|дир)?\b)',re.I) if EG else None
+KI=re.compile(r"((?:\b(?!яъни\b|қани\b)[а-яёўқғҳ]+н|\bфеъл|\bисм(?=и ишора)|\bзарф(?=и макон)|\bҳарф(?=и жар)))и\b|([а-яёўқғҳ]+им)и(?=з)",re.I)   # иккинчиси — «дарсимизда», «кўрганимиз»
 LT=dict(zip('абвгдезийклмнопрстуфхъэўқғҳ',['a','b','v','g','d','e','z','i','y','k','l','m','n','o','p','r','s','t','u','f','x','ʼ','e','oʻ','q','gʻ','h']));LT.update({'ж':'j','ч':'ch','ш':'sh','ё':'yo','ю':'yu','я':'ya','ц':'ts','ь':''})
 def lot(t):
     o='';b=' '
@@ -27,19 +29,21 @@ def lot(t):
     return o
 def say(t):
     if t in SAY: return SAY[t]
-    if not (QI and KI.search(t)) and not (SR and SR.search(t)): return t
-    t=KI.sub(lambda m:m[1]+QI,t) if QI else t
+    if not (QI and KI.search(t)) and not (SR and SR.search(t)) and not (EG and EG.search(t)): return t
+    t=KI.sub(lambda m:(m[1] or m[2])+QI,t) if QI else t
+    t=EG.sub(lambda m:m[1]+m[2]+QI,t) if EG else t
     return lot(SR.sub(lambda m:(lambda x:x[:1].upper()+x[1:] if m[0][0].isupper() else x)(SZ[m[1].lower()]),t) if SR else t)
 fn=lambda k,t:P+'ovoz/'+k+hashlib.md5((VO[k][0]+say(t)).encode()).hexdigest()[:12]+'.json'
 # қисқа «ı» ни ўлчайди: F2 1650 дан ошса, чўзиқ «ӣ» га ўхшаб қолган; шунда яна ёздирилади (кўпи билан BET марта), энг яхшиси олинади
-BET=int(os.environ.get('BET','3'))
+BET=int(os.environ.get('BET','3'));URUG=int(os.environ.get('URUG','0'))   # URUG=8 — бошқа уруғлардан бошлаб (олдингилари ёқмаса)
 def izo(f):
     import parselmouth,numpy as np
     d=json.load(open(f));al=d['alignment'];w=f+'.wav'
     subprocess.run(["ffmpeg","-v","error","-y","-i","pipe:0","-ac","1","-ar","22050",w],input=base64.b64decode(d['audio_base64']),check=True)
-    F=parselmouth.Sound(w).to_formant_burg(time_step=.005,maximum_formant=5000);os.remove(w);q=[]
+    s=parselmouth.Sound(w);F=s.to_formant_burg(time_step=.005,maximum_formant=5000);p=s.to_pitch(time_step=.005);os.remove(w);q=[]
     for c,a,b in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']):
         if c==QI: q.append(round(float(np.nanmedian([F.get_value_at_time(2,y) for y in np.linspace(a+(b-a)*.2,b-(b-a)*.2,9)]))))
+        if c==QI and EG and sum(p.get_value_at_time(y)>0 for y in np.arange(a-.03,b+.03,.005))<5: q[-1]=2000   # «қисми» да «и» тушиб қолса
     return q
 # «maf-ʼuulun» да товушлар тартиби ва узунлиги, «işora» да «ш» дан кейинги нафас бўшлиғи (мс): 45 гача — меъёр
 def shov(f):
@@ -109,7 +113,7 @@ def one(j):
     if os.path.exists(f): return 0
     if say(t)==t: return yoz(k,t,f)
     V=[];c=0
-    for n in range(1,BET+1):
+    for n in range(1+URUG,BET+1+URUG):
         v=f'{f}.{n}';c+=yoz(k,t,v,n)
         if os.path.exists(v): q=izo(v);z=shov(v);V.append((sum(max(0,x-1650) for x in q)+5*sum(max(0,x-45) for x in z),n,v,q+z))
         if V and min(V)[0]==0: break
@@ -126,4 +130,4 @@ def yoz(k,t,f,seed=None):
 if __name__=="__main__":
     os.makedirs(P+'ovoz',exist_ok=True);J=list(dict.fromkeys((k,t) for _,k,t,_ in S if k=='U'))
     print(len(J),sum(len(t) for _,t in J),flush=True)
-    with ThreadPoolExecutor(3) as ex: print('сарфланди',sum(ex.map(one,J)))
+    with ThreadPoolExecutor(int(os.environ.get('OQIM','3'))) as ex: print('сарфланди',sum(ex.map(one,J)))
