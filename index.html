@@ -560,15 +560,22 @@ table.cjt5 td{white-space:nowrap}
 </head>
 <body>
 <div id="app"><div class="wrap boot"><div class="hero"><div class="ar" lang="ar">مَبْدَأُ الْقِرَاءَةِ</div></div><div class="bt"><i></i></div><p class="mut" id="bootm">Юкланмоқда…</p></div></div>
+<script>
+/* Бир саҳифа — икки илова: index.html — «Мабдаъул қироат», index.html?kitob=balogat — «Дурусул балоға» (фақат шу китоб).
+   Балоғат аввал «Мабдаъул қироат» ичида эди: эски ҳаволалар (#q9, #dars-905) ҳам балоғат иловасини очади. */
+var BAL = /[?&]kitob=balogat(&|$)/.test(location.search);
+if (!BAL && /^#(q9|dars-9\d\d|sinov-q9\d\d)$/.test(location.hash)) { BAL = true; try { history.replaceState(null, "", "?kitob=balogat" + location.hash); } catch (x) {} }
+if (BAL) { document.title = "Дурусул балоға"; document.querySelector(".boot .ar").textContent = "دُرُوسُ الْبَلَاغَةِ"; }
+</script>
 <div id="bd" class="bd"></div>
 <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true"><div class="shin"></div></div>
 <div id="kb" class="kb" aria-label="Arabic keyboard"></div>
 <script>
-/* Юклагич: аввал юкланиш экрани чизилади, кейин скриптлар шу тартибда ишлайди: Telegram → data.js → app.js.
+/* Юклагич: аввал юкланиш экрани чизилади, кейин скриптлар шу тартибда ишлайди: Telegram → data.js → (балоғатда balogat.js) → app.js.
    ?v= — шу саҳифанинг Last-Modified санаси (GitHub Pages уни ҳар чиқарилишда янгилайди): index.html билан скриптлар
    доим бир нусхадан бўлади, рақамни қўлда ўзгартириш керак эмас. sw.js шу манзилларни кешдан беради. */
 (function () {
-  var v = Date.parse(document.lastModified) / 1000 | 0, own = ["data.js?v=" + v, "app.js?v=" + v], m = document.getElementById("bootm"), st = {}, bad = false;
+  var v = Date.parse(document.lastModified) / 1000 | 0, own = ["data.js"].concat(BAL ? "balogat.js" : [], "app.js").map(function (f) { return f + "?v=" + v; }), m = document.getElementById("bootm"), st = {}, bad = false;
   try { st = JSON.parse(localStorage.getItem("mq.v1")) || {}; } catch (x) {}
   var tx = function (u, r, l) { return st.lang === "ru" ? r : st.lang === "uzl" ? l : u; };
   if (st.theme && st.theme !== "auto") document.documentElement.dataset.theme = st.theme === "night" ? "dark" : "light";
@@ -582,7 +589,7 @@ table.cjt5 td{white-space:nowrap}
     b.onclick = function () { location.reload(); };
     var t = document.querySelector(".boot .bt"); if (t) t.remove(); if (m.isConnected) m.replaceChildren(b);
   }
-  /* Очилиб бўлгач, учала файл кешга олинади: кейинги очилишда скриптлар тармоқдан юкланмайди */
+  /* Очилиб бўлгач, шу илова файллари кешга олинади (иккинчи илованинг шу нусхадагиси ўчирилмайди): кейинги очилишда скриптлар тармоқдан юкланмайди */
   function keep() {
     if (location.protocol !== "https:" && location.hostname !== "localhost" || !navigator.serviceWorker || !window.caches) return;
     navigator.serviceWorker.register("sw.js").catch(function () {});
@@ -591,14 +598,14 @@ table.cjt5 td{white-space:nowrap}
       return Promise.all(abs.map(function (u) { return c.match(u).then(function (r) { return r || c.add(new Request(u, { cache: "force-cache" })); }); })).then(function () { return fetch(base); }).then(function (r) {
         if (!r.ok || (Date.parse(r.headers.get("last-modified")) / 1000 | 0) !== v) return;
         return c.put(base, r).then(function () { return c.keys(); }).then(function (ks) {
-          return Promise.all(ks.map(function (k) { return /[?]v=/.test(k.url) && abs.indexOf(k.url) < 0 ? c.delete(k) : 0; }));
+          return Promise.all(ks.map(function (k) { return /[?]v=/.test(k.url) && !k.url.endsWith("?v=" + v) ? c.delete(k) : 0; }));
         });
       });
     }).catch(function () {});
   }
   ["https://telegram.org/js/telegram-web-app.js"].concat(own).forEach(function (u, i) {
     var s = document.createElement("script"); s.src = u; s.async = false;
-    if (i) s.onerror = fail; if (i === 2) s.onload = function () { if (!bad) setTimeout(keep, 1500); };
+    if (i) s.onerror = fail; if (i === own.length) s.onload = function () { if (!bad) setTimeout(keep, 1500); };
     document.body.appendChild(s);
   });
 })();
