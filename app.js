@@ -3,7 +3,7 @@
 const store = (() => { try { const s = localStorage.getItem("mq.v1"); return s ? JSON.parse(s) : {}; } catch (e) { return {}; } })();
 const S = Object.assign({ lang: "uzc", theme: "auto", fs: 30, lv: {}, prev: {}, sh: {}, hv: {}, hm: {}, tr: false, ctab: "m", rate: "0.8", srs: {}, st: {}, er: [], tb: {}, pg: {}, tour: {} }, store);
 /* Илова: BAL (index.html) — «Дурусул балоға» (?kitob=balogat), акс ҳолда «Мабдаъул қироат». Хотира (S) умумий; охирги дарс ва якуний синов натижаси ҳар иловада ўзиники */
-const LASTK = BAL ? "lastb" : "last", MXALL = BAL ? "allb" : "all";
+const LASTK = BAL ? "lastb" : "last", MXALL = BAL ? "allb" : "all", LPK = BAL ? "lpb" : "lp"; /* LPK — шу иловада тил танланган (index.html даги тил саҳифаси ёзади) */
 if (/^dars-9\d\d$/.test(S.last || "")) { S.lastb = S.lastb || S.last; delete S.last; }
 const save = () => { try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} tgCloudSave(); };
 const goUy = () => location.replace(UY);
@@ -31,8 +31,8 @@ if (TG) {
   document.body.classList.add("tg");
   try { TG.ready(); TG.expand(); } catch (e) {}
   if (tgV("7.7")) try { TG.disableVerticalSwipes(); } catch (e) {}
-  const hasLocal = Object.keys(store).some((k) => k !== "lang" && k !== "lp"); /* lang ва lp ни index.html даги тил саҳифаси ёзади */
-  tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d, S.lp ? { lang: S.lang, lp: 1 } : {}); try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
+  const hasLocal = Object.keys(store).some((k) => !/^(lang|lpb?)$/.test(k)); /* шуларни index.html даги тил саҳифаси ёзади */
+  tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d, { lang: S.lang, [LPK]: 1 }); try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
   if (tgV("6.1")) TG.BackButton.onClick(() => {
     if (document.querySelector("#sheet.open")) { closeSheet(); return; }
     const b = document.querySelector('.top .ib[aria-label=back]'); if (b) b.click(); else goUy();
