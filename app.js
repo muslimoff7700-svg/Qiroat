@@ -3,7 +3,7 @@
 const store = (() => { try { const s = localStorage.getItem("mq.v1"); return s ? JSON.parse(s) : {}; } catch (e) { return {}; } })();
 const S = Object.assign({ lang: "uzc", theme: "auto", fs: 30, lv: {}, prev: {}, sh: {}, hv: {}, hm: {}, tr: false, ctab: "m", rate: "0.8", srs: {}, st: {}, er: [], tb: {}, pg: {}, tour: {} }, store);
 /* Илова: BAL (index.html) — «Дурусул балоға» (?kitob=balogat), акс ҳолда «Мабдаъул қироат». Хотира (S) умумий; охирги дарс ва якуний синов натижаси ҳар иловада ўзиники */
-const LASTK = BAL ? "lastb" : "last", MXALL = BAL ? "allb" : "all";
+const LASTK = BAL ? "lastb" : "last", MXALL = BAL ? "allb" : "all", LPK = BAL ? "lpb" : "lp"; /* LPK — шу иловада тил танланган */
 if (/^dars-9\d\d$/.test(S.last || "")) { S.lastb = S.lastb || S.last; delete S.last; }
 const save = () => { try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} tgCloudSave(); };
 /* Ботдаги «Дарслар» саҳифаси: илова шу ердан очилади, бош саҳифадаги ‹ шунга қайтаради */
@@ -35,7 +35,7 @@ if (TG) {
   if (tgV("7.7")) try { TG.disableVerticalSwipes(); } catch (e) {}
   if (!store.lang) { const lc = ((TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.language_code) || "").toLowerCase(); if (lc === "ru") S.lang = "ru"; }
   const hasLocal = Object.keys(store).length > 0;
-  tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d, S.lp ? { lang: S.lang, lp: 1 } : {}); try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
+  tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d, S[LPK] ? { lang: S.lang, [LPK]: 1 } : {}); try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
   if (tgV("6.1")) TG.BackButton.onClick(() => {
     if (document.querySelector("#sheet.open")) { closeSheet(); return; }
     const b = document.querySelector('.top .ib[aria-label=back]'); if (b) b.click(); else goUy();
@@ -1675,11 +1675,11 @@ const LANGS = [
 const curLang = () => LANGS.find((x) => x.k === S.lang) || LANGS[0];
 function langSheet() { CUR = null;
   openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(T("langT"))}</h2></div><div class="llist">${LANGS.map((x) => `<button data-lang="${x.k}" aria-pressed="${S.lang === x.k}"><span>${esc(x.name)}</span>${S.lang === x.k ? "<b>✓</b>" : ""}</button>`).join("")}</div>`); }
-/* Биринчи очилишда бир марта: тил танлаш саҳифаси (S.lp — танланган). Кейин тепадаги тил тугмасидан (langSheet) ўзгаради */
+/* Биринчи очилишда бир марта: тил танлаш саҳифаси, ҳар иловада алоҳида (S[LPK] — танланган; иккинчисида танланган тил ажратиб турилади). Кейин тепадаги тил тугмасидан (langSheet) ўзгаради */
 function renderLang() {
   return `<header class="top"><div class="topin"><button class="ib" data-uy aria-label="Дарслар">${IC.back}</button></div></header><div class="wrap lang1"><div class="hero"><div class="ar" lang="ar">${BAL ? qArT(BALP) : "مَبْدَأُ الْقِرَاءَةِ"}</div></div>
   <h1><span>Тилни танланг</span><span lang="uz-Latn">Tilni tanlang</span><span lang="ru">Выберите язык</span></h1>
-  <div class="llist">${LANGS.map((x) => `<button data-lang="${x.k}" lang="${x.k === "ru" ? "ru" : x.k === "uzl" ? "uz-Latn" : "uz-Cyrl"}"><span>${esc(x.name)}</span></button>`).join("")}</div></div>`;
+  <div class="llist">${LANGS.map((x) => `<button data-lang="${x.k}"${(S.lp || S.lpb) && S.lang === x.k ? ' aria-pressed="true"' : ""} lang="${x.k === "ru" ? "ru" : x.k === "uzl" ? "uz-Latn" : "uz-Cyrl"}"><span>${esc(x.name)}</span></button>`).join("")}</div></div>`;
 }
 function header(title, arT, backTo) {
   return `<header class="top"><div class="topin">${backTo != null ? `<button class="ib" data-go="${backTo}" aria-label="back">${IC.back}</button>` : `<button class="ib" data-uy aria-label="Дарслар">${IC.back}</button>`}
@@ -1696,7 +1696,7 @@ function bottomNav() {
 }
 function render() {
   stopRep(); applySettings();
-  if (!S.lp) { app.innerHTML = renderLang(); tgSync(); return; }
+  if (!S[LPK]) { app.innerHTML = renderLang(); tgSync(); return; }
   pgView();
   let h = "";
   if (V.view === "home") h = renderHome();
@@ -5776,7 +5776,7 @@ const TOUR = { on: false, k: null, i: 0, st: [], el: null };
 TOURS.homeb = () => TOURS.home().map((x) => x.s === ".bk" ? TS(".bk", "Китоб бўлимлари: кириш, маъоний, баён, бадиъ, хотима ва такрорлаш саволлари. Бўлимни босинг — дарслари очилади. Дарсларни тартиб билан, 1-дарсдан бошланг.", "Разделы книги: введение, ма'ани, баян, бади', заключение и вопросы для повторения. Нажмите на раздел — откроются его уроки. Идите по порядку, с урока 1.", "Бўлимлар", "Разделы")
   : x.s === ".bnav" ? TS(".bnav", "Пастки панел: бўлимлар ўртасида бир босишда ўтиш. Қайси бўлимда турганингиз қизил билан белгиланади.", "Нижняя панель: переход между разделами в одно касание. Текущий раздел выделен красным.", "Пастки панел", "Нижняя панель") : x);
 function tourKey() {
-  if (!S.lp) return null;
+  if (!S[LPK]) return null;
   if (sheet.classList.contains("open")) return CUR ? "card" : null;
   if (V.view === "home") return BAL ? "homeb" : "home";
   if (V.view === "qlist" || V.view === "blist") return "list";
@@ -5832,7 +5832,7 @@ document.addEventListener("click", (e) => {
   if (d.mz) { mzSheet(d.mz); return; }
   if (d.uy !== undefined) { goUy(); return; }
   if (d.act === "langs") { langSheet(); return; }
-  if (d.lang) { const inList = !!el.closest(".llist"); const first = !S.lp; S.lang = d.lang; S.lp = 1; save(); render(); if (first) { window.scrollTo(0, 0); return; } if (inList) closeSheet(); else if (sheet.classList.contains("open") && CUR) openSheet(cardHTML(CUR.t, CUR.dk)); return; }
+  if (d.lang) { const inList = !!el.closest(".llist"); const first = !S[LPK]; S.lang = d.lang; S[LPK] = 1; save(); render(); if (first) { window.scrollTo(0, 0); return; } if (inList) closeSheet(); else if (sheet.classList.contains("open") && CUR) openSheet(cardHTML(CUR.t, CUR.dk)); return; }
   if (d.act === "settings") { CUR = null; openSheet(settingsHTML()); return; }
   if (d.act === "close") { closeSheet(); return; }
   if (d.act === "kb") { const inp = el.closest(".tx")?.querySelector(".inp"); KB.target = inp; kbToggle(true); inp && inp.focus(); return; }

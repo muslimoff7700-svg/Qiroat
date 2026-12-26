@@ -77,7 +77,7 @@
 ### `app.js`: интерфейс
 - Бутун скрипт `{ … }` блоки ичида. Шунинг учун унинг `const`лари (`V`, `fill`, `render`, `show`…) `page.evaluate` дан кўринмайди. `function` эълонлари эса глобал (`tok`, `strip`, `mutInfo`, `relInfo`, `amlInfo`, `rKind`, `aKind`…).
 - Тил: `L(obj)`, `LL(uz, ru)`, `T(uiKey)`. `uzl` (лотин) кириллдан `lat()` билан автоматик ясалади.
-  - Илова биринчи очилганда бир марта тил сўралади (`renderLang`, `S.lp` — танланган): унгача `render()` бошқа саҳифани чизмайди, `.bnav` ҳам йўқ. Кейин тепадаги тил тугмасидан (`langSheet`) ўзгаради.
+  - Илова биринчи очилганда бир марта тил сўралади, ҳар иловада алоҳида (`renderLang`, `S[LPK]` — танланган: қироатда `lp`, балоғатда `lpb`; тилнинг ўзи `S.lang` — умумий): унгача `render()` бошқа саҳифани чизмайди, `.bnav` ҳам йўқ. Кейин тепадаги тил тугмасидан (`langSheet`) ўзгаради.
 - Ҳаракатни босқичма-босқич камайтириш: `HSCHED`, `show()`.
 - «Орқага»: ҳар `data-go`/`data-sgo` босилиши `navTo(h, el)` орқали ўтади. Ҳаволада `bkPush()` келинган жойни `BK` га ёзади (бўлим, варақ ўрни, очиқ `details`, карточка, тест ҳолати), «орқага» (`aria-label="back"`, Telegram'ники ҳам) уни `goView` → `bkState`/`bkShow` билан тиклайди. `.bnav`, `.bk`, `.cont` — `BK` ни тозалайди, `.pn` (олдинги/кейинги дарс) — тегмайди. `BK` бўш бўлса, `header` нинг `backTo` си ишлайди. Саҳифага янги ҳолат (`V.*`) қўшсанг, `bkPush` ва `bkState` га ҳам қўш.
   - Бош саҳифада (`header` да `backTo == null`) ‹ — `data-uy`: ботдаги «Дарслар» саҳифасига (`UY`, `goUy()`) қайтаради. Telegram ичида ҳам ҳамма саҳифада кўринади (фойдаланувчи талаби, «Кофия» даги каби), ёнида Telegram'нинг `BackButton` и ҳам ишлайди (`tgSync`).
@@ -236,7 +236,7 @@ Chromium ўрнатилган, `require('playwright')` ишлайди. `telegram
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(), p = await b.newPage();
   await p.route('**telegram.org/**', (r) => r.abort());
-  await p.addInitScript(() => localStorage.getItem('mq.v1') || localStorage.setItem('mq.v1', '{"lang":"uzc","lp":1}')); // тил саҳифасисиз
+  await p.addInitScript(() => localStorage.getItem('mq.v1') || localStorage.setItem('mq.v1', '{"lang":"uzc","lp":1,"lpb":1}')); // тил саҳифасисиз
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('file://' + process.cwd() + '/index.html'); await p.waitForSelector('.bnav');
   const st = await p.evaluate(() => { const o = {};
