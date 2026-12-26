@@ -107,7 +107,9 @@ async function appWords() {
     const sp = SPLIT.find((y) => y[0] === "N" && y[1] === s.r && N(y[2]) === N(s.lem) && (Array.isArray(y[3]) ? y[3].includes(s.ay) : y[3].test(so(s.w)))); if (sp) return `N|${s.r}|+${sp[4]}`;
     const id = `N|${s.r}|${N(s.lem)}`; if (id in mrg) return mrg[id] || null; const k = s.r + "|" + N(s.lem);
     return s.t.has("PN") && pnN[k] / lN[k] < 0.6 ? id + "|PN" : id; };
-  const num = (s) => { const t = [...s.t]; return s.p === "V" ? (s.t.has("PERF") ? "m" : s.t.has("IMPV") ? "a" : "u") : t.some((x) => /^[MF]?P$/.test(x)) ? "p" : t.some((x) => /^[MF]?D$/.test(x)) ? "d" : "s"; };
+  /* Манбада сони хато белгиланган: يَا صَاحِبَيِ السِّجْنِ — тасния, بِرَادِّي رِزْقِهِمْ — кўплик */
+  const NUMX = { "12:39:صحب": "d", "12:41:صحب": "d", "16:71:ردد": "p" };
+  const num = (s) => { const t = [...s.t]; return s.p === "N" && NUMX[s.ay + ":" + s.r] || (s.p === "V" ? (s.t.has("PERF") ? "m" : s.t.has("IMPV") ? "a" : "u") : t.some((x) => /^[MF]?P$/.test(x)) ? "p" : t.some((x) => /^[MF]?D$/.test(x)) ? "d" : "s"); };
   const pre = (s) => s.t.has("PREF") && !s.t.has("DET") && !s.t.has("ATT");
   for (const [k, a] of W) { a.forEach((s, i) => { const id = gid(s, a[i + 1]); if (!id) return; const g = G[id] = G[id] || { id, p: id[0], r: s.r, lem: {}, sf: {}, pn: 0, oc: [] }; g.lem[s.lem] = (g.lem[s.lem] || 0) + 1; const z = N(s.w).replace(/^([^ءا])ّ/, "$1"); g.sf[z] = (g.sf[z] || 0) + 1; if (s.t.has("PN")) g.pn++;
       g.oc.push([s.ay, s.wd, num(s)]); });
