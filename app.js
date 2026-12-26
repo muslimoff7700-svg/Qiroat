@@ -34,7 +34,7 @@ if (TG) {
   const hasLocal = Object.keys(store).some((k) => !/^(lang|lpb?)$/.test(k)); /* шуларни index.html даги тил саҳифаси ёзади */
   tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d, { lang: S.lang, [LPK]: 1 }); try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
   if (tgV("6.1")) TG.BackButton.onClick(() => {
-    if (document.querySelector("#sheet.open")) { closeSheet(); return; }
+    if (document.querySelector("#sheet.open")) { if (QW) qBack(); else closeSheet(); return; }
     const b = document.querySelector('.top .ib[aria-label=back]'); if (b) b.click(); else goUy();
   });
   if (tgV("6.1")) TG.onEvent("themeChanged", () => { if (typeof applySettings === "function") applySettings(); });
@@ -1210,7 +1210,7 @@ function nExp(t) { const [w, c, f3] = t.split("|"), parts = w.split("+"), codes 
     h += `<div class="nib">${parts.length > 1 ? `<p class="ar nbp" lang="ar">${esc(p)}</p>` : ""}<div class="irb" lang="ar">${esc(x.ar)}</div><p>${arMix(L(x))}</p></div>`; });
   return h + refs.map(refBtn).join(""); }
 function nCard(t, key) { const w = t.split("|")[0].split("+").join(""); CUR = null; MUTX = null;
-  openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><button class="ib spk" data-say="${esc(w)}" aria-label="${esc(T("listen"))}">${IC.vol}</button><div class="big" lang="ar">${esc(w)}</div></div><h3 class="nih">${esc(T("irob"))}</h3>${nExp(t)}${key ? nMutCard(key) : ""}${nhtNCard(t, key)}`); }
+  openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><button class="ib spk" data-say="${esc(w)}" aria-label="${esc(T("listen"))}">${IC.vol}</button><div class="big" lang="ar">${esc(w)}</div></div><h3 class="nih">${esc(T("irob"))}</h3>${nExp(t)}${qSeg(t.split("|")[0].split("+"))}${key ? nMutCard(key) : ""}${nhtNCard(t, key)}`); }
 function irbQs(ex) {
   const cand = [], seen = new Set();
   /* Бириккан сўз (بِ+الْعِلْمِ، وَ+كَذَا، رَأَيْ+تُ) — ҳар қисми алоҳида сўралади, фақат ўша қисм белгиланади */
@@ -1859,8 +1859,8 @@ function tableHTML(l) {
 
 /* ---------- Карточка ---------- */
 const sheet = document.getElementById("sheet"), bd = document.getElementById("bd");
-function openSheet(html) { sheet.querySelector(".shin").innerHTML = html; sheet.classList.add("open"); bd.classList.add("open"); sheet.setAttribute("aria-hidden", "false"); requestAnimationFrame(drawMut); tgSync(); }
-function closeSheet() { tgSyncLater(); sheet.classList.remove("open"); bd.classList.remove("open"); sheet.setAttribute("aria-hidden", "true"); V.sel = null; document.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on")); MUTX = null; markMut(); }
+function openSheet(html) { QW = null; sheet.querySelector(".shin").innerHTML = html; sheet.classList.add("open"); bd.classList.add("open"); sheet.setAttribute("aria-hidden", "false"); requestAnimationFrame(drawMut); tgSync(); }
+function closeSheet() { QW = null; tgSyncLater(); sheet.classList.remove("open"); bd.classList.remove("open"); sheet.setAttribute("aria-hidden", "true"); V.sel = null; document.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on")); MUTX = null; markMut(); }
 function refBtn(k) {
   const r = K[k]; if (!r) return "";
   return `<div class="ref"><button data-ref><span>${esc(T("basis"))}: <b>${esc(L(SRC[r.s]))}</b>${r.p ? `, ${esc(r.p)}-${esc(T("page"))}` : ""}</span><span>＋</span></button><div class="rq"><p class="ar" lang="ar">${esc(r.ar)}</p><p>${arMix(L(r))}</p>${r.u ? `<a href="${r.u}" target="_blank" rel="noopener">${esc(r.up ? LL(`Бошқа нашрда очиш (${r.up}-бет)`, `Открыть в другом издании (с. ${r.up})`) : /shamela|aljam3/.test(r.u) ? T("open") : LL("Сайтда очиш", "Открыть на сайте"))} ↗</a>` : ""}</div></div>`;
@@ -2039,7 +2039,7 @@ function cardHTML(t, dk) {
     if (d.pl) h += `<dt>${esc(T("plural"))}</dt><dd class="ar" lang="ar">${esc(plTx(d.pl))}</dd>`;
     if (d.f) h += `<dt>${esc(T("forms"))}</dt><dd class="ar" lang="ar">${esc(d.f)}</dd>`;
     const vr = vrnK(dk); if (vr) h += vrnRow(vr);
-    h += `</dl>` + (vr ? vrnBox(vr, t && t.w, d.ar, t && MUTX ? `${MUTX.li}:${MUTX.si}:${MUTX.ti}` : "") : "") + hwaChip(dk, t);
+    h += `</dl>` + (vr ? vrnBox(vr, t && t.w, d.ar, t && MUTX ? `${MUTX.li}:${MUTX.si}:${MUTX.ti}` : "") : "") + hwaChip(dk, t) + qBtn("k:" + dk);
     const ph = t && t.ph && D[t.ph];
     if (ph) h += `<div class="fb ok"><b>${esc(T("phrase"))}: <span class="ar" lang="ar">${esc(ph.ar)}</span></b>${esc(LL(ph.uz, ph.ru))}</div>`;
     { const fn = s.r ? famList(s.r, d.ar).length : 0; if (fn || TSF[dk]) h += `<div class="row" style="margin-top:10px">${TSF[dk] ? `<button class="chip lk" data-ctab="s">${esc(T("tsfT"))} →</button>` : ""}${fn ? `<button class="chip lk" data-ctab="s">${esc(fmt("rootN", { n: fn }))} →</button>` : ""}</div>`; }
@@ -2090,7 +2090,7 @@ function openCard(t, dk) { CUR = { t, dk }; openSheet(cardHTML(t, dk)); tourAuto
 function miniCard(w, wz) {
   const st = stageOf(wz);
   return `<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><button class="ib spk" data-say="${esc(w)}" aria-label="${esc(T("listen"))}">${IC.vol}</button><div class="big" lang="ar">${wz ? colorWazn(w, wz) : esc(w)}</div></div>` +
-    (wz ? `<dl class="kv"><dt>${esc(T("wazn"))}</dt><dd class="ar" lang="ar">${esc(wz)}</dd>${st ? `<dt>${esc(T("stage"))}</dt><dd>${esc(L(st))}</dd>` : ""}</dl><p class="mut" style="font-size:13px">${esc(T("colors"))}</p>` : "") + miniVrn(w) + miniNum(w) + (wz ? famHTML(rootOf(w, wz), w) : "");
+    (wz ? `<dl class="kv"><dt>${esc(T("wazn"))}</dt><dd class="ar" lang="ar">${esc(wz)}</dd>${st ? `<dt>${esc(T("stage"))}</dt><dd>${esc(L(st))}</dd>` : ""}</dl><p class="mut" style="font-size:13px">${esc(T("colors"))}</p>` : "") + miniVrn(w) + miniNum(w) + qSeg([w]) + (wz ? famHTML(rootOf(w, wz), w) : "");
 }
 
 /* ================= Машқлар: умумий ================= */
@@ -5341,11 +5341,73 @@ function rootIndex() {
 }
 function famChip(e) {
   const act = e.dk ? `data-voc="${e.dk}"` : `data-jw="${esc(e.w)}" data-jz="${esc(e.wz || "")}"`;
-  return `<button class="rfc" ${act}><span class="ar" lang="ar">${e.wz ? colorWazn(e.w, e.wz) : esc(e.w)}</span>${e.m ? `<small>${esc(L(e.m))}</small>` : ""}${e.srcs.length ? `<em>${esc(e.srcs.map(srcLabel).join("; "))}</em>` : ""}</button>`;
+  return `<button class="rfc" ${act}><span class="ar" lang="ar">${e.wz ? colorWazn(e.w, e.wz) : esc(e.w)}</span>${e.m ? `<small>${esc(L(e.m))}</small>` : ""}${qNum(e)}${e.srcs.length ? `<em>${esc(e.srcs.map(srcLabel).join("; "))}</em>` : ""}</button>`;
 }
 function famList(r, self) { if (!r) return []; return (rootIndex()[rnorm(r)] || []).filter((e) => strip(e.w) !== strip(self || "")); }
 function famHTML(r, self) { const fam = famList(r, self); if (!fam.length) return "";
-  return `<h3 class="nih">${esc(T("rootFam"))} <span class="ar" lang="ar">(${esc(rSp(r))})</span></h3><div class="rfam">${fam.map(famChip).join("")}</div>`; }
+  return `<h3 class="nih">${esc(T("rootFam"))} <span class="ar" lang="ar">(${esc(rSp(r))})</span></h3><div class="rfam">${fam.map(famChip).join("")}</div><p class="mut qkt">${esc(LL("Рамкадаги рақам — сўз Қуръонда неча марта келгани. Босилса, оятлари очилади.", "Число в рамке — сколько раз слово встречается в Коране. Нажмите, чтобы открыть аяты."))}</p>`; }
+
+/* >>qur — «Қуръонда неча марта, қаерда келган». Маълумот: quron/x.js (саноқлар, илова очилгандан кейин ўзи юкланади) ва quron/t.js (оятлар, фақат тугма босилганда); иккаласини tools/quron.js ясайди.
+   QNX.g[i] = [сўз, тур N/V/P/W, сони, ўзак рақами, [бирлик, тасния, кўплик] ёки [мозий, музореъ, амр]; 1 — фақат сони]; QNX.k — луғат калити → i (манфий: ўзи йўқ, ўзаги бор: −1−ўзак); QNX.w — наҳв ва сарфдаги сўз → i */
+const SURN = `Фотиҳа|аль-Фатиха;Бақара|аль-Бакара;Оли Имрон|Аль Имран;Нисо|ан-Ниса;Моида|аль-Маида;Анъом|аль-Анʿам;Аъроф|аль-Аʿраф;Анфол|аль-Анфаль;Тавба|ат-Тауба;Юнус|Юнус;Ҳуд|Худ;Юсуф|Юсуф;Раъд|ар-Раʿд;Иброҳим|Ибрахим;Ҳижр|аль-Хиджр;Наҳл|ан-Нахль;Исро|аль-Исра;Каҳф|аль-Кахф;Марям|Марьям;Тоҳа|Та Ха;Анбиё|аль-Анбия;Ҳаж|аль-Хадж;Муъминун|аль-Муʾминун;Нур|ан-Нур;Фурқон|аль-Фуркан;Шуаро|аш-Шуʿара;Намл|ан-Намль;Қасас|аль-Касас;Анкабут|аль-ʿАнкабут;Рум|ар-Рум;Луқмон|Лукман;Сажда|ас-Саджда;Аҳзоб|аль-Ахзаб;Сабаъ|Сабаʾ;Фотир|Фатыр;Ёсин|Йа Син;Соффат|ас-Саффат;Сод|Сад;Зумар|аз-Зумар;Ғофир|Гафир;Фуссилат|Фуссилят;Шуро|аш-Шура;Зухруф|аз-Зухруф;Духон|ад-Духан;Жосия|аль-Джасия;Аҳқоф|аль-Ахкаф;Муҳаммад|Мухаммад;Фатҳ|аль-Фатх;Ҳужурот|аль-Худжурат;Қоф|Каф;Зориёт|аз-Зарият;Тур|ат-Тур;Нажм|ан-Наджм;Қамар|аль-Камар;Раҳмон|ар-Рахман;Воқиа|аль-Вакиʿа;Ҳадид|аль-Хадид;Мужодала|аль-Муджадаля;Ҳашр|аль-Хашр;Мумтаҳана|аль-Мумтахана;Софф|ас-Сафф;Жумъа|аль-Джумуʿа;Мунофиқун|аль-Мунафикун;Тағобун|ат-Тагабун;Талоқ|ат-Таляк;Таҳрим|ат-Тахрим;Мулк|аль-Мульк;Қалам|аль-Калям;Ҳааққа|аль-Хакка;Маъориж|аль-Маʿаридж;Нуҳ|Нух;Жин|аль-Джинн;Муззаммил|аль-Муззаммиль;Муддассир|аль-Муддассир;Қиёмат|аль-Кыяма;Инсон|аль-Инсан;Мурсалот|аль-Мурсалят;Набаъ|ан-Набаʾ;Нозиат|ан-Назиат;Абаса|ʿАбаса;Таквир|ат-Таквир;Инфитор|аль-Инфитар;Мутоффифин|аль-Мутаффифин;Иншиқоқ|аль-Иншикак;Буруж|аль-Бурудж;Ториқ|ат-Тарик;Аъло|аль-Аʿля;Ғошия|аль-Гашия;Фажр|аль-Фаджр;Балад|аль-Баляд;Шамс|аш-Шамс;Лайл|аль-Ляйль;Зуҳо|ад-Духа;Шарҳ|аш-Шарх;Тийн|ат-Тин;Алақ|аль-ʿАляк;Қадр|аль-Кадр;Баййина|аль-Баййина;Залзала|аз-Зальзаля;Адиёт|аль-ʿАдият;Қориъа|аль-Кариʿа;Такосур|ат-Такасур;Аср|аль-ʿАср;Ҳумаза|аль-Хумаза;Фил|аль-Филь;Қурайш|Курайш;Моъун|аль-Маʿун;Кавсар|аль-Каусар;Кофирун|аль-Кафирун;Наср|ан-Наср;Масад|аль-Масад;Ихлос|аль-Ихлас;Фалақ|аль-Фаляк;Нос|ан-Нас`.split(";").map((x) => NT(...x.split("|")));
+const QF = { x: 0, t: 0 }, QCB = { x: [], t: [] };   /* 0 — юкланмаган, 1 — юкланяпти, 2 — тайёр */
+function qNeed(f, cb) {
+  if (cb) QCB[f].push(cb); const end = (ok) => QCB[f].splice(0).forEach((c) => c(ok));
+  if (QF[f] === 2) { end(true); return; } if (QF[f]) return; QF[f] = 1;
+  const u = `quron/${f}.js?v=${typeof VER === "number" ? VER : 0}`, el = document.createElement("script"); el.src = u; el.async = true;
+  el.onload = () => { QF[f] = 2; end(true); if (navigator.serviceWorker && window.caches && /^http/.test(location.protocol)) caches.open("qiroat").then((c) => c.match(u).then((r) => r || c.add(new Request(u, { cache: "force-cache" })))).catch(() => {}); };
+  el.onerror = () => { QF[f] = 0; el.remove(); end(false); }; document.body.appendChild(el);
+}
+let QRI = null, QDI = null;
+const qRel = (r, not) => { if (r < 0) return []; if (!QRI) { QRI = {}; QNX.g.forEach((g, i) => { if (g[3] >= 0) (QRI[g[3]] = QRI[g[3]] || []).push(i); }); } return (QRI[r] || []).filter((i) => i !== not); };
+const qSum = (a) => a.reduce((n, i) => n + QNX.g[i][2], 0);
+/* Гуруҳнинг луғатдаги маъноси (ўзакдошлар рўйхатида): номи айнан шу сўзники бўлса */
+function qMean(i) { if (!QDI) { QDI = {}; for (const k in QNX.k) { const g = QNX.k[k], d = D[k]; if (g < 0 || !d || QDI[g]) continue; const w = (d.f ? d.f.split("،")[0] : d.ar || "").trim(); if (strip(w) === strip(QNX.g[g][0])) QDI[g] = k; } } const d = D[QDI[i]]; return d ? L(d) : ""; }
+/* src: "k:калит" ёки "w:сўз" → { g: гуруҳ, r: ўзак } */
+function qOf(src) { if (QF.x !== 2) return null; const w = src.slice(2), v = src[0] === "g" ? +w : src[0] === "k" ? QNX.k[w] : QNX.w[w]; return v === undefined ? null : v < 0 ? { g: -1, r: -1 - v } : { g: v, r: QNX.g[v][3] }; }
+const qBold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+/* Карточкадаги тугма. lab — сўзнинг ўзи ҳам ёзилсин (наҳвда бир токенда бир неча сўз бўлади) */
+function qBtnIn(src, lab) { const q = qOf(src); if (!q) return ""; const w = lab ? `<span class="ar" lang="ar">${esc(lab)}</span> ` : "";
+  if (q.g < 0) { const n = qSum(qRel(q.r)); return n ? `<button class="qkb" data-qk="${esc(src)}"><span>${w}${qBold(LL(`Қуръонда ўзи келмаган, ўзакдошлари: **${n}**`, `В Коране само слово не встречается, однокоренные: **${n}**`))}</span><i>→</i></button>` : ""; }
+  const g = QNX.g[q.g], tx = qBold(LL(`Қуръонда **${g[2]}** марта келган`, `В Коране встречается: **${g[2]}**`));
+  return g[4] === 1 ? `<div class="qkb"><span>${w}${tx}</span></div>` : `<button class="qkb" data-qk="${esc(src)}"><span>${w}${tx}</span><i>→</i></button>`; }
+/* x.js ҳали юкланмаган бўлса, жой қолдирилади ва юклангач тўлдирилади */
+const qBtn = (src, lab) => QF.x === 2 ? qBtnIn(src, lab) : (qNeed("x", qFill), `<div data-qkw="${esc(src)}"${lab ? ` data-lab="${esc(lab)}"` : ""}></div>`);
+const qNumIn = (src) => { const q = qOf(src); return q && q.g >= 0 && QNX.g[q.g][4] !== 1 ? `<span class="qkn" role="button" data-qk="${esc(src)}" aria-label="${esc(LL("Қуръонда", "В Коране"))}: ${QNX.g[q.g][2]}">${QNX.g[q.g][2]}</span>` : ""; };
+const qNum = (e) => { const src = e.dk ? "k:" + e.dk : "w:" + e.w; return QF.x === 2 ? qNumIn(src) : (qNeed("x", qFill), `<span data-qkw="${esc(src)}" data-n="1"></span>`); };
+function qFill(ok) { if (ok) document.querySelectorAll("[data-qkw]").forEach((e) => { const h = e.dataset.n ? qNumIn(e.dataset.qkw) : qBtnIn(e.dataset.qkw, e.dataset.lab); if (h) e.outerHTML = h; else e.remove(); }); if (ok) document.querySelectorAll("[data-qks]").forEach((e) => { e.outerHTML = qSeg(e.dataset.qks.split("+")); }); }
+/* Наҳв токени: ҳар бўлаги алоҳида; исм ёки феъл бўлса, ҳарфларники чиқмайди */
+function qSeg(ps) { const a = uniq(ps).map((p) => ["w:" + p, p]); if (QF.x !== 2) return a.length ? (qNeed("x", qFill), `<div data-qks="${esc(ps.join("+"))}"></div>`) : ""; const ok = a.filter(([s]) => qOf(s)), m = ok.filter(([s]) => { const q = qOf(s); return q.g < 0 || /[NV]/.test(QNX.g[q.g][1]); }); return (m.length ? m : ok).map(([s, p]) => qBtnIn(s, ps.length > 1 ? p : "")).join(""); }
+
+/* Ойнаси: ўша варақнинг ичида; ‹ — карточкага (ёки олдинги сўзга) қайтади */
+let QW = null; const QOC = {};
+const qOcc = (i) => QOC[i] || (QOC[i] = (() => { let p = 0; return QNT.o[i].split(",").map((x) => { const [a, b] = x.split("."); p += parseInt(a, 36); return [p, parseInt(b.slice(0, -1), 36), b.slice(-1)]; }); })());
+let QSU = null; const qSura = (v) => { if (!QSU) { QSU = [0]; QNT.s.forEach((n, i) => QSU.push(QSU[i] + n)); } let a = 0, b = 113; while (a < b) { const m = (a + b + 1) >> 1; if (QSU[m] <= v) a = m; else b = m - 1; } return a; };
+function qOpen(src) { const q = qOf(src); if (!q) return; const sh = sheet.querySelector(".shin");
+  if (!sheet.classList.contains("open")) return; const back = QW ? { w: QW, top: sh.scrollTop } : { h: sh.innerHTML, top: sh.scrollTop };
+  QW = Object.assign({ back, tab: q.g < 0 ? "r" : "g", f: "" }, q); qDraw(); sh.scrollTop = 0; if (QF.t !== 2) qNeed("t", (ok) => { if (!QW) return; QW.bad = !ok; for (let b = QW.back; b && b.w; b = b.w.back) b.w.bad = !ok; qDraw(); }); }
+function qBack() { const b = QW && QW.back, sh = sheet.querySelector(".shin"); if (!b) return; if (b.w) { QW = b.w; qDraw(); } else { QW = null; sh.innerHTML = b.h; qFill(QF.x === 2); requestAnimationFrame(drawMut); } sh.scrollTop = b.top; }
+const QFM = { N: [["s", "Бирлик", "Ед. число"], ["d", "Тасния", "Двойств."], ["p", "Кўплик", "Мн. число"]], V: [["m", "Мозий", "Мады"], ["u", "Музореъ", "Мудари"], ["a", "Амр", "Амр"]] };
+function qDraw() { const q = QW, g = q.g >= 0 ? QNX.g[q.g] : null, rel = qRel(q.r, q.g).sort((a, b) => QNX.g[b][2] - QNX.g[a][2]), rn = qSum(rel);
+  let h = `<div class="grab"></div><div class="ch"><button class="ib" data-qka="back" aria-label="${esc(T("back"))}">${IC.back}</button><div class="big" lang="ar">${esc(g ? g[0] : rSp(QNX.r[q.r]))}</div></div>`;
+  if (g && rel.length) h += `<div class="qks">${[["g", LL("Шу сўз", "Это слово"), g[2]], ["r", LL("Ўзакдошлари", "Однокоренные"), rn]].map(([k, t, n]) => `<button class="chip" data-qka="tab:${k}" aria-pressed="${q.tab === k}">${esc(t)} · ${n}</button>`).join("")}</div>`;
+  if (q.tab === "r") h += (g ? "" : `<p class="qkh">${esc(LL(`Шу ўзакдан Қуръонда келган сўзлар: ${rel.length} та, жами ${rn} марта`, `Слова этого корня в Коране: ${rel.length}, всего ${rn}`))}</p>`) + `<div class="qkl">${rel.map((i) => { const x = QNX.g[i], m = qMean(i); return `<button data-qk="g:${i}"><span class="ar" lang="ar">${esc(x[0])}</span><small>${esc(m)}</small><b>${x[2]}</b></button>`; }).join("")}</div>`;
+  else if (QF.t !== 2) h += q.bad ? `<p class="qkh">${esc(LL("Юкланмади. Интернетни текширинг.", "Не загрузилось. Проверьте интернет."))}</p><div class="qks"><button class="chip" data-qka="again">${esc(LL("Қайта уриниш", "Повторить"))}</button></div>` : `<p class="qkh">${esc(LL("Юкланмоқда…", "Загрузка…"))}</p>`;
+  else { const fs = (QFM[g[1]] || []).map((x, i) => [...x, g[4] ? g[4][i] : 0]).filter((x) => x[3]), a = qOcc(q.g).filter((x) => !q.f || x[2] === q.f), S1 = new Map();
+    a.forEach((x) => { const s = qSura(x[0]); if (!S1.has(s)) S1.set(s, []); S1.get(s).push(x); }); const ay = new Set(a.map((x) => x[0])).size;
+    h += `<p class="qkh">${esc(LL(`${a.length} марта · ${S1.size} сурада · ${ay} оятда`, `Всего ${a.length} · сур: ${S1.size} · аятов: ${ay}`))}</p>`;
+    if (fs.length > 1) h += `<div class="qks">${[["", "Ҳаммаси", "Все", 0]].concat(fs).map(([k, uz, ru, n]) => `<button class="chip" data-qka="f:${k}" aria-pressed="${q.f === k}">${esc(LL(uz, ru))}${n ? ` · ${n}` : ""}</button>`).join("")}</div>`;
+    const op = ay <= 3; h += [...S1].map(([s, x]) => `<details class="qkr" data-qkr="${s}"${op ? " open" : ""}><summary>${esc(L(SURN[s]))}<small>${esc(LL(`${s + 1}-сура`, `сура ${s + 1}`))}</small><b>${x.length}</b></summary>${op ? qAyat(s) : ""}</details>`).join(""); }
+  h += `<details class="pinfo rq2"><summary>${esc(LL("Қандай саналган?", "Как посчитано?"))}</summary><p>${arMix(LL("Сўзнинг ҳамма шакллари (бирлик ва кўплиги, феълнинг ҳамма тусланиши, ال ва замир қўшилгани) бирга саналган. Санаш сўзнинг ўзи бўйича: айрим оятларда маъноси карточкадагидан бошқачароқ бўлиши мумкин. Бошқа рўйхатларда сон озгина фарқ қилса, бунинг сабаби — айрим шаклларни қўшиш ёки ажратиш.", "Все формы слова (единственное и множественное число, все спряжения глагола, формы с ال и местоимением) посчитаны вместе. Счёт ведётся по самому слову: в некоторых аятах его значение может отличаться от данного в карточке. Если в других списках число немного иное, причина в том, что одни формы объединяют, а другие разделяют."))}</p><p>${esc(LL("Оятлар матни: Ҳафс қироати, quran.com. Сўзлар таҳлили:", "Текст аятов: чтение Хафса, quran.com. Разбор слов:"))} <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus ↗</a></p></details>`;
+  sheet.querySelector(".shin").innerHTML = h; tgSync(); }
+function qAyat(s) { const m = new Map(); qOcc(QW.g).forEach((x) => { if ((!QW.f || x[2] === QW.f) && qSura(x[0]) === s) { if (!m.has(x[0])) m.set(x[0], new Set()); m.get(x[0]).add(x[1]); } });
+  return [...m].map(([v, ws]) => { let i = -1; const t = QNT.t[v].replace(/^۞\s*/, "").split(/\s+/).map((w) => /^[\u06D6-\u06ED\u200F]+$/.test(w) || !ws.has(++i) ? esc(w) : `<mark>${esc(w)}</mark>`).join(" "), n = v - QSU[s] + 1;
+    return `<div class="qka"><p lang="ar" dir="rtl">${t}</p><small>${esc(LL(`${n}-оят`, `аят ${n}`))}</small></div>`; }).join(""); }
+sheet.addEventListener("toggle", (e) => { const r = e.target; if (QW && r.open && r.dataset.qkr !== undefined && !r.querySelector(".qka")) r.insertAdjacentHTML("beforeend", qAyat(+r.dataset.qkr)); }, true);
+function qAct(a) { if (a === "back") { qBack(); return; } if (!QW) return; if (a === "again") { QW.bad = false; qDraw(); qNeed("t", (ok) => { if (QW) { QW.bad = !ok; qDraw(); } }); return; }
+  const [k, v] = a.split(":"); QW[k] = v; qDraw(); sheet.querySelector(".shin").scrollTop = 0; }
+setTimeout(() => qNeed("x", qFill), 1200);
+/* <<qur */
 
 /* ---------- Тасриф жадвали ---------- */
 const TSFI = {}; Object.entries(TSF).forEach(([k, t]) => { TSFI[strip(t.f[0][0])] = k; });
@@ -5745,6 +5807,7 @@ const TOURS = {
     TS("#sheet .big", "Сўз тўлиқ ҳаракати билан. Ҳарф ранглари вазнни кўрсатади: қора — ўзак ҳарфлар, қизил — қўшимча ҳарфлар.", "Слово с полной огласовкой. Цвета букв показывают вазн: чёрные — корневые, красные — добавочные.", "Сўз карточкаси", "Карточка слова"),
     TS("#sheet .spk", "Сўзнинг талаффузини эшитиш.", "Послушать произношение слова.", "Талаффуз", "Произношение"),
     TS('#sheet [data-ctab="m"]', "Маъно: таржимаси, кўплик ва бошқа шакллари, ибора бўлса — унинг маъноси.", "Значение: перевод, множественное число и другие формы, значение выражения, если есть.", "Маъно", "Значение"),
+    TS("#sheet .qkb", "Сўз Қуръонда неча марта келгани. Босилса, қайси сура ва оятларда келгани чиқади.", "Сколько раз слово встречается в Коране. Нажмите, чтобы увидеть, в каких сурах и аятах.", "Қуръонда", "В Коране"),
     TS('#sheet [data-ctab="n"]', "Наҳв: сўзнинг арабча эъроби ва унинг изоҳи. Стрелкалар сўз гапда қайси сўзга боғланганини кўрсатади (феъл — фоил, музоф — музофун илайҳ, сифат — мавсуф ва ҳ.к.). Пастда — «Кофия»дан асос.", "Нахв: иъраб слова по-арабски с пояснением. Стрелки показывают, с каким словом оно связано (глагол — фа'иль, мудаф — мудаф иляйхи, на'т — мавсуф и т. д.). Внизу — основание из «Кафии».", "Наҳв", "Нахв"),
     TS('#sheet [data-ctab="s"]', "Сарф: ўзак, вазн, боб, ўзакдош сўзлар ва феълнинг тасрифи.", "Сарф: корень, вазн, баб, однокоренные слова и спряжение глагола.", "Сарф", "Сарф"),
     TS('#sheet [data-ctab="b"]', "Балоғат: гапнинг тури (хабар ёки иншо), таъкид, тақдим ва бошқа балоғат нуқталари.", "Балага: тип предложения (хабар или иншаа), усиление, предварение и другие риторические моменты.", "Балоғат", "Балага"),
@@ -5829,8 +5892,10 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-to
 
 /* ================= Ҳодисалар ================= */
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-mz],[data-nt],[data-say],[data-fx],[data-lnt],[data-act],[data-go],[data-uy],[data-lang],[data-lv],[data-tab],[data-w],[data-voc],[data-ctab],[data-ref],[data-ex],[data-hr],[data-ag],[data-bex],[data-run],[data-chk],[data-corr],[data-set],[data-jw],[data-ck],[data-clschk],[data-rul]");
+  const el = e.target.closest("[data-qk],[data-qka],[data-mz],[data-nt],[data-say],[data-fx],[data-lnt],[data-act],[data-go],[data-uy],[data-lang],[data-lv],[data-tab],[data-w],[data-voc],[data-ctab],[data-ref],[data-ex],[data-hr],[data-ag],[data-bex],[data-run],[data-chk],[data-corr],[data-set],[data-jw],[data-ck],[data-clschk],[data-rul]");
   if (!el) return; const d = el.dataset;
+  if (d.qk) { qOpen(d.qk); return; }
+  if (d.qka) { qAct(d.qka); return; }
   if (d.go !== undefined) { navTo(d.go, el); return; }
   if (d.mz) { mzSheet(d.mz); return; }
   if (d.uy !== undefined) { goUy(); return; }
