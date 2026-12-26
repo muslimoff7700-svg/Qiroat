@@ -5358,11 +5358,10 @@ function qNeed(f, cb) {
   el.onload = () => { QF[f] = 2; end(true); if (navigator.serviceWorker && window.caches && /^http/.test(location.protocol)) caches.open("qiroat").then((c) => c.match(u).then((r) => r || c.add(new Request(u, { cache: "force-cache" })))).catch(() => {}); };
   el.onerror = () => { QF[f] = 0; el.remove(); end(false); }; document.body.appendChild(el);
 }
-let QRI = null, QDI = null;
+let QRI = null;
 const qRel = (r, not) => { if (r < 0) return []; if (!QRI) { QRI = {}; QNX.g.forEach((g, i) => { if (g[3] >= 0) (QRI[g[3]] = QRI[g[3]] || []).push(i); }); } return (QRI[r] || []).filter((i) => i !== not); };
 const qSum = (a) => a.reduce((n, i) => n + QNX.g[i][2], 0);
 /* Гуруҳнинг луғатдаги маъноси (ўзакдошлар рўйхатида): номи айнан шу сўзники бўлса */
-function qMean(i) { if (!QDI) { QDI = {}; for (const k in QNX.k) { const g = QNX.k[k], d = D[k]; if (g < 0 || !d || QDI[g]) continue; const w = (d.f ? d.f.split("،")[0] : d.ar || "").trim(); if (strip(w) === strip(QNX.g[g][0])) QDI[g] = k; } } const d = D[QDI[i]]; return d ? L(d) : ""; }
 /* src: "k:калит" ёки "w:сўз" → { g: гуруҳ, r: ўзак } */
 function qOf(src) { if (QF.x !== 2) return null; const w = src.slice(2), v = src[0] === "g" ? +w : src[0] === "k" ? QNX.k[w] : QNX.w[w]; return v === undefined ? null : v < 0 ? { g: -1, r: -1 - v } : { g: v, r: QNX.g[v][3] }; }
 const qBold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -5391,7 +5390,7 @@ const QFM = { N: [["s", "Бирлик", "Ед. число"], ["d", "Тасния
 function qDraw() { const q = QW, g = q.g >= 0 ? QNX.g[q.g] : null, rel = qRel(q.r, q.g).sort((a, b) => QNX.g[b][2] - QNX.g[a][2]), rn = qSum(rel);
   let h = `<div class="grab"></div><div class="ch"><button class="ib" data-qka="back" aria-label="${esc(T("back"))}">${IC.back}</button><div class="big" lang="ar">${esc(g ? g[0] : rSp(QNX.r[q.r]))}</div></div>`;
   if (g && rel.length) h += `<div class="qks">${[["g", LL("Шу сўз", "Это слово"), g[2]], ["r", LL("Ўзакдошлари", "Однокоренные"), rn]].map(([k, t, n]) => `<button class="chip" data-qka="tab:${k}" aria-pressed="${q.tab === k}">${esc(t)} · ${n}</button>`).join("")}</div>`;
-  if (q.tab === "r") h += (g ? "" : `<p class="qkh">${esc(LL(`Шу ўзакдан Қуръонда келган сўзлар: ${rel.length} та, жами ${rn} марта`, `Слова этого корня в Коране: ${rel.length}, всего ${rn}`))}</p>`) + `<div class="qkl">${rel.map((i) => { const x = QNX.g[i], m = qMean(i); return `<button data-qk="g:${i}"><span class="ar" lang="ar">${esc(x[0])}</span><small>${esc(m)}</small><b>${x[2]}</b></button>`; }).join("")}</div>`;
+  if (q.tab === "r") h += (g ? "" : `<p class="qkh">${esc(LL(`Шу ўзакдан Қуръонда келган сўзлар: ${rel.length} та, жами ${rn} марта`, `Слова этого корня в Коране: ${rel.length}, всего ${rn}`))}</p>`) + `<div class="qkl">${rel.map((i) => { const x = QNX.g[i]; return `<button data-qk="g:${i}"><span class="ar" lang="ar">${esc(x[0])}</span><b>${x[2]}</b></button>`; }).join("")}</div>`;
   else if (QF.t !== 2) h += q.bad ? `<p class="qkh">${esc(LL("Юкланмади. Интернетни текширинг.", "Не загрузилось. Проверьте интернет."))}</p><div class="qks"><button class="chip" data-qka="again">${esc(LL("Қайта уриниш", "Повторить"))}</button></div>` : `<p class="qkh">${esc(LL("Юкланмоқда…", "Загрузка…"))}</p>`;
   else { const fs = (QFM[g[1]] || []).map((x, i) => [...x, g[4] ? g[4][i] : 0]).filter((x) => x[3]), a = qOcc(q.g).filter((x) => !q.f || x[2] === q.f), S1 = new Map();
     a.forEach((x) => { const s = qSura(x[0]); if (!S1.has(s)) S1.set(s, []); S1.get(s).push(x); }); const ay = new Set(a.map((x) => x[0])).size;
