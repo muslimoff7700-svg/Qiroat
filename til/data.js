@@ -1349,9 +1349,9 @@ const LESSONS = [
   ] },
   corr: [
     { n: 3, t: "tr", uz: $u(), ru: $r() },
-    { n: 4, t: "note", uz: $u(), ru: $r() },
-    { n: 133, t: "nahw", uz: $u(), ru: $r() },
-    { n: "n2", t: "tr", uz: $u(), ru: $r() }
+    { n: 4, t: "note", uz: $u() },
+    { n: 133, t: "nahw", uz: $u() },
+    { n: "n2", t: "tr", uz: $u() }
   ]
 },
 {
@@ -1395,7 +1395,7 @@ const LESSONS = [
     { uz: $u(), ru: $r(), k: ["أَيْنَ الْمِمْحَاةُ؟ – هُنَاكَ."] }
   ] },
   corr: [
-    { n: "s1", t: "sys", uz: $u(), ru: $r() }
+    { n: "s1", t: "sys", uz: $u() }
   ]
 },
 {
@@ -1448,12 +1448,12 @@ const LESSONS = [
   ] },
   table: true,
   corr: [
-    { n: 5, t: "note", uz: $u(), ru: $r() },
-    { n: 6, t: "orth", uz: $u(), ru: $r() },
-    { n: "s2", t: "sys", uz: $u(), ru: $r() },
-    { n: 134, t: "orth", uz: $u(), ru: $r() },
-    { n: "7–10", t: "tr", uz: $u(), ru: $r() },
-    { n: "n1", t: "orth", uz: $u(), ru: $r() }
+    { n: 5, t: "note", uz: $u() },
+    { n: 6, t: "orth", uz: $u() },
+    { n: "s2", t: "sys", uz: $u() },
+    { n: 134, t: "orth", uz: $u() },
+    { n: "7–10", t: "tr", uz: $u() },
+    { n: "n1", t: "orth", uz: $u() }
   ]
 }
 ];
@@ -2416,9 +2416,9 @@ LESSONS.push(
     QX($u(), $r(), ["هَذَا الْوَلَدُ يَشْرَبُ الْقَهْوَةَ."])
   ] },
   corr: [
-    { n: 11, t: "orth", uz: $u(), ru: $r() },
-    { n: 12, t: "note", uz: $u(), ru: $r() },
-    { n: 13, t: "orth", uz: $u(), ru: $r() }
+    { n: 11, t: "orth", uz: $u() },
+    { n: 12, t: "note", uz: $u() },
+    { n: 13, t: "orth", uz: $u() }
   ]
 },
 {
@@ -2468,12 +2468,12 @@ LESSONS.push(
     QX($u(), $r(), ["يَا سَعِيدُ، تَعَالَ هُنَا.", "تَعَالَ هُنَا يَا سَعِيدُ."])
   ] },
   corr: [
-    { n: 14, t: "orth", uz: $u(), ru: $r() },
-    { n: 15, t: "orth", uz: $u(), ru: $r() },
-    { n: 16, t: "tr", uz: $u(), ru: $r() },
-    { n: 17, t: "nahw", uz: $u(), ru: $r() },
-    { n: 18, t: "tr", uz: $u(), ru: $r() },
-    { n: "s2", t: "sys", uz: "أُدْخُلْ → اُدْخُلْ.", ru: "أُدْخُلْ → اُدْخُلْ." }
+    { n: 14, t: "orth", uz: $u() },
+    { n: 15, t: "orth", uz: $u() },
+    { n: 16, t: "tr", uz: $u() },
+    { n: 17, t: "nahw", uz: $u() },
+    { n: 18, t: "tr", uz: $u() },
+    { n: "s2", t: "sys", uz: "أُدْخُلْ → اُدْخُلْ." }
   ]
 },
 {
@@ -2537,8 +2537,8 @@ LESSONS.push(
     QX($u(), $r(), ["الْمُهْرُ هُنَا فِي الدَّارِ."])
   ] },
   corr: [
-    { n: 19, t: "orth", uz: "إِشْرَبِ الشَّاى → اِشْرَبِ الشَّايَ.", ru: "إِشْرَبِ الشَّاى → اِشْرَبِ الشَّايَ." },
-    { n: "s2", t: "sys", uz: "أُرْكُضْ، أُخْرُجْ، أُكْتُبْ → اُرْكُضْ، اُخْرُجْ، اُكْتُبْ.", ru: "أُرْكُضْ، أُخْرُجْ، أُكْتُبْ → اُرْكُضْ، اُخْرُجْ، اُكْتُبْ." }
+    { n: 19, t: "orth", uz: "إِشْرَبِ الشَّاى → اِشْرَبِ الشَّايَ." },
+    { n: "s2", t: "sys", uz: "أُرْكُضْ، أُخْرُجْ، أُكْتُبْ → اُرْكُضْ، اُخْرُجْ، اُكْتُبْ.", ru: $r() }
   ]
 });
 
@@ -7271,7 +7271,7 @@ LESSONS.push(
     { w: "الْغَيْمِ السَّابِحِ", t: "makniyya", uz: $u(), ru: $r(), k: ["bl_makniyya"] }
   ],
   corr: [
-    { n: "q3-1", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-1", t: "orth", uz: $u() },
     { n: "q3-2", t: "tr", uz: $u(), ru: $r() }
   ] },
 { id: 306, part: 3, n: 6, ar: "الْحَمَامَةُ وَالنَّمْلَةُ", page: 14, pages: "14–15", poem: true,
@@ -7316,9 +7316,9 @@ LESSONS.push(
     { w: "قَوْلَهَا إِيجَازًا", t: "ijaz", uz: $u(), ru: $r(), k: [] }
   ],
   corr: [
-    { n: "q3-3", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-3", t: "orth", uz: $u() },
     { n: "q3-4", t: "tr", uz: $u(), ru: $r() },
-    { n: "q3-5", t: "orth", uz: $u(), ru: $r() }
+    { n: "q3-5", t: "orth", uz: $u() }
   ] }
 );
 const BLT = {
@@ -7807,11 +7807,11 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-11a", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-11b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-11c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-11d", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-11e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-11f", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-11b", t: "orth", uz: $u() },
+    { n: "q2-11c", t: "orth", uz: $u() },
+    { n: "q2-11d", t: "tr", uz: $u() },
+    { n: "q2-11e", t: "nahw", uz: $u() },
+    { n: "q2-11f", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -7932,9 +7932,9 @@ LESSONS.push(
     { w: "هَذَا حِصْرِمٌ", t: "kinaya", uz: $u(), ru: $r(), k: ["bl_kinaya"] }
   ],
   corr: [
-    { n: "q2-12a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q2-12a", t: "orth", uz: $u() },
     { n: "q2-12b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-12c", t: "tr", uz: $u(), ru: $r() },
+    { n: "q2-12c", t: "tr", uz: $u() },
     { n: "q2-12d", t: "note", uz: $u(), ru: $r() }
   ] }
 );
@@ -8166,11 +8166,11 @@ LESSONS.push(
     { w: "ذَهَبَ جَرْيُهَا وَتَعَبُهَا سُدًى", t: "makniyya", uz: $u(), ru: $r(), k: ["bl_makniyya"] }
   ],
   corr: [
-    { n: "q2-14a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-14b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-14c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-14d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-14e", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-14a", t: "orth", uz: $u() },
+    { n: "q2-14b", t: "orth", uz: $u() },
+    { n: "q2-14c", t: "orth", uz: $u() },
+    { n: "q2-14d", t: "nahw", uz: $u() },
+    { n: "q2-14e", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -8302,9 +8302,9 @@ LESSONS.push(
     { w: "يَا بُنَيَّ", t: "tasghir", uz: $u(), ru: $r(), k: [] }
   ],
   corr: [
-    { n: "q2-15a", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-15b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-15d", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-15a", t: "note", uz: $u() },
+    { n: "q2-15b", t: "orth", uz: $u() },
+    { n: "q2-15d", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -8466,11 +8466,11 @@ LESSONS.push(
     { w: "أَلَا تَرَى أَنَّهُ حَامِلٌ فِي مِنْقَارِهِ حَشِيشًا؟", t: "istifham", uz: $u(), ru: $r(), k: [] }
   ],
   corr: [
-    { n: "q2-16a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-16b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-16c", t: "tr", uz: $u(), ru: $r() },
+    { n: "q2-16a", t: "orth", uz: $u() },
+    { n: "q2-16b", t: "orth", uz: $u() },
+    { n: "q2-16c", t: "tr", uz: $u() },
     { n: "q2-16e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-16f", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-16f", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -8576,10 +8576,10 @@ LESSONS.push(
     { w: "أَمَا عِنْدَكَ الْأَشْيَاءُ اللَّازِمَةُ ...؟", t: "istifham", uz: $u(), ru: $r(), k: [] }
   ],
   corr: [
-    { n: "q2-17a", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-17b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-17c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-17d", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-17a", t: "tr", uz: $u() },
+    { n: "q2-17b", t: "nahw", uz: $u() },
+    { n: "q2-17c", t: "nahw", uz: $u() },
+    { n: "q2-17d", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -8692,10 +8692,10 @@ LESSONS.push(
     { w: "كَيْفَ أُعَكِّرُ عَلَيْكَ الْمَاءَ ...؟", t: "istifham", uz: $u(), ru: $r(), k: [] }
   ],
   corr: [
-    { n: "q2-18v", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-18a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-18b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-18c", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-18v", t: "note", uz: $u() },
+    { n: "q2-18a", t: "orth", uz: $u() },
+    { n: "q2-18b", t: "nahw", uz: $u() },
+    { n: "q2-18c", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -8779,8 +8779,8 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-19a", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-19b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-19c", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-19b", t: "nahw", uz: $u() },
+    { n: "q2-19c", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -8907,8 +8907,8 @@ LESSONS.push(
     { n: "q2-20b", t: "tr", uz: $u(), ru: $r() },
     { n: "q2-20c", t: "tr", uz: $u(), ru: $r() },
     { n: "q2-20d", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-20e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-20f", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-20e", t: "nahw", uz: $u() },
+    { n: "q2-20f", t: "tr", uz: $u() }
   ] }
 );
 
@@ -9027,9 +9027,9 @@ LESSONS.push(
     { w: "فَكَانَ مَا لَقِيَ مِنَ النَّجَّارِ أَشَدَّ مِمَّا لَقِيَ مِنَ الْخَشَبَةِ", t: "tadhyil", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-21a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-21b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-21c", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-21a", t: "nahw", uz: $u() },
+    { n: "q2-21b", t: "nahw", uz: $u() },
+    { n: "q2-21c", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -9101,9 +9101,9 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-22a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-22b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-22c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-22d", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q2-22b", t: "nahw", uz: $u() },
+    { n: "q2-22c", t: "nahw", uz: $u() },
+    { n: "q2-22d", t: "nahw", uz: $u() },
     { n: "q2-22e", t: "tr", uz: $u(), ru: $r() }
   ] }
 );
@@ -9235,14 +9235,14 @@ LESSONS.push(
     { w: "فَمَا الْفَائِدَةُ مِنْ ذَهَابِكَ", t: "istifham", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-23a", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-23b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-23h", t: "tr", uz: $u(), ru: $r() },
+    { n: "q2-23a", t: "tr", uz: $u() },
+    { n: "q2-23b", t: "orth", uz: $u() },
+    { n: "q2-23h", t: "tr", uz: $u() },
     { n: "q2-23c", t: "note", uz: $u(), ru: $r() },
     { n: "q2-23d", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-23e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-23f", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-23g", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-23e", t: "nahw", uz: $u() },
+    { n: "q2-23f", t: "nahw", uz: $u() },
+    { n: "q2-23g", t: "tr", uz: $u() }
   ] }
 );
 
@@ -9364,12 +9364,12 @@ LESSONS.push(
     { w: "وَلَا ظَالِمٌ إِلَّا وَيُبْلَى بِأَظْلَمَ", t: "jinas", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-24a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q2-24a", t: "orth", uz: $u() },
     { n: "q2-24b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q2-24c", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-24d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-24e", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-24f", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-24d", t: "nahw", uz: $u() },
+    { n: "q2-24e", t: "note", uz: $u() },
+    { n: "q2-24f", t: "tr", uz: $u() }
   ] }
 );
 
@@ -9449,10 +9449,10 @@ LESSONS.push(
     { w: "صُوَرُكُمْ جَمِيلَةٌ وَأَصْوَاتُكُمْ حَسَنَةٌ", t: "kinaya", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-25a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-25b", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-25c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-25d", t: "tr", uz: $u(), ru: $r() },
+    { n: "q2-25a", t: "nahw", uz: $u() },
+    { n: "q2-25b", t: "tr", uz: $u() },
+    { n: "q2-25c", t: "nahw", uz: $u() },
+    { n: "q2-25d", t: "tr", uz: $u() },
     { n: "q2-25e", t: "tr", uz: $u(), ru: $r() }
   ] }
 );
@@ -9541,11 +9541,11 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-26a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-26b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-26c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-26d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-26e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-26f", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-26b", t: "orth", uz: $u() },
+    { n: "q2-26c", t: "nahw", uz: $u() },
+    { n: "q2-26d", t: "nahw", uz: $u() },
+    { n: "q2-26e", t: "nahw", uz: $u() },
+    { n: "q2-26f", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -9660,11 +9660,11 @@ LESSONS.push(
     { w: "عَاجِلًا أَوْ آجِلًا", t: "tibaq", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-27a", t: "tr", uz: $u(), ru: $r() },
+    { n: "q2-27a", t: "tr", uz: $u() },
     { n: "q2-27b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-27c", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-27d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-27e", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-27c", t: "tr", uz: $u() },
+    { n: "q2-27d", t: "nahw", uz: $u() },
+    { n: "q2-27e", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -9751,10 +9751,10 @@ LESSONS.push(
     { w: "أَمَّا أُجْرَةُ التِّلِغْرَافِ فَكَثِيرَةٌ", t: "muqabala", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-28a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-28b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-28c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-28d", t: "orth", uz: $u(), ru: $r() }
+    { n: "q2-28a", t: "orth", uz: $u() },
+    { n: "q2-28b", t: "nahw", uz: $u() },
+    { n: "q2-28c", t: "nahw", uz: $u() },
+    { n: "q2-28d", t: "orth", uz: $u() }
   ] }
 );
 
@@ -9875,12 +9875,12 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-29a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-29b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-29c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-29d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-29e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-29f", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-29g", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-29b", t: "orth", uz: $u() },
+    { n: "q2-29c", t: "nahw", uz: $u() },
+    { n: "q2-29d", t: "nahw", uz: $u() },
+    { n: "q2-29e", t: "nahw", uz: $u() },
+    { n: "q2-29f", t: "nahw", uz: $u() },
+    { n: "q2-29g", t: "tr", uz: $u() }
   ] }
 );
 
@@ -9969,10 +9969,10 @@ LESSONS.push(
   corr: [
     { n: "q2-30a", t: "nahw", uz: $u(), ru: $r() },
     { n: "q2-30b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-30c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-30d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-30e", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-30f", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-30c", t: "orth", uz: $u() },
+    { n: "q2-30d", t: "nahw", uz: $u() },
+    { n: "q2-30e", t: "tr", uz: $u() },
+    { n: "q2-30f", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -10105,8 +10105,8 @@ LESSONS.push(
     { n: "q2-31a", t: "nahw", uz: $u(), ru: $r() },
     { n: "q2-31b", t: "note", uz: $u(), ru: $r() },
     { n: "q2-31c", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-31d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-31e", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-31d", t: "nahw", uz: $u() },
+    { n: "q2-31e", t: "tr", uz: $u() }
   ] }
 );
 
@@ -10206,8 +10206,8 @@ LESSONS.push(
     { n: "q2-32a", t: "note", uz: $u(), ru: $r() },
     { n: "q2-32b", t: "tr", uz: $u(), ru: $r() },
     { n: "q2-32c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-32d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-32e", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-32d", t: "nahw", uz: $u() },
+    { n: "q2-32e", t: "tr", uz: $u() }
   ] }
 );
 
@@ -10307,13 +10307,13 @@ LESSONS.push(
   corr: [
     { n: "q2-33a", t: "orth", uz: $u(), ru: $r() },
     { n: "q2-33b", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-33c", t: "orth", uz: $u(), ru: $r() },
+    { n: "q2-33c", t: "orth", uz: $u() },
     { n: "q2-33d", t: "tr", uz: $u(), ru: $r() },
     { n: "q2-33e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-33f", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-33g", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-33h", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-33h", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-33f", t: "nahw", uz: $u() },
+    { n: "q2-33g", t: "nahw", uz: $u() },
+    { n: "q2-33h", t: "orth", uz: $u() },
+    { n: "q2-33h", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -10382,13 +10382,13 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-34a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-34b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-34c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-34d", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-34e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-34f", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-34g", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-34h", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-34b", t: "orth", uz: $u() },
+    { n: "q2-34c", t: "nahw", uz: $u() },
+    { n: "q2-34d", t: "orth", uz: $u() },
+    { n: "q2-34e", t: "nahw", uz: $u() },
+    { n: "q2-34f", t: "orth", uz: $u() },
+    { n: "q2-34g", t: "tr", uz: $u() },
+    { n: "q2-34h", t: "tr", uz: $u() }
   ] }
 );
 
@@ -10549,15 +10549,15 @@ LESSONS.push(
     { w: "حِينَ أَطِيرُ وَلَا حِينَ أَقَعُ", t: "tibaq", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-35a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q2-35a", t: "orth", uz: $u() },
     { n: "q2-35b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q2-35c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-35d", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-35e", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-35f", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-35g", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-35h", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-35i", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-35d", t: "orth", uz: $u() },
+    { n: "q2-35e", t: "orth", uz: $u() },
+    { n: "q2-35f", t: "nahw", uz: $u() },
+    { n: "q2-35g", t: "tr", uz: $u() },
+    { n: "q2-35h", t: "tr", uz: $u() },
+    { n: "q2-35i", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -10684,8 +10684,8 @@ LESSONS.push(
   corr: [
     { n: "q2-36a", t: "nahw", uz: $u(), ru: $r() },
     { n: "q2-36b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-36c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-36d", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-36c", t: "orth", uz: $u() },
+    { n: "q2-36d", t: "tr", uz: $u() }
   ] }
 );
 
@@ -10780,11 +10780,11 @@ LESSONS.push(
     { w: "الْمِسْكِينَةُ", t: "hadhf", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-37a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-37b", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-37c", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-37d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-37e", t: "orth", uz: $u(), ru: $r() }
+    { n: "q2-37a", t: "nahw", uz: $u() },
+    { n: "q2-37b", t: "tr", uz: $u() },
+    { n: "q2-37c", t: "tr", uz: $u() },
+    { n: "q2-37d", t: "nahw", uz: $u() },
+    { n: "q2-37e", t: "orth", uz: $u() }
   ] }
 );
 
@@ -10911,9 +10911,9 @@ LESSONS.push(
     { n: "q2-38b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q2-38c", t: "tr", uz: $u(), ru: $r() },
     { n: "q2-38d", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-38e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-38f", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-38g", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-38e", t: "nahw", uz: $u() },
+    { n: "q2-38f", t: "nahw", uz: $u() },
+    { n: "q2-38g", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -10967,10 +10967,10 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-39a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-39b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-39c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-39d", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-39e", t: "orth", uz: $u(), ru: $r() }
+    { n: "q2-39b", t: "nahw", uz: $u() },
+    { n: "q2-39c", t: "nahw", uz: $u() },
+    { n: "q2-39d", t: "tr", uz: $u() },
+    { n: "q2-39e", t: "orth", uz: $u() }
   ] }
 );
 
@@ -11042,11 +11042,11 @@ LESSONS.push(
     { w: "أَنَا أَلِدُ ثَمَانِيَةً ... وَأَنْتِ لَا تَلِدِينَ إِلَّا وَاحِدًا", t: "qasr", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-40a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-40b", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-40c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-40d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-40e", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-40a", t: "orth", uz: $u() },
+    { n: "q2-40b", t: "tr", uz: $u() },
+    { n: "q2-40c", t: "nahw", uz: $u() },
+    { n: "q2-40d", t: "nahw", uz: $u() },
+    { n: "q2-40e", t: "tr", uz: $u() }
   ] }
 );
 
@@ -11145,9 +11145,9 @@ LESSONS.push(
     { w: "فَتَنَاوَلَهُ بَعْضُ الْقِرَدَةِ وَضَرَبَ بِهِ الْأَرْضَ فَمَاتَ", t: "ijaz", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-41a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-41b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-41c", t: "nahw", uz: $u(), ru: $r() }
+    { n: "q2-41a", t: "nahw", uz: $u() },
+    { n: "q2-41b", t: "orth", uz: $u() },
+    { n: "q2-41c", t: "nahw", uz: $u() }
   ] }
 );
 
@@ -11249,9 +11249,9 @@ LESSONS.push(
     { n: "q2-42a", t: "orth", uz: $u(), ru: $r() },
     { n: "q2-42b", t: "orth", uz: $u(), ru: $r() },
     { n: "q2-42c", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-42d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-42e", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-42f", t: "orth", uz: $u(), ru: $r() }
+    { n: "q2-42d", t: "nahw", uz: $u() },
+    { n: "q2-42e", t: "orth", uz: $u() },
+    { n: "q2-42f", t: "orth", uz: $u() }
   ] }
 );
 
@@ -11316,13 +11316,13 @@ LESSONS.push(
     { w: "إِنْ كُنْتُ قَدْ ثَقَّلْتُ عَلَيْكَ", t: "ijaz", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-43a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q2-43a", t: "orth", uz: $u() },
     { n: "q2-43b", t: "orth", uz: $u(), ru: $r() },
     { n: "q2-43c", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-43d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-43e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-43f", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-43g", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-43d", t: "nahw", uz: $u() },
+    { n: "q2-43e", t: "nahw", uz: $u() },
+    { n: "q2-43f", t: "tr", uz: $u() },
+    { n: "q2-43g", t: "tr", uz: $u() }
   ] }
 );
 
@@ -11461,9 +11461,9 @@ LESSONS.push(
     { n: "q2-44a", t: "nahw", uz: $u(), ru: $r() },
     { n: "q2-44b", t: "orth", uz: $u(), ru: $r() },
     { n: "q2-44c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-44d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-44e", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-44f", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-44d", t: "nahw", uz: $u() },
+    { n: "q2-44e", t: "orth", uz: $u() },
+    { n: "q2-44f", t: "tr", uz: $u() }
   ] }
 );
 
@@ -11592,12 +11592,12 @@ LESSONS.push(
     { w: "فَسَقَطَ إِلَى أَسْفَلِ الْهُوَّةِ فَتَحَطَّمَ وَمَاتَ", t: "ijaz", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-45v", t: "note", uz: $u(), ru: $r() },
+    { n: "q2-45v", t: "note", uz: $u() },
     { n: "q2-45a", t: "orth", uz: $u(), ru: $r() },
     { n: "q2-45b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q2-45c", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-45d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-45e", t: "orth", uz: $u(), ru: $r() }
+    { n: "q2-45d", t: "nahw", uz: $u() },
+    { n: "q2-45e", t: "orth", uz: $u() }
   ] }
 );
 
@@ -11708,15 +11708,15 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-46a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-46b", t: "orth", uz: $u(), ru: $r() },
+    { n: "q2-46b", t: "orth", uz: $u() },
     { n: "q2-46c", t: "tr", uz: $u(), ru: $r() },
     { n: "q2-46d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-46e", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-46f", t: "orth", uz: $u(), ru: $r() },
-    { n: "q2-46g", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-46h", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-46i", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-46j", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-46e", t: "orth", uz: $u() },
+    { n: "q2-46f", t: "orth", uz: $u() },
+    { n: "q2-46g", t: "nahw", uz: $u() },
+    { n: "q2-46h", t: "nahw", uz: $u() },
+    { n: "q2-46i", t: "tr", uz: $u() },
+    { n: "q2-46j", t: "tr", uz: $u() }
   ] }
 );
 
@@ -11818,19 +11818,19 @@ LESSONS.push(
       uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q2-47v", t: "note", uz: $u(), ru: $r() },
+    { n: "q2-47v", t: "note", uz: $u() },
     { n: "q2-47a", t: "tr",
       uz: $u(), ru: $r() },
     { n: "q2-47b", t: "nahw",
       uz: $u(), ru: $r() },
     { n: "q2-47c", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-47d", t: "tr",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-47e", t: "tr",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-47f", t: "tr",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -11957,17 +11957,17 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-48a", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-48b", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-48c", t: "nahw",
       uz: $u(), ru: $r() },
     { n: "q2-48d", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-48e", t: "tr",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-48f", t: "nahw",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -12118,11 +12118,11 @@ LESSONS.push(
     { n: "q2-49d", t: "orth",
       uz: $u(), ru: $r() },
     { n: "q2-49e", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-49f", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-49g", t: "tr",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -12263,15 +12263,15 @@ LESSONS.push(
     { n: "q2-50b", t: "nahw",
       uz: $u(), ru: $r() },
     { n: "q2-50c", t: "tr",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-50d", t: "tr",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-50e", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-50f", t: "tr",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-50g", t: "tr",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -12380,17 +12380,17 @@ LESSONS.push(
     { n: "q2-51a", t: "tr",
       uz: $u(), ru: $r() },
     { n: "q2-51b", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-51c", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-51d", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-51e", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-51f", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-51g", t: "nahw",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -12595,13 +12595,13 @@ LESSONS.push(
     { n: "q2-52b", t: "note",
       uz: $u(), ru: $r() },
     { n: "q2-52c", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-52d", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-52e", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-52f", t: "nahw",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -12794,19 +12794,19 @@ LESSONS.push(
     { n: "q2-53b", t: "tr",
       uz: $u(), ru: $r() },
     { n: "q2-53c", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-53d", t: "nahw",
       uz: $u(), ru: $r() },
     { n: "q2-53e", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-53f", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-53g", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-53h", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-53i", t: "orth",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -12924,13 +12924,13 @@ LESSONS.push(
     { n: "q2-54a", t: "tr",
       uz: $u(), ru: $r() },
     { n: "q2-54b", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-54c", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-54d", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-54e", t: "orth",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -13056,11 +13056,11 @@ LESSONS.push(
   ],
   corr: [
     { n: "q2-55a", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-55b", t: "tr",
       uz: $u(), ru: $r() },
     { n: "q2-55c", t: "tr",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -13258,21 +13258,21 @@ LESSONS.push(
     { n: "q2-56b", t: "tr",
       uz: $u(), ru: $r() },
     { n: "q2-56c", t: "tr",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-56d", t: "orth",
       uz: $u(), ru: $r() },
     { n: "q2-56e", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-56f", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-56g", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-56h", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-56i", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-56j", t: "nahw",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -13421,15 +13421,15 @@ LESSONS.push(
     { n: "q2-57a", t: "note",
       uz: $u(), ru: $r() },
     { n: "q2-57b", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-57c", t: "note",
       uz: $u(), ru: $r() },
     { n: "q2-57d", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-57e", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-57f", t: "nahw",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -13810,29 +13810,29 @@ LESSONS.push(
     { n: "q2-59b", t: "orth",
       uz: $u(), ru: $r() },
     { n: "q2-59c", t: "orth",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-59d", t: "tr",
       uz: $u(), ru: $r() },
     { n: "q2-59e", t: "nahw",
       uz: $u(), ru: $r() },
     { n: "q2-59f", t: "tr",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-59g", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-59h", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-59i", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-59j", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-59k", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-59l", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-59m", t: "tr",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-59n", t: "nahw",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -13939,11 +13939,11 @@ LESSONS.push(
     { n: "q2-60c", t: "note",
       uz: $u(), ru: $r() },
     { n: "q2-60d", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-60e", t: "nahw",
-      uz: $u(), ru: $r() },
+      uz: $u() },
     { n: "q2-60f", t: "nahw",
-      uz: $u(), ru: $r() }
+      uz: $u() }
   ]
 });
 
@@ -13990,11 +13990,11 @@ LESSONS.push(
     QX($u(), $r(), ["مَحْمُودٌ عُمُرُهُ خَمْسُ سَنَوَاتٍ."])
   ] },
   corr: [
-    { n: "q2-01v", t: "note", uz: $u(), ru: $r() },
+    { n: "q2-01v", t: "note", uz: $u() },
     { n: "q2-01a", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-01b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q2-01c", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-01d", t: "orth", uz: $u(), ru: $r() }
+    { n: "q2-01b", t: "nahw", uz: $u() },
+    { n: "q2-01c", t: "tr", uz: $u() },
+    { n: "q2-01d", t: "orth", uz: $u() }
   ] }
 );
 
@@ -14229,7 +14229,7 @@ LESSONS.push(
     { w: "بَعِيدَ النَّظَرِ", t: "kinaya", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q3-1a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-1a", t: "orth", uz: $u() },
     { n: "q3-1b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-1c", t: "tr", uz: $u(), ru: $r() }
   ] }
@@ -14596,7 +14596,7 @@ LESSONS.push(
     { w: "بَيْنَ ظَهْرَانَيْكُمْ", t: "kinaya", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q3-2a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-2a", t: "orth", uz: $u() },
     { n: "q3-2b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-2c", t: "note", uz: $u(), ru: $r() },
     { n: "q3-2d", t: "note", uz: $u(), ru: $r() },
@@ -14839,7 +14839,7 @@ LESSONS.push(
   ],
   corr: [
     { n: "q3-4a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q3-4b", t: "orth", uz: $u(), ru: $r() }
+    { n: "q3-4b", t: "orth", uz: $u() }
   ] }
 );
 
@@ -15113,8 +15113,8 @@ LESSONS.push(
     { w: "تَضِيقُ أَخْلَاقُ اللَّبُوءَةِ", t: "kinaya", uz: $u(), ru: $r(), k: ["bl_kinaya"] }
   ],
   corr: [
-    { n: "q3-7a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q3-7b", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-7a", t: "orth", uz: $u() },
+    { n: "q3-7b", t: "orth", uz: $u() },
     { n: "q3-7c", t: "tr", uz: $u(), ru: $r() },
     { n: "q3-7d", t: "orth", uz: $u(), ru: $r() },
     { n: "q3-7e", t: "note", uz: $u(), ru: $r() }
@@ -16041,8 +16041,8 @@ LESSONS.push({
     QX($u(), $r(), ["الْعِجْلُ يَشْرَبُ الْمَاءَ.", "يَشْرَبُ الْعِجْلُ الْمَاءَ."]),
   ] },
   corr: [
-    { n: "q1-7a", t: "sys", uz: $u(), ru: $r() },
-    { n: "q1-7b", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-7a", t: "sys", uz: $u() },
+    { n: "q1-7b", t: "orth", uz: $u() },
   ],
 });
 
@@ -16109,7 +16109,7 @@ LESSONS.push({
     QX($u(), $r(), ["هَذَا تِلْمِيذُكَ."]),
   ] },
   corr: [
-    { n: "q1-8a", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-8a", t: "sys", uz: $u() },
   ],
 });
 
@@ -16186,7 +16186,7 @@ LESSONS.push({
     QX($u(), $r(), ["أَيْنَ الْحِمَارُ؟"]),
   ] },
   corr: [
-    { n: "q1-9a", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-9a", t: "sys", uz: $u() },
   ],
 });
 
@@ -16254,7 +16254,7 @@ LESSONS.push({
     QX($u(), $r(), ["رَكِبْتَ الْحِمَارَ.", "أَنْتَ رَكِبْتَ الْحِمَارَ."]),
   ] },
   corr: [
-    { n: "q1-10a", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-10a", t: "sys", uz: $u() },
   ],
 });
 
@@ -16312,7 +16312,7 @@ LESSONS.push({
     QX($u(), $r(), ["أَيْنَ الْبَقَرَةُ؟"]),
   ] },
   corr: [
-    { n: "q1-11a", t: "tr", uz: $u(), ru: $r() },
+    { n: "q1-11a", t: "tr", uz: $u() },
   ],
 });
 
@@ -16377,7 +16377,7 @@ LESSONS.push({
     QX($u(), $r(), ["شَرِبْتُ الْقَهْوَةَ."]),
   ] },
   corr: [
-    { n: "q1-12a", t: "tr", uz: $u(), ru: $r() },
+    { n: "q1-12a", t: "tr", uz: $u() },
   ],
 });
 
@@ -16466,8 +16466,8 @@ LESSONS.push({
     QX($u(), $r(), ["قَرَأْتُ دَرْسِي."]),
   ] },
   corr: [
-    { n: "q1-13a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-13b", t: "note", uz: $u(), ru: $r() },
+    { n: "q1-13a", t: "orth", uz: $u() },
+    { n: "q1-13b", t: "note", uz: $u() },
   ],
 });
 
@@ -16653,8 +16653,8 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-16a", t: "tr", uz: $u(), ru: $r() },
-    { n: "q1-16b", t: "sys", uz: $u(), ru: $r() },
-    { n: "q1-16c", t: "tr", uz: $u(), ru: $r() },
+    { n: "q1-16b", t: "sys", uz: $u() },
+    { n: "q1-16c", t: "tr", uz: $u() },
   ],
 });
 
@@ -16728,7 +16728,7 @@ LESSONS.push({
     QX($u(), $r(), ["أَيْنَ الْمُهْرُ الصَّغِيرُ؟"]),
   ] },
   corr: [
-    { n: "q1-17a", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-17a", t: "sys", uz: $u() },
   ],
 });
 
@@ -16803,7 +16803,7 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-18a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-18b", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-18b", t: "sys", uz: $u() },
   ],
 });
 
@@ -16862,7 +16862,7 @@ LESSONS.push({
     QX($u(), $r(), ["رَكِبْتُ الْفَرَسَ ثُمَّ ذَهَبْتُ إِلَى صَاحِبِي.", "رَكِبْتُ الْحِصَانَ ثُمَّ ذَهَبْتُ إِلَى صَاحِبِي.", "رَكِبْتُ الْفَرَسَ فَذَهَبْتُ إِلَى صَاحِبِي."]),
   ] },
   corr: [
-    { n: "q1-19a", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-19a", t: "sys", uz: $u() },
   ],
 });
 
@@ -16926,9 +16926,9 @@ LESSONS.push({
     QX($u(), $r(), ["هَلْ تَذْهَبُ مَعِي إِلَى السُّوقِ؟"]),
   ] },
   corr: [
-    { n: "q1-20a", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-20a", t: "sys", uz: $u() },
     { n: "q1-20b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-20c", t: "note", uz: $u(), ru: $r() },
+    { n: "q1-20c", t: "note", uz: $u() },
     { n: "q1-20d", t: "note", uz: $u(), ru: $r() },
   ],
 });
@@ -17410,9 +17410,9 @@ LESSONS.push({
   corr: [
     { n: "q1-21a", t: "nahw", uz: $u(), ru: $r() },
     { n: "q1-21b", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-21c", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-21c", t: "sys", uz: $u() },
     { n: "q1-21d", t: "tr", uz: $u(), ru: $r() },
-    { n: "q1-21e", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-21e", t: "nahw", uz: $u() },
   ],
 });
 
@@ -17479,7 +17479,7 @@ LESSONS.push({
     QX($u(), $r(), ["يُبَاعُ فِي الْمَكْتَبَةِ كُتُبٌ، أَقْلَامٌ، دَفَاتِرُ، مَحَابِرُ وَمَسَاطِرُ.", "تُبَاعُ فِي الْمَكْتَبَةِ الْكُتُبُ وَالْأَقْلَامُ وَالدَّفَاتِرُ وَالْمَحَابِرُ وَالْمَسَاطِرُ."]),
   ] },
   corr: [
-    { n: "q1-22a", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-22a", t: "nahw", uz: $u() },
     { n: "q1-22b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q1-22c", t: "note", uz: $u(), ru: $r() },
     { n: "q1-22d", t: "note", uz: $u(), ru: $r() },
@@ -17560,10 +17560,10 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-23a", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-23b", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-23b", t: "nahw", uz: $u() },
     { n: "q1-23c", t: "nahw", uz: $u(), ru: $r() },
     { n: "q1-23d", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-23e", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-23e", t: "orth", uz: $u() },
   ],
 });
 
@@ -17712,9 +17712,9 @@ LESSONS.push({
     QX($u(), $r(), ["اِحْفَظْ لِسَانَكَ مِنَ الْكَذِبِ."]),
   ] },
   corr: [
-    { n: "q1-25a", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-25a", t: "sys", uz: $u() },
     { n: "q1-25b", t: "tr", uz: $u(), ru: $r() },
-    { n: "q1-25c", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-25c", t: "orth", uz: $u() },
   ],
 });
 
@@ -17781,9 +17781,9 @@ LESSONS.push({
     QX($u(), $r(), ["هَؤُلَاءِ يَبْكُونَ."]),
   ] },
   corr: [
-    { n: "q1-26v", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-26a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-26b", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-26v", t: "note", uz: $u() },
+    { n: "q1-26a", t: "orth", uz: $u() },
+    { n: "q1-26b", t: "orth", uz: $u() },
   ],
 });
 
@@ -17857,7 +17857,7 @@ LESSONS.push({
     QX($u(), $r(), ["هَلْ فَهِمْتُمُ الدَّرْسَ كُلُّكُمْ؟ فَهِمْنَا كُلُّنَا.", "هَلْ كُلُّكُمْ فَهِمْتُمُ الدَّرْسَ؟ كُلُّنَا فَهِمْنَا."]),
   ] },
   corr: [
-    { n: "q1-27a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-27a", t: "orth", uz: $u() },
     { n: "q1-27b", t: "tr", uz: $u(), ru: $r() },
   ],
 });
@@ -17928,8 +17928,8 @@ LESSONS.push({
     QX($u(), $r(), ["أَيْنَ رَأَيْتَ؟ فِي الْمَحَطَّةِ.", "أَيْنَ رَأَيْتَهُ؟ فِي الْمَحَطَّةِ."]),
   ] },
   corr: [
-    { n: "q1-28a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-28b", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-28a", t: "orth", uz: $u() },
+    { n: "q1-28b", t: "nahw", uz: $u() },
     { n: "q1-28c", t: "note", uz: $u(), ru: $r() },
     { n: "q1-28d", t: "note", uz: $u(), ru: $r() },
   ],
@@ -17995,8 +17995,8 @@ LESSONS.push({
     QX($u(), $r(), ["ذَهَبْتُ إِلَى الْمَحَطَّةِ."]),
   ] },
   corr: [
-    { n: "q1-29a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-29b", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-29a", t: "nahw", uz: $u() },
+    { n: "q1-29b", t: "nahw", uz: $u() },
     { n: "q1-29d", t: "note", uz: $u(), ru: $r() },
   ],
 });
@@ -18069,8 +18069,8 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-30a", t: "sys", uz: $u(), ru: $r() },
-    { n: "q1-30b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-30c", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-30b", t: "nahw", uz: $u() },
+    { n: "q1-30c", t: "orth", uz: $u() },
   ],
 });
 
@@ -18200,8 +18200,8 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-32a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-32b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-32c", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-32b", t: "nahw", uz: $u() },
+    { n: "q1-32c", t: "nahw", uz: $u() },
   ],
 });
 
@@ -18257,7 +18257,7 @@ LESSONS.push({
     QX($u(), $r(), ["يَا حَلِيمَةُ، كُونِي نَظِيفَةً، لِأَنَّ الْبِنْتَ الْمُؤَدَّبَةَ تَكُونُ نَظِيفَةً دَائِمًا، لَا تُوَسِّخُ لِبَاسَهَا أَبَدًا."], ["q1-33a"]),
   ] },
   corr: [
-    { n: "q1-33a", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-33a", t: "nahw", uz: $u() },
     { n: "q1-33b", t: "tr", uz: $u(), ru: $r() },
   ],
 });
@@ -18315,9 +18315,9 @@ LESSONS.push({
     QX($u(), $r(), ["هَاتِ الْمُشْطَ."]),
   ] },
   corr: [
-    { n: "q1-34a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-34b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-34c", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-34a", t: "nahw", uz: $u() },
+    { n: "q1-34b", t: "nahw", uz: $u() },
+    { n: "q1-34c", t: "nahw", uz: $u() },
   ],
 });
 
@@ -18386,10 +18386,10 @@ LESSONS.push({
     QX($u(), $r(), ["هَاتِ الْمِسْطَرَةَ."]),
   ] },
   corr: [
-    { n: "q1-35a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-35a", t: "orth", uz: $u() },
     { n: "q1-35b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-35c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-35d", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-35c", t: "nahw", uz: $u() },
+    { n: "q1-35d", t: "nahw", uz: $u() },
   ],
 });
 
@@ -18462,10 +18462,10 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-36a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-36b", t: "sys", uz: $u(), ru: $r() },
+    { n: "q1-36b", t: "sys", uz: $u() },
     { n: "q1-36c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-36d", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-36e", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-36d", t: "note", uz: $u() },
+    { n: "q1-36e", t: "nahw", uz: $u() },
   ],
 });
 
@@ -18540,7 +18540,7 @@ LESSONS.push({
     QX($u(), $r(), ["قَمِيصِي جَدِيدٌ."]),
   ] },
   corr: [
-    { n: "q1-37a", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-37a", t: "nahw", uz: $u() },
   ],
 });
 
@@ -18615,9 +18615,9 @@ LESSONS.push({
     QX($u(), $r(), ["اِلْبَسْ طَاقِيَّتَكَ."]),
   ] },
   corr: [
-    { n: "q1-38a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-38a", t: "orth", uz: $u() },
     { n: "q1-38b", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-38c", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-38c", t: "nahw", uz: $u() },
   ],
 });
 
@@ -18686,10 +18686,10 @@ LESSONS.push({
     QX($u(), $r(), ["أَأَنْتَ قُلْتَ هَذَا الْقَوْلَ؟", "هَلْ أَنْتَ الَّذِي قُلْتَ هَذَا الْقَوْلَ؟"]),
   ] },
   corr: [
-    { n: "q1-39a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-39b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-39c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-39d", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-39a", t: "nahw", uz: $u() },
+    { n: "q1-39b", t: "orth", uz: $u() },
+    { n: "q1-39c", t: "orth", uz: $u() },
+    { n: "q1-39d", t: "nahw", uz: $u() },
   ],
 });
 
@@ -18773,9 +18773,9 @@ LESSONS.push({
     QX($u(), $r(), ["فِي جُنَيْنَتِكُمُ الْأَثْمَارُ كَثِيرَةٌ.", "الثَّمَرُ كَثِيرٌ فِي حَدِيقَتِكُمْ."]),
   ] },
   corr: [
-    { n: "q1-40a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-40a", t: "orth", uz: $u() },
     { n: "q1-40b", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-40c", t: "note", uz: $u(), ru: $r() },
+    { n: "q1-40c", t: "note", uz: $u() },
   ],
 });
 
@@ -19228,7 +19228,7 @@ LESSONS.push({
     QX($u(), $r(), ["هَلْ رَأَيْتَ عُثْمَانَ؟ – لَا، مَا رَأَيْتُهُ مُنْذُ ثَلَاثَةِ أَيَّامٍ."]),
   ] },
   corr: [
-    { n: "q1-41a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-41a", t: "orth", uz: $u() },
     { n: "q1-41b", t: "nahw", uz: $u(), ru: $r() },
   ],
 });
@@ -19312,7 +19312,7 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-42a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-42b", t: "note", uz: $u(), ru: $r() },
+    { n: "q1-42b", t: "note", uz: $u() },
   ],
 });
 
@@ -19378,9 +19378,9 @@ LESSONS.push({
     QX($u(), $r(), ["ذَهَبْتُ إِلَى الْمُسْتَشْفَى."]),
   ] },
   corr: [
-    { n: "q1-43a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-43a", t: "orth", uz: $u() },
     { n: "q1-43b", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-43c", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-43c", t: "orth", uz: $u() },
   ],
 });
 
@@ -19453,7 +19453,7 @@ LESSONS.push({
     QX($u(), $r(), ["لَا يُحِبُّ أَحَدٌ التِّلْمِيذَ الْكَسْلَانَ."]),
   ] },
   corr: [
-    { n: "q1-44a", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-44a", t: "nahw", uz: $u() },
   ],
 });
 
@@ -19520,8 +19520,8 @@ LESSONS.push({
     QX($u(), $r(), ["لِمَاذَا أَخَذْتَ الْخَاتَمَ؟"]),
   ] },
   corr: [
-    { n: "q1-45a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-45b", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-45a", t: "nahw", uz: $u() },
+    { n: "q1-45b", t: "nahw", uz: $u() },
     { n: "q1-45c", t: "note", uz: $u(), ru: $r() },
   ],
 });
@@ -19589,8 +19589,8 @@ LESSONS.push({
     QX($u(), $r(), ["أَيْنَ الدَّبُّوسُ؟"]),
   ] },
   corr: [
-    { n: "q1-46a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-46b", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-46a", t: "nahw", uz: $u() },
+    { n: "q1-46b", t: "nahw", uz: $u() },
   ],
 });
 
@@ -19661,7 +19661,7 @@ LESSONS.push({
     QX($u(), $r(), ["الْفَلَّاحُونَ يَشْتَغِلُونَ فِي الصَّيْفِ كَثِيرًا وَيَحْرُثُونَ الْأَرْضَ."]),
   ] },
   corr: [
-    { n: "q1-47a", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-47a", t: "nahw", uz: $u() },
   ],
 });
 
@@ -19721,7 +19721,7 @@ LESSONS.push({
     QX($u(), $r(), ["الرَّجُلُ الَّذِي لَيْسَ لَهُ زَوْجَةٌ هُوَ عَزَبٌ.", "يُقَالُ لِلرَّجُلِ الَّذِي لَيْسَ لَهُ زَوْجَةٌ عَزَبٌ."]),
   ] },
   corr: [
-    { n: "q1-48a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q1-48a", t: "orth", uz: $u() },
     { n: "q1-48b", t: "nahw", uz: $u(), ru: $r() },
   ],
 });
@@ -19782,8 +19782,8 @@ LESSONS.push({
     QX($u(), $r(), ["هَذَا وَزٌّ، وَهَذَا بَطٌّ.", "هَذَا الْوَزُّ، وَهَذَا الْبَطُّ."]),
   ] },
   corr: [
-    { n: "q1-49a", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-49b", t: "note", uz: $u(), ru: $r() },
+    { n: "q1-49a", t: "note", uz: $u() },
+    { n: "q1-49b", t: "note", uz: $u() },
   ],
 });
 
@@ -19851,8 +19851,8 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-50a", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-50b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-50c", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-50b", t: "orth", uz: $u() },
+    { n: "q1-50c", t: "nahw", uz: $u() },
   ],
 });
 
@@ -19913,7 +19913,7 @@ LESSONS.push({
     QX($u(), $r(), ["فَاسْتَمَعَ فَرِيدٌ كَلَامَ أُمِّهِ وَأَخَذَ يَلْعَبُ فِي الدَّارِ.", "فَأَطَاعَ فَرِيدٌ أُمَّهُ وَأَخَذَ يَلْعَبُ فِي الدَّارِ."]),
   ] },
   corr: [
-    { n: "q1-51a", t: "note", uz: $u(), ru: $r() },
+    { n: "q1-51a", t: "note", uz: $u() },
   ],
 });
 
@@ -19977,10 +19977,10 @@ LESSONS.push({
     QX($u(), $r(), ["قَالَ عَبْدُ الرَّحْمَنِ: لِأَنِّي كُنْتُ مَرِيضًا بِالْأَمْسِ.", "قَالَ عَبْدُ الرَّحْمَنِ: لِأَنَّنِي بِالْأَمْسِ كُنْتُ مَرِيضًا."], ["q1-52d"]),
   ] },
   corr: [
-    { n: "q1-52a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-52b", t: "orth", uz: $u(), ru: $r() },
-    { n: "q1-52c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-52d", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q1-52a", t: "orth", uz: $u() },
+    { n: "q1-52b", t: "orth", uz: $u() },
+    { n: "q1-52c", t: "nahw", uz: $u() },
+    { n: "q1-52d", t: "nahw", uz: $u() },
   ],
 });
 
@@ -20413,11 +20413,11 @@ LESSONS.push(
   ],
   corr: [
     { n: "q3-11a", t: "new", uz: $u(), ru: $r() },
-    { n: "q3-11b", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-11b", t: "orth", uz: $u() },
     { n: "q3-11c", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-11d", t: "tr", uz: $u(), ru: $r() },
     { n: "q3-11e", t: "note", uz: $u(), ru: $r() },
-    { n: "q3-11f", t: "orth", uz: $u(), ru: $r() }
+    { n: "q3-11f", t: "orth", uz: $u() }
   ] }
 );
 
@@ -21114,8 +21114,8 @@ LESSONS.push(
   corr: [
     { n: "q3-14a", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-14b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q3-14c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q3-14d", t: "note", uz: $u(), ru: $r() }
+    { n: "q3-14c", t: "orth", uz: $u() },
+    { n: "q3-14d", t: "note", uz: $u() }
   ] }
 );
 
@@ -21210,7 +21210,7 @@ LESSONS.push(
   corr: [
     { n: "q3-15a", t: "tr", uz: $u(), ru: $r() },
     { n: "q3-15b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q3-15c", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-15c", t: "orth", uz: $u() },
     { n: "q3-15d", t: "note", uz: $u(), ru: $r() }
   ] }
 );
@@ -22146,9 +22146,9 @@ LESSONS.push(
     { w: "فَكُلُّ مَنْ لَمْ يَعْدِلْ فِي حُكْمِهِ تَكُونُ عَاقِبَتُهُ الْهَلَاكَ", t: "tadhyil", uz: $u(), ru: $r(), k: ["bl_tadhyil"] }
   ],
   corr: [
-    { n: "q3-19a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-19a", t: "orth", uz: $u() },
     { n: "q3-19b", t: "tr", uz: $u(), ru: $r() },
-    { n: "q3-19c", t: "new", uz: $u(), ru: $r() },
+    { n: "q3-19c", t: "new", uz: $u() },
     { n: "q3-19d", t: "note", uz: $u(), ru: $r() },
     { n: "q3-19e", t: "note", uz: $u(), ru: $r() }
   ] }
@@ -22325,9 +22325,9 @@ LESSONS.push(
     { w: "ذَهَبَ نِصْفُ عُمُرِكَ ... ذَهَبَ كُلُّ عُمُرِكَ", t: "muqabala", uz: $u(), ru: $r() }
   ],
   corr: [
-    { n: "q3-20v", t: "note", uz: $u(), ru: $r() },
+    { n: "q3-20v", t: "note", uz: $u() },
     { n: "q3-20a", t: "tr", uz: $u(), ru: $r() },
-    { n: "q3-20b", t: "orth", uz: $u(), ru: $r() }
+    { n: "q3-20b", t: "orth", uz: $u() }
   ] }
 );
 
@@ -22807,10 +22807,10 @@ LESSONS.push(
     { w: "وَيَكُونُ غَنِيمَةً بَارِدَةً لِلصَّيَّادِينَ", t: "kinaya", uz: $u(), ru: $r(), k: ["bl_kinaya"] }
   ],
   corr: [
-    { n: "q3-22a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-22a", t: "orth", uz: $u() },
     { n: "q3-22b", t: "orth", uz: $u(), ru: $r() },
     { n: "q3-22c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q3-22d", t: "note", uz: $u(), ru: $r() },
+    { n: "q3-22d", t: "note", uz: $u() },
     { n: "q3-22e", t: "tr", uz: $u(), ru: $r() }
   ] }
 );
@@ -23502,7 +23502,7 @@ LESSONS.push(
     { w: "وَهُوَ خَادِمٌ أَمِينٌ وَصَدِيقٌ صَدُوقٌ وَجَلِيسٌ أَنِيسٌ", t: "jinas", uz: $u(), ru: $r(), k: [] }
   ],
   corr: [
-    { n: "q3-24a", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-24a", t: "orth", uz: $u() },
     { n: "q3-24b", t: "note", uz: $u(), ru: $r() },
     { n: "q3-24c", t: "tr", uz: $u(), ru: $r() },
     { n: "q3-24d", t: "nahw", uz: $u(), ru: $r() },
@@ -23670,10 +23670,10 @@ LESSONS.push(
     { w: "مُنْقَلِبَةً عَلَى ظَهْرِهَا تَارَةً وَتَارَةً عَلَى بَطْنِهَا", t: "tibaq", uz: $u(), ru: $r(), k: ["bl_tibaq"] }
   ],
   corr: [
-    { n: "q3-25a", t: "orth", uz: $u(), ru: $r() },
-    { n: "q3-25b", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-25a", t: "orth", uz: $u() },
+    { n: "q3-25b", t: "orth", uz: $u() },
     { n: "q3-25c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q3-25d", t: "orth", uz: $u(), ru: $r() }
+    { n: "q3-25d", t: "orth", uz: $u() }
   ] }
 );
 
@@ -23903,7 +23903,7 @@ LESSONS.push(
   ],
   corr: [
     { n: "q3-26a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q3-26b", t: "orth", uz: $m(), ru: $m() },
+    { n: "q3-26b", t: "orth", uz: $m(), ru: $r() },
     { n: "q3-26c", t: "orth", uz: $u(), ru: $r() },
     { n: "q3-26d", t: "nahw", uz: $u(), ru: $r() }
   ] }
@@ -24343,7 +24343,7 @@ LESSONS.push(
     { n: "q3-27b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-27c", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-27d", t: "note", uz: $u(), ru: $r() },
-    { n: "q3-27e", t: "orth", uz: $u(), ru: $r() }
+    { n: "q3-27e", t: "orth", uz: $u() }
   ] }
 );
 
@@ -24568,9 +24568,9 @@ LESSONS.push(
     { w: "وَإِنَّ كَبِيرَ الْقَوْمِ لَا عِلْمَ عِنْدَهُ || صَغِيرٌ إِذَا الْتَفَّتْ عَلَيْهِ الْمَحَافِلُ", t: "tibaq", uz: $u(), ru: $r(), k: ["bl_tibaq"] }
   ],
   corr: [
-    { n: "q3-28v", t: "note", uz: $u(), ru: $r() },
+    { n: "q3-28v", t: "note", uz: $u() },
     { n: "q3-28a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q3-28b", t: "orth", uz: $m(), ru: $m() }
+    { n: "q3-28b", t: "orth", uz: $m(), ru: $r() }
   ] }
 );
 
@@ -25009,7 +25009,7 @@ LESSONS.push(
   ],
   corr: [
     { n: "q3-29a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q3-29b", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-29b", t: "orth", uz: $u() },
     { n: "q3-29c", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-29d", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-29e", t: "nahw", uz: $u(), ru: $r() }
@@ -25351,11 +25351,11 @@ LESSONS.push(
     { w: "لَا تُعَادِلُ شَعْرَةً وَاحِدَةً مِنْ شَعْرِ الرَّأْسِ", t: "kinaya", uz: $u(), ru: $r(), k: ["bl_kinaya"] }
   ],
   corr: [
-    { n: "q3-30v", t: "note", uz: $u(), ru: $r() },
-    { n: "q3-30a", t: "nahw", uz: $u(), ru: $r() },
+    { n: "q3-30v", t: "note", uz: $u() },
+    { n: "q3-30a", t: "nahw", uz: $u() },
     { n: "q3-30b", t: "note", uz: $u(), ru: $r() },
     { n: "q3-30c", t: "orth", uz: $u(), ru: $r() },
-    { n: "q3-30d", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-30d", t: "orth", uz: $u() },
     { n: "q3-30e", t: "note", uz: $u(), ru: $r() }
   ] }
 );
@@ -25999,8 +25999,8 @@ LESSONS.push(
   ],
   corr: [
     { n: "q3-32a", t: "nahw", uz: $u(), ru: $r()},
-    { n: "q3-32b", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-32c", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-32b", t: "orth", uz: $u()},
+    { n: "q3-32c", t: "orth", uz: $u()},
     { n: "q3-32d", t: "orth", uz: $u(), ru: $r()}
   ] }
 );
@@ -26273,7 +26273,7 @@ LESSONS.push(
   ],
   corr: [
     { n: "q3-33a", t: "note", uz: $u(), ru: $r()},
-    { n: "q3-33b", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-33b", t: "orth", uz: $u()},
     { n: "q3-33c", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-33d", t: "orth", uz: $u(), ru: $r()},
     { n: "q3-33e", t: "orth", uz: $u(), ru: $r()}
@@ -26458,9 +26458,9 @@ LESSONS.push(
     { w: "الْوَاحِدَةُ سَلْبًا وَالْأُخْرَى إِيجَابًا", t: "tibaq", uz: $u(), ru: $r(), k: ["bl_tibaq"]}
   ],
   corr: [
-    { n: "q3-34a", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-34a", t: "orth", uz: $u()},
     { n: "q3-34b", t: "nahw", uz: $u(), ru: $r()},
-    { n: "q3-34c", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-34c", t: "orth", uz: $u()},
     { n: "q3-34d", t: "tr", uz: $u(), ru: $r()},
     { n: "q3-34e", t: "note", uz: $u(), ru: $r()}
   ] }
@@ -26917,8 +26917,8 @@ LESSONS.push(
   ],
   corr: [
     { n: "q3-36a", t: "tr", uz: $u(), ru: $r()},
-    { n: "q3-36b", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-36c", t: "orth", uz: $u(), ru: $r()}
+    { n: "q3-36b", t: "orth", uz: $u()},
+    { n: "q3-36c", t: "orth", uz: $u()}
   ] }
 );
 Object.assign(D, {
@@ -27157,8 +27157,8 @@ LESSONS.push(
     { n: "q3-37b", t: "note", uz: $u(), ru: $r()},
     { n: "q3-37c", t: "note", uz: $u(), ru: $r()},
     { n: "q3-37d", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-37e", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-37f", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-37e", t: "orth", uz: $u()},
+    { n: "q3-37f", t: "orth", uz: $u()},
     { n: "q3-37g", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-37h", t: "tr", uz: $u(), ru: $r()}
   ] }
@@ -27419,12 +27419,12 @@ LESSONS.push(
     { w: "خَيْبَةُ اللهِ عَلَيْكُمَا", t: "dua", uz: $u(), ru: $r(), k: []}
   ],
   corr: [
-    { n: "q3-38a", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-38a", t: "orth", uz: $u()},
     { n: "q3-38b", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-38c", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-38c", t: "orth", uz: $u()},
     { n: "q3-38d", t: "note", uz: $u(), ru: $r()},
     { n: "q3-38e", t: "note", uz: $u(), ru: $r()},
-    { n: "q3-38f", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-38f", t: "orth", uz: $u()},
     { n: "q3-38g", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-38h", t: "note", uz: $u(), ru: $r()}
   ] }
@@ -27657,16 +27657,16 @@ LESSONS.push(
     { w: "بِاثْنَتَيْنِ: كَلَامِهِ فِيمَا لَا يَعْنِيهِ وَجَوَابِهِ عَمَّا لَا يُسْأَلُ عَنْهُ", si: 31, t: "taqsim", uz: $u(), ru: $r(), k: []}
   ],
   corr: [
-    { n: "q3-39a", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-39b", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-39a", t: "orth", uz: $u()},
+    { n: "q3-39b", t: "orth", uz: $u()},
     { n: "q3-39c", t: "tr", uz: $u(), ru: $r()},
     { n: "q3-39d", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-39e", t: "orth", uz: $u(), ru: $r()},
     { n: "q3-39f", t: "note", uz: $u(), ru: $r()},
     { n: "q3-39g", t: "orth", uz: $u(), ru: $r()},
     { n: "q3-39h", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-39i", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-39j", t: "note", uz: $u(), ru: $r()}
+    { n: "q3-39i", t: "orth", uz: $u()},
+    { n: "q3-39j", t: "note", uz: $u()}
   ] }
 );
 Object.assign(D, {
@@ -27959,7 +27959,7 @@ LESSONS.push(
     { w: "وَأَيْدِي الْجَمِيعِ مَبْسُوطَةٌ عَلَيْهِ", t: "kinaya", uz: $u(), ru: $r(), k: ["bl_kinaya"]}
   ],
   corr: [
-    { n: "q3-40v", t: "note", uz: $u(), ru: $r() },
+    { n: "q3-40v", t: "note", uz: $u() },
     { n: "q3-40a", t: "note", uz: $u(), ru: $r()},
     { n: "q3-40b", t: "orth", uz: $u(), ru: $r()},
     { n: "q3-40c", t: "note", uz: $u(), ru: $r()},
@@ -28139,9 +28139,9 @@ LESSONS.push(
   corr: [
     { n: "q3-41a", t: "orth", uz: $u(), ru: $r()},
     { n: "q3-41b", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-41c", t: "note", uz: $u(), ru: $r()},
+    { n: "q3-41c", t: "note", uz: $u()},
     { n: "q3-41d", t: "note", uz: $u(), ru: $r()},
-    { n: "q3-41e", t: "nahw", uz: $u(), ru: $r()},
+    { n: "q3-41e", t: "nahw", uz: $u()},
     { n: "q3-41f", t: "note", uz: $u(), ru: $r()},
     { n: "q3-41g", t: "note", uz: $u(), ru: $r()},
     { n: "q3-41h", t: "orth", uz: $u(), ru: $r()},
@@ -28306,11 +28306,11 @@ LESSONS.push(
   ],
   corr: [
     { n: "q3-42a", t: "note", uz: $u(), ru: $r()},
-    { n: "q3-42b", t: "orth", uz: $u(), ru: $r()},
-    { n: "q3-42c", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-42b", t: "orth", uz: $u()},
+    { n: "q3-42c", t: "orth", uz: $u()},
     { n: "q3-42d", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-42e", t: "note", uz: $u(), ru: $r()},
-    { n: "q3-42f", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-42f", t: "orth", uz: $u()},
     { n: "q3-42g", t: "tr", uz: $u(), ru: $r()},
     { n: "q3-42h", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-42i", t: "nahw", uz: $u(), ru: $r()},
@@ -28521,7 +28521,7 @@ LESSONS.push(
     { n: "q3-43c", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-43d", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-43e", t: "note", uz: $u(), ru: $r()},
-    { n: "q3-43f", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-43f", t: "orth", uz: $u() },
     { n: "q3-43f", t: "orth", uz: $u(), ru: $r()},
     { n: "q3-43g", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-43h", t: "tr", uz: $u(), ru: $r()}
@@ -29860,7 +29860,7 @@ LESSONS.push(
     { n: "q3-46f", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-46g", t: "orth", uz: $u(), ru: $r()},
     { n: "q3-46h", t: "nahw", uz: $u(), ru: $r()},
-    { n: "q3-46i", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-46i", t: "orth", uz: $u()},
     { n: "q3-46j", t: "note", uz: $u(), ru: $r()},
     { n: "q3-46k", t: "tr", uz: $u(), ru: $r()},
     { n: "q3-46l", t: "orth", uz: $u(), ru: $r()},
@@ -30451,7 +30451,7 @@ LESSONS.push(
     { n: "q3-52c", t: "orth", uz: $u(), ru: $r()},
     { n: "q3-52d", t: "note", uz: $u(), ru: $r()},
     { n: "q3-52e", t: "tr", uz: $u(), ru: $r()},
-    { n: "q3-52f", t: "orth", uz: $u(), ru: $r()},
+    { n: "q3-52f", t: "orth", uz: $u()},
     { n: "q3-52g", t: "nahw", uz: $u(), ru: $r()},
     { n: "q3-52h", t: "note", uz: $u(), ru: $r()},
     { n: "q3-52i", t: "orth", uz: $u(), ru: $r()}
@@ -31177,9 +31177,9 @@ LESSONS.push(
   ],
   corr: [
     { n: "q3-53a", t: "note", uz: $u(), ru: $r() },
-    { n: "q3-53b", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-53b", t: "orth", uz: $u() },
     { n: "q3-53c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q3-53d", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-53d", t: "orth", uz: $u() },
     { n: "q3-53e", t: "note", uz: $u(), ru: $r() },
     { n: "q3-53f", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-53g", t: "orth", uz: $u(), ru: $r() }
@@ -31233,7 +31233,7 @@ LESSONS.push(
     { n: "q3-54a", t: "orth", uz: $u(), ru: $r() },
     { n: "q3-54b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-54c", t: "tr", uz: $u(), ru: $r() },
-    { n: "q3-54d", t: "orth", uz: $u(), ru: $r() },
+    { n: "q3-54d", t: "orth", uz: $u() },
     { n: "q3-54e", t: "nahw", uz: $u(), ru: $r() },
     { n: "q3-54f", t: "nahw", uz: $u(), ru: $r() }
   ] },
@@ -31671,8 +31671,8 @@ LESSONS.push(
   ] },
   corr: [
     { n: "q2-02a", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-02b", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-02c", t: "tr", uz: $u(), ru: $r() }
+    { n: "q2-02b", t: "note", uz: $u() },
+    { n: "q2-02c", t: "tr", uz: $u() }
   ] }
 );
 
@@ -31747,7 +31747,7 @@ LESSONS.push(
     QX($u(), $r(), ["الْفَرَسُ أَخَذَ يَرْكُضُ.", "أَخَذَ الْفَرَسُ يَرْكُضُ.", "صَارَ الْفَرَسُ يَرْكُضُ."])
   ] },
   corr: [
-    { n: "q2-03v", t: "note", uz: $u(), ru: $r() },
+    { n: "q2-03v", t: "note", uz: $u() },
     { n: "q2-03a", t: "tr", uz: $u(), ru: $r() }
   ] }
 );
@@ -31838,9 +31838,9 @@ LESSONS.push(
     QX($u(), $r(), ["لَا يَصْرِفُ كُلَّ وَقْتِهِ إِلَى اللَّعِبِ.", "لَا يَصْرِفُ كُلَّ وَقْتِهِ لِلَّعِبِ."])
   ] },
   corr: [
-    { n: "q2-04a", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-04b", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-04c", t: "note", uz: $u(), ru: $r() }
+    { n: "q2-04a", t: "note", uz: $u() },
+    { n: "q2-04b", t: "note", uz: $u() },
+    { n: "q2-04c", t: "note", uz: $u() }
   ] }
 );
 
@@ -31936,8 +31936,8 @@ LESSONS.push(
     QX($u(), $r(), ["أَنَا أُسَاعِدُكَ.", "سَأُسَاعِدُكَ."])
   ] },
   corr: [
-    { n: "q2-05a", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-05b", t: "note", uz: $u(), ru: $r() },
+    { n: "q2-05a", t: "note", uz: $u() },
+    { n: "q2-05b", t: "note", uz: $u() },
     { n: "q2-05c", t: "note", uz: $u(), ru: $r() }
   ] }
 );
@@ -32052,7 +32052,7 @@ LESSONS.push(
     QX($u(), $r(), ["صَوَّبْتُ الْبُنْدُقِيَّةَ إِلَى الْأَرْنَبِ."])
   ] },
   corr: [
-    { n: "q2-06a", t: "note", uz: $u(), ru: $r() },
+    { n: "q2-06a", t: "note", uz: $u() },
     { n: "q2-06b", t: "note", uz: $u(), ru: $r() }
   ] }
 );
@@ -32179,8 +32179,8 @@ LESSONS.push(
     QX($u(), $r(), ["فَرَّ مِنَ الدَّرْسِ.", "هُوَ فَرَّ مِنَ الدَّرْسِ.", "هُوَ فَرَّ عَنِ الدَّرْسِ."], ["q2-07b"])
   ] },
   corr: [
-    { n: "q2-07a", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-07b", t: "note", uz: $u(), ru: $r() },
+    { n: "q2-07a", t: "note", uz: $u() },
+    { n: "q2-07b", t: "note", uz: $u() },
     { n: "q2-07c", t: "note", uz: $u(), ru: $r() }
   ] }
 );
@@ -32251,8 +32251,8 @@ LESSONS.push(
     QX($u(), $r(), ["بَذَلْتُ وُسْعِي لِحِفْظِ الدَّرْسِ.", "بَذَلْتُ وُسْعِي فِي حِفْظِ الدَّرْسِ."])
   ] },
   corr: [
-    { n: "q2-08a", t: "note", uz: $u(), ru: $r() },
-    { n: "q2-08b", t: "note", uz: $u(), ru: $r() },
+    { n: "q2-08a", t: "note", uz: $u() },
+    { n: "q2-08b", t: "note", uz: $u() },
     { n: "q2-08c", t: "note", uz: $u(), ru: $r() }
   ] }
 );
@@ -32344,7 +32344,7 @@ LESSONS.push(
     QX($u(), $r(), ["سِرْتُ مِنْ خَلْفِهِ.", "سِرْتُ خَلْفَهُ.", "مَشَيْتُ خَلْفَهُ."])
   ] },
   corr: [
-    { n: "q2-09a", t: "note", uz: $u(), ru: $r() },
+    { n: "q2-09a", t: "note", uz: $u() },
     { n: "q2-09b", t: "note", uz: $u(), ru: $r() }
   ] }
 );
@@ -32441,9 +32441,9 @@ LESSONS.push(
     QX($u(), $r(), ["لَوْ زُرْتَنِي لَفَرِحْتُ كَثِيرًا.", "إِذَا زُرْتَنِي أَكُونُ فَرِحًا جِدًّا.", "إِنْ تَزُرْنِي أَكُنْ فَرِحًا جِدًّا."], ["q2-10b"])
   ] },
   corr: [
-    { n: "q2-10a", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-10b", t: "tr", uz: $u(), ru: $r() },
-    { n: "q2-10c", t: "note", uz: $u(), ru: $r() }
+    { n: "q2-10a", t: "tr", uz: $u() },
+    { n: "q2-10b", t: "tr", uz: $u() },
+    { n: "q2-10c", t: "note", uz: $u() }
   ] }
 );
 
