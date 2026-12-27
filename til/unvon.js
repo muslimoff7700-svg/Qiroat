@@ -6596,7 +6596,7 @@ LESSONS.push({ id: 844, part: UNVP, n: 44, ar: "إِذَا هَبَّتْ رِي
       $u(), $r()),
     QS("لَا|q_la|p_la_n تُبْطِرْكَ|u_abtara|vj:la.s.-.-.o السَّرَّاءُ|u_sarra_n|fa.n ، وَ+|q_wa|q_wa لَا|q_la|p_la_n تُدْهِشْكَ|u_adhasha|vj:la.s.-.-.o الضَّرَّاءُ|u_darra_n|fa.n .",
       $u(), $r()),
-    QS("لِ+|q_li|q_lam_kay_t|(تُدْهِشْ) تَتَكَافَأَ|u_takafaa|vn:lam.n.- أَحْوَالُكَ|p_hal|fa.n.p ، وَ+|q_wa|q_wa تَعْتَدِلَ|u_tadala_m|vn:aw.n.- خِصَالُكَ|q_khasla|fa.n.p ، فَ+|q_fa|q_fa تَسْلَمَ|q_salima|vn:aw.n.ht مِنْ|q_min|q_hj طَيْشِ|u_tish|mj.n.m|(تَسْلَمَ) النَّظَرِ|u_nazar_f|mi.n ، وَ+|q_wa|q_wa سَكْرَةِ|u_sakra|mti.n.m|طَيْشِ الْبَطَرِ|u_batar|mi.n .",
+    QS("لِ+|q_li|q_lam_kay_t|(تُدْهِشْكَ) تَتَكَافَأَ|u_takafaa|vn:lam.n.- أَحْوَالُكَ|p_hal|fa.n.p ، وَ+|q_wa|q_wa تَعْتَدِلَ|u_tadala_m|vn:aw.n.- خِصَالُكَ|q_khasla|fa.n.p ، فَ+|q_fa|q_fa تَسْلَمَ|q_salima|vn:aw.n.ht مِنْ|q_min|q_hj طَيْشِ|u_tish|mj.n.m|(تَسْلَمَ) النَّظَرِ|u_nazar_f|mi.n ، وَ+|q_wa|q_wa سَكْرَةِ|u_sakra|mti.n.m|طَيْشِ الْبَطَرِ|u_batar|mi.n .",
       $u(), $r()),
     QS("فَ+|q_fa|p_fa_tal إِنَّهَا|p_inna|p_inna_pr تَنْجَلِي|q3d_injala|vu.Y.hy.ik|إِنَّ عَنْ|p_an|q_hj نَدَمٍ|u_nadam|mj.n|(تَنْجَلِي) أَوْ|q_aw|q_aw ضَرَرٍ|q_darar|mti.n|نَدَمٍ .",
       $u(), $r()),
@@ -7041,7 +7041,7 @@ LESSONS.push({ id: 847, part: UNVP, n: 47, ar: "الْقَرِيبُ وَالْ�
       $u(), $r()), UP847d),
     UV(QS("لَا|q_la|q_la أَبْتَغِي|b_ibtagha|vu.Y.ha وَصْلَ|u_wasl|mf.n.m مَنْ|b_man_mws|mw.s.mi لَا|q_la|q_la يَبْتَغِي|b_ibtagha|vu.Y.hw.sl صِلَتِي|u_sila_n|mf.M.p || وَ+|q_wa|q_wa لَا|q_la|q_la أَلِينُ|q_lana|vu.n.ha لِ+|q_li|q_hj مَنْ|b_man_mws|mw.s.mj|(أَلِينُ) لَا|q_la|q_la يَبْتَغِي|b_ibtagha|vu.Y.hw.sl لِينِي|b_lin|mf.M.p .",
       $u(), $r()), UP847d),
-    QS("مَنْ|b_man_sh|q_man_sh لَمْ|p_lam|p_lam يَكُنْ|p_kana|vjnq:lm.s.-.fs لَهُ|q_li|jd|(زَاجِرٌ) مِنْ|q_min|q_hj عَقْلِهِ|q_aql|mjn.n.p زَاجِرٌ|u_zajir|ki.n|يَكُنْ ، لَمْ|p_lam|p_lam تَزْجُرْهُ|u_zajara|vj:lm.s.-.fj.o الزَّوَاجِرُ|u_zajir|fa.n .",
+    QS("مَنْ|b_man_sh|q_man_sh لَمْ|p_lam|p_lam يَكُنْ|p_kana|vjnq:lm.s.-.fs لَهُ|q_li|jdq|يَكُنْ مِنْ|q_min|q_hj عَقْلِهِ|q_aql|mjh.n.p زَاجِرٌ|u_zajir|ki.n|يَكُنْ ، لَمْ|p_lam|p_lam تَزْجُرْهُ|u_zajara|vj:lm.s.-.fj.o الزَّوَاجِرُ|u_zajir|fa.n .",
       $u(), $r()),
     QS("مَنْ|b_man_sh|q_man_sh سَالَمَ|q3c_salama|vm.f.hw.fs النَّاسَ|q_nas|mf.n سَلِمَ|q_salima|vm.f.hw.fj .",
       $u(), $r()),
@@ -7512,6 +7512,7 @@ Object.assign(D, { /* 50-дарс */
 Object.assign(IR, {
   u_mq_fi: IP("mafmutlaq", true, "ns", ["mafmutlaq"], "مَفْعُولٌ مُطْلَقٌ لِلْفِعْلِ ({tq}) مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَهُوَ مُضَافٌ", $u(), $r()),
   u_sabumia_kh: IP("khabar", true, "rf", ["khabar", "adad_mad"], "(سَبْعُ) خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَهُوَ مُضَافٌ، وَ(مِائَةٍ) مُضَافٌ إِلَيْهِ مَجْرُورٌ، وَسُكِّنَ لِلْوَقْفِ", $u(), $r()),
+  u_ama_ist: IP(null, false, null, ["u_tanbih"], "(أَمَا) حَرْفُ اسْتِفْتَاحٍ وَتَنْبِيهٍ مَبْنِيٌّ عَلَى السُّكُونِ", $u(), $r()),
   u_munada_md: IP("munada", true, "ns", ["munada", "kf_hdf_munada"], "مُنَادًى بِحَرْفِ نِدَاءٍ مَحْذُوفٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَهُوَ مُضَافٌ", $u(), $r()),
   u_jz_lm_dg: IP("mudari_jz", true, "jz", ["jazm", "u_fakk"], "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ(لَمْ) وَعَلَامَةُ جَزْمِهِ السُّكُونُ الْمُقَدَّرُ، وَحُرِّكَ بِالْفَتْحِ لِأَجْلِ الْإِدْغَامِ", $u(), $r()),
   u_annahu_ms: IP(null, false, null, ["inna_ism", "kf_shan"], "(أَنَّ) حَرْفُ تَوْكِيدٍ وَنَصْبٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْهَاءُ ضَمِيرُ الشَّأْنِ فِي مَحَلِّ نَصْبٍ اسْمُ أَنَّ؛ وَالْمَصْدَرُ الْمُؤَوَّلُ مِنْهَا وَمِنِ اسْمِهَا وَخَبَرِهَا فِي مَحَلِّ نَصْبٍ سَدَّ مَسَدَّ مَفْعُولَيْ ({tq})", $u(), $r())
@@ -7604,7 +7605,7 @@ LESSONS.push({ id: 850, part: UNVP, n: 50, ar: "الدِّيكُ وَالصَّ�
       $u(), $r()),
     QS("فَ+|q_fa|q_fa قَالَ|q_qala|vm.f.hw : عَجِبْتُ|u_ajiba|vm.T مِنْ|q_min|q_hj شِدَّةِ|q_shidda|mj.n.m|(عَجِبْتُ) جَهْلِكَ|q_jahl|mi.n.p وَ+|q_wa|q_wa غُرُورِكَ|u_ghurur|mti.n.p|جَهْلِ .",
       $u(), $r()),
-    QS("أَمَا|u_ama_t|h.ala إِنَّكَ|p_inna|p_inna_pr أَيُّهَا|q_ayyuha|q_ayyuha الصَّقْرُ|u_saqr|q_badal_ayy لَوْ|q_law_n|q_law عَايَنْتَ|u_ayana|vm.T مِنْ|q_min|q_hj جِنْسِكَ|p_jins|mjh.n.p جَمَاعَةً|q_jamaa|mf.n فِي|q_fi|q_hj كُلِّ|p_kull|mj.n.m|(تُسْلَخُ) يَوْمٍ|p_yawm|mi.n تُسْلَخُ|u_salakha|vups.n.-.na|جَمَاعَةً جُلُودُهُمْ|u_jild|nb.n.p ، وَ+|q_wa|q_wa تُقْطَعُ|q_qataa|vups.n أَعْنَاقُهُمْ|unuq|nb.n.p ، وَ+|q_wa|q_wa يُقْلَوْنَ|u_qala_f|vups.5 عَلَى|q_ala|q_hj النَّارِ|q_nar|mj.n|(يُقْلَوْنَ) ، وَ+|q_wa|q_wa يُطْبَخُونَ|u_tabakha|vups.5 فِي|q_fi|q_hj الْقُدُورِ|u_qidr|mj.n|(يُطْبَخُونَ) ، لَ+|q_lam_t|q_lam_jw_law فَرَرْتَ|u_farra|vm.T.-.js مِنْهُمْ|q_min|jd|(فَرَرْتَ) أَشَدَّ|u_ashadd|mqn.n.m الْفِرَارِ|u_firar|mi.n .",
+    QS("أَمَا|u_ama_t|u_ama_ist إِنَّكَ|p_inna|p_inna_pr أَيُّهَا|q_ayyuha|q_ayyuha الصَّقْرُ|u_saqr|q_badal_ayy لَوْ|q_law_n|q_law عَايَنْتَ|u_ayana|vm.T مِنْ|q_min|q_hj جِنْسِكَ|p_jins|mjh.n.p جَمَاعَةً|q_jamaa|mf.n فِي|q_fi|q_hj كُلِّ|p_kull|mj.n.m|(تُسْلَخُ) يَوْمٍ|p_yawm|mi.n تُسْلَخُ|u_salakha|vups.n.-.na|جَمَاعَةً جُلُودُهُمْ|u_jild|nb.n.p ، وَ+|q_wa|q_wa تُقْطَعُ|q_qataa|vups.n أَعْنَاقُهُمْ|unuq|nb.n.p ، وَ+|q_wa|q_wa يُقْلَوْنَ|u_qala_f|vups.5 عَلَى|q_ala|q_hj النَّارِ|q_nar|mj.n|(يُقْلَوْنَ) ، وَ+|q_wa|q_wa يُطْبَخُونَ|u_tabakha|vups.5 فِي|q_fi|q_hj الْقُدُورِ|u_qidr|mj.n|(يُطْبَخُونَ) ، لَ+|q_lam_t|q_lam_jw_law فَرَرْتَ|u_farra|vm.T.-.js مِنْهُمْ|q_min|jd|(فَرَرْتَ) أَشَدَّ|u_ashadd|mqn.n.m الْفِرَارِ|u_firar|mi.n .",
       $u(), $r()),
     QS("وَ+|q_wa|q_wa لَمْ|p_lam|p_lam يَسْتَقِرَّ|q_istaqarra|u_jz_lm_dg لَكَ|q_li|jd|(يَسْتَقِرَّ) بِ+|bi|q_hj صُحْبَتِهِمْ|u_suhba|mj.n.p|(يَسْتَقِرَّ) قَرَارٌ|u_qarar|fa.n .",
       $u(), $r()),
@@ -7667,10 +7668,16 @@ const UNX = {
     "829:11:11": NT($u(), $r()),
     "830:0:18": NT($u(), $r()),
     "831:4:1": NT($u(), $r()),
-    "835:30:0": NT($u(), $r())
+    "835:30:0": NT($u(), $r()),
+    "846:13:8": NT($u(), $r()),
+    "846:13:11": NT($u(), $r()),
+    "849:25:0": NT($u(), $r())
   },
   gma: { an: "u_adnan u_salman u_luqman", aj: "u_buzurjmihr u_jalinus u_zulaykha u_ibrahim_n u_faris", tn: "u_uyayna", wf: "u_aktham" }, /* ғайри мунсариф атоқли отлар: GMA форматида */
   alt: [ /* иккинчи эъроб: at — жойлари, h — сарлавҳа */
+    { at: "850:31:20", h: NT($u(), $r()), ar: "مَفْعُولٌ بِهِ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا تَقْدِيرُهُ (أَخُصُّ) مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَهُوَ مُضَافٌ",
+      uz: $u(),
+      ru: $r(), k: ["ikhtisas_jw"] },
     { at: "801:3:6", h: NT($u(), $r()), ar: "مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ، مِنْ إِضَافَةِ اسْمِ الْفَاعِلِ إِلَى مَفْعُولِهِ",
       uz: $u(),
       ru: $r(), k: ["u_al_mudaf"] },
