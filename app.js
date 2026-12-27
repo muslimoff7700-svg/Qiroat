@@ -492,7 +492,7 @@ function rJumla(ts, i) { let a = i, b = i;
     if (vh && b + 1 > i && strip(z.w) === "إلا" && a > 0 && rKind(rX(ts, i)) && rKind(rX(ts, i)).jm && !ts.slice(a, b + 1).some((t) => !t.p && NFW.test(strip(t.w))) && ts.slice(0, a).some((t) => !t.p && NFW.test(strip(t.w)))) break;
     if (vh && b + 1 > i && y && (/^(mubtada|khabar)$/.test(y.r || "") || /ضَمِيرُ فَصْلٍ/.test(y.ar || ""))) break;
     if (y && rKind(y) && rKind(y).jm && b + 1 !== i) break; b++; }
-  while (b > i && rIsConj(ts[b], rX(ts, b))) b--;
+  while (b > i && (rIsConj(ts[b], rX(ts, b)) || (ts[b].j && /^لَ?$/.test(ts[b].w)))) b--;
   const U = []; for (let k = a; k <= b; k++) U.push(k); return U; }
 function relInfo(ts, i, prev) {
   const t = ts[i], x = rX(ts, i); if (!x) return null; const K = rKind(x); if (!K) return null;
@@ -615,7 +615,7 @@ function amlInfo(ts, i, prev) {
       if (/لِلْمَصْدَرِ|لِاسْمِ الْفَاعِلِ|لِاسْمِ الْفِعْلِ/.test(ar)) { R.nm = true; return ret(rBack(ts, a - 1, (j, y) => (y && !rIsHarf(y) ? true : undefined), { max: 4 })); }
       if (/^لَفْظٌ مَحْكِيٌّ/.test(ar)) return ret(aQul(ts, a));
       const fwd = /مُقَدَّمٌ/.test(ar) || /سْمُ (?:اسْتِفْهَامٍ|شَرْطٍ)/.test(c0); if (fwd) R.mq = true; const kv = aVerb(ts, a, b, fwd); return ret(kv >= 0 ? kv : aQul(ts, a)); }
-    case "mafmutlaq": { R.nb = /نَائِبٌ عَنِ الْمَفْعُولِ/.test(c0); const mn = ar.match(/(?:لِاسْمِ الْفَاعِلِ|لِلْمَصْدَرِ)\s*\(([^)]+)\)/); if (mn) { const f = fx(fill(mn[1], t.tq)); if (f) { R.nm = true; return Object.assign(R, f); } } const k = aVerb(ts, a, b, /مُطْلَقٌ مُقَدَّمٌ/.test(ar)); if (k >= 0) return ret(k);
+    case "mafmutlaq": { R.nb = /نَائِبٌ عَنِ الْمَفْعُولِ/.test(c0); const mn = ar.match(/(?:لِاسْمِ الْفَاعِلِ|لِلْمَصْدَرِ|مُطْلَقٌ لِلْفِعْلِ)\s*\(([^)]+)\)/); if (mn) { const f = fx(fill(mn[1], t.tq)); if (f) { if (!/لِلْفِعْلِ/.test(mn[0])) R.nm = true; return Object.assign(R, f); } } const k = aVerb(ts, a, b, /مُطْلَقٌ مُقَدَّمٌ/.test(ar)); if (k >= 0) return ret(k);
       R.nm = true; return ret(rBack(ts, a - 1, (j, y) => (!y || rIsHarf(y) || mIsNoun(y) ? undefined : true), { max: 4 })); }
     case "mafullih": if (/لِلْمَصْدَرِ \{tq\}/.test(ar) && t.tq) { const f = fx(t.tq); if (f) { R.nm = true; return Object.assign(R, f); } }
       { const k = aVerb(ts, a, b, false); return ret(k >= 0 ? k : aQul(ts, a)); }
@@ -717,7 +717,7 @@ const jmPv = (ts, a) => { let k = a - 1; if (k > 0 && ts[k].p === "||" && !ts[k 
 /* n — нишон (наътнинг мавсуфи, мубтадо…): жумла ундан кейин, хабари муқаддамдан ёки мубтадонинг ўзидан бошланади */
 function jmSpan(ts, i, n) { let a = jmBeg(ts, i), b = i; const c = jmPv(ts, a);
   if (n != null || (c >= 0 && !ts[c].p && !rIsConj(ts[c], rX(ts, c)))) { a = i; for (let k = (n == null ? c : n) + 1; k < i; k++) if (!ts[k].p && /خَبَرٌ? مُقَدَّم|اسْتِفْهَامٍ? مَبْنِيٌّ[^،؛]* خَبَر/.test((rX(ts, k) || {}).ar || "")) { a = k; while (a - 1 > (n == null ? c : n) && !ts[a - 1].p && rIsHarf(rX(ts, a - 1)) && !rIsConj(ts[a - 1], rX(ts, a - 1))) a--; break; } }
-  while (b + 1 < ts.length && !jmSt(ts[b + 1])) { let n2 = b + 1; const v = ts[n2].p === "||"; if (v) n2++; const cj = n2 < ts.length && !ts[n2].p && rIsConj(ts[n2], rX(ts, n2)) && !/رَابِطَة|وَاقِعَةٌ فِي جَ|زَائِدَة/.test(rX(ts, n2).ar || ""); if (cj) n2++; if (v && cj) break; if (v || cj) { while (n2 < ts.length && !ts[n2].p && rIsHarf(rX(ts, n2))) n2++; if (n2 >= ts.length || jmHd(rX(ts, n2))) break; } b++; }
+  while (b + 1 < ts.length && !jmSt(ts[b + 1])) { let n2 = b + 1; const v = ts[n2].p === "||"; if (v) n2++; const cj = n2 < ts.length && !ts[n2].p && rIsConj(ts[n2], rX(ts, n2)) && !/رَابِطَة|وَاقِعَةٌ فِي جَ|زَائِدَة/.test(rX(ts, n2).ar || ""); if (cj) n2++; if (v && cj) break; if (v && !cj && n2 < ts.length && aKind(rX(ts, n2))) { const m = amlInfo(ts, n2, null); if (m && m.tg != null && m.tg < a) break; } if (v || cj) { while (n2 < ts.length && !ts[n2].p && rIsHarf(rX(ts, n2))) n2++; if (n2 >= ts.length || jmHd(rX(ts, n2))) break; } b++; }
   const U = []; for (let k = a; k <= b; k++) if (!ts[k].p) U.push(k); return U; }
 /* мубтадодан бошланган жумланинг ўрни (rf ns jr jz no): атф қилинганда керак */
 function jmMp(ts, k, prev, id) { const v = rX(ts, k), r = rKind(v) || {}; if (r.jm) return r.cs || null; const J = jmInfo(ts, k, prev, id) || jmMub(ts, k, prev, id); if ((!J || J.k === "no") && mqInfo(ts, k, prev)) return "ns"; return !J ? null : J.k === "at" ? J.pl || null : JPL[J.k] || null; }
