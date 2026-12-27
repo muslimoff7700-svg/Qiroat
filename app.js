@@ -4222,6 +4222,7 @@ N هَلْ эса атф ҳарфидан кейин туради: فَهَلْ 
 /* «Унвонул баён» нинг ўз қўшимчалари (unvon.js, UNX): жумла ўринлари, ғайри мунсарифлар, иккинчи эъроблар, изоҳлар */
 if (UNV) {
   UNX.jmx.trim().split(/\s+/).filter(Boolean).forEach((x) => { const [a, b] = x.split(">"), m = b.match(/^([a-z]*?)(p?)(\d*)$/); JMX[a] = { k: m[1] || "at", p: !!m[2], n: m[3] === "" ? null : +m[3] }; });
+  Object.entries(UNX.mbw).forEach(([k, a]) => { MBWX[k] = [a.uz, a.ru]; });
   Object.entries(UNX.gma).forEach(([c, ks]) => ks.split(" ").forEach((k) => { GMA[k] = c; }));
   UNX.alt.forEach((o) => o.at.split(" ").forEach((p) => { ALTX[p] = [o.h, o.ar, o.uz, o.ru, o.k]; }));
   Object.entries(UNX.lnt).forEach(([n, a]) => { LNT[n] = a; });
