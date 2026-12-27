@@ -98,5 +98,6 @@ const dir = path.join(ROOT, "til");
 if (process.argv.includes("--check")) {
   const old = Object.keys(out).filter((f) => { try { return fs.readFileSync(path.join(dir, f), "utf8") !== out[f]; } catch (e) { return true; } });
   if (old.length) { console.log("Эскирган: " + old.join(", ") + " — node tools/til.js ни ишга туширинг."); process.exit(1); }
+  if (!require("./nusxa")(true)) { console.log("index.html даги FH эскирган — node tools/nusxa.js"); process.exit(1); }
   console.log("til/ манбага мос.");
-} else { fs.mkdirSync(dir, { recursive: true }); for (const f in out) { fs.writeFileSync(path.join(dir, f), out[f]); console.log(`til/${f} ${(Buffer.byteLength(out[f]) / 1e6).toFixed(2)} MB`); } }
+} else { fs.mkdirSync(dir, { recursive: true }); for (const f in out) { fs.writeFileSync(path.join(dir, f), out[f]); console.log(`til/${f} ${(Buffer.byteLength(out[f]) / 1e6).toFixed(2)} MB`); } require("./nusxa")(); }

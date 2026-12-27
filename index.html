@@ -27,7 +27,7 @@ Object.assign(KIT, UNV ? { hk: "unvon.v1", ck: "unvon_", cn: "unvon_n", sv: "unv
 /* Янгиланиш: Telegram WebView эски нусхани кешдан очиб қолмаслиги учун.
    Сайтдаги index.html нинг Last-Modified санаси очилган нусханикидан (document.lastModified)
    янгироқ бўлса, янгисини кешга қайта юклаб, саҳифани ?v=... билан бир марта қайта очади.
-   Илова ёпилмай, фонда туриб қолган бўлса (visibilitychange), ўзи қайта очмайди: «Янгилаш» тугмаси (.upd) чиқади. */
+   Илова аллақачон очилиб бўлган ёки фонда туриб қолган бўлса (visibilitychange), ўзи қайта очмайди: «Янгилаш» тугмаси (.upd) чиқади. */
 (function () {
   if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
   var base = location.pathname, mine = Date.parse(document.lastModified), last = Date.now();
@@ -43,22 +43,24 @@ Object.assign(KIT, UNV ? { hk: "unvon.v1", ck: "unvon_", cn: "unvon_n", sv: "unv
       if (lm && mine && lm > mine + 2000) return fn(String(lm / 1000 | 0));
     }).catch(function () {});
   }
+  function ask(v) {
+    if (!document.body || document.querySelector(".upd")) return;
+    var lg = "uz", b = document.createElement("button");
+    try { lg = JSON.parse(localStorage.getItem(KIT.hk)).lang || lg; } catch (x) {}
+    b.className = "upd"; b.type = "button";
+    b.textContent = lg === "ru" ? "Вышла новая версия — обновить" : lg === "uzl" ? "Yangi nusxa chiqdi — yangilash" : "Янги нусха чиқди — янгилаш";
+    b.onclick = function () { b.disabled = true; go(v); };
+    document.body.appendChild(b);
+  }
   check(function (v) {
+    if (document.querySelector(".bnav")) return ask(v); /* секин тармоқ: кешдаги нусха аллақачон очилган, ўқувчини чалғитмаймиз */
     try { if (sessionStorage.getItem(KIT.sv) === v) return; sessionStorage.setItem(KIT.sv, v); } catch (x) { return; }
     return go(v);
   });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden || Date.now() - last < 60000 || document.querySelector(".upd")) return;
     last = Date.now();
-    check(function (v) {
-      if (!document.body || document.querySelector(".upd")) return;
-      var lg = "uz", b = document.createElement("button");
-      try { lg = JSON.parse(localStorage.getItem(KIT.hk)).lang || lg; } catch (x) {}
-      b.className = "upd"; b.type = "button";
-      b.textContent = lg === "ru" ? "Вышла новая версия — обновить" : lg === "uzl" ? "Yangi nusxa chiqdi — yangilash" : "Янги нусха чиқди — янгилаш";
-      b.onclick = function () { b.disabled = true; go(v); };
-      document.body.appendChild(b);
-    });
+    check(ask);
   });
 })();
 </script>
@@ -619,11 +621,11 @@ var sanoq = (function () {
 </script>
 <script>
 /* Юклагич: аввал юкланиш экрани чизилади, кейин скриптлар шу тартибда ишлайди:
-   Telegram → til/uz.js ёки til/ru.js (фақат танланган тил) → til/data.js → (балоғатда til/uz-b.js, til/balogat.js; «Унвонул баён»да til/uz-u.js, til/unvon.js) → app.js.
+   tg.js (Telegram SDK) → til/uz.js ёки til/ru.js (фақат танланган тил) → til/data.js → (балоғатда til/uz-b.js, til/balogat.js; «Унвонул баён»да til/uz-u.js, til/unvon.js) → app.js.
    til/ даги файлларни tools/til.js илдиздаги data.js, balogat.js ва unvon.js дан ясайди.
    Шу иловада тил ҳали танланмаган бўлса (LPK: қироатда S.lp, балоғатда S.lpb, «Унвонул баён»да S.lpu), аввал шу ернинг ўзида тил саҳифаси чиқади: тил файли танловдан кейин юкланади.
-   ?v= — шу саҳифанинг Last-Modified санаси (GitHub Pages уни ҳар чиқарилишда янгилайди): index.html билан скриптлар
-   доим бир нусхадан бўлади, рақамни қўлда ўзгартириш керак эмас. sw.js шу манзилларни кешдан беради. */
+   ?v= — файлнинг нусха рақами (fUrl): til/ ва quron/ да мазмунидан (FH, tools/nusxa.js ёзади), шунинг учун янги чиқарилишда фақат ўзгарган файл юкланади;
+   app.js да — шу саҳифанинг Last-Modified санаси (GitHub Pages уни ҳар чиқарилишда янгилайди). Рақамларни қўлда ўзгартирма. sw.js шу манзилларни кешдан беради. */
 /* Тиллар: янги тил қўшилса — шу рўйхатга бир қатор (f — til/ даги файли), tools/til.js даги TILS га ҳам, app.js да UI таржималари */
 var LANGS = [
   { k: "uzc", f: "uz", short: "Ўзб", name: "Ўзбекча (кирилл)" },
@@ -631,9 +633,39 @@ var LANGS = [
   { k: "ru", f: "ru", short: "Рус", name: "Русский" }
 ];
 var VER = Date.parse(document.lastModified) / 1000 | 0;
+var FH = {/*>>fh*/
+  "til/balogat.js": "267a8bb070",
+  "til/data.js": "a01665754c",
+  "til/ru-b.js": "87880fcadd",
+  "til/ru-u.js": "39a5daa5b6",
+  "til/ru.js": "3d7c4ea530",
+  "til/unvon.js": "0650e35b34",
+  "til/uz-b.js": "10279f518e",
+  "til/uz-u.js": "2a7e02d06f",
+  "til/uz.js": "7d73483b59",
+  "quron/t.js": "cad13f3725",
+  "quron/x.js": "ccaa7dcefa",
+  "tg.js": "2eebd49438"
+/*<<fh*/};
+function fUrl(f) { return f + "?v=" + (FH[f] || VER); }
+/* Файлни кешга олиш. Мазмуни FH га мос бўлмаса (янги нусха чиқаётган пайтда эскиси келиб қолган), тармоқдан қайта олинади, яна мос келмаса, кешга ёзилмайди */
+function keepFile(c, f) {
+  var u = new URL(fUrl(f), location.href).href;
+  function get(mode) {
+    return fetch(u, { cache: mode }).then(function (r) {
+      if (!r.ok) throw 0;
+      if (!FH[f] || !window.crypto || !crypto.subtle) return c.put(u, r);
+      return r.clone().arrayBuffer().then(function (b) { return crypto.subtle.digest("SHA-1", b); }).then(function (h) {
+        if ([].map.call(new Uint8Array(h), function (x) { return (x + 256).toString(16).slice(1); }).join("").indexOf(FH[f])) throw 0;
+        return c.put(u, r);
+      });
+    });
+  }
+  return c.match(u).then(function (r) { return r || get("force-cache").catch(function () { return get("reload"); }); });
+}
 function langFile(k) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].k === k) return LANGS[i].f; return "uz"; }
-/* Тилнинг ўз файллари: k — тил калити */
-function langUrls(k) { var f = langFile(k); return ["til/" + f + ".js"].concat(KIT.s ? "til/" + f + KIT.s + ".js" : []).map(function (x) { return x + "?v=" + VER; }); }
+/* Тилнинг ўз файллари: k — тил калити (манзили — fUrl) */
+function langFiles(k) { var f = langFile(k); return ["til/" + f + ".js"].concat(KIT.s ? "til/" + f + KIT.s + ".js" : []); }
 (function () {
   var v = VER, own = [], m = document.getElementById("bootm"), st = {}, bad = false, LPK = KIT.lp;
   try { st = JSON.parse(localStorage.getItem(KIT.hk)) || {}; } catch (x) {}
@@ -652,28 +684,29 @@ function langUrls(k) { var f = langFile(k); return ["til/" + f + ".js"].concat(K
   function keep() {
     if (location.protocol !== "https:" && location.hostname !== "localhost" || !navigator.serviceWorker || !window.caches) return;
     navigator.serviceWorker.register("sw.js").catch(function () {});
-    var base = location.pathname, abs = own.map(function (u) { return new URL(u, location.href).href; });
+    var base = location.pathname, root = new URL(".", location.href).href;
     caches.open("qiroat").then(function (c) {
-      return Promise.all(abs.map(function (u) { return c.match(u).then(function (r) { return r || c.add(new Request(u, { cache: "force-cache" })); }); })).then(function () { return fetch(base); }).then(function (r) {
+      return Promise.all(own.map(function (f) { return keepFile(c, f); })).then(function () { return fetch(base); }).then(function (r) {
         if (!r.ok || (Date.parse(r.headers.get("last-modified")) / 1000 | 0) !== v) return;
         return c.put(base, r).then(function () { return c.keys(); }).then(function (ks) {
-          return Promise.all(ks.map(function (k) { return /[?]v=/.test(k.url) && !k.url.endsWith("?v=" + v) ? c.delete(k) : 0; }));
+          return Promise.all(ks.map(function (k) { var f = k.url.slice(root.length).split("?v="); return f.length > 1 && k.url !== root + fUrl(f[0]) ? c.delete(k) : 0; }));
         });
       });
     }).catch(function () {});
   }
   function put(u, ok, er) { var s = document.createElement("script"); s.src = u; s.async = false; if (er) s.onerror = er; if (ok) s.onload = ok; document.body.appendChild(s); }
   function start() {
-    var T = langUrls(st.lang), q = "?v=" + v;
+    var T = langFiles(st.lang);
     m.textContent = tx("Юкланмоқда…", "Загрузка…", "Yuklanmoqda…");
-    own = [T[0], "til/data.js" + q].concat(KIT.src ? [T[1], KIT.src + q] : [], "app.js" + q);
-    own.forEach(function (u, i) { put(u, i === own.length - 1 ? function () { if (!bad) setTimeout(keep, 1500); } : null, fail); });
+    own = [T[0], "til/data.js"].concat(KIT.src ? [T[1], KIT.src] : [], "app.js");
+    own.forEach(function (f, i) { put(fUrl(f), i === own.length - 1 ? function () { if (!bad) setTimeout(keep, 1500); } : null, fail); });
+    own.push("tg.js");
   }
-  put("https://telegram.org/js/telegram-web-app.js");
+  put(fUrl("tg.js")); /* telegram.org/js/telegram-web-app.js нинг айнан нусхаси: telegram.org секин ёки ёпиқ бўлса, илова уни кутиб очилмай қоларди */
   if (st[LPK]) return start();
   /* Биринчи очилишда бир марта, ҳар иловада алоҳида: тил танлаш саҳифаси (иккинчисида танланган тил ажратиб турилади). Кейин тепадаги тил тугмасидан (app.js, langSheet) ўзгаради. Умумий файллар шу орада юкланиб туради */
   var app = document.getElementById("app"), boot = app.innerHTML;
-  ["til/data.js"].concat(KIT.src || [], "app.js").forEach(function (f) { var l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = f + "?v=" + v; document.head.appendChild(l); });
+  ["til/data.js"].concat(KIT.src || [], "app.js").forEach(function (f) { var l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = fUrl(f); document.head.appendChild(l); });
   app.innerHTML = '<header class="top"><div class="topin"><button class="ib" type="button" id="lback" aria-label="Дарслар"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></header><div class="wrap lang1"><div class="hero"><div class="ar" lang="ar">' + KIT.ar + '</div></div><h1><span>Тилни танланг</span><span lang="uz-Latn">Tilni tanlang</span><span lang="ru">Выберите язык</span></h1><div class="llist">' +
     LANGS.map(function (x) { return '<button type="button" data-l1="' + x.k + '"' + ((st.lp || st.lpb || st.lpu) && (st.lang || "uzc") === x.k ? ' aria-pressed="true"' : "") + ' lang="' + (x.k === "uzc" ? "uz-Cyrl" : x.k === "uzl" ? "uz-Latn" : x.k) + '"><span>' + x.name + "</span></button>"; }).join("") + "</div></div>";
   document.getElementById("lback").onclick = function () { location.replace(UY); };
