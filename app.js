@@ -1731,17 +1731,17 @@ const bobOf = (id) => "bob-" + (BBOB.findIndex((b) => id % 100 <= b.b) + 1);
 /* Дарснинг китоби (пастки панел ва «орқага»): балоғатда — бўлими */
 const lesBook = (id) => BAL ? bobOf(id) : `q${qPartOf(id)}`;
 function renderHome() {
-  if (BAL) return header(qTit(BALP), "", null) + `<div class="wrap"><div class="hero"><div class="ar">${qArT(BALP)}</div><p class="mut">${esc(T("balSub"))}</p></div>
+  if (BAL) return header(qTit(BALP), "", null) + `<div class="wrap"><div class="hero"><div class="ar">${qArT(BALP)}</div><p class="mut">${esc(T("balSub"))}</p>${ykTop()}</div>
   ${contHTML()}
   ${BBOB.map((b, i) => bookCard(`bob-${i + 1}`, b.ar, L(b.t), L(b.sub), rangeLbl("qiroat", 900 + b.a, 900 + b.b))).join("")}
-  ${toolsHTML()}
+  ${ykHome()}${toolsHTML()}
   <p class="note">${esc(T("ayTr"))}</p><p class="note">${esc(T("offline"))}</p></div>`;
-  return header(T("home"), "", null) + `<div class="wrap"><div class="hero"><div class="ar">مَبْدَأُ الْقِرَاءَةِ</div><p class="red" style="font-weight:600">${esc(T("proto"))}</p></div>
+  return header(T("home"), "", null) + `<div class="wrap"><div class="hero"><div class="ar">مَبْدَأُ الْقِرَاءَةِ</div><p class="red" style="font-weight:600">${esc(T("proto"))}</p>${ykTop()}</div>
   ${contHTML()}
   ${qParts().map((p) => bookCard(`q${p}`, qArT(p), qTit(p), qSubT(p), qNoteN(p))).join("")}
   ${bookCard("nahv", NAHV.ar, L(NAHV.t), L(NAHV.sub), L(NAHV.note))}
   ${bookCard("sarf", SARF.ar, L(SARF.t), L(SARF.sub), L(SARF.note))}
-  ${toolsHTML()}
+  ${ykHome()}${toolsHTML()}
   <p class="note">${esc(T("offline"))}</p></div>`;
 }
 const qParts = () => uniq(LESSONS.map(lpart)).sort();
@@ -1778,7 +1778,7 @@ function relHTML(cur) {
   const pn = `<div class="pn">${i > 0 ? `<button class="btn gh" data-go="${pre}-${list[i - 1]}">← ${esc(T("prevL"))}</button>` : "<span></span>"}${i < list.length - 1 ? `<button class="btn gh" data-go="${pre}-${list[i + 1]}">${esc(T("nextL"))} →</button>` : "<span></span>"}</div>`;
   const lk = cur.book === "qiroat" ? new Set((LNT[cur.n] || []).flatMap((p) => [p.go, p.go2].filter(Boolean).flatMap(([b, ...r]) => r.map((x) => `${b}-${x}`)))) : null; // қоидаларда ҳавола бўлса, такрорланмайди
   const C2 = lk ? chips.filter(([g]) => !lk.has(g)) : chips;
-  return `<div class="rel">${C2.length ? `<h3>${esc(T("rel"))}</h3><div class="row">${C2.map(([g, t]) => `<button class="chip" data-go="${g}">${esc(t)}</button>`).join("")}</div>` : ""}${pn}</div>`;
+  return `<div class="rel">${C2.length ? `<h3>${esc(T("rel"))}</h3><div class="row">${C2.map(([g, t]) => `<button class="chip" data-go="${g}">${esc(t)}</button>`).join("")}</div>` : ""}${ykNote(`${pre}-${cur.n}`)}${pn}</div>`;
 }
 
 /* ---------- «Мабдаъул қироат» дарси ---------- */
@@ -5143,7 +5143,7 @@ function settingsHTML() {
   <div class="prev" lang="ar">هَذَا كِتَابٌ. أَيْنَ الْقَلَمُ؟</div>
   <h3>${esc(T("rateT"))}</h3><div class="row">${[["0.6", "rSlow"], ["0.8", "rMid"], ["1", "rFast"]].map(([v, n]) => `<button class="chip" data-set="rate" data-val="${v}" aria-pressed="${S.rate === v}">${esc(T(n))}</button>`).join("")}<button class="chip" data-say="هَذَا كِتَابٌ. أَيْنَ الْقَلَمُ؟">${IC.play}${esc(T("listen"))}</button></div>
   <p class="mut" style="font-size:13px">${esc(T("voiceT"))}: ${SP.on && pickVoice() ? esc(SP.voice.name + " (" + SP.voice.lang + ")") : esc(T(SP.on ? "noVoice" : "noSpeech"))}</p><p class="mut" style="font-size:13px">${esc(T("audNote"))}</p>
-  <h3>${esc(T("tHelp").split(":")[0])}</h3><button class="chip" data-tour="reset">${IC.help}${esc(T("tReset"))}</button><p class="mut" style="font-size:13px">${esc(T("tResetN"))}</p></div>`;
+  <h3>${esc(T("tHelp").split(":")[0])}</h3><button class="chip" data-tour="reset">${IC.help}${esc(T("tReset"))}</button><p class="mut" style="font-size:13px">${esc(T("tResetN"))}</p>${YK.no ? `<h3>${esc(YKT.t())}</h3><button class="chip" data-yk="open">${YKH}${esc(YKT.b())}</button>` : ""}</div>`;
 }
 
 /* ================= Йўналиш ================= */
@@ -5200,7 +5200,7 @@ function go(h) {
   try { location.hash = h; } catch (e) {}
   setTimeout(() => { if (curHash() !== h) goView(h); }, 30);
 }
-function reMain() { const m = document.getElementById("main"); if (!m) { render(); return; } m.innerHTML = V.view === "qles" ? lessonBody(lessonObj()) : bBody(bLesson()); }
+function reMain() { const m = document.getElementById("main"); if (!m) { render(); return; } m.innerHTML = V.view === "qles" ? lessonBody(lessonObj()) : bBody(bLesson()); ykWatch(); }
 
 /* ================= Қўшимчалар: такрорлаш, ўзак луғати, тасриф, синовлар, хатолар таҳлили, қидирув, аудио ================= */
 Object.assign(UI, {
@@ -5759,7 +5759,7 @@ function afterRender() {
   if (V.fnote != null) { const x = V.fnote, e = V.view === "qles" ? (x === "asl" ? document.querySelector("#main details.aslp") : x === "kf" ? document.querySelector("#main details.kf") : document.querySelector(`#main details[data-ln="${x}"]`)) : document.querySelectorAll("#main .jp")[+x];
     if (e) { if (e.tagName === "DETAILS") e.open = true; e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "start" }), 60); } }
   if (V.ftx != null) { const e = document.querySelectorAll("#main .tx")[V.ftx]; if (e) { e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "center" }), 60); } }
-  V.flash = null; V.fnote = null; V.ftx = null;
+  V.flash = null; V.fnote = null; V.ftx = null; ykWatch();
 }
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-srs],[data-tsf],[data-sgo],[data-er],[data-sqx]"); if (!el) return; const d = el.dataset;
@@ -5911,6 +5911,54 @@ addEventListener("resize", tourPos); addEventListener("scroll", tourPos, true);
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-tour]"); if (!b) return; e.stopPropagation();
   if (b.dataset.tour === "reset") { S.tour = {}; save(); closeSheet(); go(""); setTimeout(tourAuto, 100); return; }
   const k = tourKey(); if (k) tourStart(k); }, true);
+
+/* >>yk: «Лойиҳани қўллаб-қувватлаш» (ихтиёрий ёрдам). Карта рақами бўш бўлса, ҳеч қаерда чиқмайди.
+   Бош саҳифада тугма (ykHome), созламаларда чип, дарс охирида эслатма (ykNote): 5-дарсдан бошлаб, кейин ойига кўпи билан бир марта.
+   Ҳадя бўлиб қолиши учун матнда «ихтиёрий, эвазига хизмат берилмайди» турсин; «тўлов», «обуна», «хайрия» деб ёзилмасин.
+   S.yk = {r: {дарс: 1} ўқилганлари, t: охирги эслатма вақти, off: 1 — бошқа чиқмасин} */
+const YK = { no: "", nm: "", n: 5, d: 30 * 864e5 };
+const YKH = `<svg class="ykh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.9A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8 2.8c0 6-8 10.9-8 10.9z"/></svg>`;
+const YKT = {
+  t: () => LL("Лойиҳани қўллаб-қувватлаш", "Поддержать проект"), b: () => LL("Қўллаб-қувватлаш", "Поддержать"),
+  h: () => LL("Илм тарқалишига ҳисса қўшинг", "Внесите вклад в распространение знаний"), s: () => LL("Илова ҳаммага бепул ва рекламасиз. Ёрдам ихтиёрий.", "Приложение бесплатное и без рекламы. Помощь добровольная.")
+};
+const ykS = () => S.yk && typeof S.yk === "object" ? S.yk : (S.yk = {});
+/* Биринчи экранда кўринадиган кичик тугма; каттаси (ykHome) китоблардан кейин, у ерга айлантириб тушилади */
+const ykTop = () => YK.no ? `<button class="ykt" data-yk="open">${YKH}${esc(YKT.b())}</button>` : "";
+function ykHome() { if (!YK.no) return "";
+  return `<button class="yk" data-yk="open"><span class="ar" lang="ar">جَزَاكُمُ اللهُ خَيْرًا</span><b>${esc(YKT.h())}</b><small>${esc(YKT.s())}</small><span class="ykb">${YKH}${esc(YKT.b())}</span></button>`; }
+/* Ўқилган дарслар: охиригача тушилгани (ykWatch) ёки машқи бошлангани (S.pg) */
+function ykRead(k) { const o = new Set(Object.keys(ykS().r || {})); Object.keys(S.pg || {}).forEach((x) => { if (/^(dars|nahv|sarf)-\d+$/.test(x)) o.add(x); }); o.delete(k); return o.size; }
+function ykNote(k) { if (!YK.no) return ""; const y = ykS();
+  if (V.ykk !== k) { if (y.off || ykRead(k) < YK.n - 1 || (y.t && Date.now() - y.t < YK.d)) return ""; }
+  return `<div class="yk ykn" data-ykk="${k}"><i>${YKH}</i><span class="t"><b>${esc(LL("Дарслар фойда беряптими?", "Уроки приносят пользу?"))}</b><small>${esc(LL("Илова ҳаммага бепул. Хоҳласангиз, лойиҳани қўллаб-қувватланг.", "Приложение бесплатное. Если хотите, поддержите проект."))}</small></span>
+  <span class="r"><button class="ykb" data-yk="more">${esc(LL("Батафсил", "Подробнее"))}</button><button class="ykb gh" data-yk="later">${esc(LL("Кейинроқ", "Позже"))}</button></span><button class="ykx" data-yk="off">${esc(LL("Бошқа кўрсатилмасин", "Больше не показывать"))}</button></div>`; }
+let ykIO = null;
+function ykWatch() { if (ykIO) { ykIO.disconnect(); ykIO = null; } if (!YK.no || !window.IntersectionObserver) return;
+  const k = V.view === "qles" ? `dars-${V.lid}` : V.view === "bles" ? `${V.book}-${V.lid}` : null, p = k && document.querySelector("#main .rel .pn"); if (V.ykk && V.ykk !== k) V.ykk = null; if (!p) return;
+  ykIO = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; ykIO.disconnect(); const y = ykS(); let c = 0;
+    if (!(y.r && y.r[k]) && Object.keys(y.r || {}).length < YK.n) { (y.r = y.r || {})[k] = 1; c = 1; }
+    if (document.querySelector("#main .ykn") && V.ykk !== k) { V.ykk = k; y.t = Date.now(); c = 1; }
+    if (c) save(); });
+  ykIO.observe(p); }
+const ykUrl = () => location.origin + location.pathname + (BAL ? "?kitob=balogat" : "");
+function ykSheet() { CUR = null;
+  openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(YKT.t())}</h2></div><div class="fxs yks"><p>${esc(LL("Илова ҳамма учун бепул ва рекламасиз. Хоҳласангиз, дарслар ва видеоларни давом эттиришимизга ёрдам беришингиз мумкин.", "Приложение бесплатное и без рекламы. Если хотите, вы можете помочь нам продолжить уроки и видео."))}</p>
+  <div class="ykc"><small>${esc(LL("Карта рақами", "Номер карты"))}</small><b>${esc(YK.no)}</b>${YK.nm ? `<small>${esc(YK.nm)}</small>` : ""}</div><button class="ykb" data-yk="copy">${esc(LL("Карта рақамидан нусха олиш", "Скопировать номер карты"))}</button>
+  <p class="mut">${esc(LL("Ёрдам ихтиёрий, эвазига қўшимча хизмат берилмайди. Имкон бўлмаса, иловани дўстларингизга улашинг: бу ҳам катта ёрдам.", "Помощь добровольная, дополнительных услуг взамен нет. Если нет возможности, поделитесь приложением с друзьями: это тоже большая помощь."))}</p><button class="btn gh" data-yk="share">${esc(LL("Дўстларга улашиш", "Поделиться с друзьями"))}</button></div>`); }
+function ykCopy(s, msg) { const old = () => { const a = document.createElement("textarea"); a.value = s; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); toast(ok ? msg : s); };
+  try { navigator.clipboard.writeText(s).then(() => toast(msg), old); } catch (e) { old(); } }
+function ykShare() { const u = ykUrl(), t = LL("Араб тилини ўрганиш учун бепул илова", "Бесплатное приложение для изучения арабского языка");
+  if (TG && tgV("6.1")) { try { TG.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}`); return; } catch (e) {} }
+  if (navigator.share) { navigator.share({ title: t, url: u }).catch(() => {}); return; }
+  ykCopy(u, LL("Ҳаволадан нусха олинди", "Ссылка скопирована")); }
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-yk]"); if (!b) return; const a = b.dataset.yk, y = ykS();
+  if (a === "open") return ykSheet();
+  if (a === "copy") return ykCopy(YK.no.replace(/\s/g, ""), LL("Карта рақамидан нусха олинди", "Номер карты скопирован"));
+  if (a === "share") return ykShare();
+  y.t = Date.now(); if (a === "off") y.off = 1; V.ykk = null; save(); const n = document.querySelector("#main .ykn"); if (n) n.remove();
+  if (a === "more") ykSheet(); });
+/* <<yk */
 
 /* ================= Ҳодисалар ================= */
 document.addEventListener("click", (e) => {
