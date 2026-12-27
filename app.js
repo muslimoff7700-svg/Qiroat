@@ -5227,6 +5227,7 @@ function bkShow(b) {
 function goView(h) {
   const b = V.bk; V.bk = null; V.nav = false; V.h = h; setView(h); if (b) bkState(b); else if (["home", "qlist", "blist"].includes(V.view)) BK = [];
   closeSheet(); kbToggle(false); render(); if (b) bkShow(b); else window.scrollTo(0, 0);
+  if (window.sanoq) sanoq(V.view === "home" ? "" : h);
 }
 function route() { const h = curHash(), t = BK[BK.length - 1]; if (!V.nav && h !== V.h && t && t.h === h) V.bk = BK.pop(); goView(h); }
 function go(h) {
