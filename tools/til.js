@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Тил файлларини ясовчи.  node tools/til.js          — til/ ни қайта ёзади
                            node tools/til.js --check  — til/ манбага мосми (ўзгартирмайди)
-   Манба: data.js, balogat.js (илдизда, ўзбекча ва русча ёнма-ён) — фақат шулар қўлда таҳрир қилинади.
-   Натижа (til/): data.js, balogat.js — матнлар ўрнида $u() / $r() / $m(); uz.js, ru.js, uz-b.js, ru-b.js — матнларнинг ўзи.
+   Манба: data.js, balogat.js, unvon.js (илдизда, ўзбекча ва русча ёнма-ён) — фақат шулар қўлда таҳрир қилинади.
+   Натижа (til/): data.js, balogat.js, unvon.js — матнлар ўрнида $u() / $r() / $m(); uz.js, ru.js, uz-b.js, ru-b.js, uz-u.js, ru-u.js — матнларнинг ўзи.
    Тартиби: ҳар кирилл матнга белги қўйиб, манба ишга туширилади ва матн қайси майдонга (uz / ru) тушгани кўрилади.
    Тили аниқланмагани ва функция ичидагиси умумий data.js да қолади. Охирида ҳар тил асл манба билан солиштирилади. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), ROOT = path.join(__dirname, "..");
@@ -11,7 +11,7 @@ if (!process.execArgv.includes("--expose-internals")) {
   process.exit(r.status == null ? 1 : r.status);
 }
 const A = require("internal/deps/acorn/acorn/dist/acorn"), W = require("internal/deps/acorn/acorn-walk/dist/walk");
-const SRC = [["data.js", ""], ["balogat.js", "-b"]], CYR = /[а-яёўқғҳ]/i, SEG = /[^|¦;\n:,/]*[а-яёўқғҳ][^|¦;\n:,/]*/gi;
+const SRC = [["data.js", ""], ["balogat.js", "-b"], ["unvon.js", "-u"]], CYR = /[а-яёўқғҳ]/i, SEG = /[^|¦;\n:,/]*[а-яёўқғҳ][^|¦;\n:,/]*/gi;
 const TILS = ["uz", "ru"];
 
 /* 1. Функциядан ташқаридаги, бир марта ва тартиб билан ишлайдиган кирилл матнлар */
@@ -61,7 +61,7 @@ const st = { u: 0, r: 0, m: 0, "": 0 };
 const ver = (l, t) => sub(l, (g) => (g.c && g.c !== t[0] ? "" : g.t));
 for (const F of files) for (const l of F.lits) { const c = new Set(l.segs.map((i) => segs[i].c));
   l.k = c.size === 1 && !c.has("") && !/\/\/|[|¦\n]/.test(l.v) ? [...c][0] : c.has("u") || c.has("r") ? "m" : ""; st[l.k]++; }
-const HEAD = "/* tools/til.js ясаган: қўлда таҳрир қилинмайди. Манба — илдиздаги data.js ва balogat.js */\n";
+const HEAD = "/* tools/til.js ясаган: қўлда таҳрир қилинмайди. Манба — илдиздаги data.js, balogat.js ва unvon.js */\n";
 const js = (s) => JSON.stringify(s).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"), arr = (a) => "[\n" + a.map(js).join(",\n") + "]";
 const out = {};
 for (const F of files) {
@@ -76,7 +76,7 @@ for (const F of files) {
 /* 4. Текширув: ҳар тилда ўша тилнинг ҳамма матни ва тилга боғлиқ бўлмаган ҳамма маълумот асли билан бир хил бўлсин */
 const X0 = run(files.map((F) => F.src)); let bad = 0;
 for (const t of TILS) {
-  const X = run([out[t + ".js"], out["data.js"], out[t + "-b.js"], out["balogat.js"]]), seen = new Set(), q = Object.keys(X0).map((k) => [X0[k], X[k], k, k, k]), er = [];
+  const X = run(SRC.flatMap(([f, x]) => [out[t + x + ".js"], out[f]])), seen = new Set(), q = Object.keys(X0).map((k) => [X0[k], X[k], k, k, k]), er = [];
   while (q.length) {
     const [a, b, key, p, full] = q.pop(), c = KEY[key] || posOf(p);
     if (typeof a === "string" && c && c !== t[0]) continue;

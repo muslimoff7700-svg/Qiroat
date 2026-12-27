@@ -6,6 +6,24 @@
 <title>Мабдаъул қироат · v22 (синов)</title>
 <!-- tg-build: 2 -->
 <script>
+/* Бир саҳифа — уч илова: index.html — «Мабдаъул қироат», index.html?kitob=balogat — «Дурусул балоға», index.html?kitob=unvon — «Унвонул баён» (ҳар бирида фақат ўз китоби).
+   Балоғат аввал «Мабдаъул қироат» ичида эди: эски ҳаволалар (#q9, #dars-905) ҳам балоғат иловасини очади. */
+/* Ботдаги «Дарслар» саҳифаси: илова шу ердан очилади, бош саҳифадаги ‹ шунга қайтаради */
+var UY = "https://muslimoff7700-svg.github.io/kofiya/tanlov.html";
+var BAL = /[?&]kitob=balogat(&|$)/.test(location.search);
+if (!BAL && /^#(q9|dars-9\d\d|sinov-q9\d\d)$/.test(location.hash)) { BAL = true; try { history.replaceState(null, "", "?kitob=balogat" + location.hash); } catch (x) {} }
+var UNV = !BAL && /[?&]kitob=unvon(&|$)/.test(location.search);
+if (!BAL && !UNV && /^#(q8|dars-8\d\d|sinov-q8\d\d)$/.test(location.hash)) { UNV = true; try { history.replaceState(null, "", "?kitob=unvon" + location.hash); } catch (x) {} }
+/* Иловага хос: s — тил ва манба файлининг қўшимчаси, src — дарслари, lp — «тил танланган» белгиси.
+   Хотира калитлари: hk — localStorage, ck — Telegram CloudStorage (ck + 0, 1, …) ва cn — ундаги бўлаклар сони, sv ва sy — sessionStorage (нусха рақами; тил алмашгандаги ўрин).
+   Қироат ва балоғатники умумий, «Унвонул баён»ники ўзиники. «Кофия»ники (arkitob…) шу доменда ва шу ботда: унга тўқнашадиган ном қўйма */
+var KIT = BAL ? { t: "Дурусул балоға", ar: "دُرُوسُ الْبَلَاغَةِ", s: "-b", src: "til/balogat.js", lp: "lpb" }
+  : UNV ? { t: "Унвонул баён", ar: "عُنْوَانُ الْبَيَانِ", s: "-u", src: "til/unvon.js", lp: "lpu" }
+  : { t: "", ar: "مَبْدَأُ الْقِرَاءَةِ", s: "", src: "", lp: "lp" };
+Object.assign(KIT, UNV ? { hk: "unvon.v1", ck: "unvon_", cn: "unvon_n", sv: "unvon_v", sy: "unvon.y" }
+  : { hk: "mq.v1", ck: "mq", cn: "mqn", sv: "qiroat_v", sy: "mq.y" });
+</script>
+<script>
 /* Янгиланиш: Telegram WebView эски нусхани кешдан очиб қолмаслиги учун.
    Сайтдаги index.html нинг Last-Modified санаси очилган нусханикидан (document.lastModified)
    янгироқ бўлса, янгисини кешга қайта юклаб, саҳифани ?v=... билан бир марта қайта очади.
@@ -26,7 +44,7 @@
     }).catch(function () {});
   }
   check(function (v) {
-    try { if (sessionStorage.getItem("qiroat_v") === v) return; sessionStorage.setItem("qiroat_v", v); } catch (x) { return; }
+    try { if (sessionStorage.getItem(KIT.sv) === v) return; sessionStorage.setItem(KIT.sv, v); } catch (x) { return; }
     return go(v);
   });
   document.addEventListener("visibilitychange", function () {
@@ -35,7 +53,7 @@
     check(function (v) {
       if (!document.body || document.querySelector(".upd")) return;
       var lg = "uz", b = document.createElement("button");
-      try { lg = JSON.parse(localStorage.getItem("mq.v1")).lang || lg; } catch (x) {}
+      try { lg = JSON.parse(localStorage.getItem(KIT.hk)).lang || lg; } catch (x) {}
       b.className = "upd"; b.type = "button";
       b.textContent = lg === "ru" ? "Вышла новая версия — обновить" : lg === "uzl" ? "Yangi nusxa chiqdi — yangilash" : "Янги нусха чиқди — янгилаш";
       b.onclick = function () { b.disabled = true; go(v); };
@@ -247,6 +265,9 @@ body.kbon{padding-bottom:330px}
 .bnav button{flex:1;max-width:226px;min-height:60px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:13px;color:var(--mut);border-top:2px solid transparent}
 .bnav button .ar{font-size:20px;line-height:1.2}
 .bnav button[aria-current=true]{color:var(--red);border-top-color:var(--red);font-weight:600}
+.bnav button:disabled,.bk:disabled{opacity:.45;cursor:default}
+.bnav.nb9 button{font-size:10px;min-width:0;padding:0;white-space:nowrap}
+.bnav.nb9 button .ar{font-size:16px;line-height:1.5}
 .kbon .bnav{display:none}
 /* Telegram ичида ҳам тепадаги ‹ кўринади (Telegram BackButton и билан бирга) */
 body.tg .bnav{padding-bottom:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
@@ -568,22 +589,17 @@ table.cjt5 td{white-space:nowrap}
 <body>
 <div id="app"><div class="wrap boot"><div class="hero"><div class="ar" lang="ar">مَبْدَأُ الْقِرَاءَةِ</div></div><div class="bt"><i></i></div><p class="mut" id="bootm">Юкланмоқда…</p></div></div>
 <script>
-/* Бир саҳифа — икки илова: index.html — «Мабдаъул қироат», index.html?kitob=balogat — «Дурусул балоға» (фақат шу китоб).
-   Балоғат аввал «Мабдаъул қироат» ичида эди: эски ҳаволалар (#q9, #dars-905) ҳам балоғат иловасини очади. */
-/* Ботдаги «Дарслар» саҳифаси: илова шу ердан очилади, бош саҳифадаги ‹ шунга қайтаради */
-var UY = "https://muslimoff7700-svg.github.io/kofiya/tanlov.html";
-var BAL = /[?&]kitob=balogat(&|$)/.test(location.search);
-if (!BAL && /^#(q9|dars-9\d\d|sinov-q9\d\d)$/.test(location.hash)) { BAL = true; try { history.replaceState(null, "", "?kitob=balogat" + location.hash); } catch (x) {} }
-if (BAL) { document.title = "Дурусул балоға"; document.querySelector(".boot .ar").textContent = "دُرُوسُ الْبَلَاغَةِ"; }
+/* BAL, UNV, KIT — <head> да аниқланади */
+if (KIT.t) { document.title = KIT.t; document.querySelector(".boot .ar").textContent = KIT.ar; }
 </script>
 <div id="bd" class="bd"></div>
 <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true"><div class="shin"></div></div>
 <div id="kb" class="kb" aria-label="Arabic keyboard"></div>
 <script>
 /* Юклагич: аввал юкланиш экрани чизилади, кейин скриптлар шу тартибда ишлайди:
-   Telegram → til/uz.js ёки til/ru.js (фақат танланган тил) → til/data.js → (балоғатда til/uz-b.js, til/balogat.js) → app.js.
-   til/ даги файлларни tools/til.js илдиздаги data.js ва balogat.js дан ясайди.
-   Шу иловада тил ҳали танланмаган бўлса (LPK: қироатда S.lp, балоғатда S.lpb), аввал шу ернинг ўзида тил саҳифаси чиқади: тил файли танловдан кейин юкланади.
+   Telegram → til/uz.js ёки til/ru.js (фақат танланган тил) → til/data.js → (балоғатда til/uz-b.js, til/balogat.js; «Унвонул баён»да til/uz-u.js, til/unvon.js) → app.js.
+   til/ даги файлларни tools/til.js илдиздаги data.js, balogat.js ва unvon.js дан ясайди.
+   Шу иловада тил ҳали танланмаган бўлса (LPK: қироатда S.lp, балоғатда S.lpb, «Унвонул баён»да S.lpu), аввал шу ернинг ўзида тил саҳифаси чиқади: тил файли танловдан кейин юкланади.
    ?v= — шу саҳифанинг Last-Modified санаси (GitHub Pages уни ҳар чиқарилишда янгилайди): index.html билан скриптлар
    доим бир нусхадан бўлади, рақамни қўлда ўзгартириш керак эмас. sw.js шу манзилларни кешдан беради. */
 /* Тиллар: янги тил қўшилса — шу рўйхатга бир қатор (f — til/ даги файли), tools/til.js даги TILS га ҳам, app.js да UI таржималари */
@@ -595,10 +611,10 @@ var LANGS = [
 var VER = Date.parse(document.lastModified) / 1000 | 0;
 function langFile(k) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].k === k) return LANGS[i].f; return "uz"; }
 /* Тилнинг ўз файллари: k — тил калити */
-function langUrls(k) { var f = langFile(k); return ["til/" + f + ".js"].concat(BAL ? "til/" + f + "-b.js" : []).map(function (x) { return x + "?v=" + VER; }); }
+function langUrls(k) { var f = langFile(k); return ["til/" + f + ".js"].concat(KIT.s ? "til/" + f + KIT.s + ".js" : []).map(function (x) { return x + "?v=" + VER; }); }
 (function () {
-  var v = VER, own = [], m = document.getElementById("bootm"), st = {}, bad = false, LPK = BAL ? "lpb" : "lp";
-  try { st = JSON.parse(localStorage.getItem("mq.v1")) || {}; } catch (x) {}
+  var v = VER, own = [], m = document.getElementById("bootm"), st = {}, bad = false, LPK = KIT.lp;
+  try { st = JSON.parse(localStorage.getItem(KIT.hk)) || {}; } catch (x) {}
   var tx = function (u, r, l) { return st.lang === "ru" ? r : st.lang === "uzl" ? l : u; };
   if (st.theme && st.theme !== "auto") document.documentElement.dataset.theme = st.theme === "night" ? "dark" : "light";
   /* Telegram ўз кутиш экранини олиб ташласин (SDK даги ready() кейинроқ ишлайди) */
@@ -628,19 +644,19 @@ function langUrls(k) { var f = langFile(k); return ["til/" + f + ".js"].concat(B
   function start() {
     var T = langUrls(st.lang), q = "?v=" + v;
     m.textContent = tx("Юкланмоқда…", "Загрузка…", "Yuklanmoqda…");
-    own = [T[0], "til/data.js" + q].concat(BAL ? [T[1], "til/balogat.js" + q] : [], "app.js" + q);
+    own = [T[0], "til/data.js" + q].concat(KIT.src ? [T[1], KIT.src + q] : [], "app.js" + q);
     own.forEach(function (u, i) { put(u, i === own.length - 1 ? function () { if (!bad) setTimeout(keep, 1500); } : null, fail); });
   }
   put("https://telegram.org/js/telegram-web-app.js");
   if (st[LPK]) return start();
   /* Биринчи очилишда бир марта, ҳар иловада алоҳида: тил танлаш саҳифаси (иккинчисида танланган тил ажратиб турилади). Кейин тепадаги тил тугмасидан (app.js, langSheet) ўзгаради. Умумий файллар шу орада юкланиб туради */
   var app = document.getElementById("app"), boot = app.innerHTML;
-  ["til/data.js"].concat(BAL ? "til/balogat.js" : [], "app.js").forEach(function (f) { var l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = f + "?v=" + v; document.head.appendChild(l); });
-  app.innerHTML = '<header class="top"><div class="topin"><button class="ib" type="button" id="lback" aria-label="Дарслар"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></header><div class="wrap lang1"><div class="hero"><div class="ar" lang="ar">' + (BAL ? "دُرُوسُ الْبَلَاغَةِ" : "مَبْدَأُ الْقِرَاءَةِ") + '</div></div><h1><span>Тилни танланг</span><span lang="uz-Latn">Tilni tanlang</span><span lang="ru">Выберите язык</span></h1><div class="llist">' +
-    LANGS.map(function (x) { return '<button type="button" data-l1="' + x.k + '"' + ((st.lp || st.lpb) && (st.lang || "uzc") === x.k ? ' aria-pressed="true"' : "") + ' lang="' + (x.k === "uzc" ? "uz-Cyrl" : x.k === "uzl" ? "uz-Latn" : x.k) + '"><span>' + x.name + "</span></button>"; }).join("") + "</div></div>";
+  ["til/data.js"].concat(KIT.src || [], "app.js").forEach(function (f) { var l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = f + "?v=" + v; document.head.appendChild(l); });
+  app.innerHTML = '<header class="top"><div class="topin"><button class="ib" type="button" id="lback" aria-label="Дарслар"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></header><div class="wrap lang1"><div class="hero"><div class="ar" lang="ar">' + KIT.ar + '</div></div><h1><span>Тилни танланг</span><span lang="uz-Latn">Tilni tanlang</span><span lang="ru">Выберите язык</span></h1><div class="llist">' +
+    LANGS.map(function (x) { return '<button type="button" data-l1="' + x.k + '"' + ((st.lp || st.lpb || st.lpu) && (st.lang || "uzc") === x.k ? ' aria-pressed="true"' : "") + ' lang="' + (x.k === "uzc" ? "uz-Cyrl" : x.k === "uzl" ? "uz-Latn" : x.k) + '"><span>' + x.name + "</span></button>"; }).join("") + "</div></div>";
   document.getElementById("lback").onclick = function () { location.replace(UY); };
   app.querySelectorAll("[data-l1]").forEach(function (b) { b.onclick = function () {
-    st.lang = b.dataset.l1; st[LPK] = 1; try { localStorage.setItem("mq.v1", JSON.stringify(st)); } catch (x) {}
+    st.lang = b.dataset.l1; st[LPK] = 1; try { localStorage.setItem(KIT.hk, JSON.stringify(st)); } catch (x) {}
     app.innerHTML = boot; m = document.getElementById("bootm"); window.scrollTo(0, 0); start();
   }; });
 })();

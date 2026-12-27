@@ -57,7 +57,7 @@ const CLS = { "ما": "REL NEG PREV SUB SUP INTG COND", "مَن": "REL COND INTG
 
 /* ---- Иловадаги сўзлар: қўлда ---- */
 /* Шакли бир хил, маъноси бутунлай бошқа: тугма чиқмасин */
-const DROP = new Set(("musa_alat q_hayy b_hayya b_khalisa b_nashr b_nashr_t b_bayn futur qitt sharib b_insan_a q3e_ayn_t b_ayn_dh b_bayt_sh b_shatr b_kaf b_nun q_nusb hijr q3b_uff q3b_tasrih q3e_maqsura q3c_jariya q3e_jariya p_sayr2 b_salam_sh muharram ahad_d jadd q2f_tayr_m q3d_hawl_q b_amm_n b_qasr b_qalb_n " +
+const DROP = new Set(("musa_alat q_hayy b_hayya b_khalisa b_nashr b_nashr_t b_bayn futur qitt sharib b_insan_a q3e_ayn_t b_ayn_dh b_bayt_sh b_shatr b_kaf b_nun q_nusb hijr q3b_uff q3b_tasrih q3e_maqsura q3c_jariya q3e_jariya p_sayr2 b_salam_sh muharram ahad_d jadd q2f_tayr_m q3d_hawl_q b_amm_n b_qasr b_qalb_n u_qalb u_ana_v u_amalla u_dhakka u_farsh u_baliya u_khalla " +
   "q2c_hasan_n b_fadl_n b_walid_n q_ma_taajjub p_ma_ibh b_lam_ist b_ayy_kamal q2c_rubba q2c_anna b_fasl_b q3d_nahw_tarz b_sabt q_sabata p_ha_sawt q3e_ay b_ay_n b_khal_z q2f_awa q_hawa_v b_sayyara q2c_hara q2e_ana p_qaruba q3d_hasaba q2f_aqala_b q2c_kamil_n q_halan q2d_bikhayr iqd q2b_qaida qima").split(" "));
 /* Кўплиги бор, лекин Қуръондаги кўплик унинг эмас */
 const NPL = new Set("q_manzila q3d_mawqia q_nisab b_alam_n q3e_alam".split(" "));
@@ -65,7 +65,7 @@ const NPL = new Set("q_manzila q3d_mawqia q_nisab b_alam_n q3e_alam".split(" "))
 const NN = (r, l) => `N|${r}|${N(l)}`;
 /* Луғатда ўзаги ёзилмаганлар: ўзаги (фақат ўзакдошлари чиқади) */
 const RTX = Object.fromEntries("p_mirar مرر,p_wast وسط,mamluhan ملح,p_shaqiq شقق,p_jiddan جدد,q2e_li_yaslama سلم,q2e_li_tuhdira حضر,q2b_bil_hila حول,q2c_li_ajl أجل,ifhamna فهم,badalaha بدل,q_halan حول".split(",").map((x) => x.split(" ")));
-const MAP = Object.assign({ q_nujaza: "V|جزي|3", taktubu: "V|كتب|1", taktubina: "V|كتب|1", yaktubna: "V|كتب|1", liyaktuba: "V|كتب|1", taqrau: "V|قرأ|1", taqrana: "V|قرأ|1", liyaqraa: "V|قرأ|1", dhahabna: "V|ذهب|1", rajatunna: "V|رجع|1", tusawi: "V|سوي|3", atakahu: "V|عطو|4", atatha: "V|طوع|4", p_khallini: "V|خلو|2", p_takdhibuni: "V|كذب|1", p_yuadd: "V|عدد|1", q_sara: "V|صير|1",
+const MAP = Object.assign({ u_rahman: "N|رحم|رَحمان", q_nujaza: "V|جزي|3", taktubu: "V|كتب|1", taktubina: "V|كتب|1", yaktubna: "V|كتب|1", liyaktuba: "V|كتب|1", taqrau: "V|قرأ|1", taqrana: "V|قرأ|1", liyaqraa: "V|قرأ|1", dhahabna: "V|ذهب|1", rajatunna: "V|رجع|1", tusawi: "V|سوي|3", atakahu: "V|عطو|4", atatha: "V|طوع|4", p_khallini: "V|خلو|2", p_takdhibuni: "V|كذب|1", p_yuadd: "V|عدد|1", q_sara: "V|صير|1",
   q2b_zahruhu: "N|ظهر|ظَهر", sayyidi: "N|سود|سَيِّد", p_azim_x: "N|عظم|عَظيم", q_rubbama: "W|رُبَما", q3e_larubbama: "W|رُبَما", b_dha_ish: "W|ذا", p_man: "P|من|*", b_ura: "V|رأي|4", b_nuzzila: "V|نزل|2", taala: "V|علو|4", taalay: "V|علو|4", hati: "V|هات|1", hati_yi: "V|هات|1", ibriq: NN("برق", "أَبارِيق"), q_dhat: "N||+ذَاتُ", q_ashya: NN("شيأ", "شَىْء"), q2c_hasan_n: undefined, indi: NN("عند", "عِند"), indaka: NN("عند", "عِند"), indahu: NN("عند", "عِند"), indana: NN("عند", "عِند"), ayy: NN("أيي", "أَيّ"), q_dhu: NN("", "ذُو"),  q3d_baliya: "V|بلو|1|+بَلِيَ", allah: NN("أله", "اللَّه"), p_laysa: "V|ليس|1", b_nima_v: "V|نعم|1", ma: "P|ما|INTG", q_ma_z: "P|ما|SUP", q_ma_m: "P|ما|REL", p_ma_n: "P|ما|NEG", b_ma_ist: "P|ما|INTG", b_ma_mws: "P|ما|REL", b_ma_shart: "P|ما|COND", b_ma_msd: "P|ما|SUB",
   man: "P|من|INTG", b_man_ist: "P|من|INTG", b_man_mws: "P|من|REL", b_man_sh: "P|من|COND", q_la: "P|لا|NEG", p_la_n: "P|لا|PRO", p_la_nj: "P|لا|NEG", p_in: "P|ءِن|COND", q_idha_f: "P|ءِذا|SUR", p_idha: "P|ءِذا|T", p_lamma: "P|لَمّا|T", b_lamma_j: "P|لَمّا|NEG",
   q_li: "P|ل|P", lam_milk: "P|ل|P", p_lam_kay: "P|ل|PRP", b_lam_amr: "P|ل|IMPV", q_lam_t: "P|ل|EMPH", p_hamza: "P|ء|", q_idh: "P|ءِذ|", b_idh: "P|ءِذ|", p_naam: "P|نَعَم|", ya: "P|ي|", q_wa: "P|و|", q_fa: "P|ف|", p_ka: "P|ك|", bi: "P|ب|", p_sa: "P|س|", b_ta_qasam: "P|ت|", ala: "P|عَلى|", q_ala: "P|عَلى|", b_dha_ish: null },
@@ -97,8 +97,9 @@ async function appWords() {
   const src = fs.readFileSync(path.join(ROOT, "app.js"), "utf8").replace("const NREG = {}", "const NREG = globalThis.__NREG = {}");
   if (!src.includes("__NREG")) throw new Error("app.js да NREG топилмади");
   await p.route("**telegram.org/**", (r) => r.abort()); await p.route("**/app.js*", (r) => r.fulfill({ contentType: "text/javascript", body: src })); await p.route("**/quron/**", (r) => r.abort());
-  await p.addInitScript(() => localStorage.setItem("mq.v1", '{"lang":"uzc","lp":1,"lpb":1}'));
+  await p.addInitScript(() => localStorage.setItem("mq.v1", '{"lang":"uzc","lp":1,"lpb":1,"lpu":1}'));
   await p.goto("file://" + ROOT + "/index.html"); await p.waitForSelector(".bnav");
+  await p.addScriptTag({ path: path.join(ROOT, "unvon.js") }); /* «Унвонул баён» луғати (u_*) ўз файлида */
   const o = await p.evaluate(() => { const vb = {}; for (const k in D) { if (!D[k].f) continue; const a = new Set(); for (const t of ["madi", "mud", "amr", "nsb", "jhd", "madi.p", "mud.p"]) try { (vbF(k, t) || []).forEach((y) => typeof y === "string" && a.add(y)); } catch (e) {} vb[k] = [...a]; }
     return { vb, D: Object.entries(D).map(([k, x]) => ({ k, ar: x.ar || "", f: x.f || "", r: x.s && x.s.r || "", t: x.s && x.s.t || "", pl: x.pl || "", uz: x.uz || "" })), nl: NAHV.lessons.length, sl: SARF.lessons.length }; });
   const jw = new Set();
