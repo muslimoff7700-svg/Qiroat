@@ -2,8 +2,8 @@
 import json,subprocess,array,base64,math
 from concurrent.futures import ThreadPoolExecutor
 from ovoz_uz import S,ZB,fn,P,say
-SR=44100;FPS=25
 import os,re
+SR=44100;FPS=int(os.environ.get("FPS","25"))
 B=json.load(open(P+'tanlov.json'));os.makedirs(P+'chiqish',exist_ok=True);Z=ZB
 def wt(t,al):
     # экрандаги матннинг ҳар ҳарфи учун вақт: сўзма-сўз мослаш (ўқитилган матн охири бошқача ёзилган)

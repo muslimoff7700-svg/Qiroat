@@ -24,7 +24,9 @@ const sm=(q)=>{let d='';for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.len
 function rr(x,y,w,h,col,lw=5){const r=26,q=[],j=()=>rnd()*3,ln=(x1,y1,x2,y2)=>{const n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/90));for(let i=0;i<=n;i++)q.push([x1+(x2-x1)*i/n+j(),y1+(y2-y1)*i/n+j()])};
  ln(x+w-r,y,x+r,y);ln(x,y+r,x,y+h-r);ln(x+r,y+h,x+w-r,y+h);ln(x+w,y+h-r,x+w,y+r);return P(sm(q),col,lw)}
 function circ(x,y,a,b,col,lw=5){const q=[];for(let i=0;i<14;i++){const t=-Math.PI/2-i/14*2*Math.PI;q.push([x+Math.cos(t)*(a+rnd()*5),y+Math.sin(t)*(b+rnd()*5)])}return P(sm(q),col,lw)}
-const st=(p,t0,t1,o={})=>add('stroke',p,t0,t1,o),rc=(e)=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,cx:r.x+r.width/2}};
+const st=(p,t0,t1,o={})=>add('stroke',p,t0,t1,o),rc=(e)=>{const r=e.getBoundingClientRect(),k=RZ?RZ.k:1,x=(r.x-(RZ?RZ.x:0))/k,y=(r.y-(RZ?RZ.y:0))/k,w=r.width/k;return{x,y,w,h:r.height/k,cx:x+w/2}};
+// Instagram учун (QISQA=1): ҳаммаси кичрайиб, тугмалар ёпмайдиган жойга сурилади; фон чизиқлари тўлиқ қолади
+var RZ=null;function reels(){RZ={k:.86,x:75.6,y:130};document.body.insertAdjacentHTML('beforebegin','<style>html{background:#f0ede1;overflow:hidden}body{background:none!important;overflow:visible!important;transform-origin:0 0;transform:translate(75.6px,130px) scale(.86)}#hd{overflow:visible}</style>');document.documentElement.insertBefore($('bg'),document.body)}
 const at=(e,s)=>{const i=e.t.indexOf(s);if(i<0)console.error('AT '+s);return e.st+(e.c?e.c[Math.max(0,i)]:e.d*Math.max(0,i)/e.t.length)};
 function dots(lb,t0,t1,y){const e=T(`${lb} <span class=dt>●</span> <span class=dt>●</span> <span class=dt>●</span>`,540,y,46,{col:GN});fade(e,t0);e.querySelectorAll('.dt').forEach((d,i)=>add('dot',d,t0+(t1-t0)*i/3,t0+(t1-t0)*i/3+.01));return e}
 function pic(k,y,h,t0){const v=IM[k],e=T(v,540,y,h*.82,{css:`height:${h}px;line-height:${h}px;`});const s=e.querySelector('svg');if(s)s.style.height=h+'px';add('pop',e,t0,t0+.4);return e}
