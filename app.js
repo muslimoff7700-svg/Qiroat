@@ -488,6 +488,8 @@ function rJumla(ts, i) { let a = i, b = i;
     if (rIsConj(z, y)) { let n = b + 2; while (n < ts.length && !ts[n].p && isP(n)) n++; if (n < ts.length && rIsVerb(rX(ts, n))) break; }
     if (b + 1 !== i && y && rIsVerb(y) && y.r !== "mudari_ns" && !isP(b) && !rIsConj(ts[b], rX(ts, b)) && b >= i) break;
     if (y && /^(munada|harfnida)$/.test(y.r || "")) break;
+    /* сўроқ ҳамзаси янги жумлани бошлайди (هَبْهُ ارْعَوَى بَعْدَ الْعِتَابِ أَلَمْ تَكُنْ …) */
+    if (vh && b >= i && z.j && strip(z.w) === "أ" && y && /اسْتِفْهَام/.test(y.ar || "")) break;
     /* «لَا تَطَأْ أَرْضًا وَطِئَهَا … إِلَّا»: إِلَّا олдинги инкорники, ички жумлага кирмайди */
     if (vh && b + 1 > i && strip(z.w) === "إلا" && a > 0 && rKind(rX(ts, i)) && rKind(rX(ts, i)).jm && !ts.slice(a, b + 1).some((t) => !t.p && NFW.test(strip(t.w))) && ts.slice(0, a).some((t) => !t.p && NFW.test(strip(t.w)))) break;
     if (vh && b + 1 > i && y && (/^(mubtada|khabar)$/.test(y.r || "") || /ضَمِيرُ فَصْلٍ/.test(y.ar || ""))) break;
@@ -614,7 +616,10 @@ function amlInfo(ts, i, prev) {
       if (/(?:لِلْمَصْدَرِ|لِاسْمِ الْفَاعِلِ) \{tq\}/.test(ar) && t.tq) { const f = fx(t.tq); if (f) { R.nm = true; return Object.assign(R, f); } }
       if (/لِلْمَصْدَرِ|لِاسْمِ الْفَاعِلِ|لِاسْمِ الْفِعْلِ/.test(ar)) { R.nm = true; return ret(rBack(ts, a - 1, (j, y) => (y && !rIsHarf(y) ? true : undefined), { max: 4 })); }
       if (/^لَفْظٌ مَحْكِيٌّ/.test(ar)) return ret(aQul(ts, a));
-      const fwd = /مُقَدَّمٌ/.test(ar) || /سْمُ (?:اسْتِفْهَامٍ|شَرْطٍ)/.test(c0); if (fwd) R.mq = true; const kv = aVerb(ts, a, b, fwd); return ret(kv >= 0 ? kv : aQul(ts, a)); }
+      const fwd = /مُقَدَّمٌ/.test(ar) || /سْمُ (?:اسْتِفْهَامٍ|شَرْطٍ)/.test(c0); if (fwd) R.mq = true; let kv = aVerb(ts, a, b, fwd);
+      /* إِذَا дан кейинги феъл лозим бўлса, мафъул ундан эмас, إِذَا дан олдинги феълдан (تَلْقَى إِذَا أَذْنَبْتَ مَنْ يَصْفَحُ) */
+      if (!fwd && kv > 1 && kv < a && VBL.has(ts[kv].d) && !ts[kv - 1].p && /^اذا$/.test(mNorm(ts[kv - 1].w))) { const k = aVerb(ts, kv - 1, kv - 1, false); if (k >= 0 && k < kv - 1) kv = k; }
+      return ret(kv >= 0 ? kv : aQul(ts, a)); }
     case "mafmutlaq": { R.nb = /نَائِبٌ عَنِ الْمَفْعُولِ/.test(c0); const mn = ar.match(/(?:لِاسْمِ الْفَاعِلِ|لِلْمَصْدَرِ|مُطْلَقٌ لِلْفِعْلِ)\s*\(([^)]+)\)/); if (mn) { const f = fx(fill(mn[1], t.tq)); if (f) { if (!/لِلْفِعْلِ/.test(mn[0])) R.nm = true; return Object.assign(R, f); } } const k = aVerb(ts, a, b, /مُطْلَقٌ مُقَدَّمٌ/.test(ar)); if (k >= 0) return ret(k);
       R.nm = true; return ret(rBack(ts, a - 1, (j, y) => (!y || rIsHarf(y) || mIsNoun(y) ? undefined : true), { max: 4 })); }
     case "mafullih": if (/لِلْمَصْدَرِ \{tq\}/.test(ar) && t.tq) { const f = fx(t.tq); if (f) { R.nm = true; return Object.assign(R, f); } }
@@ -4954,7 +4959,7 @@ const VRN = `
 طَرْبُوشٌ // طُرْبُوشٌ // x // dkh:133:142 // طربُوش: بفتح فسكون نوع من غطاء الرأس أحمر اللون. // Тарбуш — биринчи ҳарфи фатҳали, иккинчиси сукунли: қизил рангли бош кийим тури. // Тарбуш — первая буква с фатхой, вторая с сукуном: вид головного убора красного цвета.
 حَرَاكٌ // حِرَاكٌ // x // swb:2082:1/315 // أجمعت المعاجم على ضبط الكلمة بالفتح، وذكر الزبيدي رواية شاذة بالكسر ثم عقب بقوله إنه لا يلتفت إليها. // Луғатларнинг ҳаммаси бу сўзни фатҳа билан берган; Забидий касрали якка-ёлғиз бир ривоятни келтириб, унга эътибор берилмайди, деган. // Все словари единодушно дают это слово с фатхой; аз-Забиди упомянул единичную передачу с кясрой и добавил, что внимания она не заслуживает.
 ظَشٌّ // ظُشٌّ، ظِشٌّ // x // qms:573:597 // الظَّشُّ: المَوْضِعُ الخَشِنُ مِثلُ الشَّظَفِ. // Зашш (ظ фатҳали) — ғадир-будур жой. // Зашш (с фатхой ظ) — неровное, грубое место.
-`.trim().split("\n").map((x, i) => { const [m, o, g, s, ar, uz, ru, nu, nr] = x.split(" // "), [b, pg, p] = s.split(":"), k = "vr_" + i;
+سَبُعٌ // سَبْعٌ، سَبَعٌ // m // qms:702:726 // والسَّبُعُ، بضم الباءِ وفتحها وسُكونِها: المُفْتَرِسُ من الحَيَوانِ. // Сабуъ (ب заммали, фатҳали ёки сукунли) — йиртқич ҳайвон. // Сабу‘ (ب с даммой, фатхой или сукуном) — хищный зверь.`.trim().split("\n").map((x, i) => { const [m, o, g, s, ar, uz, ru, nu, nr] = x.split(" // "), [b, pg, p] = s.split(":"), k = "vr_" + i;
   K[k] = { s: b, p: p.replace(/^0\//, ""), u: `https://shamela.ws/book/${VRB[b]}/${pg}`, ar, uz, ru }; return { m, o: o.split("، "), g, k, n: nu ? NT(nu, nr) : null }; });
 let VRI = null, VRK = {};
 const vrFirst = (s) => String(s || "").replace(/\s*\(.*$/, "");
@@ -4967,7 +4972,7 @@ function vrnRow(v) { return `<dt>${esc(LL("Ўқилиши", "Огласовка"
   : v.g === "x" ? `${vrA(v.m)} <b class="vry">✓</b>${vrS(LL("тўғриси шу", "правильно так"))} · ${v.o.map(vrA).join("، ")}${vrS(LL("эмас", "— неверно"))}`
   : `${vrA(v.m)} <b class="vry">✓</b>${vrS(v.g === "+" ? LL("тўғрироғи", "предпочтительнее") : LL("асосийси", "основная форма"))} · ${v.o.map(vrA).join("، ")}${vrS(LL("ҳам жоиз", "тоже допустимо"))}`}</dd>`; }
 /* Шеърда вазн учун иккинчи шакли қолдирилган жойлар */
-const VRNP = { "238:2:3": "عُمْر", "238:3:6": "عُمْر", "350:3:4": "عُمْر", "329:21:3": "عُنْق", "249:1:2": "مَلْك" };
+const VRNP = { "238:2:3": "عُمْر", "238:3:6": "عُمْر", "350:3:4": "عُمْر", "329:21:3": "عُنْق", "249:1:2": "مَلْك", "860:17:0": "سَبْع", "860:17:1": "سَبْع" };
 function vrnBox(v, w, lem, at) { const vz = VRNP[at], o = v.o.join("، "), all = [v.m].concat(v.o), cur = all.find((x) => nst(x) === nst(w || "")) || all.find((x) => nst(x) === nst(vrFirst(lem))), many = v.o.length > 1;
   return nhBox(LL(`${v.m} / ${o}: қайси бири тўғри?`, `${v.m} / ${o}: как правильно?`), "", [
     v.g === "x" ? LL(`**Тўғриси — ${v.m}**: луғатларда шундай берилган. ${o} эса луғатларда йўқ ёки қабул қилинмаган: шундай ўқиманг.`, `**Правильно ${v.m}**: так это слово дано в словарях. Формы ${o} в словарях нет, или она ими не принята: так не читайте.`)
