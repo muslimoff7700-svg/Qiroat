@@ -1,11 +1,11 @@
 {
 /* ================= Ҳолат ================= */
-const store = (() => { try { const s = localStorage.getItem("mq.v1"); return s ? JSON.parse(s) : {}; } catch (e) { return {}; } })();
+const store = (() => { try { const s = localStorage.getItem(KIT.hk); return s ? JSON.parse(s) : {}; } catch (e) { return {}; } })();
 const S = Object.assign({ lang: "uzc", theme: "auto", fs: 30, lv: {}, prev: {}, sh: {}, hv: {}, hm: {}, tr: false, ctab: "m", rate: "0.8", srs: {}, st: {}, er: [], tb: {}, pg: {}, tour: {} }, store);
-/* Илова: BAL (index.html) — «Дурусул балоға» (?kitob=balogat), UNV — «Унвонул баён» (?kitob=unvon), акс ҳолда «Мабдаъул қироат». SOLO — бир китобли илова (BAL ёки UNV). Хотира (S) умумий; охирги дарс ва якуний синов натижаси ҳар иловада ўзиники */
+/* Илова: BAL (index.html) — «Дурусул балоға» (?kitob=balogat), UNV — «Унвонул баён» (?kitob=unvon), акс ҳолда «Мабдаъул қироат». SOLO — бир китобли илова (BAL ёки UNV). Хотира (S): қироат ва балоғатники умумий (охирги дарс ва якуний синов натижаси ҳар бирида ўзиники), «Унвонул баён»ники алоҳида (калитлари — KIT, index.html) */
 const SOLO = BAL || UNV, LASTK = BAL ? "lastb" : UNV ? "lastu" : "last", MXALL = BAL ? "allb" : UNV ? "allu" : "all", LPK = KIT.lp; /* LPK — шу иловада тил танланган (index.html даги тил саҳифаси ёзади) */
 if (/^dars-9\d\d$/.test(S.last || "")) { S.lastb = S.lastb || S.last; delete S.last; }
-const save = () => { try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} tgCloudSave(); };
+const save = () => { try { localStorage.setItem(KIT.hk, JSON.stringify(S)); } catch (e) {} tgCloudSave(); };
 const goUy = () => location.replace(UY);
 /* ================= Telegram Mini App ================= */
 const TG = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined && window.Telegram.WebApp.platform !== "unknown") ? window.Telegram.WebApp : null;
@@ -16,14 +16,14 @@ function tgCloudSave() {
   if (!TGC) return; clearTimeout(tgCloudT);
   tgCloudT = setTimeout(() => { try {
     const js = JSON.stringify(S), n = Math.ceil(js.length / 4000); if (n > 900) return;
-    for (let i = 0; i < n; i++) TGC.setItem("mq" + i, js.slice(i * 4000, (i + 1) * 4000));
-    TGC.setItem("mqn", String(n));
+    for (let i = 0; i < n; i++) TGC.setItem(KIT.ck + i, js.slice(i * 4000, (i + 1) * 4000));
+    TGC.setItem(KIT.cn, String(n));
   } catch (e) {} }, 1500);
 }
 function tgCloudLoad(done) {
   if (!TGC) return;
-  try { TGC.getItem("mqn", (err, v) => { const n = +v; if (err || !n) return;
-    const ks = Array.from({ length: n }, (_, i) => "mq" + i);
+  try { TGC.getItem(KIT.cn, (err, v) => { const n = +v; if (err || !n) return;
+    const ks = Array.from({ length: n }, (_, i) => KIT.ck + i);
     TGC.getItems(ks, (e2, o) => { if (e2 || !o) return; try { const d = JSON.parse(ks.map((k) => o[k] || "").join("")); done(d); } catch (e) {} });
   }); } catch (e) {}
 }
@@ -32,7 +32,7 @@ if (TG) {
   try { TG.ready(); TG.expand(); } catch (e) {}
   if (tgV("7.7")) try { TG.disableVerticalSwipes(); } catch (e) {}
   const hasLocal = Object.keys(store).some((k) => !/^(lang|lp[bu]?)$/.test(k)); /* шуларни index.html даги тил саҳифаси ёзади */
-  tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d, { lang: S.lang, [LPK]: 1 }); try { localStorage.setItem("mq.v1", JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
+  tgCloudLoad((d) => { if (hasLocal || !d || typeof d !== "object") return; Object.assign(S, d, { lang: S.lang, [LPK]: 1 }); try { localStorage.setItem(KIT.hk, JSON.stringify(S)); } catch (e) {} if (typeof render === "function") render(); });
   if (tgV("6.1")) TG.BackButton.onClick(() => {
     if (document.querySelector("#sheet.open")) { if (QW) qBack(); else closeSheet(); return; }
     const b = document.querySelector('.top .ib[aria-label=back]'); if (b) b.click(); else goUy();
@@ -1679,7 +1679,7 @@ let LNGW = 0;
 function setLang(k, el) {
   if (langFile(k) === $til) { S.lang = k; save(); return true; }
   if (LNGW) return false; LNGW = 1; if (el) el.insertAdjacentHTML("beforeend", "<b>…</b>");
-  const go = () => { S.lang = k; save(); try { sessionStorage.setItem("mq.y", location.hash + "|" + window.scrollY); } catch (e) {} location.reload(); };
+  const go = () => { S.lang = k; save(); try { sessionStorage.setItem(KIT.sy, location.hash + "|" + window.scrollY); } catch (e) {} location.reload(); };
   if (location.protocol === "file:") { go(); return false; }
   Promise.all(langUrls(k).map((u) => fetch(u).then((r) => { if (!r.ok) throw 0; return (window.caches ? caches.open("qiroat").catch(() => null) : Promise.resolve(null)).then((c) => (c ? c.put(u, r) : r.blob())); })))
     .then(go, () => { LNGW = 0; const b = el && el.querySelector("b"); if (b) b.remove(); toast(T("langNo")); });
@@ -6018,5 +6018,5 @@ if (document.fonts && document.fonts.ready) { document.fonts.ready.then(() => re
 window.addEventListener("hashchange", route);
 route();
 /* Тил алмашгандан кейин ўша жойга қайтиш (setLang) */
-try { const y = sessionStorage.getItem("mq.y"); if (y) { sessionStorage.removeItem("mq.y"); const [h, t] = y.split("|"); if (h === location.hash) setTimeout(() => window.scrollTo(0, +t), 60); } } catch (e) {}
+try { const y = sessionStorage.getItem(KIT.sy); if (y) { sessionStorage.removeItem(KIT.sy); const [h, t] = y.split("|"); if (h === location.hash) setTimeout(() => window.scrollTo(0, +t), 60); } } catch (e) {}
 }
