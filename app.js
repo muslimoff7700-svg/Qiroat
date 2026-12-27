@@ -480,6 +480,7 @@ function rMubtada(ts, a, U, fwd) { let hd = -1, k = rBack(ts, a - 1, (j, y) => {
   if (k < 0 && fwd) for (let j = U[U.length - 1] + 1; j < ts.length; j++) { const y = rX(ts, j); if (y && (y.r === "mubtada" || /مُبْتَدَأٌ/.test(rC0(y.ar)))) { k = j; break; } }
   return k; }
 /* жумла чегараси: феълдан олдинги юкламалар (لَا، قَدْ…) билан, кейинги тиниш белгиси ёки «وَ + феъл»гача */
+const NFW = /^[وف]?(?:ما|لا|لم|لن|ليس|ليست|لست|إن|هل)$/;
 function rJumla(ts, i) { let a = i, b = i;
   const isP = (k) => { const y = rX(ts, k); return !!y && rIsHarf(y) && !rIsConj(ts[k], y) && !/جَر|تَوْكِيدٍ وَنَصْبٍ|مُشَبَّهٌ|نَاسِخ|نِدَاءٍ|تَنْبِيهٍ/.test(y.ar || "") && !/^(ان|لان|فان|وان|ليت|لعل|لكن|كان|يا)/.test(mNorm(ts[k].w)); }, vh = rIsVerb(rX(ts, i));
   while (a > 0 && !ts[a - 1].p && isP(a - 1)) a--;
@@ -487,6 +488,8 @@ function rJumla(ts, i) { let a = i, b = i;
     if (rIsConj(z, y)) { let n = b + 2; while (n < ts.length && !ts[n].p && isP(n)) n++; if (n < ts.length && rIsVerb(rX(ts, n))) break; }
     if (b + 1 !== i && y && rIsVerb(y) && y.r !== "mudari_ns" && !isP(b) && !rIsConj(ts[b], rX(ts, b)) && b >= i) break;
     if (y && /^(munada|harfnida)$/.test(y.r || "")) break;
+    /* «لَا تَطَأْ أَرْضًا وَطِئَهَا … إِلَّا»: إِلَّا олдинги инкорники, ички жумлага кирмайди */
+    if (vh && b + 1 > i && strip(z.w) === "إلا" && a > 0 && rKind(rX(ts, i)) && rKind(rX(ts, i)).jm && !ts.slice(a, b + 1).some((t) => !t.p && NFW.test(strip(t.w))) && ts.slice(0, a).some((t) => !t.p && NFW.test(strip(t.w)))) break;
     if (vh && b + 1 > i && y && (/^(mubtada|khabar)$/.test(y.r || "") || /ضَمِيرُ فَصْلٍ/.test(y.ar || ""))) break;
     if (y && rKind(y) && rKind(y).jm && b + 1 !== i) break; b++; }
   while (b > i && rIsConj(ts[b], rX(ts, b))) b--;
