@@ -872,12 +872,21 @@ const jfJw = (ts, v, g, at) => { const J = at(v); return !!J && /^j[wz]$/.test(J
 function jmDraw(ts, prev, R, tl, cap) { let all = ts, U = R.u, tg = R.tg; if (R.tgp != null) { all = prev.concat([{ p: "‖" }], ts); const off = prev.length + 1; U = U.map((k) => k + off); tg = R.tgp; }
   const { h, ut } = mutStrip(all, U, tg != null ? tg : null, R.g || (R.k === "no" ? JNO : null), null, null);
   return `<div class="mtb rlb"><p class="mtl">${esc(tl)}</p>${R.k === "mq" ? "" : `<div class="mts" lang="ar" dir="rtl"><svg class="mta" aria-hidden="true"></svg>${h}</div>`}<p class="mtc">${arMix(cap(ut, tg != null ? all[tg].w : R.g || ""))}</p></div>`; }
+/* «:» дан кейинги гап хабар, накра ёки فَ билан бошланса ҳам (قِيلَ: فَمَا الْعَجْزُ؟، قَالَ: مَنْ أَنْتَ؟، بِقَوْلِهِ: …) — мақулул қавл; سَأَلَ/سُئِلَ дан кейин — иккинчи мафъул */
+const QWM = /^(?:ب)?قول(?:ه|ها|هم|هما|ي|ك)$/, QSL = /^[وف]?(?:سأل|سألت|سألوا|سئل|سئلت|يسأل|اسأل)(?:ه|ها|هم|هما|ني|نا|ك)?$/;
+function mqBeg(ts, i, prev, J) { const x = rX(ts, i); if (!x || !(rIsVerb(x) || x.r === "mubtada" || isInn(ts[i], x)) || (rKind(x) || {}).jm || (aKind(x) || {}).jm) return null;
+  const wf = (z) => !z.p && /^[وف]$/.test(strip(z.w)), sk = (z) => wf(z) || z.p === "||" || /^[«"“]$/.test(z.p || ""); let c = (J && J.u && J.u.length ? Math.min(i, ...J.u) : jmBeg(ts, i)) - 1; while (c >= 0 && sk(ts[c])) c--;
+  let Z = ts, pv = false; if (c < 0) { if (!prev) return null; Z = prev; pv = true; c = prev.length - 1; while (c >= 0 && /^[«"“]$|^\|\|$/.test(prev[c].p || "")) c--; } if (c < 0 || Z[c].p !== ":") return null;
+  for (let j = c - 1, n = 0; j >= 0 && n < 12; j--, n++) { const w = Z[j]; if (w.p) { if (w.p === "||") continue; return null; } const b = strip(w.w), q = QWL.test(b) || QWM.test(b), s = QSL.test(b); if (!q && !s) { if (rIsVerb(rX(Z, j)) && !/^رضي$/.test(b)) return null; continue; }
+    const u = J && J.u || (rIsVerb(x) ? rJumla(ts, i) : jmSpan(ts, i)), R = { u, [pv ? "tgp" : "tg"]: j }; return s ? Object.assign(R, { k: "mz", fr: 1 }) : R; }
+  return null; }
 function jmCtx(X) { const l = LESSONS.find((x) => x.id === X.li); if (!l || !l.text[X.si]) return null; const ts = l.text[X.si].a.map(tok), prev = X.si > 0 ? l.text[X.si - 1].a.map(tok) : null; const id = X.li + ":" + X.si + ":" + X.ti; let J = jmInfo(ts, X.ti, prev, id), Q = mqInfo(ts, X.ti, prev), Q2 = null;
   if (J && J.k === "xx") J = null;
   else if (!J && l.part !== 9 && rIsVerb(rX(ts, X.ti))) { J = jmFree(ts, X.ti, prev, id); if (J && J.q) { if (Q) Q2 = J.q; else Q = J.q; J = null; } }
   else if (!J && !Q && l.part !== 9 && isInn(ts[X.ti], rX(ts, X.ti))) { J = jplInn(ts, X.ti, prev, id); if (J.k === "Q") { Q = J; J = null; } }
   else if (!J && !Q && l.part !== 9) J = jmMub(ts, X.ti, prev, id);
   else if (!J && (!Q || Q.me) && l.part === 9) { J = jm9(ts, X.ti, prev, id); if (J && J.k === "Q") { if (Q) Q2 = J; else Q = J; J = null; } }
+  if (l.part !== 9 && !Q2 && (!Q || Q.me) && (!J || J.k === "no")) { const M = mqBeg(ts, X.ti, prev, J); if (M && M.k) J = M; else if (M) { Q2 = M; J = null; } }
   return { ts, prev, J, Q, Q2 }; }
 /* JMN: "дарс:гап:сўз" — шу жумланинг маъносидан билинадиган қўшимча изоҳ */
 const JMN = { "33:6:13": ["Бу ерда у бормаслик сабабини айтади: «бормайман, (чунки) мен жуда бандман».", "Здесь оно называет причину отказа: «не пойду, (потому что) я очень занята»."] };
@@ -1005,7 +1014,7 @@ const jplQv = (w) => /^[وف]?(قيل|يقال)$/.test(strip(w)) ? jplMk(["نَ�
 function jplHead(L0, si, ts, prev, i) { const x = rX(ts, i); if (!x) return null; const id = `${L0.id}:${si}:${i}`, inn = isInn(ts[i], x), vb = rIsVerb(x); if (!inn && !vb && x.r !== "mubtada") return null;
   let T = null, u = null; const wd = (J) => J.tgp != null ? prev[J.tgp].w : J.tg != null ? ts[J.tg].w : J.g || "";
   const mk = jplMk, qv = jplQv; let kd = null, tk = null;
-  if (inn && L0.part !== 9) { const J = jplInn(ts, i, prev, id); if (!J) return null; u = J.u; kd = J.k; tk = J.tg; const w = wd(J); if (J.k === "Q") T = qv(w); else { const a = jplT(J, w); if (!a) return null; T = mk(a, a[3], a[4]); } }
+  if (inn && L0.part !== 9) { let J = jplInn(ts, i, prev, id); if (!J) return null; if (J.k === "no") { const M = mqBeg(ts, i, prev, J); if (M) J = Object.assign({ k: "Q" }, M); } u = J.u; kd = J.k; tk = J.tg; const w = wd(J); if (J.k === "Q") T = qv(w); else { const a = jplT(J, w); if (!a) return null; T = mk(a, a[3], a[4]); } }
   else { const K = rKind(x) || {}, jm = K.jm || (aKind(x) || {}).jm;
     if (K.jm) { const R = relInfo(ts, i, prev), w = R ? (R.tgp != null ? prev[R.tgp].w : R.tg != null ? ts[R.tg].w : R.vg || "") : "", v = w ? `«${w}»` : ""; u = R ? R.u : rJumla(ts, i); T = mk(K.k === "nat" ? [`نَعْتٌ${w ? ` لِـ(${w})` : ""}`, v ? `${v} нинг наъти` : "наът", v ? `на‘т к ${v}` : "на‘т"] : K.k === "hal" ? ["حَالٌ", v && !R.pr ? `${v} нинг ҳоли` : "ҳол", v && !R.pr ? `халь к ${v}` : "халь"] : ["خَبَرٌ", v ? `${v} нинг хабари` : "хабар", v ? `хабар к ${v}` : "хабар"], K.cs); }
     else if (jm) { const R = amlInfo(ts, i, prev), w = R ? (R.tgp != null ? prev[R.tgp].w : R.tg != null ? ts[R.tg].w : R.vg || "") : ""; u = rJumla(ts, i); T = mk(/مَقُولُ الْقَوْلِ/.test(x.ar) ? ["مَقُولُ الْقَوْلِ", "айтилган гап (мақулул қавл)", "сказанное (макуль аль-кауль)"] : ["مَفْعُولٌ بِهِ", w ? `«${w}» нинг мафъули` : "мафъул", w ? `маф‘уль «${w}»` : "маф‘уль"], "ns"); }
