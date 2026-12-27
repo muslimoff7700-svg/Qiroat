@@ -329,7 +329,7 @@ const MROLE = { kh: { ar: "خَبَرٌ مَحْذُوفٌ", uz: "маҳзуф (
   x: { ar: "مَحْذُوفٌ", uz: "маҳзуф сўзга", ru: "к опущенному слову" } };
 const mRole = (af) => /بِفِعْلٍ/.test(af) ? "v" : /خَبَر/.test(af) ? "kh" : /نَعْت|صِفَة/.test(af) ? "nt" : /حَال/.test(af) ? "hl" : /صِلَة/.test(af) ? "sl" : /مَفْعُول/.test(af) ? "mf" : "x";
 /* мутааллақ сўзни топиш: аввал айнан, кейин олд қўшимча (فَ، وَ، لِلْ) ёки уланган замир (ـهُ، ـهَا، ـنِي) билан */
-const mPart = (w, v) => v.length > 1 && ((w.length > v.length && (w.endsWith(v) || w.startsWith(v))) || (/وا$/.test(v) && w.length >= v.length && w.startsWith(v.slice(0, -1))) || (/^ال/.test(v) && w.length >= v.length && w.endsWith(v.slice(1))) || (/ي$/.test(v) && w.length > v.length && w.startsWith(v.slice(0, -1) + "ا")));
+const mPart = (w, v) => v.length > 1 && (v !== "ان" || !/^(?:ا?ن[تط]|ان[^هكيمن])/.test(w)) && ((w.length > v.length && (w.endsWith(v) || w.startsWith(v))) || (/وا$/.test(v) && w.length >= v.length && w.startsWith(v.slice(0, -1))) || (/^ال/.test(v) && w.length >= v.length && w.endsWith(v.slice(1))) || (/ي$/.test(v) && w.length > v.length && w.startsWith(v.slice(0, -1) + "ا")));
 /* occ — бир хил сўз гапда бир неча марта бўлса, нечанчиси (tq охиридаги ¹ ² ³ белгиси) */
 function mFind(arr, want, skip, from, occ) { for (const ex of [true, false]) { let b = -1, bd = 1e9, n = 0; arr.forEach((z, k) => { if (!z || z.p || (skip && skip.includes(k)) || (occ && b >= 0)) return; const w = mNorm(z.w);
   if (ex ? w === want : mPart(w, want)) { if (occ) { if (++n === occ) b = k; return; } const dd = Math.abs(k - from); if (dd < bd) { bd = dd; b = k; } } }); if (b >= 0) return b; } return -1; }
@@ -634,6 +634,7 @@ function amlInfo(ts, i, prev) {
       if (/جَوَابُ الشَّرْطِ|جَوَابِ الشَّرْطِ/.test(c0) || /لِأَنَّهُ جَوَابُ الشَّرْطِ/.test(ar)) { R.js = true; return ret(rBack(ts, a - 1, (j, y) => (y && /شَرْطٍ جَازِمٍ|شَرْطٍ جَازِمٌ|حَرْفُ شَرْطٍ/.test(y.ar || "") ? true : undefined), { max: 25, comma: true })); }
       const mm = /مُضْمَرَةٍ|مُضْمَرَةً/.test(c0);
       if (mm) { R.mm = true; return ret(rBack(ts, a - 1, (j) => (/^(ل|حتي|ف|و|او|كي)$/.test(mNorm(ts[j].w)) ? true : undefined), { max: 4 })); }
+      if (/الْمُضْمَرَةِ|الْمَحْذُوفَةِ/.test(ar) && /بِـ\s*\(أَنِ?ْ?\)/.test(c0) && !(a > 0 && mNorm(ts[a - 1].w) === "ان")) { R.vg = "أَنْ"; return R; }
       const m = c0.match(/بِـ\s*\(([^)]+)\)|بِ(لَامِ الْأَمْرِ)/);
       if (m && m[1]) { const f = fx(m[1].replace(/\s*(?:النَّاهِيَةِ|الْمَصْدَرِيَّةِ)$/, "")); if (f) return Object.assign(R, f); }
       if (m && m[2]) { R.lm = true; return ret(rBack(ts, a - 1, (j) => (/^[فو]?ل$/.test(mNorm(ts[j].w)) ? true : undefined), { max: 2 })); }
