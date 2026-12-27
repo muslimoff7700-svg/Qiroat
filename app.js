@@ -452,7 +452,7 @@ function rExplicit(seg, t) {
   const m = seg.match(/(?:لِـ|مِنْ|عَلَى|لِ)\s*\(([^)]+)\)/) || seg.match(/خَبَرُ\s*\(([^)]+)\)/) || seg.match(/خَبَرُ\s+(كَانَ|إِنَّ|أَنَّ|لَيْسَ|أَخَذَ|لَيْتَ|صَارَ|كَمْ|لَعَلَّ|لَكِنَّ|كَأَنَّ)(?=\s|$)/);
   return m ? m[1] : null; }
 function rFindW(ts, want, skip, from, prev) { const w = mNorm(want); if (!w) return null;
-  if (w === "ان" && /\u0651/.test(want)) for (let j = from - 1; j >= 0; j--) if (!ts[j].p && ts[j].i !== "bi_inna_tk" && !(skip && skip.includes(j)) && (/أ/.test(want) ? /^(?:[وفلبك][\u064E\u0650])?أ\u064Eن\u064E?\u0651/ : /^(?:[وفل]\u064E)?إ\u0650ن\u064E?\u0651/).test(ts[j].w)) return { k: j }; /* إِنَّا، أَنِّي: أَنْ га кетиб қолмасин */
+  if (w === "ان" && /\u0651/.test(want)) for (let j = from - 1; j >= 0; j--) if (!ts[j].p && ts[j].i !== "bi_inna_tk" && !(skip && skip.includes(j)) && (/أ/.test(want) ? /^(?:[وفلبك][\u064E\u0650])?أ\u064Eن[\u064E\u0650]?\u0651/ : /^(?:[وفل]\u064E)?إ\u0650ن[\u064E\u0650]?\u0651/).test(ts[j].w)) return { k: j }; /* إِنَّا، أَنِّي: أَنْ га кетиб қолмасин */
   let k = mFind(ts, w, skip, from, mOcc(want)); if (k >= 0) return { k }; if (prev) { k = mFind(prev, w, null, prev.length, mOcc(want)); if (k >= 0) return { kp: k }; } return null; }
 /* маътуфун алайҳ {tq} да очиқ айтилган, лекин жорий ва олдинги гапда йўқ (рўйхат бир неча гапга чўзилган) — номи билан кўрсатилади */
 const atfFar = (seg) => /\(\{tq\}\)/.test(seg);
