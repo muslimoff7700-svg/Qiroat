@@ -1076,6 +1076,8 @@ function jplHid(ts, prev, a, id) { const out = [], cov = (k) => a.some((z) => z.
   return out; }
 /* жумладан ташқарида қолган, лекин омили шу жумлада бўлган сўзлар (олдинга ўтган жор-мажрур, зарф, мафъул) қўшилади */
 function jplFull(ts, prev, a) { const own = (k) => a.some((z) => z.tg === k && /^(?:mi|f[sjm]|j[wz])$/.test(z.k || "")); for (let n = 0, ch = true; ch && n < 6; n++) { ch = false; ts.forEach((t, k) => { if (t.p || a.some((z) => z.u.includes(k)) || rIsConj(t, rX(ts, k)) || own(k) || /شَرْط/.test(rC0((rX(ts, k) || {}).ar))) return; const g = jplG(ts, k, prev); if (g < 0 || ts.slice(Math.min(g, k), Math.max(g, k)).some((z) => /^[؟.!–]$/.test(z.p || ""))) return; for (const z of a) if (z.u.includes(g) && !(z.tg != null && z.tg > k && z.tg < z.i)) { z.u = z.u.concat(k).sort((p, q) => p - q); ch = true; } }); }
+  /* шарт феълининг жумласига жавоби кирмасин (مَنْ أَخَذَ حَقَّهُ لَمْ يُذْكَرْ لَهُ فَضْلٌ) */
+  for (const z of a) if (/^f[sjm]$/.test(z.k || "")) for (const y of a) if (/^j[wz]$/.test(y.k || "") && y.tg === z.tg && y.i > z.i && y.u.some((k) => z.u.includes(k))) z.u = z.u.filter((k) => k < y.u[0]);
   /* кейинги жумланинг олдинга чиққан хабари (هَلْ لِمِثْلِي مَنْفَعَةٌ) олдинги жумлада қолмасин */
   for (const y of a) if (y.u[0] < y.i) for (const z of a) if (z !== y && z.i < y.u[0] && !z.u.includes(y.i) && y.u.some((k) => z.u.includes(k))) z.u = z.u.filter((k) => k < y.u[0] || k > y.u[y.u.length - 1]);
   /* «أَنَّ الَّذِي هُوَ رِزْقِي سَوْفَ يَأْتِينِي»: хабар жумласининг эгаси жумладан олдинда бўлса, у ички жумлага кирмайди */
