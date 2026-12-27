@@ -1713,7 +1713,7 @@ function setLang(k, el) {
   if (LNGW) return false; LNGW = 1; if (el) el.insertAdjacentHTML("beforeend", "<b>…</b>");
   const go = () => { S.lang = k; save(); try { sessionStorage.setItem(KIT.sy, location.hash + "|" + window.scrollY); } catch (e) {} location.reload(); };
   if (location.protocol === "file:") { go(); return false; }
-  Promise.all(langUrls(k).map((u) => fetch(u).then((r) => { if (!r.ok) throw 0; return (window.caches ? caches.open("qiroat").catch(() => null) : Promise.resolve(null)).then((c) => (c ? c.put(u, r) : r.blob())); })))
+  Promise.all(langFiles(k).map((f) => (window.caches ? caches.open("qiroat").then((c) => keepFile(c, f)) : Promise.reject()).catch(() => fetch(fUrl(f)).then((r) => { if (!r.ok) throw 0; return r.blob(); }))))
     .then(go, () => { LNGW = 0; const b = el && el.querySelector("b"); if (b) b.remove(); toast(T("langNo")); });
   return false;
 }
@@ -5434,8 +5434,8 @@ const QF = { x: 0, t: 0 }, QCB = { x: [], t: [] };   /* 0 — юкланмага
 function qNeed(f, cb) {
   if (cb) QCB[f].push(cb); const end = (ok) => QCB[f].splice(0).forEach((c) => c(ok));
   if (QF[f] === 2) { end(true); return; } if (QF[f]) return; QF[f] = 1;
-  const u = `quron/${f}.js?v=${typeof VER === "number" ? VER : 0}`, el = document.createElement("script"); el.src = u; el.async = true;
-  el.onload = () => { QF[f] = 2; end(true); if (navigator.serviceWorker && window.caches && /^http/.test(location.protocol)) caches.open("qiroat").then((c) => c.match(u).then((r) => r || c.add(new Request(u, { cache: "force-cache" })))).catch(() => {}); };
+  const u = `quron/${f}.js`, el = document.createElement("script"); el.src = fUrl(u); el.async = true;
+  el.onload = () => { QF[f] = 2; end(true); if (navigator.serviceWorker && window.caches && /^http/.test(location.protocol)) caches.open("qiroat").then((c) => keepFile(c, u)).catch(() => {}); };
   el.onerror = () => { QF[f] = 0; el.remove(); end(false); }; document.body.appendChild(el);
 }
 let QRI = null;
