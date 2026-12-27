@@ -452,7 +452,7 @@ function rExplicit(seg, t) {
   const m = seg.match(/(?:لِـ|مِنْ|عَلَى|لِ)\s*\(([^)]+)\)/) || seg.match(/خَبَرُ\s*\(([^)]+)\)/) || seg.match(/خَبَرُ\s+(كَانَ|إِنَّ|أَنَّ|لَيْسَ|أَخَذَ|لَيْتَ|صَارَ|كَمْ|لَعَلَّ|لَكِنَّ|كَأَنَّ)(?=\s|$)/);
   return m ? m[1] : null; }
 function rFindW(ts, want, skip, from, prev) { const w = mNorm(want); if (!w) return null;
-  if (w === "ان" && /\u0651/.test(want)) for (let j = from - 1; j >= 0; j--) if (!ts[j].p && ts[j].i !== "bi_inna_tk" && !(skip && skip.includes(j)) && (/أ/.test(want) ? /^(?:[وفلبك][\u064E\u0650])?أ\u064Eن[\u064E\u0650]?\u0651/ : /^(?:[وفل]\u064E)?إ\u0650ن[\u064E\u0650]?\u0651/).test(ts[j].w)) return { k: j }; /* إِنَّا، أَنِّي: أَنْ га кетиб қолмасин */
+  if (w === "ان" && /\u0651/.test(want)) for (let j = from - 1; j >= 0; j--) if (!ts[j].p && ts[j].i !== "bi_inna_tk" && !/^[وفلب]?[أإ]نما$/.test(strip(ts[j].w)) && !(skip && skip.includes(j)) && (/أ/.test(want) ? /^(?:[وفلبك][\u064E\u0650])?أ\u064Eن[\u064E\u0650]?\u0651/ : /^(?:[وفل]\u064E)?إ\u0650ن[\u064E\u0650]?\u0651/).test(ts[j].w)) return { k: j }; /* إِنَّا، أَنِّي: أَنْ га кетиб қолмасин */
   let k = mFind(ts, w, skip, from, mOcc(want)); if (k >= 0) return { k }; if (prev) { k = mFind(prev, w, null, prev.length, mOcc(want)); if (k >= 0) return { kp: k }; } return null; }
 /* маътуфун алайҳ {tq} да очиқ айтилган, лекин жорий ва олдинги гапда йўқ (рўйхат бир неча гапга чўзилган) — номи билан кўрсатилади */
 const atfFar = (seg) => /\(\{tq\}\)/.test(seg);
@@ -1038,7 +1038,9 @@ function jplHead(L0, si, ts, prev, i) { const x = rX(ts, i); if (!x) return null
   if (u && vb) for (const k of u) { if (k <= i || ts[k].p || (rX(ts, k) || {}).r !== "naib") continue; const R = amlInfo(ts, k, prev); if (R && R.tg != null && R.tg < u[0]) { u = u.filter((q) => q < k); break; } }
   return { i, u: (u || [i]).filter((k) => !ts[k].p), ar: T[0].replace(/\s+/g, " ").trim(), uz: T[1], ru: T[2], pl: T[3] || null, k: kd, tg: tk }; }
 /* сўзнинг омили (феъли, мавсуфи, мутааллақи…): шу гапдаги рақами ёки -1 */
-function jplG(ts, k, prev) { for (const f of [relInfo, amlInfo, mutInfo]) { const R = f(ts, k, prev); if (R && !R.jm && R.tg != null) return R.tg; } const I = mutInfo(ts, k, prev), H = I && !I.z && I.tg == null && I.tgp == null && I.role !== "w" ? mutHead(ts, I, prev) : null; return H && H.hk != null ? H.hk : -1; }
+function jplG(ts, k, prev) { for (const f of [relInfo, amlInfo, mutInfo]) { const R = f(ts, k, prev); if (R && !R.jm && R.tg != null) return R.tg; } const I = mutInfo(ts, k, prev), H = I && !I.z && I.tg == null && I.tgp == null && I.role !== "w" ? mutHead(ts, I, prev) : null; if (H && H.hk != null) return H.hk;
+  if (/الْمَصْدَرُ الْمُؤَوَّلُ.*فِي مَحَلِّ رَفْعٍ خَبَرٌ/.test((rX(ts, k) || {}).ar || "")) for (let j = k - 1; j >= 0; j--) if (!ts[j].p && (rX(ts, j) || {}).r === "mubtada") return j; /* عَلَامَةُ الْقَطِيعَةِ، أَنْ يُؤَخِّرَ */
+  return -1; }
 /* jumPos ва mhfPos матнидан → [арабча, ўзбекча, русча, ўрни] */
 function jplFrom(P) { const t = P[0], q = (t.match(/«([^»]+)»/) || [])[1] || ""; if (/مَقُولُ الْقَوْلِ|айтилган гап/.test(t)) return jplQv(q);
   if (/га музофун илайҳ,/.test(t)) return jplMk(["مُضَافٌ إِلَيْهِ", `«${q}» га музофун илайҳ`, `мудаф иляйхи к «${q}»`], "jr"); if (/\(мубтадо\) нинг хабари/.test(t)) return jplMk(["خَبَرٌ", `«${q}» нинг хабари`, `хабар к «${q}»`], "rf");
@@ -1086,7 +1088,7 @@ function jplFull(ts, prev, a) { const own = (k) => a.some((z) => z.tg === k && /
   for (const z of a) { const k = z.u.find((q) => q > z.i && strip(ts[q].w) === "إلا" && ts[q + 1] && !ts[q + 1].p); if (k == null) continue; const R = amlInfo(ts, k + 1, prev), g = R && R.tg, y = g != null && g < z.u[0] && a.find((q) => q !== z && q.i === g); if (!y) continue; const t = z.u.filter((q) => q >= k); z.u = z.u.filter((q) => q < k); y.u = [...new Set([...y.u, ...t])].sort((m, n) => m - n); }
   for (const z of a) while (z.u.length > 1 && z.u[z.u.length - 1] > z.i && rIsConj(ts[z.u[z.u.length - 1]], rX(ts, z.u[z.u.length - 1]))) z.u.pop(); return a; }
 let JPC = null; /* охирги гапнинг кеши */
-function jplAll(li, si) { const c = `${li}:${si}`; if (JPC && JPC.c === c) return JPC; const l = LESSONS.find((x) => x.id === li), s = l && l.text[si]; if (!s) return null; const ts = s.a.map(tok), prev = si ? l.text[si - 1].a.map(tok) : null, a = []; ts.forEach((z, i) => { if (z.p) return; const h = jplHead(l, si, ts, prev, i); if (h) a.push(h); }); const H = jplHid(ts, prev, a, c); jplFull(ts, prev, a); a.push(...H); a.sort((p, q) => p.u[0] - q.u[0] || q.u.length - p.u.length); return JPC = { c, ts, a }; }
+function jplAll(li, si) { const c = `${li}:${si}`; if (JPC && JPC.c === c) return JPC; const l = LESSONS.find((x) => x.id === li), s = l && l.text[si]; if (!s) return null; const ts = s.a.map(tok), prev = si ? l.text[si - 1].a.map(tok) : null, a = []; ts.forEach((z, i) => { if (z.p) return; const h = jplHead(l, si, ts, prev, i); if (h) a.push(h); }); const H = jplHid(ts, prev, a, c), Hm = H.filter((z) => /الْمَصْدَرُ الْمُؤَوَّلُ.*فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ$/.test((rX(ts, z.i) || {}).ar || "") && z.u[0] === z.i); /* أَنْ تَعْفُوَ، خَيْرٌ: хабари вергулдан кейин */ a.push(...Hm); jplFull(ts, prev, a); a.push(...H.filter((z) => !Hm.includes(z))); a.sort((p, q) => p.u[0] - q.u[0] || q.u.length - p.u.length); return JPC = { c, ts, a }; }
 const jplAr = (X) => { const A = jplAll(X.li, X.si), h = A && A.a.find((z) => z.i === X.ti && !z.hid), x = h && rX(A.ts, X.ti); return h && !/جُمْل/.test(x.ar || "") ? `، وَالْجُمْلَةُ ${h.ar}` : ""; };
 /* сўзлар орасидаги тиниш белгиси; ичида бошқа жумла тушиб қолган бўлса — «…» */
 const jplGap = (ts, u, n) => { if (!n || u[n] === u[n - 1] + 1) return ""; let sk = false, p = ""; for (let k = u[n - 1] + 1; k < u[n]; k++) { if (!ts[k].p) sk = true; else if (ts[k].p !== "||") p = ts[k].p; } return sk ? "… " : p ? p + " " : ""; };
@@ -1457,7 +1459,7 @@ const MZK = { rf: ["كَائِنٌ", "كَائِنَةٌ", "كَائِنَانِ
 const mzK = (g, c, df) => { const w = MZK[c][(g[1] - 1) * 2 + g[0]]; return nf(df ? "الْ" + w.replace(/ٌ$/, "ُ").replace(/ًا?$/, "َ").replace(/ٍ$/, "ِ") : w); };
 const MZS = ["اسْتَقَرَّ", "اسْتَقَرَّتْ", "اسْتَقَرَّا", "اسْتَقَرَّتَا", "اسْتَقَرُّوا", "اسْتَقْرَرْنَ"];
 /* сон ва жинси маънодан билинадиган жойлар */
-const MZG = { "316:1:1": "كَائِنُونَ", "304:1:2": "كَائِنِينَ", "304:1:3": "كَائِنِينَ", "335:0:7": "كَائِنِينَ", "335:0:8": "كَائِنِينَ", "332:7:10": "كَائِنٌ", "921:4:4": "كَائِنَانِ" };
+const MZG = { "316:1:1": "كَائِنُونَ", "304:1:2": "كَائِنِينَ", "304:1:3": "كَائِنِينَ", "335:0:7": "كَائِنِينَ", "335:0:8": "كَائِنِينَ", "332:7:10": "كَائِنٌ", "921:4:4": "كَائِنَانِ", "831:4:2": "كَائِنَةٌ", "849:25:1": "كَائِنَةٌ" };
 let MZC = {};
 function mzAll(li, si) { const id = `${li}:${si}`; if (MZC[id]) return MZC[id]; const l = LESSONS.find((x) => x.id === li), s = l && l.text[si]; if (!s) return []; const ts = s.a.map(tok), prev = si ? l.text[si - 1].a.map(tok) : null, out = [], cl = (w) => nf(String(w || "").replace(/[()¹²³⁴]/g, "").replace(/_/g, " ").trim());
   const put = (i, a, w, k, o) => { w = cl(w); if (!a && i && ts[i - 1].j && /^وَ/.test(w) && /^وَ/.test(ts[i - 1].w)) w = w.slice(2); if (!w || out.some((z) => z.i === i && z.a === a && z.w === w)) return; out.push(Object.assign({ i, a, w, k }, o)); };
