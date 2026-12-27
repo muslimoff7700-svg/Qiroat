@@ -209,6 +209,7 @@ async function appWords() {
   fs.writeFileSync(path.join(OUT, "x.js"), `${HEAD}var QNX = {\ng: ${rows(X.g)},\nr: ${JSON.stringify(X.r)},\nk: ${JSON.stringify(X.k)},\nw: ${JSON.stringify(X.w)}\n};\n`);
   const sn = Array(114).fill(0); VK.forEach((k) => sn[k.split(":")[0] - 1]++);
   fs.writeFileSync(path.join(OUT, "t.js"), `${HEAD}var QNT = {\ns: ${JSON.stringify(sn)},\nt: ${rows(VK.map((k) => V[k]))},\no: ${rows(oc)}\n};\n`);
+  require("./nusxa")();
   const kn = Object.values(X.k); console.log(`луғат: ўзи бор ${kn.filter((x) => x >= 0).length}, фақат ўзакдоши ${kn.filter((x) => x < 0).length}, йўқ ${A.D.length - kn.length}; наҳв/сарф сўзлари ${Object.keys(X.w).length}, ноаниқ ${amb.size}; гуруҳ ${L.length}, ўзак ${RL.length}`);
   for (const f of ["x.js", "t.js"]) { const b = fs.readFileSync(path.join(OUT, f)); console.log(`quron/${f} ${(b.length / 1e6).toFixed(2)} MB (gzip ${(require("zlib").gzipSync(b).length / 1e3).toFixed(0)} KB)`); }
   if (REV) { fs.writeFileSync(path.join(TMP, "rev.json"), JSON.stringify({ rev, amb: [...amb], K, KR, WM, nmV: L.filter((i) => G[i].p === "V" && !nm[i]).map((i) => [i, Object.keys(G[i].lem)[0], name(G[i])]), nmN: L.filter((i) => G[i].p === "N" && !nm[i]).map((i) => [i, Object.keys(G[i].lem)[0], name(G[i])]), vb: A.vb, D: A.D, sf: Object.fromEntries(L.map((i) => [i, [G[i].oc.length, G[i].sf]])) })); console.log("Текширув: " + path.join(TMP, "rev.json")); }
