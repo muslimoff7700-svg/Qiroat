@@ -2015,8 +2015,8 @@ function autoBal(l, si) { const s = l && l.text[si]; if (!s) return [];
   return out; }
 function balOf(X) {
   const l = X && LESSONS.find((x) => x.id === X.li); if (!l) return null; const s = l.text[X.si]; if (!s) return null;
-  const sw = strip(s.a.map((a) => a.split("|")[0]).join(" ").replace(/\+ /g, "")).replace(/[¹²³⁴]/g, "");
-  const ns = (l.bal || []).filter((b) => b.si === X.si || (b.si == null && sw.includes(strip(b.w))));
+  const sw = balTx(s);
+  const ns = (l.bal || []).filter((b) => b.si === X.si || (b.si == null && sw.includes(balNz(b.w))));
   const au = autoBal(l, X.si);
   return ns.length || s.pi || au.length ? { ns, pi: s.pi, s, au } : null;
 }
@@ -2175,19 +2175,20 @@ function genQs(kind, l) {
 }
 /* Балоғат машқлари: bq — қоидалар, bx — мисол таҳлили (нуқсон/илм), bf — гапдаги балоғат ҳодисасини топиш (l.bal дан) */
 const balRefs = (k) => [].concat(k || []).map(refBtn).join("");
-function balSpan(s, w) { const ts = s.a.map(tok), want = strip(w).replace(/[\s+]/g, "");
+const balNz = (x) => strip(x).replace(/\+ /g, "").replace(/[¹²³⁴]/g, "").replace(/[،؛:.؟!«»()|–]+/g, " ").replace(/\s+/g, " ").trim(), balTx = (s) => balNz(s.a.map((a) => a.split("|")[0]).join(" ")); /* тиниш белгисиз солиштириш */
+function balSpan(s, w) { const ts = s.a.map(tok), want = balNz(w).replace(/ /g, "");
   for (let i = 0; i < ts.length; i++) { if (ts[i].p) continue; let acc = "";
     for (let k = i; k < ts.length; k++) { if (ts[k].p) continue; acc += strip(ts[k].w).replace(/[\s+]/g, ""); if (acc === want) return [i, k]; if (!want.startsWith(acc)) break; } }
   return null; }
 function balBfQs(l) { const bal = (l.bal || []).filter((b) => BLT[b.t]); if (!bal.length) return [];
-  const sw = l.text.map((s) => strip(s.a.map((a) => a.split("|")[0]).join(" ").replace(/\+ /g, "")).replace(/[¹²³⁴]/g, ""));
+  const sw = l.text.map(balTx);
   const lt = uniq(bal.map((b) => b.t)), all = Object.keys(BLT).filter((k) => !BLT[k].au && !BLT[k].sp);
   const seen = new Set();
   return shuffle(bal.filter((b) => { const z = b.t + "|" + strip(b.w); if (seen.has(z)) return false; seen.add(z); return true; })).slice(0, 10).map((b) => {
-    const si = b.si != null ? b.si : sw.findIndex((x) => x.includes(strip(b.w))), s = l.text[si]; const sp = s ? balSpan(s, b.w) : null;
+    const si = b.si != null ? b.si : sw.findIndex((x) => x.includes(balNz(b.w))), s = l.text[si]; const sp = s ? balSpan(s, b.w) : null;
     const same = new Set(bal.filter((x) => strip(x.w) === strip(b.w) || (x.si === si && sp && (() => { const q = balSpan(s, x.w); return q && q[0] <= sp[1] && sp[0] <= q[1]; })())).map((x) => x.t)); autoBal(l, si).forEach((x) => same.add(x.t.replace(/_i$/, ""))); (BNO[b.t] || []).forEach((t) => same.add(t));
     let ds = shuffle(lt.filter((t) => !same.has(t))).slice(0, 3); if (ds.length < 3) ds = ds.concat(shuffle(all.filter((t) => !same.has(t) && !ds.includes(t))).slice(0, 3 - ds.length));
-    const sh = s ? (sp ? joinTokens(s.a.map(tok), (t, k) => k >= sp[0] && k <= sp[1] ? `<span class="tg">${esc(t.w)}</span>` : esc(t.w)) : esc(s.a.map((a) => a.split("|")[0]).join(" "))) : "";
+    const sh = s ? (sp ? joinTokens(s.a.map(tok), (t, k) => k >= sp[0] && k <= sp[1] ? `<span class="tg">${esc(t.w)}</span>` : esc(t.w)) : joinTokens(s.a.map(tok), (t) => esc(t.w))) : "";
     return { prompt: () => `<p class="qp">${esc(T("q_bf"))}</p><div class="qs" lang="ar">${sh}</div>${sp ? "" : `<p class="ar" lang="ar" style="text-align:center;font-size:22px;margin:4px 0"><span class="tg">${esc(b.w)}</span></p>`}`,
       opts: shuffle([b.t, ...ds]).map((t) => ({ ar: BLT[t].ar, sm: () => L(BLT[t]), ok: t === b.t })),
       exp: () => `<p><b>${esc(L(BLT[b.t]))}</b> <span class="ar" lang="ar">${esc(BLT[b.t].ar)}</span></p><p>${arMix(L(b))}</p>${balRefs(b.k)}`, tp: "bal", w: b.w }; }); }
@@ -2650,7 +2651,7 @@ const refChips = (b, ns) => ns.map((n) => { const l = BOOKS[b].lessons.find((x) 
 /* >>mbw */
 /* «Нега мубтадо?» — мубтадо бўла олишининг сабаби: маърифа (тури) ёки накра (фойда берадиган ҳолат). Аниқ топилмаса — null.
    MBWX — гап маъносидан билинадиган ҳолатлар: "дарс:гап:сўз" → [uz, ru] (накра) */
-const MBP = new Set("هو هي هما هم هن انت انتما انتم انتن انا نحن".split(" ")), MBI = new Set("هذا هذه هذان هاتان ذلك تلك هؤلاء اولءك ذاك".split(" ").map((w) => mNorm(w)));
+const MBP = new Set("هو هي هما هم همو هن انت انتما انتم انتن انا نحن".split(" ")), MBI = new Set("هذا هذه هذان هاتان ذلك تلك هؤلاء اولءك ذاك".split(" ").map((w) => mNorm(w)));
 const MBWX = {};
 { const st = ["ҳикоянинг боши, маълум бир қаҳрамон назарда тутилган («бир …»)", "начало рассказа, имеется в виду определённый герой («один …»)"], ng = ["олдида инкор бор", "перед ним отрицание"], nm = ["бу ерда нарса эмас, соннинг ўзи назарда тутилган", "здесь имеется в виду не предмет, а само число"];
   MBWX["212:9:6"] = ["олдидаги طُولُ لِسَانٍ га қарама-қарши қўйилган: муқояса маъносида накра мубтадо бўла олади", "противопоставлено предыдущему طُولُ لِسَانٍ: при сопоставлении неопределённое имя может быть мубтадой"];
@@ -4491,7 +4492,7 @@ function natBox(w, ar, num, fem, hs) { const sb = /سَبَبِي/.test(ar), b =
   return `<details class="pinfo ntb"><summary>${esc(LL("Ҳақиқий ва сабабий наът мавсуфга нечта нарсада мос келади?", "В скольких признаках на'т хакики и сабаби согласуется с мавсуфом?"))}</summary><div class="il nht">${sb ? sB + hB : hB + sB}${hs ? "" : `<details class="cjd"><summary><b>${esc(L(HSNH))}</b></summary>${hsnHTML()}</details>`}<div class="row">${refChips("nahv", [31])}</div>${refBtn("nat_10")}</div></details>`; }
 /* 7) Маҳзуф мафъулун мутлақ. MMX: қўлда ёзилган масдар ("феъл|масдар" ёки 0 — қути чиқмайди); наҳвда калит — феъл сўзи (NMX) */
 const MMW = /^(كثيرا|قليلا|جيدا|سريعا|شديدا|عاجلا|طويلا|رويدا|أكثر|أشد|تماما|ثانية|مثل|مثلما|مثله|كما|هكذا|كذلك|كذاك)$/;
-const MMX = { "811:16:7": "وَقَعَ|وُقُوعًا", "347:40:8": "تَتَغَطَّى|تَغَطِّيًا", "204:4:5": "مُجْتَهِدٌ|اِجْتِهَادًا", "214:4:18": "السَّيْرِ|سَيْرًا", "249:10:0": "يُعْطِي|إِعْطَاءً", "256:12:8": "يَطْوِيهَا|طَيًّا", "301:3:1": "نَزُورُ|زِيَارَةً", "306:9:6": "نُجَازَى|جَزَاءً", "306:9:8": "نُجَازَى|جَزَاءً", "311:7:8": "اِنْتَظِرُوا|اِنْتِظَارًا", "311:11:23": "اِنْتَظِرُوا|اِنْتِظَارًا", "313:9:5": "مُغْرَمُونَ|إِغْرَامًا", "323:5:2": "أَرْسَلَ|مَرَّةً", "305:3:6": "تُصَادِمُ|مُصَادَمَةً", "305:5:1": "تَجْمُدُ|جُمُودًا", "307:11:1": "يَهْجُمُ|هُجُومًا", "322:31:1": "يَذُوبُ|ذَوَبَانًا", "342:13:1": "وَجَدَتْ|وُجُودًا", "342:15:1": "حَدَثَ|حُدُوثًا", "352:6:2": "يَتَرَدَّدُ|تَرَدُّدًا", "302:17:0": "نَعْتَقِدُ|اِعْتِقَادًا", "346:12:1": "وَضَعَ|وَضْعًا", "347:22:1": "يُمْكِنُ|إِمْكَانًا", "204:21:1": "نَالَ|نَيْلًا", "223:20:2": "تَذْهَبُ|ذَهَابًا", "330:5:7": "تَقْدِرُ|قُدْرَةً", "236:15:18": "أَخَذَهُ|أَخْذًا", "302:5:11": "ذَهَبْنَا|ذَهَابًا", "327:28:11": "يَطْوِي|طَيًّا", "343:14:8": "قَالَ|قَوْلًا", "353:35:3": "لَابِسُونَ|لُبْسًا",
+const MMX = { "825:38:6": "تَحَصَّنْ|تَحَصُّنًا", "811:16:7": "وَقَعَ|وُقُوعًا", "347:40:8": "تَتَغَطَّى|تَغَطِّيًا", "204:4:5": "مُجْتَهِدٌ|اِجْتِهَادًا", "214:4:18": "السَّيْرِ|سَيْرًا", "249:10:0": "يُعْطِي|إِعْطَاءً", "256:12:8": "يَطْوِيهَا|طَيًّا", "301:3:1": "نَزُورُ|زِيَارَةً", "306:9:6": "نُجَازَى|جَزَاءً", "306:9:8": "نُجَازَى|جَزَاءً", "311:7:8": "اِنْتَظِرُوا|اِنْتِظَارًا", "311:11:23": "اِنْتَظِرُوا|اِنْتِظَارًا", "313:9:5": "مُغْرَمُونَ|إِغْرَامًا", "323:5:2": "أَرْسَلَ|مَرَّةً", "305:3:6": "تُصَادِمُ|مُصَادَمَةً", "305:5:1": "تَجْمُدُ|جُمُودًا", "307:11:1": "يَهْجُمُ|هُجُومًا", "322:31:1": "يَذُوبُ|ذَوَبَانًا", "342:13:1": "وَجَدَتْ|وُجُودًا", "342:15:1": "حَدَثَ|حُدُوثًا", "352:6:2": "يَتَرَدَّدُ|تَرَدُّدًا", "302:17:0": "نَعْتَقِدُ|اِعْتِقَادًا", "346:12:1": "وَضَعَ|وَضْعًا", "347:22:1": "يُمْكِنُ|إِمْكَانًا", "204:21:1": "نَالَ|نَيْلًا", "223:20:2": "تَذْهَبُ|ذَهَابًا", "330:5:7": "تَقْدِرُ|قُدْرَةً", "236:15:18": "أَخَذَهُ|أَخْذًا", "302:5:11": "ذَهَبْنَا|ذَهَابًا", "327:28:11": "يَطْوِي|طَيًّا", "343:14:8": "قَالَ|قَوْلًا", "353:35:3": "لَابِسُونَ|لُبْسًا",
   "216:11:10": 0, "217:11:17": 0, "224:14:7": 0, "259:6:9": 0, "312:17:14": 0, "343:21:7": 0, "346:10:0": 0, "348:9:0": 0, "904:21:14": 0, "921:15:17": 0, "921:16:13": 0, "922:7:0": 0, "940:6:0": 0, "952:1:3": 0, "953:2:0": 0, "953:14:0": 0, "953:20:0": 0 };
 const NMX = { "اجتهدت": "اِجْتِهَادًا", "يشتغلون": "اِشْتِغَالًا", "نمت": "نَوْمًا", "ضحكتم": "ضَحِكًا", "ضربتم": "ضَرْبًا", "أكرمت": "إِكْرَامًا", "شربت": "شُرْبًا", "ضرب": "ضَرْبًا", "فألفه": "إِلْفًا" };
 const msdOf = (k) => { const f = (D[k] || {}).f; if (!f) return ""; const p = f.replace(/\([^)]*\)/g, "").split(/—/)[0].split("،").map((x) => x.trim()); if (p.length < 3) return ""; return nf(p[p.length - 1].split(" ")[0]); };
