@@ -473,7 +473,10 @@ function rSahib(ts, a, o) { let pr = false; const op = o || {};
     return null; }
   let y = rX(ts, k); if (!pr && y && (y.r === "nat" || /^نَعْتٌ/.test(rC0(y.ar)))) { const m = rMawsuf(ts, k, rCase(y)); if (m >= 0) return { k: m }; }
   return { k, pr }; }
-function rMubtada(ts, a, U, fwd) { let k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (y.r === "mubtada" || y.r === "inna_ism" || y.r === "kana_ism" || /مُبْتَدَأٌ/.test(rC0(y.ar))) return true; }, { max: 25, comma: true, colon: true });
+/* وَ ҳолия жумласининг хабари ўзида бўлса (مَنْ قَالَ …، وَهُوَ يَتَعَلَّمُ، أَفْضَلُ), кейинги хабар ундан олдинги мубтадоники */
+const rHalDone = (ts, j, a) => { if (j < 1 || !/حَالِيَّة/.test((rX(ts, j - 1) || {}).ar || "") || !ts.slice(j, a).some((z) => z.p === "،")) return false; for (let k = j + 1; k < a; k++) { if (ts[k].p) return false; const y = rX(ts, k); if (y && (y.r === "khabar" || /خَبَر/.test(y.ar || ""))) return true; } return false; };
+function rMubtada(ts, a, U, fwd) { let hd = -1, k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (y.r === "mubtada" && rHalDone(ts, j, a)) { hd = j; return; } if (y.r === "mubtada" || y.r === "inna_ism" || y.r === "kana_ism" || /مُبْتَدَأٌ/.test(rC0(y.ar))) return true; }, { max: 25, comma: true, colon: true });
+  if (k < 0 && hd > 0) for (let j = hd - 1; j >= 0 && !/^[.؟!؛]$/.test(ts[j].p || ""); j--) { const y = rX(ts, j); if (y && (y.r === "mubtada" || /مُبْتَدَأٌ|رَفْعٍ مُبْتَدَأ/.test(y.ar || ""))) return j; }
   if (k < 0 && fwd) for (let j = U[U.length - 1] + 1; j < ts.length; j++) { const y = rX(ts, j); if (y && (y.r === "mubtada" || /مُبْتَدَأٌ/.test(rC0(y.ar)))) { k = j; break; } }
   return k; }
 /* жумла чегараси: феълдан олдинги юкламалар (لَا، قَدْ…) билан, кейинги тиниш белгиси ёки «وَ + феъл»гача */
