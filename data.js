@@ -24444,7 +24444,7 @@ LESSONS.push(
     QS("هَذَا|hadha|q_hadha_mub_t وَ+|q_wa|q_wa_ist النَّاسُ|q_nas|q_mub فَرَّقَتْ|q_farraqa|q_madi_kh بَيْنَ|q_bayna|q_zarft_mud|(فَرَّقَتْ) الْكَلْبِ|kalb|q_mi وَ+|q_wa|q_wa الرَّجُلِ|p_rajul|p_mt_jr فَ+|q_fa|q_fa ذَهَبَ|p_dhahaba|q_madi_m إِلَى|q_ila|q_hj بَيْتِهِ|bayt|q_mjt_pr|(ذَهَبَ) مُطْمَئِنًّا|q_mutmain|q_hal .",
       "Шу пайт одамлар итни ҳалиги кишидан ажратиб олишди, у эса хотиржам уйига жўнади.",
       "Тем временем люди разняли собаку и человека, и он спокойно отправился домой."),
-    QS("وَ+|q_wa|q_wa كَانَ|p_kana|p_kana_f الْكَلْبُ|kalb|p_kism|كَانَ يَسْعَى|p_saa|q_mud_a_kkh خَلْفَهُ|q_khalf|q_zarft_pr|(يَسْعَى) مُجْتَهِدًا|p_mujtahid|q_hal .",
+    QS("وَ+|q_wa|q_wa كَانَ|p_kana|p_kana_f الْكَلْبُ|kalb|p_kism|كَانَ يَسْعَى|p_saa|q_mud_a_kkh_g|كَانَ خَلْفَهُ|q_khalf|q_zarft_pr|(يَسْعَى) مُجْتَهِدًا|p_mujtahid|q_hal .",
       "Ит эса жон-жаҳди билан унинг ортидан борар эди.",
       "А собака упорно бежала за ним следом."),
     QS("فَ+|q_fa|q_fa قَامَ|p_qama|q_madi_f الْقَاضِي|q_qadi|q_fail_y وَ+|q_wa|q_wa تَبِعَهُ|q_tabia|p_madi_o_h|هُوَ مِنْ|q_min|q_hj حَيْثُ|q_haythu|q_haythu_mj|(تَبِعَ) لَا|q_la|q_la يَشْعُرُ|q_shaara|q_mud_haythu بِهِ|bi|q_jd|(يَشْعُرُ) إِلَى|q_ila|q_hj أَنْ|q_an|q_an_madi دَخَلَ|dakhala|q_madi_f الرَّجُلُ|p_rajul|q_fail بَيْتَهُ|bayt|q_maful_pr .",
