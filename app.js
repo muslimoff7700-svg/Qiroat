@@ -537,7 +537,7 @@ function relInfo(ts, i, prev) {
   else if (K.k === "hal") {
     if (/سْمُ اسْتِفْهَامٍ/.test(rC0(x.ar))) { for (let j = i + 1; j < ts.length && !ts[j].p; j++) if (rIsVerb(rX(ts, j))) { k = j; R.pr = "v"; break; } }
     else { const wv = a > 0 && !ts[a - 1].p && /^و$/.test(mNorm(ts[a - 1].w)); const s = rSahib(ts, wv ? a - 1 : a, { comma: true, subj: K.jm && wv }); if (s) { k = s.k; if (s.pr) R.pr = "v"; if (s.kh) { R.kh = true; R.hu = s.u; } } } }
-  else if (K.k === "tamyiz") k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (rIsVerb(y)) { if (j === a - 1) { R.pr = "v"; return true; } return false; } if (rIsHarf(y)) return; return true; }, { max: 4 });
+  else if (K.k === "tamyiz") k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (rIsVerb(y)) { /* орада фақат жор-мажрур бўлса ҳам: «قَرَّتْ بِهِ عَيْنًا» */ if (ts.slice(j + 1, a).every((z) => !z.p && (rIsHarf(IR[z.i] || {}) || /جَارّ|مَجْرُور/.test((IR[z.i] || {}).ar || "")))) { R.pr = "v"; return true; } return false; } if (rIsHarf(y) || /جَارّ|بِحَرْفِ الْجَرِّ/.test(y.ar || "")) return; return true; }, { max: 4 });
   else if (K.k === "khabar") {
     const mm = (x.ar || "").match(/لِمُبْتَدَإٍ مَحْذُوفٍ\s*تَقْدِيرُهُ:?\s*(\(?\{tq\}\)?|\([^)]+\)|[^\s،؛)]+)/);
     if (mm) { R.vg = fill(mm[1], t.tq).replace(/[()]/g, ""); return R; }
@@ -639,7 +639,9 @@ function amlInfo(ts, i, prev) {
       const m = c0.match(/اسْمُ\s*\(?([^\s)]+)\)?/); if (m && !/\{tq\}/.test(m[1])) { const f = fx(m[1]); if (f) return Object.assign(R, f); }
       const re = K.k === "kana_ism" ? /نَاقِص|نَاسِخ/ : K.k === "la_ism" ? /النَّافِيَةُ لِلْجِنْسِ|نَافِيَةٌ لِلْجِنْسِ/ : /مُشَبَّهٌ بِالْفِعْلِ|تَوْكِيدٍ وَنَصْبٍ|نَاسِخ|حَرْفُ (?:تَمَنٍّ|تَرَجٍّ|اسْتِدْرَاكٍ|تَشْبِيهٍ)/;
       const wr = K.k === "kana_ism" ? /^(?:[وف])?(كان|كانت|كنت|كانوا|يكون|تكون|اكون|نكون|يكن|تكن|صار|صارت|يصير|اصبح|اصبحت|يصبح|ليس|ليست|لست|مازال|لايزال|يزال|ظل|ظلت|بات|امسى|اضحى|مادام)/ : K.k === "la_ism" ? /^لا$/ : /^(?:[وفل])?(ان|انما|لكن|لعل|ليت|كان)/;
-      return ret(rBack(ts, a - 1, (j, y) => ((y && re.test(y.ar || "")) || wr.test(mNorm(ts[j].w)) ? true : undefined), { max: 12, comma: true })); }
+      /* исми ўзига уланган ёки яширин замир бўлган كُنْتِ ўтказиб юборилади («أَمَا كَانَ لِتِلْكَ الْوُحُوشِ الَّتِي كُنْتِ تَأْكُلِينَهَا آبَاءٌ») */
+      const own = (y) => K.k === "kana_ism" && y && /نَاقِص/.test(y.ar || "") && /ضَمِيرٌ (?:مُتَّصِلٌ|مُسْتَتِرٌ)[^؛]*اسْمُ|اسْمُ[^؛]*ضَمِيرٌ مُسْتَتِرٌ/.test(y.ar || "");
+      const back = (sk) => rBack(ts, a - 1, (j, y) => (!(sk && own(y)) && ((y && re.test(y.ar || "")) || wr.test(mNorm(ts[j].w))) ? true : undefined), { max: 12, comma: true }), b1 = back(true); return ret(b1 >= 0 ? b1 : back(false)); }
     case "munada": { const k = rBack(ts, a - 1, (j, y) => ((y && y.r === "harfnida") || /^(يا|ايا|ا|وا)$/.test(mNorm(ts[j].w)) ? true : undefined), { max: 2 });
       if (k >= 0) return ret(k); if (/^(اي|ايها|ايتها)$/.test(mNorm(t.w)) || /بِحَرْفِ نِدَاءٍ مَحْذُوفٍ|حَرْفُ النِّدَاءِ مَحْذُوفٌ|بِحَرْفِ النِّدَاءِ الْمَحْذُوفِ/.test(ar)) { R.vg = "يَا"; R.hz = true; return R; }
       const k2 = rBack(ts, a - 1, (j) => (/^(اي|ايها|ايتها)$/.test(mNorm(ts[j].w)) ? true : undefined), { max: 1 }); if (k2 >= 0) { R.ay = true; return ret(k2); }
@@ -1115,8 +1117,12 @@ function jplFull(ts, prev, a) { const own = (k) => a.some((z) => z.tg === k && /
   for (const y of a) if (/^خَبَر|خَبَرٌ?/.test(y.ar) && rIsVerb(rX(ts, y.i))) { const R = relInfo(ts, y.i, prev), g = R && R.tg != null ? R.tg : y.tg; if (g == null) continue; for (const z of a) if (z !== y && z.i < y.i && z.u[0] > g && z.u.includes(y.i)) z.u = z.u.filter((k) => k < y.u[0]); }
   /* «مَا أَخْرَجَ الْأُسْدَ … لِتَلْقَى الْمَنِيَّةَ إِلَّا الْكِلَابُ»: إِلَّا дан кейинги сўзнинг омили ташқаридаги феъл бўлса, у ўша феъл жумласиники */
   for (const z of a) { const k = z.u.find((q) => q > z.i && strip(ts[q].w) === "إلا" && ts[q + 1] && !ts[q + 1].p); if (k == null) continue; const R = amlInfo(ts, k + 1, prev), g = R && R.tg, y = g != null && g < z.u[0] && a.find((q) => q !== z && q.i === g); if (!y) continue; const t = z.u.filter((q) => q >= k); z.u = z.u.filter((q) => q < k); y.u = [...new Set([...y.u, ...t])].sort((m, n) => m - n); }
+  /* «أَمَا كَانَ لِتِلْكَ الْوُحُوشِ الَّتِي كُنْتِ تَأْكُلِينَهَا آبَاءٌ»: كَانَ нинг кейин келган исми мавсул силасига кирмайди */
+  for (const z of a) { let g = -1; const k = z.u.find((q) => { if (q <= z.i || (rX(ts, q) || {}).r !== "kana_ism") return false; const R = amlInfo(ts, q, prev); g = R && R.tg != null ? R.tg : -1; return g >= 0 && g < z.u[0]; }); if (k == null) continue; const y = a.find((q) => q !== z && q.i === g); if (!y) continue; const t = z.u.filter((q) => q >= k); z.u = z.u.filter((q) => q < k); for (const w of a) if (w !== y && w !== z && w.i > g && w.i < z.i && /خَبَر/.test(z.ar || "") && /نَاقِص/.test((rX(ts, w.i) || {}).ar || "")) w.u = [...new Set([...w.u, ...z.u])].sort((m, n) => m - n); y.u = [...new Set([...y.u, ...z.u, ...t])].sort((m, n) => m - n); }
   /* «أَكْثَرُ مَا يَقْدِرُ عَلَيْهِ أَنْ يُحَاصِرَهُ»، «تَنْطَلِقَ إِلَى الَّذِي انْتُزِعَ حَتَّى أَطَّلِعَ»: أَنْ (хабар) ёки حَتَّى ташқаридаги сўзга боғланган бўлса, ички жумлага кирмайди */
   for (const z of a) { const k = z.u.find((q) => q > z.i && /^(أن|حتى)$/.test(strip(ts[q].w)) && !rIsConj(ts[q], rX(ts, q))); if (k == null || z.tg == null || z.tg > z.i) continue; const g = jplG(ts, k, prev); if (g < 0 || g >= z.u[0] || g === z.tg || !a.some((y) => y !== z && y.u.includes(g) && y.u.includes(z.i))) continue; z.u = z.u.filter((q) => q < k); }
+  /* «يَقُولُ اللهُ تَعَالَى لِلْمَظْلُومِ»: эътирозия ва дуоия жумлага ташқаридаги феълга боғланган сўз кирмайди */
+  for (const z of a) if (/اعْتِرَاض|دُعَائ/.test(z.ar)) for (let n = 0, ch = true; ch && n < 6; n++) { ch = false; for (const k of [...z.u]) { if (k === z.i || rIsConj(ts[k], rX(ts, k))) continue; const g = jplG(ts, k, prev); if (g >= 0 && !z.u.includes(g)) { z.u = z.u.filter((q) => q !== k); ch = true; } } }
   /* охирида кейинги гапнинг «وَ»си ёки шарт исми қолмасин (كُنْتَ الْغَنِيَّ وَإِنْ أَبَتْ) */
   for (const z of a) while (z.u.length > 1 && z.u[z.u.length - 1] > z.i && z.u[z.u.length - 1] !== z.tg && (own(z.u[z.u.length - 1]) && /^[وف]$/.test(strip(ts[z.u[z.u.length - 1] - 1].w)) || rIsConj(ts[z.u[z.u.length - 1]], rX(ts, z.u[z.u.length - 1])))) z.u.pop(); return a; }
 /* «فَكَيْفَ (الْحَالُ) إِذَا …»: мубтадоси тушган янги мустақил гап олдинги жумланинг ичида қолмасин */
@@ -1498,7 +1504,7 @@ const MZK = { rf: ["كَائِنٌ", "كَائِنَةٌ", "كَائِنَانِ
 const mzK = (g, c, df) => { const w = MZK[c][(g[1] - 1) * 2 + g[0]]; return nf(df ? "الْ" + w.replace(/ٌ$/, "ُ").replace(/ًا?$/, "َ").replace(/ٍ$/, "ِ") : w); };
 const MZS = ["اسْتَقَرَّ", "اسْتَقَرَّتْ", "اسْتَقَرَّا", "اسْتَقَرَّتَا", "اسْتَقَرُّوا", "اسْتَقْرَرْنَ"];
 /* сон ва жинси маънодан билинадиган жойлар */
-const MZG = { "316:1:1": "كَائِنُونَ", "304:1:2": "كَائِنِينَ", "304:1:3": "كَائِنِينَ", "335:0:7": "كَائِنِينَ", "335:0:8": "كَائِنِينَ", "332:7:10": "كَائِنٌ", "921:4:4": "كَائِنَانِ", "831:4:2": "كَائِنَةٌ", "849:25:1": "كَائِنَةٌ" };
+const MZG = { "883:6:16": "كَائِنًا", "883:68:9": "كَائِنًا", "883:60:5": "كَائِنِينَ", "316:1:1": "كَائِنُونَ", "304:1:2": "كَائِنِينَ", "304:1:3": "كَائِنِينَ", "335:0:7": "كَائِنِينَ", "335:0:8": "كَائِنِينَ", "332:7:10": "كَائِنٌ", "921:4:4": "كَائِنَانِ", "831:4:2": "كَائِنَةٌ", "849:25:1": "كَائِنَةٌ" };
 let MZC = {};
 function mzAll(li, si) { const id = `${li}:${si}`; if (MZC[id]) return MZC[id]; const l = LESSONS.find((x) => x.id === li), s = l && l.text[si]; if (!s) return []; const ts = s.a.map(tok), prev = si ? l.text[si - 1].a.map(tok) : null, out = [], cl = (w) => nf(String(w || "").replace(/[()¹²³⁴]/g, "").replace(/_/g, " ").trim());
   const put = (i, a, w, k, o) => { w = cl(w); if (!a && i && ts[i - 1].j && /^وَ/.test(w) && /^وَ/.test(ts[i - 1].w)) w = w.slice(2); if (!w || out.some((z) => z.i === i && z.a === a && z.w === w)) return; out.push(Object.assign({ i, a, w, k }, o)); };
