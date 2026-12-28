@@ -1921,7 +1921,7 @@ function balHTML(l) {
 /* Русчада «Мабдаъул қироат» китоби йўқ: китоб хатоси ҳақидаги изоҳларда ru ёзилмайди, улар русчада чиқмайди; қолгани («Примечания») турсиз кўрсатилади */
 const pgN = (p, nb) => S.lang === "ru" && (nb || !SOLO) ? "" : `${esc(T("pageN"))}: ${p} · `; /* ўзбекча китобларнинг бети русчада керак эмас */
 const corrOf = (l) => (l.corr || []).filter((c) => S.lang !== "ru" || c.ru);
-function corrHTML(l) { return corrOf(l).map((c) => `<div class="cr">${S.lang === "ru" ? "" : `<div class="h"><span class="${c.t === "new" ? "nw" : ""}">${esc(L(CT[c.t]))}</span></div>`}<p>${lnk(arMix(L(c)), l.id)}</p></div>`).join(""); }
+function corrHTML(l, a) { return (a || corrOf(l)).map((c) => `<div class="cr">${S.lang === "ru" ? "" : `<div class="h"><span class="${c.t === "new" ? "nw" : ""}">${esc(L(CT[c.t]))}</span></div>`}<p>${lnk(arMix(L(c)), l.id)}</p></div>`).join(""); }
 /* «Китобдан фарқлар» пардаси (қироат дарслари). Ўзимизнинг китоб чиққанда KFARQ = false қилинса, парда ҳамма дарсда йўқолади */
 const KFARQ = true;
 /* Дарс охири: аввал қоидалар (ўқувчига керагидан бошлаб), кейин таҳлил ва китобдан фарқлар — алоҳида сарлавҳа остида */
@@ -4310,7 +4310,13 @@ const qRefs = (b, n) => { if (SOLO) return ""; const a = Object.keys(LNT).map(Nu
 const lntBody = (p) => p.vrl ? `${L(p).split("{¶}").map((x) => `<p>${lnk(bMix(x), p.ls)}</p>`).join("")}${(p.k || []).map(refBtn).join("")}${vrnList()}` : p.hsn ? hsnHTML() + `${lntGo(p)}` : `${L(p).split("{¶}").map((x) => `<p>${lnk(bMix(x), p.ls)}</p>`).join("")}${(p.k || []).map(refBtn).join("")}${lntGo(p)}`;
 const lntHTML = (l) => (LNT[l.id] || []).map((p, i) => `<details class="pinfo" data-ln="${i}"><summary>${arMix(L(p.h))}</summary>${lntBody(p)}</details>`).join("");
 const lntAt = (key) => (LNT[key.split(":")[0]] || []).find((p) => p.at === key);
-const lntMark = (key) => lntAt(key) || aslAt(key) ? `<button class="fxm" data-lnt="${key}" aria-label="${esc(LL("Изоҳ", "Примечание"))}">✱</button>` : "";
+/* corr нинг at и («гап:сўз гап:сўз»): китобдан фарқ айнан шу сўз ёнида ✱ билан; саноғи дарс бўйича кешланади */
+const CRA = {};
+const corrAt = (key) => { if (!KFARQ) return null; const [n, a, b] = key.split(":");
+  if (!CRA[n]) { CRA[n] = {}; const l = LESSONS.find((x) => x.id === +n); (l && l.corr || []).forEach((c) => { if (c.at && (S.lang !== "ru" || c.ru)) c.at.split(" ").forEach((p) => { (CRA[n][p] = CRA[n][p] || []).push(c); }); }); }
+  return CRA[n][`${a}:${b}`] || null; };
+const corrSheet = (key) => { const c = corrAt(key); return c ? corrHTML({ id: +key.split(":")[0] }, c) : ""; };
+const lntMark = (key) => lntAt(key) || aslAt(key) || corrAt(key) ? `<button class="fxm" data-lnt="${key}" aria-label="${esc(LL("Изоҳ", "Примечание"))}">✱</button>` : "";
 /* >>asl: дарсда ўзгартирилган шеърнинг асл матни («Шеър ҳақида» пардасида) ва фарқлари.
    v — байтлар («мисра || мисра», *ўзгарган сўз*, бошидаги «-» — дарсда йўқ байт), n — фарқлар: at — матнда ✱ чиқадиган сўзлар, d — дарсда, o — аслида */
 const ASL = { 212: {
@@ -4329,9 +4335,10 @@ const aslN = (x) => { const o = x.o.includes("¦") ? L(AP(x.o)) : ""; return `<d
 const aslHTML = (l) => { const A = ASL[l.id]; if (!A) return "";
   return `<h4 class="aut">${esc(LL("Шеърнинг асл матни", "Оригинал стихотворения"))}</h4><p class="mut" style="font-size:13px;margin:0">${esc(LL("Рангли сўзлар дарсда ўзгартирилган, узуқ чизиқли байтлар дарсда йўқ.", "Цветные слова в уроке изменены, бейтов с пунктиром в уроке нет."))}</p><ol class="aslv">${A.v.map((b) => `<li${b[0] === "-" ? ' class="no"' : ""}><div class="ar bv" lang="ar">${b.replace(/^-/, "").split("||").map((h) => `<span>${esc(h.trim()).replace(/\*(.+?)\*/g, "<b>$1</b>")}</span>`).join("")}</div></li>`).join("")}</ol><p class="mut" style="font-size:13px">${arMix(L(A.nt))}</p><details class="pinfo rq2"><summary>${esc(LL("Дарсда нима ўзгарган? Эъроб фарқлари", "Что изменено в уроке? Различия в и‘рабе"))} (${A.n.length})</summary>${A.n.map(aslN).join("")}</details>`; };
 /* <<asl */
-function lntSheet(key) { const p = lntAt(key), a = aslAt(key); if (!p && !a) return; CUR = null;
-  if (a) { openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(LL("Асл шеърда", "В оригинале"))}</h2></div><div class="fxs">${aslN(a)}${p ? `<p><b>${arMix(L(p.h))}</b></p>${lntBody(p)}` : ""}</div>`); return; }
-  openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(LL("Изоҳ", "Примечание"))}</h2></div><div class="fxs"><p><b>${arMix(L(p.h).replace(" ✱", ""))}</b></p>${lntBody(p)}</div>`); }
+function lntSheet(key) { const p = lntAt(key), a = aslAt(key), c = corrSheet(key); if (!p && !a && !c) return; CUR = null;
+  if (a) { openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(LL("Асл шеърда", "В оригинале"))}</h2></div><div class="fxs">${aslN(a)}${p ? `<p><b>${arMix(L(p.h))}</b></p>${lntBody(p)}` : ""}${c}</div>`); return; }
+  if (!p) { openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(LL("Китобдан фарқ ва изоҳ", "Примечание"))}</h2></div><div class="fxs">${c}</div>`); return; }
+  openSheet(`<div class="grab"></div><div class="ch"><button class="ib" data-act="close">${IC.x}</button><h2 style="flex:1">${esc(LL("Изоҳ", "Примечание"))}</h2></div><div class="fxs"><p><b>${arMix(L(p.h).replace(" ✱", ""))}</b></p>${lntBody(p)}${c}</div>`); }
 /* <<vb */
 /* >>sak: икки сокин учрашиши (اِقْرَأِ الدَّرْسَ، مِنَ الْبَيْتِ، فَهِمْتُمُ الدَّرْسَ).
    sakTy — охири аслида сокин сўзнинг тури: v амр, j мажзум, t таънис тоси, m жамъ мими, w жамъ вови, d тасния йоси, n مِنْ, p бошқа мабний */

@@ -178,11 +178,11 @@ LESSONS.push(
     QX($u(), $r(), ["يَحْذَرُ الْإِنْسَانُ مِمَّا يُورِثُ الضَّرَرَ.", "الْإِنْسَانُ يَحْذَرُ مِمَّا يُورِثُ الضَّرَرَ.", "يَحْذَرُ الْإِنْسَانُ مَا يُورِثُ الضَّرَرَ.", "الْإِنْسَانُ يَحْذَرُ مَا يُورِثُ الضَّرَرَ."])
   ] },
   corr: [
-    { n: "u-01a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-01b", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-01c", t: "new", uz: $u(), ru: $r() },
-    { n: "u-01d", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-01e", t: "note", uz: $u(), ru: $r() }
+    { n: "u-01a", t: "nahw", at: "5:11", uz: $u(), ru: $r() },
+    { n: "u-01b", t: "nahw", at: "4:11", uz: $u(), ru: $r() },
+    { n: "u-01c", t: "new", at: "18:1", uz: $u(), ru: $r() },
+    { n: "u-01d", t: "nahw", at: "18:7", uz: $u(), ru: $r() },
+    { n: "u-01e", t: "note", at: "15:3", uz: $u(), ru: $r() }
   ] }
 );
 /* ---- 2-дарсдан бошлаб (802–) ---- */
@@ -1846,8 +1846,8 @@ LESSONS.push({ id: 802, part: UNVP, n: 2, ar: "مُقَدِّمَةٌ: فَضْ�
     QX($u(), $r(), ["يُعَلِّمُ النَّاسَ الْحِكْمَةَ."])
   ] },
   corr: [
-    { n: "u-02a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-02b", t: "note", uz: $u(), ru: $r() }
+    { n: "u-02a", t: "note", at: "4:9", uz: $u(), ru: $r() },
+    { n: "u-02b", t: "note", at: "6:4", uz: $u(), ru: $r() }
   ] });
 const UP803a = { p: "u_none", b: "tawil", uz: $u(), ru: $r() };
 const UP803b = { p: "u_none", b: "sari", uz: $u(), ru: $r() };
@@ -1890,10 +1890,10 @@ LESSONS.push({ id: 803, part: UNVP, n: 3, ar: "النَّصِيحَةُ وَقَ
     QX($u(), $r(), ["شَرِبَ الْمَرِيضُ الدَّوَاءَ."])
   ] },
   corr: [
-    { n: "u-03a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-03b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-03c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-03d", t: "nahw", uz: $u(), ru: $r() }
+    { n: "u-03a", t: "nahw", at: "2:3", uz: $u(), ru: $r() },
+    { n: "u-03b", t: "note", at: "1:6", uz: $u(), ru: $r() },
+    { n: "u-03c", t: "note", at: "4:11", uz: $u(), ru: $r() },
+    { n: "u-03d", t: "nahw", at: "5:4", uz: $u(), ru: $r() }
   ] });
 const UP804a = { p: "u_none", b: "kamil", uz: $u(), ru: $r() };
 LESSONS.push({ id: 804, part: UNVP, n: 4, ar: "الْكَمَالَاتُ: التَّقْوَى وَالصَّبْرُ", page: 15, pages: "15–16",
@@ -1980,11 +1980,11 @@ LESSONS.push({ id: 804, part: UNVP, n: 4, ar: "الْكَمَالَاتُ: ال�
   ] },
   corr: [
     { n: "u-04a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-04b", t: "note", uz: $u(), ru: $r() },
+    { n: "u-04b", t: "note", at: "8:2 8:6", uz: $u(), ru: $r() },
     { n: "u-04c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-04d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-04e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-04f", t: "nahw", uz: $u(), ru: $r() }
+    { n: "u-04d", t: "note", at: "16:11", uz: $u(), ru: $r() },
+    { n: "u-04e", t: "note", at: "26:8", uz: $u(), ru: $r() },
+    { n: "u-04f", t: "nahw", at: "27:1", uz: $u(), ru: $r() }
   ] });
 const UP805a = { p: "u_none", b: "sari", uz: $u(), ru: $r() };
 const UP805b = { p: "u_none", b: "tawil", uz: $u(), ru: $r() };
@@ -2098,14 +2098,14 @@ LESSONS.push({ id: 805, part: UNVP, n: 5, ar: "مَنْ صَحِبَ الزَّ�
   ] },
   corr: [
     { n: "u-05a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-05b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-05c", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-05d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-05e", t: "note", uz: $u(), ru: $r() },
+    { n: "u-05b", t: "note", at: "4:3", uz: $u(), ru: $r() },
+    { n: "u-05c", t: "nahw", at: "11:3", uz: $u(), ru: $r() },
+    { n: "u-05d", t: "note", at: "13:16", uz: $u(), ru: $r() },
+    { n: "u-05e", t: "note", at: "17:12", uz: $u(), ru: $r() },
     { n: "u-05f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-05g", t: "note", uz: $u(), ru: $r() },
+    { n: "u-05g", t: "note", at: "23:0", uz: $u(), ru: $r() },
     { n: "u-05h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-05i", t: "nahw", uz: $u(), ru: $r() },
+    { n: "u-05i", t: "nahw", at: "28:2", uz: $u(), ru: $r() },
     { n: "u-05j", t: "note", uz: $u(), ru: $r() }
   ] });
 const UP806a = { p: "atahiya", b: "sari", uz: $u(), ru: $r() };
@@ -2198,12 +2198,12 @@ LESSONS.push({ id: 806, part: UNVP, n: 6, ar: "الْهَوَى آفَةُ ال�
     QX($u(), $r(), ["الدَّهْرُ لَا يَبْقَى عَلَى حَالَةٍ.","لَا يَبْقَى الدَّهْرُ عَلَى حَالَةٍ."])
   ] },
   corr: [
-    { n: "u-06a", t: "note", uz: $u(), ru: $r() },
+    { n: "u-06a", t: "note", at: "6:8", uz: $u(), ru: $r() },
     { n: "u-06b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-06c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-06c", t: "note", at: "20:3", uz: $u(), ru: $r() },
     { n: "u-06d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-06e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-06f", t: "note", uz: $u(), ru: $r() }
+    { n: "u-06e", t: "nahw", at: "23:2", uz: $u(), ru: $r() },
+    { n: "u-06f", t: "note", at: "25:7", uz: $u(), ru: $r() }
   ] });
 const UP807a = { p: "u_none", b: "tawil", uz: $u(), ru: $r() };
 const UP807b = { p: "u_none", b: "tawil", uz: $u(), ru: $r() };
@@ -2306,13 +2306,13 @@ LESSONS.push({ id: 807, part: UNVP, n: 7, ar: "بِالرِّفْقِ تُنَا
     QX($u(), $r(), ["تَمَامُ الْعِلْمِ اسْتِعْمَالُهُ."])
   ] },
   corr: [
-    { n: "u-07a", t: "new", uz: $u(), ru: $r() },
-    { n: "u-07b", t: "note", uz: $u(), ru: $r() },
+    { n: "u-07a", t: "new", at: "0:4", uz: $u(), ru: $r() },
+    { n: "u-07b", t: "note", at: "6:7", uz: $u(), ru: $r() },
     { n: "u-07c", t: "new", uz: $u(), ru: $r() },
     { n: "u-07d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-07e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-07f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-07g", t: "note", uz: $u(), ru: $r() }
+    { n: "u-07e", t: "note", at: "11:10 10:9", uz: $u(), ru: $r() },
+    { n: "u-07f", t: "note", at: "25:10", uz: $u(), ru: $r() },
+    { n: "u-07g", t: "note", at: "29:0", uz: $u(), ru: $r() }
   ] });
 const UP808a = { p: "tarafa", b: "mutaqarib", uz: $u(), ru: $r() };
 const UP808b = { p: "u_none", b: "kamil", uz: $u(), ru: $r() };
@@ -2417,13 +2417,13 @@ LESSONS.push({ id: 808, part: UNVP, n: 8, ar: "شَاوِرْ حَكِيمًا",
     QX($u(), $r(), ["الْوَلَدُ السَّوْءُ يَشِينُ السَّلَفَ."])
   ] },
   corr: [
-    { n: "u-08a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-08b", t: "new", uz: $u(), ru: $r() },
-    { n: "u-08c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-08a", t: "note", at: "2:9", uz: $u(), ru: $r() },
+    { n: "u-08b", t: "new", at: "3:13", uz: $u(), ru: $r() },
+    { n: "u-08c", t: "note", at: "8:1", uz: $u(), ru: $r() },
     { n: "u-08d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-08e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-08f", t: "new", uz: $u(), ru: $r() },
-    { n: "u-08g", t: "note", uz: $u(), ru: $r() }
+    { n: "u-08e", t: "nahw", at: "11:23", uz: $u(), ru: $r() },
+    { n: "u-08f", t: "new", at: "19:9", uz: $u(), ru: $r() },
+    { n: "u-08g", t: "note", at: "29:2", uz: $u(), ru: $r() }
   ] });
 const UP809a = { p: "u_tabataba", b: "tawil", uz: $u(), ru: $r() };
 const UP809b = { p: "u_none", b: "mutaqarib", uz: $u(), ru: $r() };
@@ -2534,18 +2534,18 @@ LESSONS.push({ id: 809, part: UNVP, n: 9, ar: "الْأَدَبُ وَالْقَ
     QX($u(), $r(), ["الْزَمِ الْعَفَافَ."])
   ] },
   corr: [
-    { n: "u-09a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-09b", t: "note", uz: $u(), ru: $r() },
+    { n: "u-09a", t: "note", at: "0:11", uz: $u(), ru: $r() },
+    { n: "u-09b", t: "note", at: "2:9", uz: $u(), ru: $r() },
     { n: "u-09c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-09d", t: "new", uz: $u(), ru: $r() },
-    { n: "u-09e", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-09f", t: "note", uz: $u(), ru: $r() },
+    { n: "u-09d", t: "new", at: "10:5", uz: $u(), ru: $r() },
+    { n: "u-09e", t: "nahw", at: "12:7", uz: $u(), ru: $r() },
+    { n: "u-09f", t: "note", at: "16:13", uz: $u(), ru: $r() },
     { n: "u-09g", t: "note", uz: $u(), ru: $r() },
     { n: "u-09h", t: "note", uz: $u(), ru: $r() },
     { n: "u-09i", t: "note", uz: $u(), ru: $r() },
-    { n: "u-09j", t: "note", uz: $u(), ru: $r() },
-    { n: "u-09k", t: "note", uz: $u(), ru: $r() },
-    { n: "u-09l", t: "nahw", uz: $u(), ru: $r() }
+    { n: "u-09j", t: "note", at: "26:0", uz: $u(), ru: $r() },
+    { n: "u-09k", t: "note", at: "30:4", uz: $u(), ru: $r() },
+    { n: "u-09l", t: "nahw", at: "32:1", uz: $u(), ru: $r() }
   ] });
 const UP810a = { p: "busti", b: "basit", uz: $u(), ru: $r() };
 const UP810b = { p: "u_none", b: "basit", uz: $u(), ru: $r() };
@@ -2654,17 +2654,17 @@ LESSONS.push({ id: 810, part: UNVP, n: 10, ar: "شَفِيعُ الْمُذْن�
     QX($u(), $r(), ["أَحْسِنْ إِلَى النَّاسِ."])
   ] },
   corr: [
-    { n: "u-10a", t: "note", uz: $u(), ru: $r() },
+    { n: "u-10a", t: "note", at: "1:10", uz: $u(), ru: $r() },
     { n: "u-10b", t: "note", uz: $u(), ru: $r() },
     { n: "u-10c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-10d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-10e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-10f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-10g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-10h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-10i", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-10j", t: "nahw", uz: $u(), ru: $r() },
-    { n: "u-10k", t: "note", uz: $u(), ru: $r() }
+    { n: "u-10d", t: "note", at: "5:6", uz: $u(), ru: $r() },
+    { n: "u-10e", t: "note", at: "7:6", uz: $u(), ru: $r() },
+    { n: "u-10f", t: "note", at: "8:4", uz: $u(), ru: $r() },
+    { n: "u-10g", t: "note", at: "11:5", uz: $u(), ru: $r() },
+    { n: "u-10h", t: "note", at: "13:0", uz: $u(), ru: $r() },
+    { n: "u-10i", t: "nahw", at: "20:5", uz: $u(), ru: $r() },
+    { n: "u-10j", t: "nahw", at: "21:9", uz: $u(), ru: $r() },
+    { n: "u-10k", t: "note", at: "29:6", uz: $u(), ru: $r() }
   ] });
 const UP811a = { p: "u_none", b: "mukhalla", uz: $u(), ru: $r() };
 const UP811b = { p: "u_none", b: "basit", uz: $u(), ru: $r() };
@@ -2767,14 +2767,14 @@ LESSONS.push({ id: 811, part: UNVP, n: 11, ar: "ابْنُ الْأَدَبِ", 
     QX($u(), $r(), ["الصَّبْرُ عِنْدَ الْمَصَائِبِ مِنْ أَعْظَمِ الْمَوَاهِبِ."])
   ] },
   corr: [
-    { n: "u-11a", t: "new", uz: $u(), ru: $r() },
+    { n: "u-11a", t: "new", at: "2:13", uz: $u(), ru: $r() },
     { n: "u-11b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-11c", t: "new", uz: $u(), ru: $r() },
-    { n: "u-11d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-11e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-11f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-11g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-11h", t: "note", uz: $u(), ru: $r() }
+    { n: "u-11c", t: "new", at: "10:7", uz: $u(), ru: $r() },
+    { n: "u-11d", t: "note", at: "11:9", uz: $u(), ru: $r() },
+    { n: "u-11e", t: "note", at: "12:13", uz: $u(), ru: $r() },
+    { n: "u-11f", t: "note", at: "14:10", uz: $u(), ru: $r() },
+    { n: "u-11g", t: "note", at: "15:7", uz: $u(), ru: $r() },
+    { n: "u-11h", t: "note", at: "17:1", uz: $u(), ru: $r() }
   ] });
 const UP812a = { p: "u_ghanim", b: "sari", uz: $u(), ru: $r() };
 const UP812b = { p: "u_none", b: "kamil_mj", uz: $u(), ru: $r() };
@@ -2885,15 +2885,15 @@ LESSONS.push({ id: 812, part: UNVP, n: 12, ar: "الْأَحْنَفُ بْنُ 
   ] },
   corr: [
     { n: "u-12a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-12b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-12c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-12d", t: "note", uz: $u(), ru: $r() },
+    { n: "u-12b", t: "note", at: "4:3", uz: $u(), ru: $r() },
+    { n: "u-12c", t: "note", at: "6:3", uz: $u(), ru: $r() },
+    { n: "u-12d", t: "note", at: "14:19", uz: $u(), ru: $r() },
     { n: "u-12e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-12f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-12g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-12h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-12i", t: "note", uz: $u(), ru: $r() },
-    { n: "u-12j", t: "note", uz: $u(), ru: $r() }
+    { n: "u-12f", t: "note", at: "22:9", uz: $u(), ru: $r() },
+    { n: "u-12g", t: "note", at: "26:3", uz: $u(), ru: $r() },
+    { n: "u-12h", t: "note", at: "29:3", uz: $u(), ru: $r() },
+    { n: "u-12i", t: "note", at: "30:11", uz: $u(), ru: $r() },
+    { n: "u-12j", t: "note", at: "31:10", uz: $u(), ru: $r() }
   ] });
 const UP813a = { p: "u_none", b: "mutaqarib", uz: $u(), ru: $r() };
 const UP813b = { p: "u_none", b: "sari", uz: $u(), ru: $r() };
@@ -3000,14 +3000,14 @@ LESSONS.push({ id: 813, part: UNVP, n: 13, ar: "الْمَوَدَّةُ وَا�
     QX($u(), $r(), ["لَا يَصْلُحُ الْعِلْمُ بِغَيْرِ وَرَعٍ."])
   ] },
   corr: [
-    { n: "u-13a", t: "note", uz: $u(), ru: $r() },
+    { n: "u-13a", t: "note", at: "0:9", uz: $u(), ru: $r() },
     { n: "u-13b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-13c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-13c", t: "note", at: "15:5", uz: $u(), ru: $r() },
     { n: "u-13d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-13e", t: "new", uz: $u(), ru: $r() },
-    { n: "u-13f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-13g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-13h", t: "note", uz: $u(), ru: $r() }
+    { n: "u-13e", t: "new", at: "20:10", uz: $u(), ru: $r() },
+    { n: "u-13f", t: "note", at: "20:7", uz: $u(), ru: $r() },
+    { n: "u-13g", t: "note", at: "25:0", uz: $u(), ru: $r() },
+    { n: "u-13h", t: "note", at: "28:8", uz: $u(), ru: $r() }
   ] });
 const UP814a = { p: "u_none", b: "tawil", uz: $u(), ru: $r() };
 const UP814b = { p: "u_none", b: "basit", uz: $u(), ru: $r() };
@@ -3120,17 +3120,17 @@ LESSONS.push({ id: 814, part: UNVP, n: 14, ar: "الْعَقْلُ وَالْج�
     QX($u(), $r(), ["لَا تَيْأَسَنَّ إِذَا كُنْتَ ذَا أَدَبٍ."])
   ] },
   corr: [
-    { n: "u-14a", t: "new", uz: $u(), ru: $r() },
-    { n: "u-14b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-14c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-14a", t: "new", at: "0:9", uz: $u(), ru: $r() },
+    { n: "u-14b", t: "note", at: "1:7", uz: $u(), ru: $r() },
+    { n: "u-14c", t: "note", at: "3:6", uz: $u(), ru: $r() },
     { n: "u-14d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-14e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-14f", t: "new", uz: $u(), ru: $r() },
-    { n: "u-14g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-14h", t: "new", uz: $u(), ru: $r() },
-    { n: "u-14i", t: "note", uz: $u(), ru: $r() },
-    { n: "u-14j", t: "new", uz: $u(), ru: $r() },
-    { n: "u-14k", t: "note", uz: $u(), ru: $r() }
+    { n: "u-14e", t: "note", at: "13:11", uz: $u(), ru: $r() },
+    { n: "u-14f", t: "new", at: "14:20", uz: $u(), ru: $r() },
+    { n: "u-14g", t: "note", at: "17:5", uz: $u(), ru: $r() },
+    { n: "u-14h", t: "new", at: "17:2", uz: $u(), ru: $r() },
+    { n: "u-14i", t: "note", at: "23:16", uz: $u(), ru: $r() },
+    { n: "u-14j", t: "new", at: "25:4", uz: $u(), ru: $r() },
+    { n: "u-14k", t: "note", at: "27:12", uz: $u(), ru: $r() }
   ] });
 const UP815a = { p: "u_none", b: "kamil", uz: $u(), ru: $r() };
 const UP815b = { p: "atahiya", b: "tawil", uz: $u(), ru: $r() };
@@ -3228,12 +3228,12 @@ LESSONS.push({ id: 815, part: UNVP, n: 15, ar: "رَوْضَةٌ رَائِقَ�
     QX($u(), $r(), ["سَأَلْتَ خَبِيرًا."])
   ] },
   corr: [
-    { n: "u-15a", t: "new", uz: $u(), ru: $r() },
+    { n: "u-15a", t: "new", at: "2:10", uz: $u(), ru: $r() },
     { n: "u-15b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-15c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-15d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-15e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-15f", t: "note", uz: $u(), ru: $r() }
+    { n: "u-15c", t: "note", at: "14:8", uz: $u(), ru: $r() },
+    { n: "u-15d", t: "note", at: "17:11", uz: $u(), ru: $r() },
+    { n: "u-15e", t: "note", at: "18:5", uz: $u(), ru: $r() },
+    { n: "u-15f", t: "note", at: "20:13", uz: $u(), ru: $r() }
   ] });
 const UP816a = { p: "u_none", b: "tawil", uz: $u(), ru: $r() };
 const UP816b = { p: "u_none", b: "mutaqarib", uz: $u(), ru: $r() };
@@ -3356,11 +3356,11 @@ LESSONS.push({ id: 816, part: UNVP, n: 16, ar: "الْهِمَّةُ وَالْ�
     QX($u(), $r(), ["عَادَةُ الْكُفْرَانِ تَقْطَعُ الْإِحْسَانَ."])
   ] },
   corr: [
-    { n: "u-16a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-16b", t: "note", uz: $u(), ru: $r() },
+    { n: "u-16a", t: "note", at: "0:19", uz: $u(), ru: $r() },
+    { n: "u-16b", t: "note", at: "3:2", uz: $u(), ru: $r() },
     { n: "u-16c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-16d", t: "new", uz: $u(), ru: $r() },
-    { n: "u-16e", t: "note", uz: $u(), ru: $r() },
+    { n: "u-16d", t: "new", at: "15:8", uz: $u(), ru: $r() },
+    { n: "u-16e", t: "note", at: "35:4", uz: $u(), ru: $r() },
     { n: "u-16f", t: "note", uz: $u(), ru: $r() }
   ] });
 const UP817a = { p: "u_none", b: "mutaqarib", uz: $u(), ru: $r() };
@@ -3483,12 +3483,12 @@ LESSONS.push({ id: 817, part: UNVP, n: 17, ar: "كِتْمَانُ السِّر�
   ] },
   corr: [
     { n: "u-17a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-17b", t: "new", uz: $u(), ru: $r() },
-    { n: "u-17c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-17d", t: "note", uz: $u(), ru: $r() },
+    { n: "u-17b", t: "new", at: "10:4", uz: $u(), ru: $r() },
+    { n: "u-17c", t: "note", at: "18:9", uz: $u(), ru: $r() },
+    { n: "u-17d", t: "note", at: "20:7", uz: $u(), ru: $r() },
     { n: "u-17e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-17f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-17g", t: "new", uz: $u(), ru: $r() },
+    { n: "u-17f", t: "note", at: "31:7", uz: $u(), ru: $r() },
+    { n: "u-17g", t: "new", at: "32:0", uz: $u(), ru: $r() },
     { n: "u-17h", t: "note", uz: $u(), ru: $r() }
   ] });
 const UP818a = { p: "hariri", b: "kamil", uz: $u(), ru: $r() };
@@ -3613,23 +3613,23 @@ LESSONS.push({ id: 818, part: UNVP, n: 18, ar: "عِزَّةُ النَّفْس�
     QX($u(), $r(), ["الْقَلْبُ الْعَلِيلُ يَمِيلُ إِلَى الْأَبَاطِيلِ."])
   ] },
   corr: [
-    { n: "u-18a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-18b", t: "note", uz: $u(), ru: $r() },
+    { n: "u-18a", t: "note", at: "3:7", uz: $u(), ru: $r() },
+    { n: "u-18b", t: "note", at: "4:2", uz: $u(), ru: $r() },
     { n: "u-18c", t: "note", uz: $u(), ru: $r() },
     { n: "u-18d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-18e", t: "new", uz: $u(), ru: $r() },
-    { n: "u-18f", t: "new", uz: $u(), ru: $r() },
-    { n: "u-18g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-18h", t: "new", uz: $u(), ru: $r() },
-    { n: "u-18i", t: "note", uz: $u(), ru: $r() },
-    { n: "u-18j", t: "new", uz: $u(), ru: $r() },
-    { n: "u-18k", t: "note", uz: $u(), ru: $r() },
+    { n: "u-18e", t: "new", at: "10:10", uz: $u(), ru: $r() },
+    { n: "u-18f", t: "new", at: "12:7", uz: $u(), ru: $r() },
+    { n: "u-18g", t: "note", at: "13:12", uz: $u(), ru: $r() },
+    { n: "u-18h", t: "new", at: "15:3 15:10", uz: $u(), ru: $r() },
+    { n: "u-18i", t: "note", at: "15:4", uz: $u(), ru: $r() },
+    { n: "u-18j", t: "new", at: "16:10", uz: $u(), ru: $r() },
+    { n: "u-18k", t: "note", at: "16:3", uz: $u(), ru: $r() },
     { n: "u-18l", t: "note", uz: $u(), ru: $r() },
-    { n: "u-18m", t: "note", uz: $u(), ru: $r() },
-    { n: "u-18n", t: "note", uz: $u(), ru: $r() },
-    { n: "u-18o", t: "note", uz: $u(), ru: $r() },
-    { n: "u-18p", t: "new", uz: $u(), ru: $r() },
-    { n: "u-18q", t: "note", uz: $u(), ru: $r() },
+    { n: "u-18m", t: "note", at: "20:9", uz: $u(), ru: $r() },
+    { n: "u-18n", t: "note", at: "21:3", uz: $u(), ru: $r() },
+    { n: "u-18o", t: "note", at: "24:4 24:12", uz: $u(), ru: $r() },
+    { n: "u-18p", t: "new", at: "25:12", uz: $u(), ru: $r() },
+    { n: "u-18q", t: "note", at: "27:11", uz: $u(), ru: $r() },
     { n: "u-18r", t: "note", uz: $u(), ru: $r() },
     { n: "u-18s", t: "note", uz: $u(), ru: $r() }
   ] });
@@ -3727,15 +3727,15 @@ LESSONS.push({ id: 819, part: UNVP, n: 19, ar: "الصَّبْرُ وَالصِ�
   ] },
   corr: [
     { n: "u-19a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-19b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-19c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-19d", t: "new", uz: $u(), ru: $r() },
-    { n: "u-19e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-19f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-19g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-19h", t: "new", uz: $u(), ru: $r() },
-    { n: "u-19i", t: "note", uz: $u(), ru: $r() },
-    { n: "u-19j", t: "new", uz: $u(), ru: $r() }
+    { n: "u-19b", t: "note", at: "3:11", uz: $u(), ru: $r() },
+    { n: "u-19c", t: "note", at: "4:5", uz: $u(), ru: $r() },
+    { n: "u-19d", t: "new", at: "8:12", uz: $u(), ru: $r() },
+    { n: "u-19e", t: "note", at: "9:0", uz: $u(), ru: $r() },
+    { n: "u-19f", t: "note", at: "9:12", uz: $u(), ru: $r() },
+    { n: "u-19g", t: "note", at: "11:4", uz: $u(), ru: $r() },
+    { n: "u-19h", t: "new", at: "11:14", uz: $u(), ru: $r() },
+    { n: "u-19i", t: "note", at: "26:3", uz: $u(), ru: $r() },
+    { n: "u-19j", t: "new", at: "28:2", uz: $u(), ru: $r() }
   ] });
 const UP820a = { p: "hariri", b: "sari", uz: $u(), ru: $r() };
 LESSONS.push({ id: 820, part: UNVP, n: 20, ar: "الصِّدْقُ وَالْكَذِبُ", page: 47, pages: "47–48",
@@ -3826,19 +3826,19 @@ LESSONS.push({ id: 820, part: UNVP, n: 20, ar: "الصِّدْقُ وَالْك�
     QX($u(), $r(), ["إِيَّاكَ وَالْكَذِبَ."])
   ] },
   corr: [
-    { n: "u-20a", t: "note", uz: $u(), ru: $r() },
+    { n: "u-20a", t: "note", at: "0:4", uz: $u(), ru: $r() },
     { n: "u-20b", t: "note", uz: $u(), ru: $r() },
     { n: "u-20c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-20d", t: "note", uz: $u(), ru: $r() },
+    { n: "u-20d", t: "note", at: "4:19", uz: $u(), ru: $r() },
     { n: "u-20e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-20f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-20g", t: "note", uz: $u(), ru: $r() },
+    { n: "u-20f", t: "note", at: "16:10", uz: $u(), ru: $r() },
+    { n: "u-20g", t: "note", at: "19:1", uz: $u(), ru: $r() },
     { n: "u-20h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-20i", t: "note", uz: $u(), ru: $r() },
+    { n: "u-20i", t: "note", at: "21:2", uz: $u(), ru: $r() },
     { n: "u-20j", t: "note", uz: $u(), ru: $r() },
-    { n: "u-20k", t: "new", uz: $u(), ru: $r() },
-    { n: "u-20l", t: "new", uz: $u(), ru: $r() },
-    { n: "u-20m", t: "note", uz: $u(), ru: $r() }
+    { n: "u-20k", t: "new", at: "24:2", uz: $u(), ru: $r() },
+    { n: "u-20l", t: "new", at: "25:12", uz: $u(), ru: $r() },
+    { n: "u-20m", t: "note", at: "25:2", uz: $u(), ru: $r() }
   ] });
 const UP821b = { p: "abunuwas", b: "ramal_mj", uz: $u(), ru: $r() };
 LESSONS.push({ id: 821, part: UNVP, n: 21, ar: "سِجْنُ اللِّسَانِ", page: 48, pages: "48–49",
@@ -3917,12 +3917,12 @@ LESSONS.push({ id: 821, part: UNVP, n: 21, ar: "سِجْنُ اللِّسَان�
     QX($u(), $r(), ["مَنْ عَذُبَ لِسَانُهُ، كَثُرَتْ إِخْوَانُهُ."])
   ] },
   corr: [
-    { n: "u-21a", t: "new", uz: $u(), ru: $r() },
-    { n: "u-21b", t: "new", uz: $u(), ru: $r() },
-    { n: "u-21c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-21d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-21e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-21f", t: "note", uz: $u(), ru: $r() }
+    { n: "u-21a", t: "new", at: "1:4", uz: $u(), ru: $r() },
+    { n: "u-21b", t: "new", at: "9:6", uz: $u(), ru: $r() },
+    { n: "u-21c", t: "note", at: "9:3", uz: $u(), ru: $r() },
+    { n: "u-21d", t: "note", at: "12:13", uz: $u(), ru: $r() },
+    { n: "u-21e", t: "note", at: "13:9", uz: $u(), ru: $r() },
+    { n: "u-21f", t: "note", at: "14:3", uz: $u(), ru: $r() }
   ] });
 const UP822a = { p: "u_sahwaji", b: "mutaqarib", uz: $u(), ru: $r() };
 const UP822b = { p: "busti", b: "tawil", uz: $u(), ru: $r() };
@@ -4033,14 +4033,14 @@ LESSONS.push({ id: 822, part: UNVP, n: 22, ar: "زَيْنُ الْكَلَام�
     QX($u(), $r(), ["صَمْتُ الْجَاهِلِ سِتْرٌ، وَكَلَامُ الْعَاقِلِ فَخْرٌ."])
   ] },
   corr: [
-    { n: "u-22a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-22b", t: "note", uz: $u(), ru: $r() },
+    { n: "u-22a", t: "note", at: "5:3", uz: $u(), ru: $r() },
+    { n: "u-22b", t: "note", at: "8:1", uz: $u(), ru: $r() },
     { n: "u-22c", t: "note", uz: $u(), ru: $r() },
     { n: "u-22d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-22e", t: "note", uz: $u(), ru: $r() },
+    { n: "u-22e", t: "note", at: "25:1", uz: $u(), ru: $r() },
     { n: "u-22f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-22g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-22h", t: "new", uz: $u(), ru: $r() }
+    { n: "u-22g", t: "note", at: "30:1", uz: $u(), ru: $r() },
+    { n: "u-22h", t: "new", at: "33:3", uz: $u(), ru: $r() }
   ] });
 const UP823a = { p: "u_none", b: "kamil", uz: $u(), ru: $r() };
 const UP823b = { p: "u_ibnmujalli", b: "sari", uz: $u(), ru: $r() };
@@ -4145,15 +4145,15 @@ LESSONS.push({ id: 823, part: UNVP, n: 23, ar: "كِتْمَانُ السِّر�
     QX($u(), $r(), ["صِدْقُ الْمَرْءِ نَجَاتُهُ."])
   ] },
   corr: [
-    { n: "u-23a", t: "note", uz: $u(), ru: $r() },
+    { n: "u-23a", t: "note", at: "2:4", uz: $u(), ru: $r() },
     { n: "u-23b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-23c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-23c", t: "note", at: "11:7", uz: $u(), ru: $r() },
     { n: "u-23d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-23e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-23f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-23g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-23h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-23i", t: "note", uz: $u(), ru: $r() }
+    { n: "u-23e", t: "note", at: "19:3", uz: $u(), ru: $r() },
+    { n: "u-23f", t: "note", at: "21:1", uz: $u(), ru: $r() },
+    { n: "u-23g", t: "note", at: "23:8", uz: $u(), ru: $r() },
+    { n: "u-23h", t: "note", at: "24:10", uz: $u(), ru: $r() },
+    { n: "u-23i", t: "note", at: "25:11", uz: $u(), ru: $r() }
   ] });
 const UP824a = { p: "u_muthaqqib", b: "ramal", uz: $u(), ru: $r() };
 const UP824b = { p: "u_mawsili", b: "khafif", uz: $u(), ru: $r() };
@@ -4264,14 +4264,14 @@ LESSONS.push({ id: 824, part: UNVP, n: 24, ar: "مَنْ مَلَكَ لِسَا
     QX($u(), $r(), ["عِيٌّ تَسْلَمُ بِهِ، خَيْرٌ مِنْ نُطْقٍ تَنْدَمُ عَلَيْهِ."])
   ] },
   corr: [
-    { n: "u-24a", t: "new", uz: $u(), ru: $r() },
-    { n: "u-24b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-24c", t: "new", uz: $u(), ru: $r() },
-    { n: "u-24d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-24e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-24f", t: "new", uz: $u(), ru: $r() },
-    { n: "u-24g", t: "new", uz: $u(), ru: $r() },
-    { n: "u-24h", t: "note", uz: $u(), ru: $r() }
+    { n: "u-24a", t: "new", at: "7:8", uz: $u(), ru: $r() },
+    { n: "u-24b", t: "note", at: "8:9", uz: $u(), ru: $r() },
+    { n: "u-24c", t: "new", at: "9:1 9:4 9:7", uz: $u(), ru: $r() },
+    { n: "u-24d", t: "note", at: "11:2", uz: $u(), ru: $r() },
+    { n: "u-24e", t: "note", at: "17:11", uz: $u(), ru: $r() },
+    { n: "u-24f", t: "new", at: "19:1 19:4", uz: $u(), ru: $r() },
+    { n: "u-24g", t: "new", at: "27:3", uz: $u(), ru: $r() },
+    { n: "u-24h", t: "note", at: "31:9", uz: $u(), ru: $r() }
   ] });
 const UP825a = { p: "atahiya", b: "ramal_mj", uz: $u(), ru: $r() };
 LESSONS.push({ id: 825, part: UNVP, n: 25, ar: "الْبُرْغُوثُ وَالْبَعُوضَةُ", page: 56, pages: "56–57",
@@ -4393,13 +4393,13 @@ LESSONS.push({ id: 825, part: UNVP, n: 25, ar: "الْبُرْغُوثُ وَا�
     QX($u(), $r(), ["الرِّيبَةُ عَارٌ، وَالْغِيبَةُ نَارٌ."])
   ] },
   corr: [
-    { n: "u-25a", t: "new", uz: $u(), ru: $r() },
-    { n: "u-25b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-25c", t: "new", uz: $u(), ru: $r() },
-    { n: "u-25d", t: "note", uz: $u(), ru: $r() },
+    { n: "u-25a", t: "new", at: "14:10 15:2", uz: $u(), ru: $r() },
+    { n: "u-25b", t: "note", at: "16:21", uz: $u(), ru: $r() },
+    { n: "u-25c", t: "new", at: "23:4", uz: $u(), ru: $r() },
+    { n: "u-25d", t: "note", at: "28:6", uz: $u(), ru: $r() },
     { n: "u-25e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-25f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-25g", t: "note", uz: $u(), ru: $r() }
+    { n: "u-25f", t: "note", at: "33:6", uz: $u(), ru: $r() },
+    { n: "u-25g", t: "note", at: "36:5", uz: $u(), ru: $r() }
   ] });
 const UP826a = { p: "hilli", b: "kamil", uz: $u(), ru: $r() };
 LESSONS.push({ id: 826, part: UNVP, n: 26, ar: "حَدُّ اللِّسَانِ", page: 58, pages: "58–59",
@@ -4501,18 +4501,18 @@ LESSONS.push({ id: 826, part: UNVP, n: 26, ar: "حَدُّ اللِّسَانِ"
     QX($u(), $r(), ["كَثْرَةُ الْمَقَالِ تُمِلُّ السَّمْعَ."])
   ] },
   corr: [
-    { n: "u-26a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-26b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-26c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-26d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-26e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-26f", t: "new", uz: $u(), ru: $r() },
-    { n: "u-26g", t: "new", uz: $u(), ru: $r() },
-    { n: "u-26h", t: "new", uz: $u(), ru: $r() },
-    { n: "u-26i", t: "note", uz: $u(), ru: $r() },
-    { n: "u-26j", t: "note", uz: $u(), ru: $r() },
-    { n: "u-26k", t: "new", uz: $u(), ru: $r() },
-    { n: "u-26l", t: "new", uz: $u(), ru: $r() }
+    { n: "u-26a", t: "note", at: "2:2", uz: $u(), ru: $r() },
+    { n: "u-26b", t: "note", at: "8:11", uz: $u(), ru: $r() },
+    { n: "u-26c", t: "note", at: "10:6", uz: $u(), ru: $r() },
+    { n: "u-26d", t: "note", at: "11:4", uz: $u(), ru: $r() },
+    { n: "u-26e", t: "note", at: "13:8", uz: $u(), ru: $r() },
+    { n: "u-26f", t: "new", at: "15:5", uz: $u(), ru: $r() },
+    { n: "u-26g", t: "new", at: "19:11", uz: $u(), ru: $r() },
+    { n: "u-26h", t: "new", at: "21:2", uz: $u(), ru: $r() },
+    { n: "u-26i", t: "note", at: "22:2", uz: $u(), ru: $r() },
+    { n: "u-26j", t: "note", at: "26:2", uz: $u(), ru: $r() },
+    { n: "u-26k", t: "new", at: "27:6", uz: $u(), ru: $r() },
+    { n: "u-26l", t: "new", at: "33:6 33:13", uz: $u(), ru: $r() }
   ] });
 const UP827a = { p: "u_ayman", b: "mutaqarib", uz: $u(), ru: $r() };
 const UP827b = { p: "u_none", b: "wafir", uz: $u(), ru: $r() };
@@ -4610,16 +4610,16 @@ LESSONS.push({ id: 827, part: UNVP, n: 27, ar: "جُرْحُ اللِّسَان�
     QX($u(), $r(), ["نَضْرَةُ الْوَجْهِ فِي الصِّدْقِ."])
   ] },
   corr: [
-    { n: "u-27a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-27b", t: "new", uz: $u(), ru: $r() },
-    { n: "u-27c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-27a", t: "note", at: "2:10", uz: $u(), ru: $r() },
+    { n: "u-27b", t: "new", at: "3:3 3:11", uz: $u(), ru: $r() },
+    { n: "u-27c", t: "note", at: "5:6", uz: $u(), ru: $r() },
     { n: "u-27d", t: "note", uz: $u(), ru: $r() },
     { n: "u-27e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-27f", t: "new", uz: $u(), ru: $r() },
+    { n: "u-27f", t: "new", at: "20:5", uz: $u(), ru: $r() },
     { n: "u-27g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-27h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-27i", t: "note", uz: $u(), ru: $r() },
-    { n: "u-27j", t: "note", uz: $u(), ru: $r() }
+    { n: "u-27h", t: "note", at: "27:2", uz: $u(), ru: $r() },
+    { n: "u-27i", t: "note", at: "28:2", uz: $u(), ru: $r() },
+    { n: "u-27j", t: "note", at: "30:6", uz: $u(), ru: $r() }
   ] });
 const UP828a = { p: "u_none", b: "basit", uz: $u(), ru: $r() };
 const UP828b = { p: "u_ghazali_a", b: "mukhalla", uz: $u(), ru: $r() };
@@ -4724,11 +4724,11 @@ LESSONS.push({ id: 828, part: UNVP, n: 28, ar: "ضَرْبُ مَثَلٍ: ال�
     QX($u(), $r(), ["اكْفُفْ لِسَانَكَ عَنِ الْقَدْحِ فِي أَعْرَاضِ أَصْحَابِكَ."])
   ] },
   corr: [
-    { n: "u-28a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-28b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-28c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-28d", t: "new", uz: $u(), ru: $r() },
-    { n: "u-28e", t: "new", uz: $u(), ru: $r() },
+    { n: "u-28a", t: "note", at: "0:19", uz: $u(), ru: $r() },
+    { n: "u-28b", t: "note", at: "2:8", uz: $u(), ru: $r() },
+    { n: "u-28c", t: "note", at: "5:7", uz: $u(), ru: $r() },
+    { n: "u-28d", t: "new", at: "8:10", uz: $u(), ru: $r() },
+    { n: "u-28e", t: "new", at: "12:7", uz: $u(), ru: $r() },
     { n: "u-28f", t: "note", uz: $u(), ru: $r() }
   ] });
 const UP829a = { p: "u_maghribi", b: "mutaqarib", uz: $u(), ru: $r() };
@@ -4831,19 +4831,19 @@ LESSONS.push({ id: 829, part: UNVP, n: 29, ar: "وَصِيَّةُ عَلِيٍ�
     QX($u(), $r(), ["النَّصِيحَةُ بَشِعَةُ الْمَبَادِئِ، حُلْوَةُ الْعَوَاقِبِ."])
   ] },
   corr: [
-    { n: "u-29a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-29b", t: "new", uz: $u(), ru: $r() },
-    { n: "u-29c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-29d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-29e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-29f", t: "new", uz: $u(), ru: $r() },
-    { n: "u-29g", t: "new", uz: $u(), ru: $r() },
-    { n: "u-29h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-29i", t: "new", uz: $u(), ru: $r() },
-    { n: "u-29j", t: "note", uz: $u(), ru: $r() },
-    { n: "u-29k", t: "note", uz: $u(), ru: $r() },
-    { n: "u-29l", t: "new", uz: $u(), ru: $r() },
-    { n: "u-29m", t: "new", uz: $u(), ru: $r() }
+    { n: "u-29a", t: "note", at: "1:19", uz: $u(), ru: $r() },
+    { n: "u-29b", t: "new", at: "3:4 4:0", uz: $u(), ru: $r() },
+    { n: "u-29c", t: "note", at: "5:2", uz: $u(), ru: $r() },
+    { n: "u-29d", t: "note", at: "6:0", uz: $u(), ru: $r() },
+    { n: "u-29e", t: "note", at: "7:9", uz: $u(), ru: $r() },
+    { n: "u-29f", t: "new", at: "16:5", uz: $u(), ru: $r() },
+    { n: "u-29g", t: "new", at: "18:23", uz: $u(), ru: $r() },
+    { n: "u-29h", t: "note", at: "20:5", uz: $u(), ru: $r() },
+    { n: "u-29i", t: "new", at: "25:5", uz: $u(), ru: $r() },
+    { n: "u-29j", t: "note", at: "26:23", uz: $u(), ru: $r() },
+    { n: "u-29k", t: "note", at: "28:10", uz: $u(), ru: $r() },
+    { n: "u-29l", t: "new", at: "31:7", uz: $u(), ru: $r() },
+    { n: "u-29m", t: "new", at: "32:12", uz: $u(), ru: $r() }
   ] });
 const UP830a = { p: "u_none", b: "tawil", uz: $u(), ru: $r() };
 const UP830b = { p: "u_attab", b: "kamil", uz: $u(), ru: $r() };
@@ -4946,17 +4946,17 @@ LESSONS.push({ id: 830, part: UNVP, n: 30, ar: "الْعَافِيَةُ عَش�
     QX($u(), $r(), ["كَمْ كَلِمَةٍ سَلَبَتْ نِعْمَةً."])
   ] },
   corr: [
-    { n: "u-30a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-30b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-30c", t: "new", uz: $u(), ru: $r() },
-    { n: "u-30d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-30e", t: "new", uz: $u(), ru: $r() },
-    { n: "u-30f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-30g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-30h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-30i", t: "new", uz: $u(), ru: $r() },
-    { n: "u-30j", t: "note", uz: $u(), ru: $r() },
-    { n: "u-30k", t: "note", uz: $u(), ru: $r() }
+    { n: "u-30a", t: "note", at: "0:18", uz: $u(), ru: $r() },
+    { n: "u-30b", t: "note", at: "2:9", uz: $u(), ru: $r() },
+    { n: "u-30c", t: "new", at: "9:12", uz: $u(), ru: $r() },
+    { n: "u-30d", t: "note", at: "10:11", uz: $u(), ru: $r() },
+    { n: "u-30e", t: "new", at: "12:4 12:10", uz: $u(), ru: $r() },
+    { n: "u-30f", t: "note", at: "17:8", uz: $u(), ru: $r() },
+    { n: "u-30g", t: "note", at: "19:15", uz: $u(), ru: $r() },
+    { n: "u-30h", t: "note", at: "22:1", uz: $u(), ru: $r() },
+    { n: "u-30i", t: "new", at: "23:1", uz: $u(), ru: $r() },
+    { n: "u-30j", t: "note", at: "29:4", uz: $u(), ru: $r() },
+    { n: "u-30k", t: "note", at: "29:1", uz: $u(), ru: $r() }
   ] });
 const UP831a = { p: "u_abdrabbih", b: "tawil", uz: $u(), ru: $r() };
 const UP831b = { p: "u_ibnmuqbil", b: "tawil", uz: $u(), ru: $r() };
@@ -5055,20 +5055,20 @@ LESSONS.push({ id: 831, part: UNVP, n: 31, ar: "الْعِلْمُ أَنْفَ�
   ] },
   corr: [
     { n: "u-31a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-31b", t: "new", uz: $u(), ru: $r() },
-    { n: "u-31c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-31d", t: "new", uz: $u(), ru: $r() },
-    { n: "u-31e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-31f", t: "new", uz: $u(), ru: $r() },
-    { n: "u-31g", t: "new", uz: $u(), ru: $r() },
-    { n: "u-31h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-31i", t: "new", uz: $u(), ru: $r() },
-    { n: "u-31j", t: "note", uz: $u(), ru: $r() },
+    { n: "u-31b", t: "new", at: "4:21", uz: $u(), ru: $r() },
+    { n: "u-31c", t: "note", at: "4:22", uz: $u(), ru: $r() },
+    { n: "u-31d", t: "new", at: "6:25", uz: $u(), ru: $r() },
+    { n: "u-31e", t: "note", at: "8:14", uz: $u(), ru: $r() },
+    { n: "u-31f", t: "new", at: "10:10", uz: $u(), ru: $r() },
+    { n: "u-31g", t: "new", at: "14:6", uz: $u(), ru: $r() },
+    { n: "u-31h", t: "note", at: "14:0", uz: $u(), ru: $r() },
+    { n: "u-31i", t: "new", at: "15:12", uz: $u(), ru: $r() },
+    { n: "u-31j", t: "note", at: "16:3", uz: $u(), ru: $r() },
     { n: "u-31k", t: "note", uz: $u(), ru: $r() },
     { n: "u-31l", t: "new", uz: $u(), ru: $r() },
     { n: "u-31m", t: "note", uz: $u(), ru: $r() },
-    { n: "u-31n", t: "new", uz: $u(), ru: $r() },
-    { n: "u-31o", t: "note", uz: $u(), ru: $r() }
+    { n: "u-31n", t: "new", at: "24:4", uz: $u(), ru: $r() },
+    { n: "u-31o", t: "note", at: "26:18", uz: $u(), ru: $r() }
   ] });
 const UP832a = { p: "u_nadim", b: "tawil", uz: $u(), ru: $r() };
 const UP832b = { p: "samawal", b: "tawil", uz: $u(), ru: $r() };
@@ -5187,13 +5187,13 @@ LESSONS.push({ id: 832, part: UNVP, n: 32, ar: "مَعَ التَّأَنِّي 
   ] },
   corr: [
     { n: "u-32a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-32b", t: "new", uz: $u(), ru: $r() },
+    { n: "u-32b", t: "new", at: "8:10", uz: $u(), ru: $r() },
     { n: "u-32c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-32d", t: "new", uz: $u(), ru: $r() },
-    { n: "u-32e", t: "new", uz: $u(), ru: $r() },
+    { n: "u-32d", t: "new", at: "26:4", uz: $u(), ru: $r() },
+    { n: "u-32e", t: "new", at: "26:19", uz: $u(), ru: $r() },
     { n: "u-32f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-32g", t: "new", uz: $u(), ru: $r() },
-    { n: "u-32h", t: "note", uz: $u(), ru: $r() }
+    { n: "u-32g", t: "new", at: "33:9", uz: $u(), ru: $r() },
+    { n: "u-32h", t: "note", at: "33:4", uz: $u(), ru: $r() }
   ] });
 const UP833a = { p: "u_ibntahir", b: "tawil", uz: $u(), ru: $r() };
 const UP833b = { p: "atahiya", b: "ramal", uz: $u(), ru: $r() };
@@ -5316,11 +5316,11 @@ LESSONS.push({ id: 833, part: UNVP, n: 33, ar: "خَيْرُ الْأَمْوَ�
   ] },
   corr: [
     { n: "u-33a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-33b", t: "new", uz: $u(), ru: $r() },
+    { n: "u-33b", t: "new", at: "9:8", uz: $u(), ru: $r() },
     { n: "u-33c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-33d", t: "new", uz: $u(), ru: $r() },
+    { n: "u-33d", t: "new", at: "16:2", uz: $u(), ru: $r() },
     { n: "u-33e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-33f", t: "new", uz: $u(), ru: $r() }
+    { n: "u-33f", t: "new", at: "36:0", uz: $u(), ru: $r() }
   ] });
 const UP834a = { p: "u_none", b: "sari", uz: $u(), ru: $r() };
 LESSONS.push({ id: 834, part: UNVP, n: 34, ar: "الْإِحْسَانُ وَالرِّفْقُ", page: 74, pages: "74–75",
@@ -5439,15 +5439,15 @@ LESSONS.push({ id: 834, part: UNVP, n: 34, ar: "الْإِحْسَانُ وَا�
     QX($u(), $r(), ["خَيْرُ مَا اكْتَسَبْتَهُ أَخُ ثِقَةٍ"])
   ] },
   corr: [
-    { n: "u-34a", t: "new", uz: $u(), ru: $r() },
-    { n: "u-34b", t: "new", uz: $u(), ru: $r() },
-    { n: "u-34c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-34a", t: "new", at: "0:14", uz: $u(), ru: $r() },
+    { n: "u-34b", t: "new", at: "1:7 1:12", uz: $u(), ru: $r() },
+    { n: "u-34c", t: "note", at: "1:14", uz: $u(), ru: $r() },
     { n: "u-34d", t: "note", uz: $u(), ru: $r() },
     { n: "u-34e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-34f", t: "new", uz: $u(), ru: $r() },
+    { n: "u-34f", t: "new", at: "16:7", uz: $u(), ru: $r() },
     { n: "u-34g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-34h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-34i", t: "new", uz: $u(), ru: $r() }
+    { n: "u-34h", t: "note", at: "21:1", uz: $u(), ru: $r() },
+    { n: "u-34i", t: "new", at: "36:0", uz: $u(), ru: $r() }
   ] });
 const UP835a = { p: "u_none", b: "tawil", uz: $u(), ru: $r() };
 const UP835b = { p: "u_nabigha_sh", b: "basit", uz: $u(), ru: $r() };
@@ -5561,17 +5561,17 @@ LESSONS.push({ id: 835, part: UNVP, n: 35, ar: "التَّجْرِبَةُ وَ�
     QX($u(), $r(), ["الْفَرْعُ يَدُلُّ عَلَى الْأَصْلِ"])
   ] },
   corr: [
-    { n: "u-35a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-35b", t: "new", uz: $u(), ru: $r() },
+    { n: "u-35a", t: "note", at: "1:6", uz: $u(), ru: $r() },
+    { n: "u-35b", t: "new", at: "3:9", uz: $u(), ru: $r() },
     { n: "u-35c", t: "note", uz: $u(), ru: $r() },
     { n: "u-35d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-35e", t: "new", uz: $u(), ru: $r() },
-    { n: "u-35f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-35g", t: "new", uz: $u(), ru: $r() },
-    { n: "u-35h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-35i", t: "note", uz: $u(), ru: $r() },
+    { n: "u-35e", t: "new", at: "11:6", uz: $u(), ru: $r() },
+    { n: "u-35f", t: "note", at: "16:10", uz: $u(), ru: $r() },
+    { n: "u-35g", t: "new", at: "24:12", uz: $u(), ru: $r() },
+    { n: "u-35h", t: "note", at: "24:11", uz: $u(), ru: $r() },
+    { n: "u-35i", t: "note", at: "30:3", uz: $u(), ru: $r() },
     { n: "u-35j", t: "note", uz: $u(), ru: $r() },
-    { n: "u-35k", t: "note", uz: $u(), ru: $r() }
+    { n: "u-35k", t: "note", at: "33:6", uz: $u(), ru: $r() }
   ] });
 const UP836a = { p: "u_hudba", b: "tawil", uz: $u(), ru: $r() };
 const UP836b = { p: "u_none", b: "basit", uz: $u(), ru: $r() };
@@ -5679,14 +5679,14 @@ LESSONS.push({ id: 836, part: UNVP, n: 36, ar: "لِسَانُ الْحَالِ 
     QX($u(), $r(), ["هُوَ مَلْبَسُ النُّسَّاكِ"])
   ] },
   corr: [
-    { n: "u-36a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-36b", t: "note", uz: $u(), ru: $r() },
+    { n: "u-36a", t: "note", at: "0:13 1:13", uz: $u(), ru: $r() },
+    { n: "u-36b", t: "note", at: "5:1", uz: $u(), ru: $r() },
     { n: "u-36c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-36d", t: "note", uz: $u(), ru: $r() },
+    { n: "u-36d", t: "note", at: "17:4", uz: $u(), ru: $r() },
     { n: "u-36e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-36f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-36g", t: "new", uz: $u(), ru: $r() },
-    { n: "u-36h", t: "new", uz: $u(), ru: $r() }
+    { n: "u-36f", t: "note", at: "19:5", uz: $u(), ru: $r() },
+    { n: "u-36g", t: "new", at: "22:11", uz: $u(), ru: $r() },
+    { n: "u-36h", t: "new", at: "27:12", uz: $u(), ru: $r() }
   ] });
 LESSONS.push({ id: 837, part: UNVP, n: 37, ar: "حِكَمُ الْعُصْفُورِ الثَّلَاثُ", page: 80, pages: "80–81",
   topic: { uz: $u(), ru: $r() },
@@ -5766,9 +5766,9 @@ LESSONS.push({ id: 837, part: UNVP, n: 37, ar: "حِكَمُ الْعُصْفُ�
     QX($u(), $r(), ["عِنْدِي ثَلَاثُ حِكَمٍ"])
   ] },
   corr: [
-    { n: "u-37a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-37b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-37c", t: "note", uz: $u(), ru: $r() }
+    { n: "u-37a", t: "note", at: "11:7", uz: $u(), ru: $r() },
+    { n: "u-37b", t: "note", at: "22:11", uz: $u(), ru: $r() },
+    { n: "u-37c", t: "note", at: "23:3", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 38-дарс */
   u_istara: DQ("اِسْتَرْعَى", $u(), $r(), {f: "اِسْتَرْعَى، يَسْتَرْعِي، اِسْتَرْعِ، اِسْتِرْعَاءٌ",s: {r: "ر ع ي",w: "اِسْتَفْعَلَ",bab: "istifal"}}),
@@ -5901,13 +5901,13 @@ LESSONS.push({ id: 838, part: UNVP, n: 38, ar: "مَا الْحَزْمُ؟", pa
     QX($u(), $r(), ["اجْعَلْ لَهُ فِي الْحَشَا جَيْشًا يُحَارِبُهْ"])
   ] },
   corr: [
-    { n: "u-38a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-38b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-38c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-38a", t: "note", at: "10:20", uz: $u(), ru: $r() },
+    { n: "u-38b", t: "note", at: "2:4", uz: $u(), ru: $r() },
+    { n: "u-38c", t: "note", at: "6:8", uz: $u(), ru: $r() },
     { n: "u-38d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-38e", t: "new", uz: $u(), ru: $r() },
+    { n: "u-38e", t: "new", at: "19:1", uz: $u(), ru: $r() },
     { n: "u-38f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-38g", t: "note", uz: $u(), ru: $r() }
+    { n: "u-38g", t: "note", at: "24:13", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 39-дарс */
   u_ijala: DQ("إِجَالَةٌ", $u(), $r(), {s: {r: "ج و ل",w: "إِفَالَةٌ",t: "msd"}}),
@@ -6030,13 +6030,13 @@ LESSONS.push({ id: 839, part: UNVP, n: 39, ar: "بِالْحَزْمِ يَتِ�
     QX($u(), $r(), ["مَنْ أَطَاعَ الْهَوَى نَدِمَ"])
   ] },
   corr: [
-    { n: "u-39a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-39b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-39c", t: "new", uz: $u(), ru: $r() },
+    { n: "u-39a", t: "note", at: "1:10", uz: $u(), ru: $r() },
+    { n: "u-39b", t: "note", at: "2:10", uz: $u(), ru: $r() },
+    { n: "u-39c", t: "new", at: "4:13", uz: $u(), ru: $r() },
     { n: "u-39d", t: "note", uz: $u(), ru: $r() },
     { n: "u-39e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-39f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-39g", t: "note", uz: $u(), ru: $r() },
+    { n: "u-39f", t: "note", at: "15:2", uz: $u(), ru: $r() },
+    { n: "u-39g", t: "note", at: "17:4", uz: $u(), ru: $r() },
     { n: "u-39h", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 40-дарс */
@@ -6142,13 +6142,13 @@ LESSONS.push({ id: 840, part: UNVP, n: 40, ar: "مَنْ تَوَقَّى سَل
   ] },
   corr: [
     { n: "u-40a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-40b", t: "new", uz: $u(), ru: $r() },
-    { n: "u-40c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-40b", t: "new", at: "2:0", uz: $u(), ru: $r() },
+    { n: "u-40c", t: "note", at: "3:4 3:6", uz: $u(), ru: $r() },
     { n: "u-40d", t: "note", uz: $u(), ru: $r() },
     { n: "u-40e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-40f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-40g", t: "new", uz: $u(), ru: $r() },
-    { n: "u-40h", t: "note", uz: $u(), ru: $r() },
+    { n: "u-40f", t: "note", at: "10:1", uz: $u(), ru: $r() },
+    { n: "u-40g", t: "new", at: "13:2", uz: $u(), ru: $r() },
+    { n: "u-40h", t: "note", at: "17:6", uz: $u(), ru: $r() },
     { n: "u-40i", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 41-дарс */
@@ -6268,15 +6268,15 @@ LESSONS.push({ id: 841, part: UNVP, n: 41, ar: "مَنْ أَدْمَنَ قَر
   ] },
   corr: [
     { n: "u-41a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-41b", t: "note", uz: $u(), ru: $r() },
+    { n: "u-41b", t: "note", at: "2:1", uz: $u(), ru: $r() },
     { n: "u-41c", t: "note", uz: $u(), ru: $r() },
     { n: "u-41d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-41e", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-41f", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-41e", t: "fix", at: "6:14", uz: $u(), ru: $r() },
+    { n: "u-41f", t: "fix", at: "11:0 11:5", uz: $u(), ru: $r() },
     { n: "u-41g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-41h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-41i", t: "note", uz: $u(), ru: $r() },
-    { n: "u-41j", t: "note", uz: $u(), ru: $r() }
+    { n: "u-41h", t: "note", at: "12:10", uz: $u(), ru: $r() },
+    { n: "u-41i", t: "note", at: "14:2", uz: $u(), ru: $r() },
+    { n: "u-41j", t: "note", at: "15:10", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 42-дарс */
   u_samata: DQ("صَمَتَ", $u(), $r(), {f: "صَمَتَ، يَصْمُتُ، اُصْمُتْ، صَمْتٌ",s: {r: "ص م ت",w: "فَعَلَ",bab: "nasara"}}),
@@ -6398,16 +6398,16 @@ LESSONS.push({ id: 842, part: UNVP, n: 42, ar: "لِكُلِّ شَيْءٍ طَ
     QX($u(), $r(), ["الْقَلْبُ يَخْلُقُ كَمَا يَخْلُقُ الثَّوْبُ"])
   ] },
   corr: [
-    { n: "u-42a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-42b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-42c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-42d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-42e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-42f", t: "note", uz: $u(), ru: $r() },
+    { n: "u-42a", t: "note", at: "3:7", uz: $u(), ru: $r() },
+    { n: "u-42b", t: "note", at: "6:12", uz: $u(), ru: $r() },
+    { n: "u-42c", t: "note", at: "6:18 6:24", uz: $u(), ru: $r() },
+    { n: "u-42d", t: "note", at: "7:6", uz: $u(), ru: $r() },
+    { n: "u-42e", t: "note", at: "7:12", uz: $u(), ru: $r() },
+    { n: "u-42f", t: "note", at: "9:3", uz: $u(), ru: $r() },
     { n: "u-42g", t: "note", uz: $u(), ru: $r() },
     { n: "u-42h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-42i", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-42j", t: "note", uz: $u(), ru: $r() }
+    { n: "u-42i", t: "fix", at: "22:12", uz: $u(), ru: $r() },
+    { n: "u-42j", t: "note", at: "23:3", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 43-дарс */
   u_wakala: DQ("وَكَلَ", $u(), $r(), {f: "وَكَلَ، يَكِلُ، كِلْ، وَكْلٌ",s: {r: "و ك ل",w: "فَعَلَ",bab: "daraba"}}),
@@ -6521,12 +6521,12 @@ LESSONS.push({ id: 843, part: UNVP, n: 43, ar: "التَّوَاضُعُ فِي 
   ] },
   corr: [
     { n: "u-43a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-43b", t: "new", uz: $u(), ru: $r() },
+    { n: "u-43b", t: "new", at: "3:1", uz: $u(), ru: $r() },
     { n: "u-43c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-43d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-43e", t: "note", uz: $u(), ru: $r() },
+    { n: "u-43d", t: "note", at: "8:5", uz: $u(), ru: $r() },
+    { n: "u-43e", t: "note", at: "9:2", uz: $u(), ru: $r() },
     { n: "u-43f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-43g", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-43g", t: "fix", at: "18:9", uz: $u(), ru: $r() },
     { n: "u-43h", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 44-дарс */
@@ -6662,12 +6662,12 @@ LESSONS.push({ id: 844, part: UNVP, n: 44, ar: "إِذَا هَبَّتْ رِي
     QX($u(), $r(), ["اسْتَدِمْ مَوَدَّةَ الصَّدِيقِ بِالْإِحْسَانِ"])
   ] },
   corr: [
-    { n: "u-44a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-44b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-44c", t: "note", uz: $u(), ru: $r() },
+    { n: "u-44a", t: "note", at: "0:2", uz: $u(), ru: $r() },
+    { n: "u-44b", t: "note", at: "7:8", uz: $u(), ru: $r() },
+    { n: "u-44c", t: "note", at: "9:3 9:7", uz: $u(), ru: $r() },
     { n: "u-44d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-44e", t: "new", uz: $u(), ru: $r() },
-    { n: "u-44f", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-44e", t: "new", at: "14:2", uz: $u(), ru: $r() },
+    { n: "u-44f", t: "fix", at: "18:9", uz: $u(), ru: $r() },
     { n: "u-44g", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 45-дарс */
@@ -6800,7 +6800,7 @@ LESSONS.push({ id: 845, part: UNVP, n: 45, ar: "عَدُوٌّ عَاقِلٌ", 
     QX($u(), $r(), ["قَدْ شَابَ رَأْسِي وَرَأْسُ الْحِرْصِ لَمْ يَشِبِ"])
   ] },
   corr: [
-    { n: "u-45a", t: "note", uz: $u(), ru: $r() },
+    { n: "u-45a", t: "note", at: "7:16", uz: $u(), ru: $r() },
     { n: "u-45b", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 46-дарс */
@@ -6946,14 +6946,14 @@ LESSONS.push({ id: 846, part: UNVP, n: 46, ar: "كِتْمَانُ السِّر�
     QX($u(), $r(), ["الزَّمَانُ حُلْوٌ وَمُرُّ"])
   ] },
   corr: [
-    { n: "u-46a", t: "note", uz: $u(), ru: $r() },
+    { n: "u-46a", t: "note", at: "0:1", uz: $u(), ru: $r() },
     { n: "u-46b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-46c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-46d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-46e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-46f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-46g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-46h", t: "note", uz: $u(), ru: $r() }
+    { n: "u-46c", t: "note", at: "9:4", uz: $u(), ru: $r() },
+    { n: "u-46d", t: "note", at: "11:3", uz: $u(), ru: $r() },
+    { n: "u-46e", t: "note", at: "13:12", uz: $u(), ru: $r() },
+    { n: "u-46f", t: "fix", at: "13:8", uz: $u(), ru: $r() },
+    { n: "u-46g", t: "note", at: "17:10 19:5 20:15", uz: $u(), ru: $r() },
+    { n: "u-46h", t: "note", at: "27:19", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 47-дарс */
   u_shakl_n: DQ("شَكْلٌ", $u(), $r(), {pl: "أَشْكَالٌ",s: {r: "ش ك ل",w: "فَعْلٌ"}}),
@@ -7101,11 +7101,11 @@ LESSONS.push({ id: 847, part: UNVP, n: 47, ar: "الْقَرِيبُ وَالْ�
   ] },
   corr: [
     { n: "u-47a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-47b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-47c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-47d", t: "note", uz: $u(), ru: $r() },
+    { n: "u-47b", t: "note", at: "8:3", uz: $u(), ru: $r() },
+    { n: "u-47c", t: "note", at: "11:5", uz: $u(), ru: $r() },
+    { n: "u-47d", t: "note", at: "16:11", uz: $u(), ru: $r() },
     { n: "u-47e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-47f", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-47f", t: "fix", at: "25:4", uz: $u(), ru: $r() },
     { n: "u-47g", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 48-дарс */
@@ -7267,12 +7267,12 @@ LESSONS.push({ id: 848, part: UNVP, n: 48, ar: "قِسْ عَلَى الشَّي
     QX($u(), $r(), ["إِذَا لَمْ تَسْتَطِعْ شَيْئًا فَدَعْهُ"])
   ] },
   corr: [
-    { n: "u-48a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-48b", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-48c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-48d", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-48a", t: "note", at: "4:8", uz: $u(), ru: $r() },
+    { n: "u-48b", t: "fix", at: "9:8", uz: $u(), ru: $r() },
+    { n: "u-48c", t: "note", at: "10:3", uz: $u(), ru: $r() },
+    { n: "u-48d", t: "fix", at: "30:1", uz: $u(), ru: $r() },
     { n: "u-48e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-48f", t: "note", uz: $u(), ru: $r() }
+    { n: "u-48f", t: "note", at: "35:7", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 49-дарс */
   u_istanara: DQ("اِسْتَنَارَ", $u(), $r(), {f: "اِسْتَنَارَ، يَسْتَنِيرُ، اِسْتَنِرْ، اِسْتِنَارَةٌ",s: {r: "ن و ر",w: "اِسْتَفْعَلَ",bab: "istifal"}}),
@@ -7424,11 +7424,11 @@ LESSONS.push({ id: 849, part: UNVP, n: 49, ar: "حِوَارُ الْحَكِي�
   ] },
   corr: [
     { n: "u-49a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-49b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-49c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-49d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-49e", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-49f", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-49b", t: "note", at: "12:11", uz: $u(), ru: $r() },
+    { n: "u-49c", t: "note", at: "19:11", uz: $u(), ru: $r() },
+    { n: "u-49d", t: "note", at: "22:0", uz: $u(), ru: $r() },
+    { n: "u-49e", t: "fix", at: "26:8", uz: $u(), ru: $r() },
+    { n: "u-49f", t: "fix", at: "29:2", uz: $u(), ru: $r() },
     { n: "u-49g", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 50-дарс */
@@ -7651,12 +7651,12 @@ LESSONS.push({ id: 850, part: UNVP, n: 50, ar: "الدِّيكُ وَالصَّ�
     { n: "u-50a", t: "note", uz: $u(), ru: $r() },
     { n: "u-50b", t: "note", uz: $u(), ru: $r() },
     { n: "u-50c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-50d", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-50e", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-50f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-50g", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-50h", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-50i", t: "note", uz: $u(), ru: $r() }
+    { n: "u-50d", t: "fix", at: "20:2", uz: $u(), ru: $r() },
+    { n: "u-50e", t: "fix", at: "20:11", uz: $u(), ru: $r() },
+    { n: "u-50f", t: "fix", at: "24:6", uz: $u(), ru: $r() },
+    { n: "u-50g", t: "fix", at: "25:2", uz: $u(), ru: $r() },
+    { n: "u-50h", t: "fix", at: "25:10", uz: $u(), ru: $r() },
+    { n: "u-50i", t: "note", at: "34:5", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_munada_ibn: { s: "kf", p: "20", u: "https://shamela.ws/book/122234/18",
@@ -7803,14 +7803,14 @@ LESSONS.push({ id: 851, part: UNVP, n: 51, ar: "الْحَذَرُ مِمَّا 
     QX($u(), $r(), ["مَا طَعْمٌ أَمَرَّ مِنَ السُّؤَالِ"])
   ] },
   corr: [
-    { n: "u-51a", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-51b", t: "note", uz: $u(), ru: $r() },
+    { n: "u-51a", t: "fix", at: "0:25", uz: $u(), ru: $r() },
+    { n: "u-51b", t: "note", at: "0:17", uz: $u(), ru: $r() },
     { n: "u-51c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-51d", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-51e", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-51d", t: "fix", at: "17:0", uz: $u(), ru: $r() },
+    { n: "u-51e", t: "fix", at: "21:3", uz: $u(), ru: $r() },
     { n: "u-51f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-51g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-51h", t: "note", uz: $u(), ru: $r() }
+    { n: "u-51g", t: "note", at: "26:12", uz: $u(), ru: $r() },
+    { n: "u-51h", t: "note", at: "27:10", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_fakk_wj: { s: "aql", p: "4/249", u: "https://shamela.ws/book/9904/1256",
@@ -7948,9 +7948,9 @@ LESSONS.push({ id: 852, part: UNVP, n: 52, ar: "مَنْ يُعَاشَرُ وَ
     QX($u(), $r(), ["الْكَسْلَانُ لَا يُنْدَبُ لِحَاجَةٍ"])
   ] },
   corr: [
-    { n: "u-52a", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-52b", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-52c", t: "note", uz: $u(), ru: $r() }
+    { n: "u-52a", t: "fix", at: "1:1", uz: $u(), ru: $r() },
+    { n: "u-52b", t: "fix", at: "8:3", uz: $u(), ru: $r() },
+    { n: "u-52c", t: "note", at: "11:3", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_ya_laha: { s: "mgh", p: "284", u: "https://shamela.ws/book/6972/272",
@@ -8060,14 +8060,14 @@ LESSONS.push({ id: 853, part: UNVP, n: 53, ar: "رَوْضَةٌ رَائِقَ�
     QX($u(), $r(), ["مَنْ مَنَعَ الْمَالَ مَنْ يَحْمَدُهُ وَرِثَهُ مَنْ لَا يَحْمَدُهُ"])
   ] },
   corr: [
-    { n: "u-53a", t: "note", uz: $u(), ru: $r() },
+    { n: "u-53a", t: "note", at: "1:1", uz: $u(), ru: $r() },
     { n: "u-53b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-53c", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-53d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-53e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-53f", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-53c", t: "fix", at: "7:10", uz: $u(), ru: $r() },
+    { n: "u-53d", t: "note", at: "7:16", uz: $u(), ru: $r() },
+    { n: "u-53e", t: "note", at: "9:4", uz: $u(), ru: $r() },
+    { n: "u-53f", t: "fix", at: "12:9", uz: $u(), ru: $r() },
     { n: "u-53g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-53h", t: "new", uz: $u(), ru: $r() }
+    { n: "u-53h", t: "new", at: "17:11", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_fail_wjb: { s: "kf", p: "14", u: "https://shamela.ws/book/122234/12",
@@ -8172,13 +8172,13 @@ LESSONS.push({ id: 854, part: UNVP, n: 54, ar: "مَا أَحْوَجَ ذَا �
     QX($u(), $r(), ["مَنْ ذَا الَّذِي يَخْشَاكُمُ وَقْتَ ظُلْمَةٍ"])
   ] },
   corr: [
-    { n: "u-54a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-54b", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-54c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-54d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-54e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-54f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-54g", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-54a", t: "note", at: "0:6", uz: $u(), ru: $r() },
+    { n: "u-54b", t: "fix", at: "1:6", uz: $u(), ru: $r() },
+    { n: "u-54c", t: "note", at: "2:6", uz: $u(), ru: $r() },
+    { n: "u-54d", t: "note", at: "2:14", uz: $u(), ru: $r() },
+    { n: "u-54e", t: "note", at: "5:14", uz: $u(), ru: $r() },
+    { n: "u-54f", t: "note", at: "9:3", uz: $u(), ru: $r() },
+    { n: "u-54g", t: "fix", at: "14:4", uz: $u(), ru: $r() },
     { n: "u-54h", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(D, { /* 55-дарс */
@@ -8298,14 +8298,14 @@ LESSONS.push({ id: 855, part: UNVP, n: 55, ar: "نَصَحَنِي النُّص�
     QX($u(), $r(), ["مَنْ عَفَا اسْتَحَقَّ الشُّكْرَ"])
   ] },
   corr: [
-    { n: "u-55a", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-55a", t: "fix", at: "2:1 2:6", uz: $u(), ru: $r() },
     { n: "u-55b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-55c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-55d", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-55e", t: "new", uz: $u(), ru: $r() },
-    { n: "u-55f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-55g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-55h", t: "fix", uz: $u(), ru: $r() }
+    { n: "u-55c", t: "note", at: "11:19", uz: $u(), ru: $r() },
+    { n: "u-55d", t: "fix", at: "13:20", uz: $u(), ru: $r() },
+    { n: "u-55e", t: "new", at: "16:7", uz: $u(), ru: $r() },
+    { n: "u-55f", t: "fix", at: "17:2", uz: $u(), ru: $r() },
+    { n: "u-55g", t: "note", at: "24:3", uz: $u(), ru: $r() },
+    { n: "u-55h", t: "fix", at: "25:12", uz: $u(), ru: $r() }
   ] });
 Object.assign(POETS, { u_baji: { ar: "أَبُو الْوَلِيدِ الْبَاجِيُّ", y: [403, 474, 1013, 1081], ap: 0, nu: $u(), nr: $r(), uz: $u(), ru: $r() },
   u_khidr: { ar: "الْخَضِرُ بْنُ مُحَمَّدٍ الْجَزَرِيُّ", ap: 0, nu: $u(), nr: $r(), uz: $u(), ru: $r() } });
@@ -8448,14 +8448,14 @@ LESSONS.push({ id: 856, part: UNVP, n: 56, ar: "الْأُنْسُ بِالله�
     QX($u(), $r(), ["أَثْمَرَتْ مَوَدَّتُهُ نَدَمًا"])
   ] },
   corr: [
-    { n: "u-56a", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-56b", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-56c", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-56d", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-56e", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-56f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-56g", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-56h", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-56a", t: "fix", at: "0:1", uz: $u(), ru: $r() },
+    { n: "u-56b", t: "fix", at: "0:12", uz: $u(), ru: $r() },
+    { n: "u-56c", t: "fix", at: "10:21", uz: $u(), ru: $r() },
+    { n: "u-56d", t: "fix", at: "10:24", uz: $u(), ru: $r() },
+    { n: "u-56e", t: "fix", at: "21:2", uz: $u(), ru: $r() },
+    { n: "u-56f", t: "fix", at: "21:7", uz: $u(), ru: $r() },
+    { n: "u-56g", t: "fix", at: "25:1", uz: $u(), ru: $r() },
+    { n: "u-56h", t: "fix", at: "27:2", uz: $u(), ru: $r() },
     { n: "u-56i", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
@@ -8599,12 +8599,12 @@ LESSONS.push({ id: 857, part: UNVP, n: 57, ar: "خَيْرُ الْمَالِ م
     QX($u(), $r(), ["مَنْ قَنِعَ عَاشَ غَنِيًّا"])
   ] },
   corr: [
-    { n: "u-57a", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-57b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-57c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-57d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-57e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-57f", t: "fix", uz: $u(), ru: $r() },
+    { n: "u-57a", t: "fix", at: "2:2", uz: $u(), ru: $r() },
+    { n: "u-57b", t: "note", at: "1:3 1:10", uz: $u(), ru: $r() },
+    { n: "u-57c", t: "note", at: "5:1", uz: $u(), ru: $r() },
+    { n: "u-57d", t: "note", at: "11:8", uz: $u(), ru: $r() },
+    { n: "u-57e", t: "note", at: "19:4", uz: $u(), ru: $r() },
+    { n: "u-57f", t: "fix", at: "26:3", uz: $u(), ru: $r() },
     { n: "u-57g", t: "note", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
@@ -8737,12 +8737,12 @@ LESSONS.push({ id: 858, part: UNVP, n: 58, ar: "حَاسِبْ نَفْسَكَ 
     QX($u(), $r(), ["رُبَّ إِغْبَابٍ خَيْرٌ مِنْ إِكْبَابٍ"])
   ] },
   corr: [
-    { n: "u-58a", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-58b", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-58c", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-58d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-58e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-58f", t: "note", uz: $u(), ru: $r() }
+    { n: "u-58a", t: "fix", at: "8:9", uz: $u(), ru: $r() },
+    { n: "u-58b", t: "fix", at: "18:1", uz: $u(), ru: $r() },
+    { n: "u-58c", t: "fix", at: "24:10 24:14", uz: $u(), ru: $r() },
+    { n: "u-58d", t: "note", at: "9:4", uz: $u(), ru: $r() },
+    { n: "u-58e", t: "note", at: "13:1 13:4 11:8", uz: $u(), ru: $r() },
+    { n: "u-58f", t: "note", at: "28:2", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_istahala: { s: "umsd", p: "1/259", u: "https://aljam3.com/ar/11620/28030/259",
@@ -8874,15 +8874,15 @@ LESSONS.push({ id: 859, part: UNVP, n: 59, ar: "الشَّرِكَةُ فِي ا
     QX($u(), $r(), ["كُلُّ شَيْءٍ يَنْفِرُ عَنْ ضِدِّهِ"])
   ] },
   corr: [
-    { n: "u-59a", t: "new", uz: $u(), ru: $r() },
-    { n: "u-59b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-59c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-59d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-59e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-59f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-59g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-59h", t: "note", uz: $u(), ru: $r() },
-    { n: "u-59i", t: "new", uz: $u(), ru: $r() }
+    { n: "u-59a", t: "new", at: "0:10", uz: $u(), ru: $r() },
+    { n: "u-59b", t: "note", at: "1:11", uz: $u(), ru: $r() },
+    { n: "u-59c", t: "note", at: "2:4", uz: $u(), ru: $r() },
+    { n: "u-59d", t: "note", at: "3:3", uz: $u(), ru: $r() },
+    { n: "u-59e", t: "note", at: "6:8", uz: $u(), ru: $r() },
+    { n: "u-59f", t: "fix", at: "15:8", uz: $u(), ru: $r() },
+    { n: "u-59g", t: "note", at: "15:0", uz: $u(), ru: $r() },
+    { n: "u-59h", t: "note", at: "17:7", uz: $u(), ru: $r() },
+    { n: "u-59i", t: "new", at: "25:6", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_imma: { s: "mgh", p: "85", u: "https://shamela.ws/book/6972/74",
@@ -8990,14 +8990,14 @@ LESSONS.push({ id: 860, part: UNVP, n: 60, ar: "السَّبُعُ سَبُعٌ 
     QX($u(), $r(), ["لَا أَرْضَى بِمَنْزِلَةٍ دَنِيَّهْ"])
   ] },
   corr: [
-    { n: "u-60a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-60b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-60c", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-60d", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-60e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-60f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-60g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-60h", t: "note", uz: $u(), ru: $r() }
+    { n: "u-60a", t: "note", at: "0:3", uz: $u(), ru: $r() },
+    { n: "u-60b", t: "note", at: "1:10", uz: $u(), ru: $r() },
+    { n: "u-60c", t: "fix", at: "3:4", uz: $u(), ru: $r() },
+    { n: "u-60d", t: "fix", at: "7:3", uz: $u(), ru: $r() },
+    { n: "u-60e", t: "note", at: "8:11", uz: $u(), ru: $r() },
+    { n: "u-60f", t: "note", at: "9:2", uz: $u(), ru: $r() },
+    { n: "u-60g", t: "note", at: "17:0", uz: $u(), ru: $r() },
+    { n: "u-60h", t: "note", at: "17:14", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_kalla: { s: "mgh", p: "249", u: "https://shamela.ws/book/6972/237",
@@ -9153,17 +9153,17 @@ LESSONS.push({ id: 861, part: UNVP, n: 61, ar: "جَهْلُكَ بِذَنْب�
     QX($u(), $r(), ["إِنِّي مُسْتَحِقٌّ لِأَضْعَافِ مَا أَنَا فِيهِ"])
   ] },
   corr: [
-    { n: "u-61a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-61b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-61c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-61d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-61e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-61f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-61g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-61h", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-61i", t: "note", uz: $u(), ru: $r() },
-    { n: "u-61j", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-61k", t: "note", uz: $u(), ru: $r() }
+    { n: "u-61a", t: "note", at: "1:12", uz: $u(), ru: $r() },
+    { n: "u-61b", t: "note", at: "11:6", uz: $u(), ru: $r() },
+    { n: "u-61c", t: "note", at: "16:8", uz: $u(), ru: $r() },
+    { n: "u-61d", t: "note", at: "17:7", uz: $u(), ru: $r() },
+    { n: "u-61e", t: "note", at: "25:0", uz: $u(), ru: $r() },
+    { n: "u-61f", t: "fix", at: "28:18", uz: $u(), ru: $r() },
+    { n: "u-61g", t: "note", at: "30:10", uz: $u(), ru: $r() },
+    { n: "u-61h", t: "fix", at: "31:5", uz: $u(), ru: $r() },
+    { n: "u-61i", t: "note", at: "31:17", uz: $u(), ru: $r() },
+    { n: "u-61j", t: "fix", at: "31:29", uz: $u(), ru: $r() },
+    { n: "u-61k", t: "note", at: "32:30", uz: $u(), ru: $r() }
   ] });
 Object.assign(SRC, { utt: { uz: $u(), ru: $r() } });
 Object.assign(K, {
@@ -9265,12 +9265,12 @@ LESSONS.push({ id: 862, part: UNVP, n: 62, ar: "التَّفْوِيضُ لِل�
     QX($u(), $r(), ["انْظُرْ مَنْ صَدِيقُهُ"])
   ] },
   corr: [
-    { n: "u-62a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-62b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-62c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-62d", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-62e", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-62f", t: "note", uz: $u(), ru: $r() }
+    { n: "u-62a", t: "note", at: "5:3", uz: $u(), ru: $r() },
+    { n: "u-62b", t: "note", at: "10:1", uz: $u(), ru: $r() },
+    { n: "u-62c", t: "note", at: "12:1", uz: $u(), ru: $r() },
+    { n: "u-62d", t: "fix", at: "16:0", uz: $u(), ru: $r() },
+    { n: "u-62e", t: "fix", at: "17:1", uz: $u(), ru: $r() },
+    { n: "u-62f", t: "note", at: "19:9", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_nahika_bi: { s: "nwf", p: "1/448", u: "https://shamela.ws/book/10641/447",
@@ -9398,15 +9398,15 @@ LESSONS.push({ id: 863, part: UNVP, n: 63, ar: "الصَّبْرُ أَمِير�
     QX($u(), $r(), ["لَسْتُ أَدْرِي مَا يَكُونُ", "لَا أَدْرِي مَا يَكُونُ"])
   ] },
   corr: [
-    { n: "u-63a", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-63b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-63c", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-63d", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-63e", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-63f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-63g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-63h", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-63i", t: "fix", uz: $u(), ru: $r() }
+    { n: "u-63a", t: "fix", at: "3:5", uz: $u(), ru: $r() },
+    { n: "u-63b", t: "note", at: "6:5", uz: $u(), ru: $r() },
+    { n: "u-63c", t: "fix", at: "11:8", uz: $u(), ru: $r() },
+    { n: "u-63d", t: "fix", at: "15:3", uz: $u(), ru: $r() },
+    { n: "u-63e", t: "fix", at: "16:0", uz: $u(), ru: $r() },
+    { n: "u-63f", t: "fix", at: "17:4", uz: $u(), ru: $r() },
+    { n: "u-63g", t: "note", at: "18:1", uz: $u(), ru: $r() },
+    { n: "u-63h", t: "fix", at: "21:15", uz: $u(), ru: $r() },
+    { n: "u-63i", t: "fix", at: "23:0", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_kf_maah: { s: "kf", p: "23", u: "https://shamela.ws/book/122234/21",
@@ -9545,14 +9545,14 @@ LESSONS.push({ id: 864, part: UNVP, n: 64, ar: "ضِدُّ الْحَزْمِ", 
     QX($u(), $r(), ["مَا أَجْمَلَ الصَّبْرَ", "مَا أَحْسَنَ الصَّبْرَ"])
   ] },
   corr: [
-    { n: "u-64a", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-64b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-64c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-64d", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-64e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-64f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-64g", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-64h", t: "fix", uz: $u(), ru: $r() }
+    { n: "u-64a", t: "fix", at: "0:25", uz: $u(), ru: $r() },
+    { n: "u-64b", t: "note", at: "1:10", uz: $u(), ru: $r() },
+    { n: "u-64c", t: "note", at: "5:2", uz: $u(), ru: $r() },
+    { n: "u-64d", t: "fix", at: "13:5", uz: $u(), ru: $r() },
+    { n: "u-64e", t: "note", at: "11:9", uz: $u(), ru: $r() },
+    { n: "u-64f", t: "note", at: "16:8", uz: $u(), ru: $r() },
+    { n: "u-64g", t: "fix", at: "20:12", uz: $u(), ru: $r() },
+    { n: "u-64h", t: "fix", at: "23:9", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_laysa_shan_k: { s: "mgh", p: "389", u: "https://shamela.ws/book/6972/377",
@@ -9672,16 +9672,16 @@ LESSONS.push({ id: 865, part: UNVP, n: 65, ar: "مَنْ غَرَسَ الصَّ
     QX($u(), $r(), ["لَا يَنْفَعُ الْحَذَرُ مَعَ الْقَدَرِ"])
   ] },
   corr: [
-    { n: "u-65a", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-65b", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-65c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-65d", t: "new", uz: $u(), ru: $r() },
-    { n: "u-65e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-65f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-65g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-65h", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-65i", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-65j", t: "fix", uz: $u(), ru: $r() }
+    { n: "u-65a", t: "fix", at: "5:19", uz: $u(), ru: $r() },
+    { n: "u-65b", t: "fix", at: "7:5", uz: $u(), ru: $r() },
+    { n: "u-65c", t: "note", at: "11:3", uz: $u(), ru: $r() },
+    { n: "u-65d", t: "new", at: "12:1", uz: $u(), ru: $r() },
+    { n: "u-65e", t: "note", at: "13:3", uz: $u(), ru: $r() },
+    { n: "u-65f", t: "note", at: "19:5", uz: $u(), ru: $r() },
+    { n: "u-65g", t: "note", at: "20:10", uz: $u(), ru: $r() },
+    { n: "u-65h", t: "fix", at: "23:11", uz: $u(), ru: $r() },
+    { n: "u-65i", t: "fix", at: "25:9", uz: $u(), ru: $r() },
+    { n: "u-65j", t: "fix", at: "27:2", uz: $u(), ru: $r() }
   ] });
 Object.assign(BAHR, { wafir_mj: { ar: "مَجْزُوءُ الْوَافِرِ", uz: $u(), ru: $r(), f: "مُفَاعَلَتُنْ مُفَاعَلَتُنْ" } });
 Object.assign(K, {
@@ -9799,14 +9799,14 @@ LESSONS.push({ id: 866, part: UNVP, n: 66, ar: "الدَّهْرُ لَا يَب
     QX($u(), $r(), ["الصَّبْرُ عِنْدَ الْمَصَائِبِ مِنْ أَعْظَمِ الْمَوَاهِبِ"])
   ] },
   corr: [
-    { n: "u-66a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-66b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-66c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-66d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-66e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-66f", t: "note", uz: $u(), ru: $r() },
-    { n: "u-66g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-66h", t: "note", uz: $u(), ru: $r() }
+    { n: "u-66a", t: "note", at: "0:8", uz: $u(), ru: $r() },
+    { n: "u-66b", t: "note", at: "0:11 1:12", uz: $u(), ru: $r() },
+    { n: "u-66c", t: "note", at: "3:9", uz: $u(), ru: $r() },
+    { n: "u-66d", t: "note", at: "8:11", uz: $u(), ru: $r() },
+    { n: "u-66e", t: "note", at: "16:4", uz: $u(), ru: $r() },
+    { n: "u-66f", t: "note", at: "19:4", uz: $u(), ru: $r() },
+    { n: "u-66g", t: "note", at: "21:7", uz: $u(), ru: $r() },
+    { n: "u-66h", t: "note", at: "23:8", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_imru: { s: "lsn", p: "1/156", u: "https://shamela.ws/book/1687/156",
@@ -9937,13 +9937,13 @@ LESSONS.push({ id: 867, part: UNVP, n: 67, ar: "الدُّنْيَا لَا تَ
     QX($u(), $r(), ["لَا يَبْقَى أَحَدٌ عَلَى حَالَةٍ"])
   ] },
   corr: [
-    { n: "u-67a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-67b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-67c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-67d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-67e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-67f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-67g", t: "note", uz: $u(), ru: $r() }
+    { n: "u-67a", t: "note", at: "8:12", uz: $u(), ru: $r() },
+    { n: "u-67b", t: "note", at: "17:4", uz: $u(), ru: $r() },
+    { n: "u-67c", t: "note", at: "15:5", uz: $u(), ru: $r() },
+    { n: "u-67d", t: "note", at: "25:12", uz: $u(), ru: $r() },
+    { n: "u-67e", t: "note", at: "27:10", uz: $u(), ru: $r() },
+    { n: "u-67f", t: "fix", at: "30:1", uz: $u(), ru: $r() },
+    { n: "u-67g", t: "note", at: "30:13", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_lam_talab: { s: "mgh", p: "294", u: "https://shamela.ws/book/6972/282",
@@ -10062,14 +10062,14 @@ LESSONS.push({ id: 868, part: UNVP, n: 68, ar: "إِذَا حَضَرْتَ مَ
     QX($u(), $r(), ["إِنَّ قَلْبَهُ يَتَقَلَّبُ", "قَلْبُهُ يَتَقَلَّبُ"])
   ] },
   corr: [
-    { n: "u-68a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-68b", t: "note", uz: $u(), ru: $r() },
-    { n: "u-68c", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-68d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-68e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-68f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-68g", t: "note", uz: $u(), ru: $r() },
-    { n: "u-68h", t: "note", uz: $u(), ru: $r() }
+    { n: "u-68a", t: "note", at: "1:18", uz: $u(), ru: $r() },
+    { n: "u-68b", t: "note", at: "4:22", uz: $u(), ru: $r() },
+    { n: "u-68c", t: "fix", at: "3:5", uz: $u(), ru: $r() },
+    { n: "u-68d", t: "note", at: "6:10", uz: $u(), ru: $r() },
+    { n: "u-68e", t: "note", at: "8:11", uz: $u(), ru: $r() },
+    { n: "u-68f", t: "fix", at: "10:20", uz: $u(), ru: $r() },
+    { n: "u-68g", t: "note", at: "12:4", uz: $u(), ru: $r() },
+    { n: "u-68h", t: "note", at: "21:1 21:8", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
   u_bata_asbaha: { s: "kf", p: "48", u: "https://shamela.ws/book/122234/46",
@@ -10238,16 +10238,16 @@ LESSONS.push({ id: 869, part: UNVP, n: 69, ar: "ضَرْبُ مَثَلٍ: ظَ�
     QX($u(), $r(), ["فَوَّضَ أَمْرَهُ إِلَى مَوْلَاهُ"])
   ] },
   corr: [
-    { n: "u-69a", t: "note", uz: $u(), ru: $r() },
-    { n: "u-69b", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-69c", t: "note", uz: $u(), ru: $r() },
-    { n: "u-69d", t: "note", uz: $u(), ru: $r() },
-    { n: "u-69e", t: "note", uz: $u(), ru: $r() },
-    { n: "u-69f", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-69g", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-69h", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-69i", t: "fix", uz: $u(), ru: $r() },
-    { n: "u-69j", t: "fix", uz: $u(), ru: $r() }
+    { n: "u-69a", t: "note", at: "9:9", uz: $u(), ru: $r() },
+    { n: "u-69b", t: "fix", at: "9:20", uz: $u(), ru: $r() },
+    { n: "u-69c", t: "note", at: "16:17", uz: $u(), ru: $r() },
+    { n: "u-69d", t: "note", at: "17:18", uz: $u(), ru: $r() },
+    { n: "u-69e", t: "note", at: "18:7", uz: $u(), ru: $r() },
+    { n: "u-69f", t: "fix", at: "20:12", uz: $u(), ru: $r() },
+    { n: "u-69g", t: "fix", at: "28:23", uz: $u(), ru: $r() },
+    { n: "u-69h", t: "fix", at: "32:1", uz: $u(), ru: $r() },
+    { n: "u-69i", t: "fix", at: "32:17", uz: $u(), ru: $r() },
+    { n: "u-69j", t: "fix", at: "39:13", uz: $u(), ru: $r() }
   ] });
 /* app.js жадвалларига қўшимчалар (фақат шу иловада) */
 const UNX = {
