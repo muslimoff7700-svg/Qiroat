@@ -89,7 +89,7 @@ Object.assign(B,{
   fade(T('Кейинги дарсда кўришгунча!',540,1630,60,{css:AP,col:GD}),at(z,'Кейинги'))}
 });
 init=function(ev){EV=ev;let w='';for(let i=0;i<4;i++){w+=`<path d="M430 ${-10-i*9}C640 ${40+i*10} 800 ${40-i*6} 1100 ${190+i*16}"/><path d="M-10 ${1712+i*10}C260 ${1660+i*12} 420 ${1850-i*8} 800 ${1935+i*6}"/>`}$('bg').innerHTML=w;
- const S=(s)=>ev.filter(e=>e.s===s),A=(f,v,o={})=>SC.push({f,v,...o,a:v[0].st,b:v[v.length-1].e});
+ const S=(s)=>ev.filter(e=>e.s===s),A=(f,v,o={})=>v[0]&&SC.push({f,v,...o,a:v[0].st,b:v[v.length-1].e});
  ['q1','q2','q3','qg','q4','q5','q6','q7','q8','q9'].forEach((f,i)=>A(f,S(i+1)));const v=S(11);A('q0',[v[0]]);
  A('qz',v.slice(1,3),{j:0,im:'ruler',ty:'Исмия жумла',L:[[0,'мубтадо','«Бу»',0],[1,'хабар','«чизғич»',1]]});A('qz',v.slice(3,5),{j:1,im:'quill',ty:'Феълия жумла',hid:1,L:[[0,'феъл','«Ол»',0],[1,'мафъулун биҳ','«перо»',1]]});A('qz',v.slice(5,7),{j:2,im:'paper',ty:'Исмия жумла',L:[[0,'хабар','«Қаерда»',0],[1,'мубтадо','«варақ»',1]]});
  A('qf',S(12));return SC.map(s=>[s.f,s.a,s.b])}
