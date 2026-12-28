@@ -475,7 +475,9 @@ function rSahib(ts, a, o) { let pr = false; const op = o || {};
   return { k, pr }; }
 /* وَ ҳолия жумласининг хабари ўзида бўлса (مَنْ قَالَ …، وَهُوَ يَتَعَلَّمُ، أَفْضَلُ), кейинги хабар ундан олдинги мубтадоники */
 const rHalDone = (ts, j, a) => { if (j < 1 || !/حَالِيَّة/.test((rX(ts, j - 1) || {}).ar || "") || !ts.slice(j, a).some((z) => z.p === "،")) return false; for (let k = j + 1; k < a; k++) { if (ts[k].p) return false; const y = rX(ts, k); if (y && (y.r === "khabar" || /خَبَر/.test(y.ar || ""))) return true; } return false; };
-function rMubtada(ts, a, U, fwd) { let hd = -1, k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (y.r === "mubtada" && rHalDone(ts, j, a)) { hd = j; return; } if (y.r === "mubtada" || y.r === "inna_ism" || y.r === "kana_ism" || /مُبْتَدَأٌ/.test(rC0(y.ar))) return true; }, { max: 25, comma: true, colon: true });
+/* «مَا هُوَ كَائِنٌ سَيَكُونُ»: силадаги мубтадонинг хабари ўтиб бўлган, кейинги феъл — мавсулнинг хабари */
+const rSilDone = (ts, j, a) => { const m = j > 0 && !ts[j - 1].p && rX(ts, j - 1); return !!m && m.r === "mubtada" && /مَوْصُول/.test(rC0(m.ar)) && j + 1 < a && (rX(ts, j + 1) || {}).r === "khabar" && (rIsVerb(rX(ts, a)) || rIsHarf(rX(ts, a))); };
+function rMubtada(ts, a, U, fwd) { let hd = -1, k = rBack(ts, a - 1, (j, y) => { if (!y) return; if (y.r === "mubtada" && rHalDone(ts, j, a)) { hd = j; return; } if (y.r === "mubtada" && rSilDone(ts, j, a)) return; if (y.r === "mubtada" || y.r === "inna_ism" || y.r === "kana_ism" || /مُبْتَدَأٌ/.test(rC0(y.ar))) return true; }, { max: 25, comma: true, colon: true });
   if (k < 0 && hd > 0) for (let j = hd - 1; j >= 0 && !/^[.؟!؛]$/.test(ts[j].p || ""); j--) { const y = rX(ts, j); if (y && (y.r === "mubtada" || /مُبْتَدَأٌ|رَفْعٍ مُبْتَدَأ/.test(y.ar || ""))) return j; }
   if (k < 0 && fwd) for (let j = U[U.length - 1] + 1; j < ts.length; j++) { const y = rX(ts, j); if (y && (y.r === "mubtada" || /مُبْتَدَأٌ/.test(rC0(y.ar)))) { k = j; break; } }
   return k; }
@@ -485,7 +487,9 @@ function rJumla(ts, i) { let a = i, b = i;
   const isP = (k) => { const y = rX(ts, k); return !!y && rIsHarf(y) && !rIsConj(ts[k], y) && !/جَر|تَوْكِيدٍ وَنَصْبٍ|مُشَبَّهٌ|نَاسِخ|نِدَاءٍ|تَنْبِيهٍ/.test(y.ar || "") && !/^(ان|لان|فان|وان|ليت|لعل|لكن|كان|يا)/.test(mNorm(ts[k].w)); }, vh = rIsVerb(rX(ts, i));
   while (a > 0 && !ts[a - 1].p && isP(a - 1)) a--;
   while (b + 1 < ts.length && !ts[b + 1].p) { const z = ts[b + 1], y = rX(ts, b + 1);
-    if (rIsConj(z, y)) { let n = b + 2; while (n < ts.length && !ts[n].p && isP(n)) n++; if (n < ts.length && rIsVerb(rX(ts, n))) break; }
+    if (rIsConj(z, y)) { let n = b + 2; while (n < ts.length && !ts[n].p && isP(n)) n++; if (n < ts.length && (rIsVerb(rX(ts, n)) || (vh && n > i && /اسْمُ شَرْطٍ/.test((rX(ts, n) || {}).ar || "")))) break; }
+    /* «شِئْتَهُ لَمْ يَكُنْ»: янги феъл ўз ҳарфи билан бошланади */
+    if (vh && b >= i && a > 0 && !ts[a - 1].p && /^(لم|لا|لن|ما|قد)$/.test(strip(z.w)) && (/^(لما|إذا|إن|لو|عندما|كلما|متى|مهما|من|الذي|التي)$/.test(strip(ts[a - 1].w)) || /نَاقِص/.test((rX(ts, a - 1) || {}).ar || "")) && !/^(ما|من|الذي|التي|الذين)$/.test(strip(ts[b].w)) && isP(b + 1) && ts[b + 2] && !ts[b + 2].p && rIsVerb(rX(ts, b + 2)) && rX(ts, b + 2).r !== "mudari_ns") break;
     if (b + 1 !== i && y && rIsVerb(y) && y.r !== "mudari_ns" && !isP(b) && !rIsConj(ts[b], rX(ts, b)) && b >= i) break;
     if (y && /^(munada|harfnida)$/.test(y.r || "")) break;
     /* сўроқ ҳамзаси янги жумлани бошлайди (هَبْهُ ارْعَوَى بَعْدَ الْعِتَابِ أَلَمْ تَكُنْ …) */
@@ -1456,6 +1460,7 @@ const MZX = {}; `42:0:8|1|جِئْتُ|jb
 819:23:4|0||-
 840:19:2|0||-
 862:2:29|1|فَافْعَلْ|jb
+864:0:14|1|مَوْجُودٌ|kb
 859:1:9|0||-`.split("\n").forEach((r) => { const [k, a, w, y] = r.split("|"); (MZX[k] = MZX[k] || []).push(y === "-" ? { x: 1 } : { a: +a, w, k: y }); });
 const MZHP = new Set("ناس رجال علماء ابرار فجار فقراء صبيه سكان عرب قوم اهل شفعاء رسل اولاد اطفال تلاميذ طلاب اصحاب اصدقاء بني بنو ملوك اخوان خلان غلمان".split(" ")), MZF = new Set("يد عين اذن ارض دار نار شمس ريح سن كف قدم ساق بءر كاس نفس قدر طست ام اخت بنت اخري اولي انثي حصباء صحراء سلما خمس اربع ثلاث ست عشر سبع تسع اثنتان ارنب غنم ابل حرب عصا رحي فاس فخذ كبد كرش مودده وصيه منفعه".split(" ")), MZM = new Set("حمزه طلحه خليفه علامه معاويه".split(" "));
 const MZT = /^(?:بيت|وقت|صوت|موت|زيت|نبات|انبات|اثبات|التفات)$/;
