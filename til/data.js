@@ -1006,6 +1006,10 @@ const K = {
     ar: "وتقول: هات يا رجل بكسر التاء، أي أعطني، وللاثنين: هاتِيا، وللجمع: هاتوا، وللمرأة: هاتي ... قال الخليل: أصل هات من آتى يؤتى، فقلبت الالف هاء.",
     uz: $u(),
     ru: $r() },
+  saw_fath: { s: "sihah", p: "1/56", u: "https://shamela.ws/book/23235/95",
+    ar: "وتقول هذا رَجُلُ سَوْءٍ بالإضافة، ثم تُدْخِلُ عليه الألفَ واللامَ، فتقول: هذا رَجُلُ السَوْءِ ... قال الاخفش: ولا يقال: الرجل السوء ... قال: ولا يقال: هذا رجل السوء بالضم.",
+    uz: $u(),
+    ru: $r() },
   sh_ala: { s: "sh", p: "68", u: "https://shamela.ws/book/122235/10",
     ar: "الآلة على مفعل، ومفعال، ومفعلة، ك‍ (المحلب)، و (المفتاح)، و (المكسحة).",
     uz: $u(),
@@ -9471,7 +9475,8 @@ Object.assign(D, {
   q2c_qarin: DQ("قَرِينٌ", $u(), $r(), { pl: "قُرَنَاءُ", s: { r: "ق ر ن", w: "فَعِيلٌ" } }),
   q2c_aththara: DQ("أَثَّرَ", $u(), $r(), { f: "أَثَّرَ، يُؤَثِّرُ، أَثِّرْ، تَأْثِيرٌ", s: { r: "أ ث ر", w: "فَعَّلَ" } }),
   q2c_su: DQ("سُوءٌ", $u(), $r(), { pl: "أَسْوَاءٌ", s: { r: "س و أ", w: "فُعْلٌ" } }),
-  q2c_qarin_su: DQ("قَرِينُ السُّوءِ", $u(), $r()),
+  q_saw: DQ("سَوْءٌ", $u(), $r(), { s: { r: "س و أ", w: "فَعْلٌ", t: "msd" } }),
+  q2c_qarin_su: DQ("قَرِينُ السَّوْءِ", $u(), $r()),
   q2c_dhat_yawm: DQ("ذَاتَ يَوْمٍ", $u(), $r())
 });
 Object.assign(IR, {
@@ -9518,7 +9523,7 @@ LESSONS.push(
       $u(), $r()),
     QS("– أَ+|p_hamza|p_hamza_q رَأَيْتِ|p_raa|q_madi_ti أَنَّ|p_anna|p_anna إِمْسَاكَكِ|q_imsak|p_iism_mud|(أَنَّ) الْفَحْمَ|q2c_fahm|q3_maful_msd|(إِمْسَاكَكِ) قَدْ|p_qad_m|p_qad_t أَثَّرَ|q2c_aththara|q_madi_ikh فِي|q_fi|q_hj يَدَيْكِ|p_yad|q_mjt_dual_pr|(أَثَّرَ) وَ+|q_wa|q_wa ثِيَابِكِ|p_thawb|q_mt_jr_pr ؟",
       $u(), $r(), ["q2-26b"]),
-    QS("كَذَلِكَ|q_kadhalika|q2c_kadhalika|(تُؤَثِّرُ) قَرِينُ|q2c_qarin|p_mub_mud||q2c_qarin_su السُّوءِ|q2c_su|q_mi||q2c_qarin_su تُؤَثِّرُ|q2c_aththara|q2c_mud_f_kh|(قَرِينُ) مُخَالَطَتُهُ|q2c_mukhalata|p_fail_pr فِي|q_fi|q_hj الطِّبَاعِ|q_tab|q_mjt|(تُؤَثِّرُ) .",
+    QS("كَذَلِكَ|q_kadhalika|q2c_kadhalika|(تُؤَثِّرُ) قَرِينُ|q2c_qarin|p_mub_mud||q2c_qarin_su السَّوْءِ|q_saw|q_mi||q2c_qarin_su تُؤَثِّرُ|q2c_aththara|q2c_mud_f_kh|(قَرِينُ) مُخَالَطَتُهُ|q2c_mukhalata|p_fail_pr فِي|q_fi|q_hj الطِّبَاعِ|q_tab|q_mjt|(تُؤَثِّرُ) .",
       $u(), $r())
   ],
   vocab: ["q2c_istadhana", "q_maruf", "q2c_khissa", "q2c_danaa", "q2c_khalata", "tifl", "q2c_fahm", "q2c_mawqid", "q2c_imtanaa", "amsaka", "q2c_ittasakha", "q_nar", "q2c_qarin", "q2c_aththara", "q_tab", "q2c_su", "q2c_dhat_yawm"],
@@ -9532,11 +9537,11 @@ LESSONS.push(
     QX($u(), $r(), ["أَمْسَكْتُ الْفَحْمَ، فَاسْوَدَّتْ يَدِي."]),
     QX($u(), $r(), ["الْعُلَمَاءُ هُمُ الْمُكْرَمُونَ."]),
     QX($u(), $r(), ["ضَعِ الْخَشَبَ فِي الْمَوْقِدِ."], ["q2-26a"]),
-    QX($u(), $r(), ["أَتَلْعَبُ مَعَ هَؤُلَاءِ أَوْلَادِ السُّوءِ؟", "أَتَلْعَبُ مَعَ هَؤُلَاءِ الْأَوْلَادِ السَّيِّئِينَ؟"], ["q2-26e"]),
+    QX($u(), $r(), ["أَتَلْعَبُ مَعَ هَؤُلَاءِ أَوْلَادِ السَّوْءِ؟", "أَتَلْعَبُ مَعَ هَؤُلَاءِ الْأَوْلَادِ السَّيِّئِينَ؟"], ["q2-26e"]),
     QX($u(), $r(), ["يَجِبُ عَلَيْكَ أَنْ تَلْعَبَ مَعَ الْأَوْلَادِ الْمُؤَدَّبِينَ فَقَطْ.", "يَجِبُ عَلَيْكَ أَنْ تَلْعَبَ مَعَ الْأَوْلَادِ الْمُؤَدَّبِينَ."], ["q2-26f"])
   ] },
   bal: [
-    { w: "كَذَلِكَ قَرِينُ السُّوءِ تُؤَثِّرُ مُخَالَطَتُهُ فِي الطِّبَاعِ", t: "tashbih", uz: $u(), ru: $r() },
+    { w: "كَذَلِكَ قَرِينُ السَّوْءِ تُؤَثِّرُ مُخَالَطَتُهُ فِي الطِّبَاعِ", t: "tashbih", uz: $u(), ru: $r() },
     { w: "أَتَظُنُّنَا أَطْفَالًا", t: "istifham", uz: $u(), ru: $r() }
   ],
   corr: [
@@ -9545,6 +9550,7 @@ LESSONS.push(
     { n: "q2-26c", t: "nahw", uz: $u() },
     { n: "q2-26d", t: "nahw", uz: $u() },
     { n: "q2-26e", t: "nahw", uz: $u() },
+    { n: "q2-26z", t: "note", uz: $u(), ru: $r() },
     { n: "q2-26f", t: "nahw", uz: $u() }
   ] }
 );
@@ -23478,7 +23484,7 @@ LESSONS.push(
     QS("هَذَا|hadha|q_hadha_mub_t وَ+|q_wa|q_wa_ist النَّاسُ|q_nas|q_mub فَرَّقَتْ|q_farraqa|q_madi_kh بَيْنَ|q_bayna|q_zarft_mud|(فَرَّقَتْ) الْكَلْبِ|kalb|q_mi وَ+|q_wa|q_wa الرَّجُلِ|p_rajul|p_mt_jr فَ+|q_fa|q_fa ذَهَبَ|p_dhahaba|q_madi_m إِلَى|q_ila|q_hj بَيْتِهِ|bayt|q_mjt_pr|(ذَهَبَ) مُطْمَئِنًّا|q_mutmain|q_hal .",
       $u(),
       $r()),
-    QS("وَ+|q_wa|q_wa كَانَ|p_kana|p_kana_f الْكَلْبُ|kalb|p_kism|كَانَ يَسْعَى|p_saa|q_mud_a_kkh خَلْفَهُ|q_khalf|q_zarft_pr|(يَسْعَى) مُجْتَهِدًا|p_mujtahid|q_hal .",
+    QS("وَ+|q_wa|q_wa كَانَ|p_kana|p_kana_f الْكَلْبُ|kalb|p_kism|كَانَ يَسْعَى|p_saa|q_mud_a_kkh_g|كَانَ خَلْفَهُ|q_khalf|q_zarft_pr|(يَسْعَى) مُجْتَهِدًا|p_mujtahid|q_hal .",
       $u(),
       $r()),
     QS("فَ+|q_fa|q_fa قَامَ|p_qama|q_madi_f الْقَاضِي|q_qadi|q_fail_y وَ+|q_wa|q_wa تَبِعَهُ|q_tabia|p_madi_o_h|هُوَ مِنْ|q_min|q_hj حَيْثُ|q_haythu|q_haythu_mj|(تَبِعَ) لَا|q_la|q_la يَشْعُرُ|q_shaara|q_mud_haythu بِهِ|bi|q_jd|(يَشْعُرُ) إِلَى|q_ila|q_hj أَنْ|q_an|q_an_madi دَخَلَ|dakhala|q_madi_f الرَّجُلُ|p_rajul|q_fail بَيْتَهُ|bayt|q_maful_pr .",
@@ -25292,7 +25298,7 @@ LESSONS.push(
     QS("وَ+|q_wa|q_wa_ist نَسِيجُ|q_nasij|p_mub_mud الْعَنْكَبُوتِ|q_ankabut|q_mi الْمَعْرُوفُ|q_maruf|p_nat_rf بِ+|bi|q_hj بَيْتِهَا|bayt|q_mjt_pr|(الْمَعْرُوفُ) فِي|q_fi|q_hj غَايَةِ|q_ghaya|q_mjm_kh_mud الدِّقَّةِ|q_diqqa|q_mi وَ+|q_wa|q_wa الِانْتِظَامِ|q_intizam|p_mt_jr ، وَ+|q_wa|q_wa لَكِنَّهُ|p_lakinna|q30_lakinna_hu سَرِيعُ|p_sari|q30_lkh_mud الْفَنَاءِ|q_fana|q_mi ، لِ+|q_li|q_li_anna|(سَرِيعُ) أَنَّ|p_anna|p_anna عِدَّ|q_idd|p_iism_mud|أَنَّ آلَافٍ|alf|q30_mi_idd مِنْ|q_min|q_hj خُيُوطِهِ|khayt|q_mjm_nat_pr|(آلَافٍ) لَا|q_la|q_la تُعَادِلُ|q_adala_f|p_mud_ikh|أَنَّ شَعْرَةً|q_shara|q_maful وَاحِدَةً|q_wahid|p_nat_ns مِنْ|q_min|q_hj شَعْرِ|p_shar|q_mjm_nat_mud|(شَعْرَةً) الرَّأْسِ|q_ras|q_mi .",
       $u(),
       $r(), ["q3-30b"]),
-    QS("وَ+|q_wa|q_wa لَا|q_la|q_la تَظُنَّنَّ|p_zanna|q_mud_nt_jz|أَنْتَ أَنَّ|p_anna|q30_anna_ffm هَذَا|hadha|q30_hadha_iism النَّسِيجَ|q_nasij|p_badal_ns صُنِعَ|q_sanaa|q30_madi_mj_akh عَبَثًا|q_abath|p_mafm_n ، وَ+|q_wa|q_wa إِنَّمَا|p_innama|p_innama هُوَ|huwa|p_huwa_mub شَبَكَةٌ|q_shabaka|p_kh تَصِيدُ|q_sada|p_mud_nat_rf|هِيَ بِهَا|bi|q_jd|(تَصِيدُ) الذُّبَابَ|q_dhubab|q_maful وَ+|q_wa|q_wa الْبَعُوضَ|q_baud|q_mt_ns وَ+|q_wa|q_wa نَحْوَهُمَا|q_nahw_t|q30_mt_ns_pr مِنَ|q_min|q_hj الْهَوَامِّ|q_hamma|q_mjm_nat|(نَحْوَ) .",
+    QS("وَ+|q_wa|q_wa لَا|q_la|p_la_n تَظُنَّنَّ|p_zanna|q_mud_nt_jz|أَنْتَ أَنَّ|p_anna|q30_anna_ffm هَذَا|hadha|q30_hadha_iism النَّسِيجَ|q_nasij|p_badal_ns صُنِعَ|q_sanaa|q30_madi_mj_akh عَبَثًا|q_abath|p_mafm_n ، وَ+|q_wa|q_wa إِنَّمَا|p_innama|p_innama هُوَ|huwa|p_huwa_mub شَبَكَةٌ|q_shabaka|p_kh تَصِيدُ|q_sada|p_mud_nat_rf|هِيَ بِهَا|bi|q_jd|(تَصِيدُ) الذُّبَابَ|q_dhubab|q_maful وَ+|q_wa|q_wa الْبَعُوضَ|q_baud|q_mt_ns وَ+|q_wa|q_wa نَحْوَهُمَا|q_nahw_t|q30_mt_ns_pr مِنَ|q_min|q_hj الْهَوَامِّ|q_hamma|q_mjm_nat|(نَحْوَ) .",
       $u(),
       $r()),
     QS("فَ+|q_fa|q_fa تَمْتَصُّ|q_imtassa|q_mud|هِيَ دِمَاءَهَا|q_dam|q_maful_pr .",
