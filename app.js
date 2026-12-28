@@ -721,10 +721,14 @@ const jmSt = (z) => !!z.p && z.p !== "||";
 function jmBeg(ts, i) { let a = i; for (let k = i - 1; k >= 0; k--) { if (ts[k].p === "||") { if (k > 0 && !ts[k - 1].p && (rIsConj(ts[k - 1], rX(ts, k - 1)) || jmFr(ts, k - 1))) continue; break; } if (!ts[k].p && k > 0 && a === k + 1 && rIsConj(ts[k], rX(ts, k)) && /^مَعْطُوف/.test((rX(ts, a) || {}).ar || "") && jmFr(ts, k - 1)) continue; if (ts[k].p || rIsConj(ts[k], rX(ts, k)) || !jmFr(ts, k) || jmHd(rX(ts, k))) break; a = k; } return a; }
 /* жумла олдидаги сўз (миср чегараси «||» ҳисобга олинмайди), -1 — гап боши */
 const jmPv = (ts, a) => { let k = a - 1; if (k > 0 && ts[k].p === "||" && !ts[k - 1].p && (rIsConj(ts[k - 1], rX(ts, k - 1)) || jmFr(ts, k - 1))) k--; return k; };
+/* кейинги сўз ташқаридаги гапники: шарти жумладан олдин бўлган жавобнинг «فَـ» ё «لَـ» си (مَا الْإِنْسَانُ فَانْظُرْ), мутааллақи олдинда бўлган жор-мажрур (لِقَوْلِهِ عَلَيْهِ السَّلَامُ فِي كَلَامٍ) */
+function jmOut(ts, a, b) { let n = b + 1; if (ts[n] && ts[n].p === "||") n++; const t = ts[n], x = t && !t.p && rX(ts, n), inn = (f) => { for (let k = a; k <= b; k++) if (!ts[k].p && f(k)) return true; return false; }; if (!x) return false;
+  if (/رَابِطَة|وَاقِعَةٌ فِي جَ/.test(x.ar || "")) { const sh = (k) => !ts[k].p && /شَرْط/.test((rX(ts, k) || {}).ar || "") && !/رَابِطَة|وَاقِعَةٌ فِي جَ/.test(rX(ts, k).ar); if (inn(sh) || /رَابِطَة|وَاقِعَةٌ فِي جَ/.test((rX(ts, a - 1) || {}).ar || "")) return false; for (let k = a - 2; k >= 0; k--) if (sh(k)) return true; return false; }
+  const m = rIsHarf(x) && /جَر[ٍِّ]/.test(x.ar || "") && ts[n + 1] && !ts[n + 1].p ? (ts[n + 1].tq || "").match(/^\(([^() ]+)\)$/) : null; if (!m || a === 0) return false; const w = strip(m[1]), hit = (k) => !ts[k].p && strip(ts[k].w) === w; if (inn(hit)) return false; for (let k = 0; k < a; k++) if (hit(k)) return true; return false; }
 /* n — нишон (наътнинг мавсуфи, мубтадо…): жумла ундан кейин, хабари муқаддамдан ёки мубтадонинг ўзидан бошланади */
 function jmSpan(ts, i, n) { let a = jmBeg(ts, i), b = i; const c = jmPv(ts, a);
   if (n != null || (c >= 0 && !ts[c].p && !rIsConj(ts[c], rX(ts, c)))) { a = i; for (let k = (n == null ? c : n) + 1; k < i; k++) if (!ts[k].p && /خَبَرٌ? مُقَدَّم|اسْتِفْهَامٍ? مَبْنِيٌّ[^،؛]* خَبَر/.test((rX(ts, k) || {}).ar || "")) { a = k; while (a - 1 > (n == null ? c : n) && !ts[a - 1].p && rIsHarf(rX(ts, a - 1)) && !rIsConj(ts[a - 1], rX(ts, a - 1))) a--; break; } }
-  while (b + 1 < ts.length && !jmSt(ts[b + 1])) { let n2 = b + 1; const v = ts[n2].p === "||"; if (v) n2++; const cj = n2 < ts.length && !ts[n2].p && rIsConj(ts[n2], rX(ts, n2)) && !/رَابِطَة|وَاقِعَةٌ فِي جَ|زَائِدَة/.test(rX(ts, n2).ar || ""); if (cj) n2++; if (v && cj) break; if (v && !cj && n2 < ts.length && aKind(rX(ts, n2))) { const m = amlInfo(ts, n2, null); if (m && m.tg != null && m.tg < a) break; } if (v || cj) { while (n2 < ts.length && !ts[n2].p && rIsHarf(rX(ts, n2))) n2++; if (n2 >= ts.length || jmHd(rX(ts, n2))) break; } b++; }
+  while (b + 1 < ts.length && !jmSt(ts[b + 1])) { if (jmOut(ts, a, b)) break; let n2 = b + 1; const v = ts[n2].p === "||"; if (v) n2++; const cj = n2 < ts.length && !ts[n2].p && rIsConj(ts[n2], rX(ts, n2)) && !/رَابِطَة|وَاقِعَةٌ فِي جَ|زَائِدَة/.test(rX(ts, n2).ar || ""); if (cj) n2++; if (v && cj) break; if (v && !cj && n2 < ts.length && aKind(rX(ts, n2))) { const m = amlInfo(ts, n2, null); if (m && m.tg != null && m.tg < a) break; } if (v || cj) { while (n2 < ts.length && !ts[n2].p && rIsHarf(rX(ts, n2))) n2++; if (n2 >= ts.length || jmHd(rX(ts, n2))) break; } b++; }
   const U = []; for (let k = a; k <= b; k++) if (!ts[k].p) U.push(k); return U; }
 /* мубтадодан бошланган жумланинг ўрни (rf ns jr jz no): атф қилинганда керак */
 function jmMp(ts, k, prev, id) { const v = rX(ts, k), r = rKind(v) || {}; if (r.jm) return r.cs || null; const J = jmInfo(ts, k, prev, id) || jmMub(ts, k, prev, id); if ((!J || J.k === "no") && mqInfo(ts, k, prev)) return "ns"; return !J ? null : J.k === "at" ? J.pl || null : JPL[J.k] || null; }
@@ -743,7 +747,7 @@ function jmMub(ts, i, prev, id) { const x = rX(ts, i); if (!x || x.r !== "mubtad
   return /اسْتِئْنَاف|تَّعْلِيل|تَعْلِيلِيَّة|زَائِدَة/.test(ar) ? no("اسْتِئْنَافِيَّةٌ") : null; }
 function jmHand(ts, i, prev, id) { const z = JMX[id], x = rX(ts, i); if (!z || !x) return null; const R = { k: z.k, u: x.r === "mubtada" ? jmSpan(ts, i) : rJumla(ts, i) };
   if (z.k === "ms") return { k: "ms", u: [i], tg: z.n };
-  if (z.k === "du") return { k: "no", why: "دُعَائِيَّةٌ", u: R.u };
+  if (z.k === "du") { if (x.r === "mubtada") for (let k = i - 1; k > 0 && !ts[k].p; k--) if (/خَبَرٌ? مُقَدَّم/.test((rX(ts, k) || {}).ar || "")) { R.u = jmSpan(ts, i, k - 1); break; } return { k: "no", why: "دُعَائِيَّةٌ", u: R.u }; }
   if (JMW[z.k]) { let U = x.r === "mubtada" ? jmSpan(ts, i) : R.u; if (z.k === "jn") U = U.filter((k) => k >= i); if (z.k === "ib") { const e = U[U.length - 1]; U = []; for (let k = 0; k <= e; k++) if (!ts[k].p) U.push(k); } return { k: "no", why: JMW[z.k], u: U }; }
   if (JMG[id]) { R.g = JMG[id]; R.u = jmSpan(ts, i); return R; }
   if (z.n == null) { R.g = z.k === "jm" ? "وَاللهِ" : ts[i].w; return R; }
@@ -1448,6 +1452,7 @@ const MZX = {}; `42:0:8|1|جِئْتُ|jb
 903:11:13|0||-
 819:23:4|0||-
 840:19:2|0||-
+862:2:29|1|فَافْعَلْ|jb
 859:1:9|0||-`.split("\n").forEach((r) => { const [k, a, w, y] = r.split("|"); (MZX[k] = MZX[k] || []).push(y === "-" ? { x: 1 } : { a: +a, w, k: y }); });
 const MZHP = new Set("ناس رجال علماء ابرار فجار فقراء صبيه سكان عرب قوم اهل شفعاء رسل اولاد اطفال تلاميذ طلاب اصحاب اصدقاء بني بنو ملوك اخوان خلان غلمان".split(" ")), MZF = new Set("يد عين اذن ارض دار نار شمس ريح سن كف قدم ساق بءر كاس نفس قدر طست ام اخت بنت اخري اولي انثي حصباء صحراء سلما خمس اربع ثلاث ست عشر سبع تسع اثنتان ارنب غنم ابل حرب عصا رحي فاس فخذ كبد كرش مودده وصيه منفعه".split(" ")), MZM = new Set("حمزه طلحه خليفه علامه معاويه".split(" "));
 const MZT = /^(?:بيت|وقت|صوت|موت|زيت|نبات|انبات|اثبات|التفات)$/;
