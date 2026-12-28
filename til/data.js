@@ -1465,7 +1465,7 @@ const LESSONS = [
 /* Тузатиш турлари */
 const CT = {
   tr: { uz: $u(), ru: $r() }, note: { uz: $u(), ru: $r() }, nahw: { uz: $u(), ru: $r() },
-  orth: { uz: $u(), ru: $r() }, sys: { uz: $u(), ru: $r() }, new: { uz: $u(), ru: $r() }
+  orth: { uz: $u(), ru: $r() }, sys: { uz: $u(), ru: $r() }, fix: { uz: $u(), ru: $r() }, new: { uz: $u(), ru: $r() }
 };
 
 /* 3-дарс жадвали (7–10-тузатишлар билан) */
