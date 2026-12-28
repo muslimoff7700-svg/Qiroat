@@ -648,7 +648,9 @@ function amlInfo(ts, i, prev) {
         let k = rBack(ts, a - 1, (j, y) => (y && /^mudari/.test(y.r || "") && mood(y) ? true : undefined), { max: 14, comma: true });
         if (k < 0) k = rBack(ts, a - 1, (j, y) => (y && /^(mudari|mudari_ns|mudari_jz)$/.test(y.r || "") ? true : undefined), { max: 12, comma: true }); return ret(k); }
       if (/جَوَابِ الطَّلَبِ|جَوَابُ الطَّلَبِ|جَوَابِ الْأَمْرِ/.test(ar)) { R.tl = true; const am = (y) => !!y && (y.r === "amr" || /فِعْلُ أَمْرٍ|اسْمُ فِعْلِ أَمْرٍ/.test(y.ar || "")), k = rBack(ts, a - 1, (j, y) => (am(y) ? true : undefined), { max: 14, comma: true });
-        if (k < 0 && prev) for (let j = prev.length - 1; j >= 0; j--) if (!prev[j].p && am(rX(prev, j))) { R.tgp = j; return R; } return ret(k); }
+        if (k < 0 && prev) for (let j = prev.length - 1; j >= 0; j--) if (!prev[j].p && am(rX(prev, j))) { R.tgp = j; return R; }
+        /* қайтариқнинг жавоби (لَا تَظْلِمْ أَحَدًا تَلْقَ رُشْدًا) */
+        if (k < 0) { const n = rBack(ts, a - 1, (j, y) => (y && rIsVerb(y) && /النَّاهِيَةِ/.test(y.ar || "") ? true : undefined), { max: 14, comma: true }); if (n >= 0) { R.nh = true; return ret(n); } } return ret(k); }
       if (/جَوَابُ الشَّرْطِ|جَوَابِ الشَّرْطِ/.test(c0) || /لِأَنَّهُ جَوَابُ الشَّرْطِ/.test(ar)) { R.js = true; return ret(rBack(ts, a - 1, (j, y) => (y && /شَرْطٍ جَازِمٍ|شَرْطٍ جَازِمٌ|حَرْفُ شَرْطٍ/.test(y.ar || "") ? true : undefined), { max: 25, comma: true })); }
       const mm = /مُضْمَرَةٍ|مُضْمَرَةً/.test(c0);
       if (mm) { R.mm = true; return ret(rBack(ts, a - 1, (j) => (/^(ل|حتي|ف|و|او|كي)$/.test(mNorm(ts[j].w)) ? true : undefined), { max: 4 })); }
@@ -693,6 +695,7 @@ function amlCap(R, ut, tw) { const c = R.cs, cu = rCw(c), cr = rCw(c, 1), vg = R
       : R.mm ? V(`«${ut}» → «${tw}» дан кейин яширин (муқаддар) «أَنْ» бор — музореъни ўша насб қилган.`, `«${ut}» → после «${tw}» скрыто «أَنْ» — оно и ставит мудари' в насб.`)
       : V(`«${ut}» → «${tw}» музореъни насб қилган (носиб).`, `«${ut}» → «${tw}» ставит мудари' в насб (насыб).`);
     case "mudari_jz": return R.at ? V(`«${ut}» → «${tw}» феълига атф қилинган, шунинг учун унга эргашиб мажзум.`, `«${ut}» → присоединён к глаголу «${tw}», поэтому тоже в джазме.`)
+      : R.nh ? V(`«${ut}» → «${tw}» қайтариғининг жавоби: қайтариқдан кейин тақдир қилинган шарт бор, шунинг учун мажзум.`, `«${ut}» → ответ на запрет «${tw}»: после запрета подразумевается условие, поэтому джазм.`)
       : R.tl ? V(`«${ut}» → «${tw}» буйруғининг жавоби: буйруқдан кейин тақдир қилинган шарт бор, шунинг учун мажзум.`, `«${ut}» → ответ на повеление «${tw}»: после повеления подразумевается условие, поэтому джазм.`)
       : R.js ? V(`«${ut}» → «${tw}» шартининг жавоби — шунинг учун мажзум.`, `«${ut}» → ответ условия с «${tw}», поэтому в джазме.`)
       : R.lm ? V(`«${ut}» → буйруқ ломи «${tw}» музореъни жазм қилган.`, `«${ut}» → «${tw}» (ля повеления) ставит мудари' в джазм.`)
@@ -1905,7 +1908,7 @@ function textHTML(l) {
     h += ` </span>`;
     if (s.pi && !l.pi && !(l.text[si + 1] && l.text[si + 1].pi === s.pi)) h += poemBox(s.pi, "vpi");
   });
-  h += `</div><p class="note">${pgN(l.pages || `${l.page}–${l.page + 1}`)}${esc(T("hvStage"))}: ${esc(L(HSTG[st]))}</p>` + lesEnd(l);
+  h += `</div><p class="note">${l.pages || l.page ? pgN(l.pages || `${l.page}–${l.page + 1}`) : ""}${esc(T("hvStage"))}: ${esc(L(HSTG[st]))}</p>` + lesEnd(l);
   if (l.bal) h += `<div class="row" style="margin:4px 0 8px"><button class="chip lk" data-tab="bl">${esc(fmt("blN", { n: l.bal.length }))} →</button></div>`;
   return h;
 }

@@ -10250,8 +10250,499 @@ LESSONS.push({ id: 869, part: UNVP, n: 69, ar: "ضَرْبُ مَثَلٍ: ظَ�
     { n: "u-69j", t: "fix", at: "39:13", uz: $u(), ru: $r() }
   ] });
 /* app.js жадвалларига қўшимчалар (фақат шу иловада) */
+Object.assign(POETS, {
+  u_tbc: { ar: "لَمْ يُذْكَرْ", uz: $u(), ru: $r() }
+});
+Object.assign(IR, {
+  u_bisa_khm: IP("madi", false, null, ["madi", "khabar_jumla"], "فِعْلٌ مَاضٍ جَامِدٌ لِإِنْشَاءِ الذَّمِّ مَبْنِيٌّ عَلَى الْفَتْحِ؛ وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرٌ مُقَدَّمٌ لِلْمُبْتَدَإِ ({tq})", $u(), $r()),
+  u_idh_z: IP("zarf", false, null, ["maful_fihi", "mabni"], "ظَرْفٌ لِمَا مَضَى مِنَ الزَّمَانِ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ، مُتَعَلِّقٌ بِـ({tq})، وَهُوَ مُضَافٌ وَالْجُمْلَةُ بَعْدَهُ مُضَافٌ إِلَيْهِ", $u(), $r())
+});
+Object.assign(POETS, {
+  u_warraq: { ar: "مَحْمُودُ بْنُ الْحَسَنِ الْوَرَّاقُ", uz: $u(), ru: $r() }
+});
+Object.assign(IR, {
+  u_tattaqi: IP("mudari_jz", true, "jz", ["mudari", "jazm"], "مَعْطُوفٌ عَلَى ({tq})، فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ، وَالْيَاءُ لِلْإِشْبَاعِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ أَنْتَ", $u(), $r())
+});
+Object.assign(IR, {
+  v_lam_taqw: IP(null, false, null, ["kf_lam"], "حَرْفُ جَرٍّ زَائِدٌ لِلتَّقْوِيَةِ مَبْنِيٌّ عَلَى الْكَسْرِ", $u(), $r()),
+  v_mf_taqw: IP("maful", true, "ns", ["maful", "kf_lam"], "مَفْعُولٌ بِهِ مُقَدَّمٌ لِلْفِعْلِ ({tq})، مَجْرُورٌ لَفْظًا بِاللَّامِ الزَّائِدَةِ وَعَلَامَةُ جَرِّهِ الْيَاءُ لِأَنَّهُ مُثَنًّى، مَنْصُوبٌ مَحَلًّا، وَهُوَ مُضَافٌ، وَالضَّمِيرُ الْمُتَّصِلُ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ", $u(), $r())
+});
+Object.assign(IR, {
+  ln_mud: IP("la_ism", false, "ns", ["la_jins", "idafa"], "اسْمُ (لَا) النَّافِيَةِ لِلْجِنْسِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَهُوَ مُضَافٌ", $u(), $r())
+});
+Object.assign(IR, {
+  mfba: IP("maful", true, "ns", ["kafa_ba", "maful"].filter((k) => K[k]), "مَفْعُولٌ بِهِ مَجْرُورٌ لَفْظًا بِالْبَاءِ الزَّائِدَةِ، مَنْصُوبٌ مَحَلًّا", $u(), $r())
+});
+
+const UP870a = { p: "u_tbc", b: "basit", uz: $u(), ru: $r() };
+const UP870b = { p: "u_tbc", b: "tawil", uz: $u(), ru: $r() };
+LESSONS.push({ id: 870, part: UNVP, n: 70, ar: "مَنْ طَالَ عُدْوَانُهُ زَالَ سُلْطَانُهُ", page: 0,
+  topic: { uz: $u(), ru: $r() },
+  info: { uz: $u(), ru: $r() },
+  text: [
+    QS("قَالَ|q_qala|vm.f.hw صَلَّى|q_salla|vm.A.- اللهُ|allah|fa.n عَلَيْهِ|q_ala|jd|(صَلَّى) وَ+|q_wa|q_wa سَلَّمَ|q_sallama|vm.f.hw : أَعْتَى|u_ata|mb.A.m النَّاسِ|q_nas|mi.n عَلَى|q_ala|q_hj اللهِ|allah|mj.n|(أَعْتَى) ، وَ+|q_wa|q_wa أَبْغَضُ|u_abghad|mtr.n.m|أَعْتَى النَّاسِ|q_nas|mi.n إِلَى|q_ila|q_hj اللهِ|allah|mj.n|(أَبْغَضُ) ، وَ+|q_wa|q_wa أَبْعَدُ|u_abad|mtr.n.m|أَعْتَى النَّاسِ|q_nas|mi.n مِنَ|q_min|q_hj اللهِ|allah|mj.n|(أَبْعَدُ) رَجُلٌ|p_rajul|kh.n وَلَّاهُ|q_walla|vm.A.-.nr.o|رَجُلٌ اللهُ|allah|fa.n تَعَالَى|q_taala|q_taala مِنْ|q_min|q_hj أُمَّةِ|q_umma|mjh.n.m مُحَمَّدٍ|muhammad|mi.n شَيْئًا|p_shay|mf2t.n|وَلَّى وَ+|q_wa|q_wa لَمْ|p_lam|p_lam يَعْدِلْ|q_adala|vj:lm.s.hw فِيهِمْ|q_fi|jd|(يَعْدِلْ) .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa أَوْصَى|u_awsa|vm.A.- عَلِيٌّ|ali|fa.n رَضِيَ|u_radiya|vm.f.- اللهُ|allah|fa.n عَنْهُ|p_an|jd|(رَضِيَ) ابْنَهُ|p_ibn|mf.n.p مُحَمَّدًا|muhammad|bda.n|ابْنَ ، فَ+|q_fa|q_fa كَانَ|p_kana|vmnq.f.- مِنْ|q_min|q_hj وَصِيَّتِهِ|u_wasiyya|mjq.n.p|كَانَ لَهُ|q_li|jd|(وَصِيَّةِ) : يَا|ya|ya بُنَيَّ|p_bunayy|p_munada_bunayy ، بِئْسَ|u_bisa|u_bisa_khm|ظُلْمُ الزَّادُ|q_zad|fa.n لِلْمَعَادِ|b_maad|l:mjh.n ظُلْمُ|u_zulm|mbm.n.m الْعِبَادِ|abd|mi.n ، رَبُّكَ|q2c_rabb|mb.n.p لِلْبَاغِينَ|u_baghi_t|l:mj.j|(أَحْكَمِ) مِنْ|q_min|q_hj أَحْكَمِ|u_ahkam|mjk.n.m الْحَاكِمِينَ|q_hakim_q|mi.j .",
+      $u(), $r()),
+    QS("فِي|q_fi|q_hj كُلِّ|p_kull|mjm.n.m جُرْعَةٍ|u_jura|mi.n شَرْقَةٌ|u_sharqa|mbm.n ، وَ+|q_wa|q_wa فِي|q_fi|q_hj كُلِّ|p_kull|mjm.n.m أَكْلَةٍ|p_akla|mi.n غُصَّةٌ|u_ghussa|mbm.n .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- عَامِرُ|b_amir|fa.n بْنُ|p_ibn|ntr.n.m الظَّرِبِ|u_zarib|mi.n : إِيَّاكُمْ|q_iyyakum|u_iyyakum وَ+|q_wa|q_wa الشَّرَّ|q_sharr|mta.n|إِيَّاكُمْ ، فَ+|q_fa|p_fa_tal إِنَّ|p_inna|p_inna لَهُ|q_li|jdq|إِنَّ بَاقِيَةً|u_baqiya|iim.n|إِنَّ ، وَ+|q_wa|q_wa ادْفَعُوا|b_dafaa_d|va.5.- الشَّرَّ|q_sharr|mf.n بِ+|bi|q_hj الْخَيْرِ|b_khayr|mj.n|(ادْفَعُوا) يَغْلِبْهُ|q_ghalaba|vj:tl.s.hw.-.o ، فَ+|q_fa|p_fa_tal مَنْ|b_man_sh|q_man_sh دَفَعَ|b_dafaa_d|vm.f.hw.fs الشَّرَّ|q_sharr|mf.n بِ+|bi|q_hj الشَّرِّ|q_sharr|mj.n|(دَفَعَ) رَجَعَ|q_rajaa|vm.f.hw.fj عَلَيْهِ|q_ala|jd|(رَجَعَ) ، وَ+|q_wa|q_wa إِيَّاكُمْ|q_iyyakum|u_iyyakum وَ+|q_wa|q_wa الْحَسَدَ|q3e_hasad|mta.n|إِيَّاكُمْ ، فَ+|q_fa|p_fa_tal إِنَّهُ|p_inna|p_inna_pr شُؤْمٌ|u_shum|ik.n|إِنَّ وَ+|q_wa|q_wa نَكَدٌ|u_nakad|mtr.n|شُؤْمٌ .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- حَكِيمٌ|q_hakim|fa.n : وَالِي|u_wali|mb.Y.m الْغَدْرِ|u_ghadr|mi.n مَعْزُولٌ|u_mazul|kh.n ، وَ+|q_wa|q_wa سَمِينُ|q2c_samin|mb.n.m الْغَضَبِ|q_ghadab|mi.n مَهْزُولٌ|u_mahzul|kh.n ، وَ+|q_wa|q_wa جَيْشُ|q3a_jaysh|mb.n.m الْعُدْوَانِ|q3c_udwan|mi.n مَفْلُولٌ|u_maflul|kh.n ، وَ+|q_wa|q_wa عَرْشُ|b_arsh|mb.n.m الطُّغْيَانِ|u_tughyan|mi.n مَثْلُولٌ|u_mathlul|kh.n .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh طَالَ|tala|vm.f.-.fs عُدْوَانُهُ|q3c_udwan|fa.n.p زَالَ|b_zala|vm.f.-.fj سُلْطَانُهُ|u_sultan_h|fa.n.p .",
+      $u(), $r()),
+    UV(QS("أَحْسَنْتَ|q_ahsana|vm.T.- ظَنَّكَ|b_zann|mf.n.p بِ+|bi|q_hj الْأَيَّامِ|p_yawm|mj.n|(ظَنَّ) إِذْ|q_idh|u_idh_z|أَحْسَنْتَ حَسُنَتْ|p_hasuna|vm.t.hy.id || وَ+|q_wa|q_wa لَمْ|p_lam|p_lam تَخَفْ|q_khafa|vj:lm.s.ht سُوءَ|q2c_su|mf.n.m مَا|b_ma_mws|mw.s.mi يَأْتِي|p_ata|vu.Y.-.sl بِهِ|bi|jd|(يَأْتِي) الْقَدَرُ|u_qadar_q|fa.n .",
+      $u(), $r()), UP870a),
+    UV(QS("وَ+|q_wa|q_wa سَالَمَتْكَ|q3c_salama|vm.t.-.-.o اللَّيَالِي|q_layl|fa.Y فَ+|q_fa|q_fa اغْتَرَرْتَ|q2b_ightarra|vm.T.- بِهَا|bi|jd|(اغْتَرَرْتَ) || وَ+|q_wa|q_wa_hal عِنْدَ|q_ind|zf.n.m|(يَحْدُثُ) صَفْوِ|u_safw|mi.n.m اللَّيَالِي|q_layla|mi.Y يَحْدُثُ|q_hadatha|vu.n.- الْكَدَرُ|b_kadar|fa.n .",
+      $u(), $r()), UP870a),
+    QS("إِذَا|p_idha|p_idha_t|(لَمْ يَمْلِكْ) كَانَتِ|p_kana|vmnq.t.-.id الْإِسَاءَةُ|u_isaa|ki.n|كَانَتْ طَبْعًا|q_tab|kk.n|كَانَتْ ، لَمْ|p_lam|p_lam يَمْلِكْ|q_malaka|vj:lm.s.-.js لَهَا|q_li|jd|(دَفْعًا) الْإِنْسَانُ|p_insan|fa.n دَفْعًا|q2c_dafa|mf.n .",
+      $u(), $r()),
+    QS("الْعَاقِلُ|p_aqil|mb.n يُقَدِّمُ|q_qaddama|vu.n.hw.kr التَّجْرِيبَ|u_tajrib|mf.n عَلَى|q_ala|q_hj التَّقْرِيبِ|b_taqrib|mj.n|(يُقَدِّمُ) ، وَ+|q_wa|q_wa الِاخْتِبَارَ|u_ikhtibar|mta.n|التَّجْرِيبَ عَلَى|q_ala|q_hj الِاخْتِيَارِ|u_ikhtiyar|mj.n|(يُقَدِّمُ) ، وَ+|q_wa|q_wa الثِّقَةَ|u_thiqa_n|mta.n|التَّجْرِيبَ عَلَى|q_ala|q_hj الْمِقَةِ|u_miqa|mj.n|(يُقَدِّمُ) .",
+      $u(), $r()),
+    QS("الْعَاقِلُ|p_aqil|mb.n لَا|q_la|q_la يَرْكَبُ|rakiba|vu.n.hw.kr مَطِيَّةً|b_matiyya|mf.n قَوَّاهَا|q3b_qawwa|vm.A.-.na.o|مَطِيَّةً الْعُدْوَانُ|q3c_udwan|fa.n ، وَ+|q_wa|q_wa لَا|q_la|q_la يَتَبَوَّأُ|u_tabawwaa|vu.n.hw مَنْزِلًا|q_manzil|mf.n عَمَّرَهُ|u_ammara|vm.f.-.na.o|مَنْزِلًا الطُّغْيَانُ|u_tughyan|fa.n .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- حَكِيمٌ|q_hakim|fa.n : الْبَاغِي|u_baghi|mb.Y بَاحِثٌ|u_bahith|kh.n عَنْ|p_an|q_hj حَتْفِهِ|u_hatf|mj.n.p|(بَاحِثٌ) بِ+|bi|q_hj ظِلْفِهِ|u_zilf|mj.n.p|(بَاحِثٌ) ، يَرِدُ|u_warada|vu.n.hw مَهَاوِيَ|u_mahwa|mf.f.m التَّدْمِيرِ|u_tadmir|mi.n بِ+|bi|q_hj مَسَاوِي|u_masawi|mj.Y.m|(يَرِدُ) التَّدْبِيرِ|q3d_tadbir|mi.n .",
+      $u(), $r()),
+    UV(QS("وَ+|q_wa|q_wa لَا|q_la|p_la_n تَحْتَفِرْ|u_ihtafara|vj:la.s.ht بِئْرًا|u_bir|mf.n تُرِيدُ|q_arada|vu.n.ht.na|بِئْرًا أَخًا|p_akh|mf.n بِهَا|bi|jd|(تُرِيدُ) || فَ+|q_fa|p_fa_tal إِنَّكَ|p_inna|p_inna_pr فِيهَا|q_fi|jd|(تُصْرَعُ) دُونَهُ|q_dun|zf.n.p|(تُصْرَعُ) سَوْفَ|b_sawfa|h.swf.f تُصْرَعُ|u_saraa|vups.n.ht.ik|إِنَّ .",
+      $u(), $r()), UP870b),
+    QS("مَا|p_ma_n|p_ma_n اجْتَمَعَ|q_ijtamaa|vm.f.- مُلْكٌ|u_mulk|fa.n وَ+|q_wa|q_wa بَغْيٌ|u_baghy|mtr.n|مُلْكٌ عَلَى|q_ala|q_hj سَرِيرٍ|u_sarir_m|mj.n|(اجْتَمَعَ) إِلَّا|q_illa|h.illa خَلَا|u_khala|vm.A.hw.hl .",
+      $u(), $r()),
+    QS("لِ+|q_li|q_hj كُلِّ|p_kull|mjm.n.m مُصَابٍ|u_musab|mi.n رَاحِمٌ|u_rahim|mbm.n إِلَّا|q_illa|q_illa_istithna الْبَاغِيَ|u_baghi|mst.n .",
+      $u(), $r()),
+    QS("مَا|p_ma_n|p_ma_n أَعْطَى|p_ata2|vm.A.- الْبَغْيُ|u_baghy|fa.n شَيْئًا|p_shay|mf.n لِ+|q_li|q_hj أَحَدٍ|p_ahad|mj.n|(أَعْطَى) إِلَّا|q_illa|h.illa أَخَذَهُ|akhadha|vm.f.hw.hl.o مِنْهُ|q_min|jd|(أَخَذَ) مُضَاعَفًا|q3e_mudaaf|hl.n .",
+      $u(), $r()),
+    QS("الشَّرُّ|q_sharr|mb.n شِرَّةٌ|u_shirra|kh.n يُنْتِجُهَا|u_antaja|vu.n.-.nr.o|شِرَّةٌ طَبَعٌ|u_taba_n|fa.n ، وَ+|q_wa|q_wa يُهَيِّجُهَا|u_hayyaja|vu.n.-.-.o طَمَعٌ|q2c_tama|fa.n ، الْحِرْصُ|q_hirs|mb.n أَبُوهُ|p_ab|kh.5.p ، وَ+|q_wa|q_wa الْبَغْيُ|u_baghy|mb.n ابْنُهُ|p_ibn|kh.n.p ، وَ+|q_wa|q_wa الطَّمَعُ|q2c_tama|mb.n شَقِيقُهُ|p_shaqiq|kh.n.p ، وَ+|q_wa|q_wa الذُّلُّ|u_dhull|mb.n رَفِيقُهُ|p_rafiq|kh.n.p .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh شَرِهَ|u_shariha|vm.f.hw.fs وَقَعَ|q_waqaa|vm.f.hw.fj فِيمَا|q_fi|q_fima_t|(وَقَعَ) كَرِهَ|q_kariha|vm.f.hw.sl .",
+      $u(), $r()),
+    QS("الظُّلْمُ|u_zulm|mb.n أَدْعَى|u_ada_l|kh.A.m شَيْءٍ|p_shay|mi.n إِلَى|q_ila|q_hj تَغْيِيرِ|q3b_taghyir|mj.n.m|(أَدْعَى) النِّعْمَةِ|b_nima|mi.n ، وَ+|q_wa|q_wa تَعْجِيلِ|b_tajil|mti.n.m|تَغْيِيرِ النِّقْمَةِ|u_niqma|mi.n .",
+      $u(), $r())
+  ],
+  bal: [
+    { w: "عَرْشُ الطُّغْيَانِ مَثْلُولٌ", si: 4, t: "makniyya", uz: $u(), ru: $r() },
+    { w: "مَعْزُولٌ، وَسَمِينُ الْغَضَبِ مَهْزُولٌ", si: 4, t: "sj_mutawazi", uz: $u(), ru: $r() },
+    { w: "التَّجْرِيبَ عَلَى التَّقْرِيبِ", si: 9, t: "jn_lahiq", uz: $u(), ru: $r() },
+    { w: "الِاخْتِبَارَ عَلَى الِاخْتِيَارِ", si: 9, t: "jn_lahiq", uz: $u(), ru: $r() },
+    { w: "صَفْوِ اللَّيَالِي يَحْدُثُ الْكَدَرُ", si: 7, t: "tibaq", uz: $u(), ru: $r() },
+    { w: "بَاحِثٌ عَنْ حَتْفِهِ بِظِلْفِهِ", si: 11, t: "ts_tamthil", uz: $u(), ru: $r() },
+    { w: "الْحِرْصُ أَبُوهُ، وَالْبَغْيُ ابْنُهُ", si: 16, t: "mh_nazir", uz: $u(), ru: $r() }
+  ],
+  vocab: "u_ata u_abghad q_walla q_adala u_ahkam q_hakim_q u_jura u_sharqa p_akla u_baqiya u_mazul q2c_samin u_mahzul u_maflul b_arsh u_tughyan u_mathlul q_hadatha b_kadar b_taqrib u_miqa q3b_qawwa u_bahith u_zilf u_ihtafara u_sarir_m u_musab u_rahim q3e_mudaaf u_shirra u_hayyaja p_shaqiq u_ada_l q3b_taghyir b_tajil".split(" "),
+  ex: { n: 1, own: 1, items: [
+    QX($u(), $r(), ["مَنْ طَالَ عُدْوَانُهُ زَالَ سُلْطَانُهُ"]),
+    QX($u(), $r(), ["ادْفَعُوا الشَّرَّ بِالْخَيْرِ"]),
+    QX($u(), $r(), ["إِيَّاكُمْ وَالْحَسَدَ فَإِنَّهُ شُؤْمٌ"]),
+    QX($u(), $r(), ["بِئْسَ الزَّادُ لِلْمَعَادِ ظُلْمُ الْعِبَادِ"]),
+    QX($u(), $r(), ["فِي كُلِّ أَكْلَةٍ غُصَّةٌ"]),
+    QX($u(), $r(), ["مَنْ شَرِهَ وَقَعَ فِيمَا كَرِهَ"]),
+    QX($u(), $r(), ["الْعَاقِلُ لَا يَرْكَبُ مَطِيَّةً قَوَّاهَا الْعُدْوَانُ","لَا يَرْكَبُ الْعَاقِلُ مَطِيَّةً قَوَّاهَا الْعُدْوَانُ"])
+  ] },
+  corr: [
+    { n: "u-70a", t: "note", at: "0:7", uz: $u(), ru: $r() },
+    { n: "u-70b", t: "fix", at: "4:16", uz: $u(), ru: $r() },
+    { n: "u-70c", t: "fix", at: "13:8", uz: $u(), ru: $r() },
+    { n: "u-70d", t: "note", at: "9:14", uz: $u(), ru: $r() },
+    { n: "u-70e", t: "note", at: "11:9", uz: $u(), ru: $r() },
+    { n: "u-70f", t: "note", at: "16:1", uz: $u(), ru: $r() }
+  ] });
+Object.assign(D, {
+  u_jura: DQ("جُرْعَةٌ", $u(), $r(), { pl: "جُرَعٌ", s: { r: "ج ر ع", w: "فُعْلَةٌ" } }),
+  u_sharqa: DQ("شَرْقَةٌ", $u(), $r(), { s: { r: "ش ر ق", w: "فَعْلَةٌ", t: "msd" } }),
+  u_ata: DQ("أَعْتَى", $u(), $r(), { s: { r: "ع ت و", w: "أَفْعَلُ", t: "tafdil" } }),
+  u_abghad: DQ("أَبْغَضُ", $u(), $r(), { s: { r: "ب غ ض", w: "أَفْعَلُ", t: "tafdil" } }),
+  u_ahkam: DQ("أَحْكَمُ", $u(), $r(), { s: { r: "ح ك م", w: "أَفْعَلُ", t: "tafdil" } }),
+  u_ada_l: DQ("أَدْعَى", $u(), $r(), { s: { r: "د ع و", w: "أَفْعَلُ", t: "tafdil" } }),
+  u_baqiya: DQ("بَاقِيَةٌ", $u(), $r(), { pl: "بَوَاقٍ", s: { r: "ب ق ي", w: "فَاعِلَةٌ" } }),
+  u_mazul: DQ("مَعْزُولٌ", $u(), $r(), { s: { r: "ع ز ل", w: "مَفْعُولٌ", t: "maful" } }),
+  u_mahzul: DQ("مَهْزُولٌ", $u(), $r(), { pl: "مَهَازِيلُ", s: { r: "ه ز ل", w: "مَفْعُولٌ", t: "maful" } }),
+  u_maflul: DQ("مَفْلُولٌ", $u(), $r(), { s: { r: "ف ل ل", w: "مَفْعُولٌ", t: "maful" } }),
+  u_mathlul: DQ("مَثْلُولٌ", $u(), $r(), { s: { r: "ث ل ل", w: "مَفْعُولٌ", t: "maful" } }),
+  u_tughyan: DQ("طُغْيَانٌ", $u(), $r(), { s: { r: "ط غ ي", w: "فُعْلَانٌ", t: "msd" } }),
+  u_miqa: DQ("مِقَةٌ", $u(), $r(), { s: { r: "و م ق", w: "عِلَةٌ", t: "msd" } }),
+  u_zilf: DQ("ظِلْفٌ", $u(), $r(), { pl: "أَظْلَافٌ", s: { r: "ظ ل ف", w: "فِعْلٌ" } }),
+  u_ihtafara: DQ("اِحْتَفَرَ", $u(), $r(), { f: "اِحْتَفَرَ، يَحْتَفِرُ، اِحْتَفِرْ، اِحْتِفَارٌ", s: { r: "ح ف ر", w: "اِفْتَعَلَ", bab: "iftial" } }),
+  u_musab: DQ("مُصَابٌ", $u(), $r(), { s: { r: "ص و ب", w: "مُفْعَلٌ", t: "maful" } }),
+  u_rahim: DQ("رَاحِمٌ", $u(), $r(), { s: { r: "ر ح م", w: "فَاعِلٌ", t: "fail" } }),
+  u_shirra: DQ("شِرَّةٌ", $u(), $r(), { s: { r: "ش ر ر", w: "فِعْلَةٌ" } }),
+  u_bahith: DQ("بَاحِثٌ", $u(), $r(), { s: { r: "ب ح ث", w: "فَاعِلٌ", t: "fail" } }),
+  u_hayyaja: DQ("هَيَّجَ", $u(), $r(), { f: "هَيَّجَ، يُهَيِّجُ، هَيِّجْ، تَهْيِيجٌ", s: { r: "ه ي ج", w: "فَعَّلَ", bab: "tafil" } }),
+  u_sarir_m: DQ("سَرِيرٌ", $u(), $r(), { pl: "أَسِرَّةٌ", s: { r: "س ر ر", w: "فَعِيلٌ" } })
+});
+const UP871a = { p: "u_tbc", b: "basit", uz: $u(), ru: $r() };
+const UP871b = { p: "u_warraq", b: "sari", uz: $u(), ru: $r() };
+const UP871c = { p: "u_tbc", b: "sari", uz: $u(), ru: $r() };
+LESSONS.push({ id: 871, part: UNVP, n: 71, ar: "يَوْمُ الْمَظْلُومِ عَلَى الظَّالِمِ", page: 0,
+  topic: { uz: $u(), ru: $r() },
+  info: { uz: $u(), ru: $r() },
+  text: [
+    QS("يَوْمُ|p_yawm|mb.n.m الْمَظْلُومِ|b_mazlum|mi.n عَلَى|q_ala|q_hj الظَّالِمِ|q2b_zalim|mjh.n أَشَدُّ|u_ashadd|kh.n مِنْ|q_min|q_hj يَوْمِ|p_yawm|mj.n.m|(أَشَدُّ) الظَّالِمِ|q2b_zalim|mi.n عَلَى|q_ala|q_hj الْمَظْلُومِ|b_mazlum|mjh.n .",
+      $u(), $r()),
+    QS("لَا|q_la|p_la_z تَرْكَنَنَّ|u_rakana|q3d_mud_nt_anta|أَنْتَ لِ+|q_li|q_hj أَوَّلِ|p_awwal|mj.n.m|(تَرْكَنُ) مُخْبِرٍ|b_mukhbir|mi.n ، وَ+|q_wa|q_wa لَا|q_la|p_la_z تَثِقَنَّ|u_wathiqa|q3d_mud_nt_anta|أَنْتَ بِ+|bi|q_hj أَوَّلِ|p_awwal|mj.n.m|(تَثِقُ) مَجْلِسٍ|q_majlis|mi.n .",
+      $u(), $r()),
+    QS("زَرْعُ|zar|mb.n.m يَوْمِكَ|p_yawm|mi.n.p حَصَادُ|q2e_hasad|kh.n.m غَدِكَ|p_ghad|mi.n.p .",
+      $u(), $r()),
+    QS("لِبَاسُ|p_libas|mb.n.m الظَّالِمِ|q2b_zalim|mi.n فِي|q_fi|q_hj الدُّنْيَا|q3a_dunya|mjh.A مَلَامَةٌ|u_malama|kh.n ، وَ+|q_wa|q_wa فِي|q_fi|q_hj الْآخِرَةِ|u_akhira|mjh.n نَدَامَةٌ|q2e_nadama|mtr.n|مَلَامَةٌ .",
+      $u(), $r()),
+    QS("يَنْدَمِلُ|u_indamala|vu.n.- مِنَ|q_min|q_hj الْمَظْلُومِ|b_mazlum|mj.n|(يَنْدَمِلُ) جِرَاحُهُ|q_jurh|fa.n.p إِذَا|p_idha|q2f_idha_dl|(يَنْدَمِلُ) انْكَسَرَ|p_inkasara|vm.f.-.id مِنَ|q_min|q_hj الظَّالِمِ|q2b_zalim|mj.n|(انْكَسَرَ) جَنَاحُهُ|q_janah|fa.n.p .",
+      $u(), $r()),
+    UV(QS("لَا|q_la|p_la_z تَظْلِمَنَّ|q_zalama|q3d_mud_nt_anta|أَنْتَ إِذَا|p_idha|q2f_idha_dl|(تَظْلِمَنَّ) مَا|q_ma_z|q_ma_z كُنْتَ|p_kana|vmnq.T.-.id مُقْتَدِرًا|u_muqtadir|kk.n|كُنْتَ || فَ+|q_fa|p_fa_tal الظُّلْمُ|u_zulm|mb.n آخِرُهُ|p_akhir|mb2.n.p يَأْتِيكَ|p_ata|vu.Y.hw.kr.o بِ+|bi|q_hj النَّدَمِ|b_nadam|mj.n|(يَأْتِي) .",
+      $u(), $r()), UP871a),
+    UV(QS("نَامَتْ|nama|vm.t.- عُيُونُكَ|p_ayn|fa.n.p وَ+|q_wa|q_wa_hal الْمَظْلُومُ|b_mazlum|mb.n مُنْتَبِهٌ|u_muntabih|kh.n || يَدْعُو|p_daa|vu.W.hw عَلَيْكَ|q_ala|jd|(يَدْعُو) وَ+|q_wa|q_wa عَيْنُ|u_ayn_k|mb.n.m اللهِ|allah|mi.n لَمْ|p_lam|p_lam تَنَمِ|nama|vj:lm.k.hy.kr .",
+      $u(), $r()), UP871a),
+    QS("مَنْ|b_man_sh|q_man_sh جَارَ|u_jara|vm.f.-.fs حُكْمُهُ|u_hukm|fa.n.p أَهْلَكَهُ|q2e_ahlaka|vm.f.-.fj.o ظُلْمُهُ|u_zulm|fa.n.p .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh أَحْسَنَ|u_ahsana|vm.f.hw.fs فَ+|q_fa|p_fa_sh بِ+|bi|q_hj نَفْسِهِ|p_nafs|mj.n.p|(عُنِيَ) عُنِيَ|u_uniya|vmps.f.hw.fj ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh أَسَاءَ|q_asaa|vm.f.hw.fs فَ+|q_fa|p_fa_sh عَلَيْهَا|q_ala|jd|(جَنَى) جَنَى|u_jana_ala|vm.A.hw.fj .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh كَثُرَ|u_kathura|vm.f.-.fs تَعَدِّيهِ|u_taadin|fa.Y.p كَثُرَتْ|q_kathura|vm.t.-.fj أَعَادِيهِ|u_aadin|fa.Y.p .",
+      $u(), $r()),
+    QS("الظُّلْمُ|u_zulm|mb.n سَالِبٌ|v_salib|kh.n لِلنِّعَمِ|b_nima|l:mj.n|(سَالِبٌ) ، وَ+|q_wa|q_wa الْبَغْيُ|u_baghy|mb.n جَالِبٌ|u_jalib|kh.n لِلنِّقَمِ|u_niqma|l:mj.n|(جَالِبٌ) .",
+      $u(), $r()),
+    UV(QS("يَا|ya|ya أَيُّهَا|q_ayyuha|q_ayyuha الظَّالِمُ|q2b_zalim|q_nat_ayy فِي|q_fi|q_hj فِعْلِهِ|q_fil_n|mj.n.p|(الظَّالِمُ) || الظُّلْمُ|u_zulm|mb.n مَرْدُودٌ|u_mardud|kh.n عَلَى|q_ala|q_hj مَنْ|b_man_mws|mw.s.mj|(مَرْدُودٌ) ظَلَمْ|q_zalama|vm.S.hw.sl .",
+      $u(), $r()), UP871b),
+    UV(QS("إِلَى|q_ila|q_hj مَتَى|mata|st.s.mjm أَنْتَ|anta|dm.f.mbm وَ+|q_wa|q_wa حَتَّى|p_hatta|q_hj مَتَى|mata|st.s.mj|تَسْلُو || تَسْلُو|b_sala_y|vu.W.ht الْمُصِيبَاتِ|q2e_musiba|mf.t وَ+|q_wa|q_wa تَنْسَى|p_nasiya|vu.A.ht النِّقَمْ|u_niqma|mf.S .",
+      $u(), $r()), UP871b),
+    QS("أَقْرَبُ|u_aqrab_t|mb.n.m الْأَشْيَاءِ|p_shay|mi.n صَرْعَةُ|u_sara_m|kh.n.m الظَّلُومِ|b_zalum|mi.n ، وَ+|q_wa|q_wa أَنْفَذُ|u_anfadh|mb.n.m الْأَشْيَاءِ|p_shay|mi.n دَعْوَةُ|q3c_dawa|kh.n.m الْمَظْلُومِ|b_mazlum|mi.n .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh أَكْثَرَ|u_akthara|vm.f.hw.fs الْعُدْوَانَ|q3c_udwan|mf.n لَمْ|p_lam|p_lam يَأْمَنْ|u_amina|vj:lm.s.hw.fj أَبَدًا|abadan|zf.n|(يَأْمَنُ) ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh سَلَكَ|u_salaka|vm.f.hw.fs الْعَدْلَ|q2b_adl|mf.n لَمْ|p_lam|p_lam يَخْشَ|p_khashiya|vj:lm.h.hw.fj أَحَدًا|p_ahad|mf.n .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh أَسَاءَ|q_asaa|vm.f.hw.fs اسْتَعْجَلَ|b_istajala|vm.f.hw.fj الْوَجَلَ|q3e_wajal|mf.n ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh أَحْسَنَ|u_ahsana|vm.f.hw.fs اسْتَقْبَلَ|q_istaqbala|vm.f.hw.fj الْأَمَلَ|u_amal|mf.n .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh تَعَدَّى|q_ada_v|vm.A.hw.fs فِي|q_fi|q_hj سُلْطَانِهِ|u_sultan_h|mj.n.p|(تَعَدَّى) عُدَّ|p_adda|vmps.f.hw.fj مِنْ|q_min|q_hj عَوَادِي|u_awadi|mj.Y.m|(عُدَّ) زَمَانِهِ|p_zaman|mi.n.p .",
+      $u(), $r()),
+    UV(QS("الشَّرُّ|q_sharr|mb.n صَرَّاعٌ|u_sarra_m|kh.n لَهُ|q_li|jdm صَوْلَةٌ|u_sawla|mbm.n || تَسْتَنْزِلُ|u_istanzala|vu.n.hy.nr الْجَبَّارَ|u_jabbar|mf.n عَنْ|p_an|q_hj عَرْشِهِ|b_arsh|mj.n.p|(تَسْتَنْزِلُ) .",
+      $u(), $r()), UP871c),
+    UV(QS("وَ+|q_wa|q_wa أَنْتَ|anta|dm.f.mb إِنْ|p_in|p_in_sh لَمْ|p_lam|p_lam تَرْجُ|q_raja|vj:lm.h.ht.fs أَوْ|q_aw|q_aw تَتَّقِي|u_ittaqa|u_tattaqi|تَرْجُ || كَ+|p_ka|p_ka الْمَيِّتِ|u_mawta|mjk.n مَحْمُولًا|u_mahmul|hlt.n|الْمَيِّتِ عَلَى|q_ala|q_hj نَعْشِهِ|u_naash|mj.n.p|(مَحْمُولًا) .",
+      $u(), $r()), UP871c),
+    UV(QS("لَا|q_la|p_la_z تَنْجُشِ|u_najasha|vj:la.k.ht الشَّرَّ|q_sharr|mf.n فَ+|q_fa|h.fas تُبْلَى|q2b_ubla|vnps:fa.A.ht بِهِ|bi|jd|(تُبْلَى) || فَ+|q_fa|p_fa_tal قَلَّ|u_qalla|vm.f.- مَنْ|b_man_mws|mw.s.fa يَسْلَمُ|q_salima|vu.n.hw.sl مِنْ|q_min|q_hj نَجْشِهِ|u_najsh|mj.n.p|(يَسْلَمُ) .",
+      $u(), $r()), UP871c),
+    UV(QS("إِذَا|p_idha|p_idha_t|(أَدْخَلَ) طَغَى|v_tagha|vm.A.-.id بِ+|bi|q_hj الْكَبْشِ|kabsh|mj.n|(طَغَى) شَحْمُ|q_shahm|fa.n.m الْكُلَى|u_kulya|mi.A || أَدْخَلَ|q_adkhala|vm.f.hw.js رَأْسَ|q_ras|mf.n.m الْكَبْشِ|kabsh|mi.n فِي|q_fi|q_hj كَرْشِهِ|u_karsh|mj.n.p|(أَدْخَلَ) .",
+      $u(), $r()), UP871c),
+    QS("شَرُّ|q_sharr|mb.n.m النَّاسِ|q_nas|mi.n مَنْ|b_man_mws|mw.s.kh يَنْصُرُ|q3e_nasara|vu.n.hw.sl الظَّلُومَ|b_zalum|mf.n ، وَ+|q_wa|q_wa يَخْذُلُ|u_khadhala|vu.n.hw الْمَظْلُومَ|b_mazlum|mf.n .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh رَكِبَ|rakiba|vm.f.hw.fs الْحَقَّ|q_haqq|mf.n غَلَبَ|q_ghalaba|vm.f.hw.fj الْخَلْقَ|u_khalq|mf.n .",
+      $u(), $r()),
+    QS("مِنْ|q_min|q_hj أَسْوَأِ|q_aswa|mjm.n.m الِاخْتِيَارِ|u_ikhtiyar|mi.n إِسَاءَةُ|u_isaa|mbm.n.m الْجِوَارِ|u_jiwar|mi.n .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh سَاءَ|u_saa|vm.f.-.fs اخْتِيَارُهُ|u_ikhtiyar|fa.n.p قَبُحَتْ|u_qabuha|vm.t.-.fj آثَارُهُ|u_athar|fa.n.p .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh تَبَاهَى|u_tabaha|vm.A.hw.fs عَلَى|q_ala|q_hj ذَوِيهِ|q_dhu|mj.j.p|(تَبَاهَى) تَنَاهَى|u_tanaha|vm.A.hw.fj فِي|q_fi|q_hj تَعَدِّيهِ|u_taadin|mj.Y.p|(تَنَاهَى) .",
+      $u(), $r())
+  ],
+  bal: [
+    { w: "زَرْعُ يَوْمِكَ حَصَادُ غَدِكَ", si: 2, t: "istiara", uz: $u(), ru: $r() },
+    { w: "إِذَا انْكَسَرَ مِنَ الظَّالِمِ جَنَاحُهُ", si: 4, t: "makniyya", uz: $u(), ru: $r() },
+    { w: "نَامَتْ عُيُونُكَ وَالْمَظْلُومُ مُنْتَبِهٌ", si: 6, t: "tibaq", uz: $u(), ru: $r() },
+    { w: "أَحْسَنَ فَبِنَفْسِهِ عُنِيَ", si: 8, t: "muqabala", uz: $u(), ru: $r() },
+    { w: "سَالِبٌ لِلنِّعَمِ", si: 10, t: "jn_lahiq", uz: $u(), ru: $r() },
+    { w: "كَالْمَيِّتِ مَحْمُولًا عَلَى نَعْشِهِ", si: 18, t: "ts_mursal", uz: $u(), ru: $r() },
+    { w: "رَكِبَ الْحَقَّ غَلَبَ الْخَلْقَ", si: 22, t: "sj_mutawazi", uz: $u(), ru: $r() }
+  ],
+  vocab: "b_mazlum q2b_zalim b_mukhbir q2e_hasad u_indamala p_inkasara b_nadam u_muntabih p_daa v_salib u_jalib b_sala_y u_sara_m b_zalum b_istajala q3e_wajal u_awadi u_sarra_m u_jabbar u_najasha q2b_ubla u_najsh v_tagha kabsh q_shahm u_kulya u_karsh u_khadhala u_tabaha u_tanaha".split(" "),
+  ex: { n: 1, own: 1, items: [
+    QX($u(), $r(), ["زَرْعُ يَوْمِكَ حَصَادُ غَدِكَ"]),
+    QX($u(), $r(), ["مَنْ جَارَ حُكْمُهُ أَهْلَكَهُ ظُلْمُهُ"]),
+    QX($u(), $r(), ["مَنْ كَثُرَ تَعَدِّيهِ كَثُرَتْ أَعَادِيهِ"]),
+    QX($u(), $r(), ["الظُّلْمُ سَالِبٌ لِلنِّعَمِ","الظُّلْمُ يَسْلُبُ النِّعَمَ"]),
+    QX($u(), $r(), ["مَنْ سَلَكَ الْعَدْلَ لَمْ يَخْشَ أَحَدًا"]),
+    QX($u(), $r(), ["مَنْ رَكِبَ الْحَقَّ غَلَبَ الْخَلْقَ"]),
+    QX($u(), $r(), ["لَا تَنْجُشِ الشَّرَّ فَتُبْلَى بِهِ"])
+  ] },
+  corr: [
+    { n: "u-71a", t: "fix", at: "2:0", uz: $u(), ru: $r() },
+    { n: "u-71b", t: "note", at: "12:7", uz: $u(), ru: $r() },
+    { n: "u-71c", t: "fix", at: "17:1 17:3", uz: $u(), ru: $r() },
+    { n: "u-71d", t: "fix", at: "20:4", uz: $u(), ru: $r() },
+    { n: "u-71e", t: "note", at: "19:1", uz: $u(), ru: $r() },
+    { n: "u-71f", t: "note", at: "8:12", uz: $u(), ru: $r() }
+  ] });
+Object.assign(D, {
+  u_indamala: DQ("اِنْدَمَلَ", $u(), $r(), { f: "اِنْدَمَلَ، يَنْدَمِلُ، اِنْدَمِلْ، اِنْدِمَالٌ", s: { r: "د م ل", w: "اِنْفَعَلَ", bab: "infial" } }),
+  u_muntabih: DQ("مُنْتَبِهٌ", $u(), $r(), { s: { r: "ن ب ه", w: "مُفْتَعِلٌ", t: "fail" } }),
+  v_salib: DQ("سَالِبٌ", $u(), $r(), { s: { r: "س ل ب", w: "فَاعِلٌ", t: "fail" } }),
+  u_jalib: DQ("جَالِبٌ", $u(), $r(), { s: { r: "ج ل ب", w: "فَاعِلٌ", t: "fail" } }),
+  u_sara_m: DQ("صَرْعَةٌ", $u(), $r(), { pl: "صَرَعَاتٌ", s: { r: "ص ر ع", w: "فَعْلَةٌ", t: "marra" } }),
+  u_sarra_m: DQ("صَرَّاعٌ", $u(), $r(), { s: { r: "ص ر ع", w: "فَعَّالٌ", t: "muba" } }),
+  u_jabbar: DQ("جَبَّارٌ", $u(), $r(), { pl: "جَبَابِرَةٌ", s: { r: "ج ب ر", w: "فَعَّالٌ", t: "muba" } }),
+  u_najasha: DQ("نَجَشَ", $u(), $r(), { f: "نَجَشَ، يَنْجُشُ، اُنْجُشْ، نَجْشٌ", s: { r: "ن ج ش", w: "فَعَلَ", bab: "nasara" } }),
+  u_najsh: DQ("نَجْشٌ", $u(), $r(), { s: { r: "ن ج ش", w: "فَعْلٌ", t: "msd" } }),
+  u_kulya: DQ("كُلْيَةٌ", $u(), $r(), { pl: "كُلًى", s: { r: "ك ل ي", w: "فُعْلَةٌ" } }),
+  u_karsh: DQ("كَرِشٌ", $u(), $r(), { pl: "كُرُوشٌ", s: { r: "ك ر ش", w: "فَعِلٌ" } }),
+  v_tagha: DQ("طَغَى", $u(), $r(), { f: "طَغَى، يَطْغَى، اِطْغَ، طُغْيَانٌ", s: { r: "ط غ ي", w: "فَعَلَ", bab: "fataha" } }),
+  u_awadi: DQ("عَوَادٍ", $u(), $r(), { s: { r: "ع د و", w: "فَوَاعِلُ" } }),
+  u_khadhala: DQ("خَذَلَ", $u(), $r(), { f: "خَذَلَ، يَخْذُلُ، اُخْذُلْ، خِذْلَانٌ", s: { r: "خ ذ ل", w: "فَعَلَ", bab: "nasara" } }),
+  u_tabaha: DQ("تَبَاهَى", $u(), $r(), { f: "تَبَاهَى، يَتَبَاهَى، تَبَاهَ، تَبَاهٍ", s: { r: "ب ه و", w: "تَفَاعَلَ", bab: "tafaaul" } }),
+  u_tanaha: DQ("تَنَاهَى", $u(), $r(), { f: "تَنَاهَى، يَتَنَاهَى، تَنَاهَ، تَنَاهٍ", s: { r: "ن ه ي", w: "تَفَاعَلَ", bab: "tafaaul" } })
+});
+const UP872a = { p: "u_none", b: "tawil", uz: $u(), ru: $r() };
+const UP872b = { p: "u_tbc", b: "tawil", uz: $u(), ru: $r() };
+LESSONS.push({ id: 872, part: UNVP, n: 72, ar: "مَنِ اسْتَعْمَلَ الْعَدْلَ حَصَّنَ مُلْكَهُ", page: 0,
+  topic: { uz: $u(), ru: $r() },
+  info: { uz: $u(), ru: $r() },
+  text: [
+    QS("مَنْ|b_man_sh|q_man_sh ظَلَمَ|u_zalama|vm.f.hw.fs يَتِيمًا|p_yatim|mf.n ظَلَمَ|u_zalama|vm.f.hw.fj أَوْلَادَهُ|walad|mf.n.p .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh أَفْسَدَ|b_afsada|vm.f.hw.fs مَبْدَأَهُ|u_mabda_a|mf.n.p أَفْسَدَ|b_afsada|vm.f.hw.fj مَعَادَهُ|b_maad|mf.n.p .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh طَلَبَ|p_talaba|vm.f.hw.fs رَاحَةَ|q_raha|mf.n.m نَفْسِهِ|p_nafs|mi.n.p اجْتَنَى|u_ijtana|vm.A.hw.fj الْآثَامَ|u_ithm|mf.n ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh طَلَبَ|p_talaba|vm.f.hw.fs رَاحَةَ|q_raha|mf.n.m بَنِيهِ|p_ibn|mi.j.p رَحِمَ|u_rahima|vm.f.hw.fj الْأَيْتَامَ|p_yatim|mf.n .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh رَكِبَ|rakiba|vm.f.hw.fs الْبَغْيَ|u_baghy|mf.n لَمْ|p_lam|p_lam يَنَلْ|q_nala|vj:lm.s.hw.fj بُغْيَتَهُ|b_bughya|mf.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh أَسَّسَ|u_assasa|vm.f.hw.fs الظُّلْمَ|u_zulm|mf.n هَدَمَ|q3a_hadama|vm.f.hw.fj بُنْيَتَهُ|q3b_binya|mf.n.p .",
+      $u(), $r()),
+    QS("أَوْحَشُ|u_awhasha|mb.n.m النَّاسِ|q_nas|mi.n مَنْ|b_man_mws|mw.s.kh أَخَذَ|akhadha|vm.f.hw.sl بِ+|bi|q_hj غَيْرِ|p_ghayr|mj.n.m|(أَخَذَ) حَقٍّ|q_haqq|mi.n ، وَ+|q_wa|q_wa أَخَسُّهُمْ|v_akhass|mb.n.p مَنْ|b_man_mws|mw.s.kh لِ+|q_li|v_lam_taqw وَالِدَيْهِ|q_walidan|v_mf_taqw|عَقَّ عَقَّ|q_aqqa|vm.f.hw.sl .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh غَدَرَ|u_ghadara|vm.f.hw.fs شَانَهُ|q_shana|vm.f.-.fj.o غَدْرُهُ|u_ghadr|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh مَكَرَ|u_makara|vm.f.hw.fs حَاقَ|u_haqa|vm.f.-.fj بِهِ|bi|jd|(حَاقَ) مَكْرُهُ|q2e_makr|fa.n.p .",
+      $u(), $r()),
+    QS("الْحَقُّ|q_haqq|mb.n أَقْوَى|u_aqwa|kh.A.m أَمِينٍ|u_amin|mi.n ، وَ+|q_wa|q_wa الصِّدْقُ|u_sidq|mb.n أَفْضَلُ|q_afdal|kh.n.m قَرِينٍ|q2c_qarin|mi.n .",
+      $u(), $r()),
+    QS("مَنِ|b_man_sh|q_man_sh اسْتَعْمَلَ|istamala|vm.f.hw.fs الْعَدْلَ|q2b_adl|mf.n حَصَّنَ|v_hassana|vm.f.hw.fj مُلْكَهُ|u_mulk|mf.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh ظَلَمَ|u_zalama|vm.f.hw.fs عَجَّلَ|u_ajjala|vm.f.hw.fj هُلْكَهُ|u_hulk|mf.n.p .",
+      $u(), $r()),
+    QS("إِيَّاكَ|q_iyyaka|q_iyyaka وَ+|q_wa|q_wa الْبَغْيَ|u_baghy|mta.n|إِيَّاكَ ، فَ+|q_fa|p_fa_tal إِنَّهُ|p_inna|p_inna_pr يُزِيلُ|q_azala|vu.n.hw.ik|إِنَّ النِّعَمَ|b_nima|mf.n وَ+|q_wa|q_wa يُطِيلُ|u_atala|vu.n.hw النِّقَمَ|u_niqma|mf.n .",
+      $u(), $r()),
+    QS("الْبَغْيُ|u_baghy|mb.n يَصْرَعُ|u_saraa|vu.n.hw.kr الرِّجَالَ|p_rajul|mf.n وَ+|q_wa|q_wa يَقْطَعُ|q_qataa|vu.n.hw الْآجَالَ|u_ajal|mf.n .",
+      $u(), $r()),
+    UV(QS("فَ+|q_fa|p_fa_ist لَا|q_la|p_la_z تَأْمَنَنَّ|u_amina|q3d_mud_nt_anta|أَنْتَ الدَّهْرَ|q3c_dahr|zf.n|(تَأْمَنُ) حُرًّا|u_hurr_n|mf.n ظَلَمْتَهُ|u_zalama|vm.T.-.na.o|حُرًّا || فَ+|q_fa|p_fa_tal مَا|p_ma_n|bi_ma_hij لَيْلُ|q_layl|ki.n.m|مَا مَجْرُوحِ|u_majruh|mi.n.m الْفُؤَادِ|u_fuad|mi.n بِ+|bi|q_b_ba_z نَائِمِ|p_naim|kkz.n|مَا .",
+      $u(), $r()), UP872a),
+    QS("مَنْ|b_man_sh|q_man_sh أُولِعَ|v_ulia|vmps.f.hw.fs بِ+|bi|q_hj قُبْحِ|u_qubh|mj.n.m|(أُولِعَ) الْمُعَامَلَةِ|u_muamala|mi.n أُوجِعَ|u_awjaa|vmps.f.hw.fj بِ+|bi|q_hj سُوءِ|q2c_su|mj.n.m|(أُوجِعَ) الْمُقَابَلَةِ|u_muqabala_n|mi.n .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh أَضْعَفَ|q_adafa|vm.f.hw.fs الْحَقَّ|q_haqq|mf.n وَ+|q_wa|q_wa خَذَلَهُ|u_khadhala|vm.f.hw.-.o أَهْلَكَهُ|q2e_ahlaka|vm.f.-.fj.o الْبَاطِلُ|b_batil|fa.n وَ+|q_wa|q_wa جَنْدَلَهُ|q3c_jandala|vm.f.hw.-.o .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh سَالَمَ|q3c_salama|vm.f.hw.fs النَّاسَ|q_nas|mf.n رَبِحَ|b_rabiha|vm.f.hw.fj السَّلَامَةَ|q_salama|mf.n ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh تَعَدَّى|q_ada_v|vm.A.hw.fs عَلَيْهِمُ|q_ala|jd|(تَعَدَّى) اكْتَسَبَ|q3a_iktasaba|vm.f.hw.fj النَّدَامَةَ|q2e_nadama|mf.n .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh طَالَ|tala|vm.f.-.fs كَلَامُهُ|p_kalam|fa.n.p سُئِمَ|u_sahima|vmps.f.hw.fj ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh كَثُرَ|u_kathura|vm.f.-.fs جَوْرُهُ|u_jawr|fa.n.p شُتِمَ|p_shatama|vmps.f.hw.fj .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh قَالَ|q_qala|vm.f.hw.fs بِلَا|p_bila|p_bila احْتِرَامٍ|q3a_ihtiram|mj.n|(قَالَ) أُجِيبَ|p_ajaba|vmps.f.hw.fj بِلَا|p_bila|p_bila احْتِشَامٍ|q2e_ihtisham|mj.n|(أُجِيبَ) .",
+      $u(), $r()),
+    QS("مَنِ|b_man_sh|q_man_sh اغْتَرَّ|q2b_ightarra|vm.f.hw.fs بِ+|bi|q_hj مُسَالَمَةِ|u_musalama|mj.n.m|(اغْتَرَّ) الزَّمَنِ|q_zaman|mi.n عَثَرَ|u_athara|vm.f.hw.fj بِ+|bi|q_hj مُصَادَفَةِ|v_musadafa|mj.n.m|(عَثَرَ) الْمِحَنِ|q3c_mihna|mi.n .",
+      $u(), $r()),
+    QS("مَنِ|b_man_sh|q_man_sh اغْتَرَّ|q2b_ightarra|vm.f.hw.fs بِ+|bi|q_hj مُطَاوَعَةِ|v_mutawaa|mj.n.m|(اغْتَرَّ) الْقَدَرِ|u_qadar_q|mi.n امْتُحِنَ|q3a_imtahana|vmps.f.hw.fj بِ+|bi|q_hj مُسَارَعَةِ|v_musaraa|mj.n.m|(امْتُحِنَ) الْغِيَرِ|u_ghiyar|mi.n .",
+      $u(), $r()),
+    UV(QS("فَ+|q_fa|p_fa_ist أَنْتُمْ|antum|dm.s.mb فُتِنْتُمْ|u_fatana|vmps.M.-.kr وَ+|q_wa|q_wa اغْتَرَرْتُمْ|q2b_ightarra|vm.M.- بِ+|bi|q_hj مُهْلَةٍ|v_muhla|mj.n|(اغْتَرَرْتُمْ) || وَ+|q_wa|q_wa لَمْ|p_lam|p_lam تَعْلَمُوا|p_alima|vj:lm.5.- أَنَّ|p_anna|anna.ms الزَّمَانَ|p_zaman|ii.n|أَنَّ يَخُونُ|u_khana|vu.n.hw.ik|أَنَّ .",
+      $u(), $r()), UP872b),
+    UV(QS("خُذُوا|q_akhadha|va.5.- حِذْرَكُمْ|q3b_hidhr|mf.n.p لِلنَّائِبَاتِ|q3e_naiba|l:mj.n|(خُذُوا) فَ+|q_fa|p_fa_tal إِنَّهَا|p_inna|p_inna_pr || إِذَا|p_idha|p_idha_t|(تَكُونُ) لَمْ|p_lam|p_lam تَكُنْ|p_kana|vjnq:lm.s.hy.id كَانَتْ|p_kana|vm.t.hy.kk|تَكُنْ فَ+|q_fa|p_fa_sh سَوْفَ|b_sawfa|h.swf.f تَكُونُ|p_kana|vu.n.hy.js .",
+      $u(), $r()), UP872b),
+    QS("مَنْ|b_man_sh|q_man_sh وَفَى|u_wafa_v|vm.A.hw.fs بِمَا|b_ma_mws|mw.s.mj|(وَفَى) عَلَيْهِ|q_ala|jds وَصَلَ|u_wasala_1|vm.f.-.fj حَقُّهُ|q_haqq|fa.n.p إِلَيْهِ|q_ila|jd|(وَصَلَ) .",
+      $u(), $r()),
+    QS("لَا|q_la|p_la_z تَظْلِمْ|u_zalama|vj:la.s.ht أَحَدًا|p_ahad|mf.n تَلْقَ|q_laqiya|vj:tl.h.ht فِي|q_fi|q_hj كُلِّ|p_kull|mj.n.m|(تَلْقَى) الْأُمُورِ|p_amr_umur|mi.n رُشْدًا|u_rushd|mf.n .",
+      $u(), $r())
+  ],
+  bal: [
+    { w: "أَفْسَدَ مَبْدَأَهُ أَفْسَدَ مَعَادَهُ", si: 1, t: "tibaq", uz: $u(), ru: $r() },
+    { w: "رَكِبَ الْبَغْيَ لَمْ يَنَلْ بُغْيَتَهُ", si: 3, t: "jinas", uz: $u(), ru: $r() },
+    { w: "أَسَّسَ الظُّلْمَ هَدَمَ بُنْيَتَهُ", si: 3, t: "istiara", uz: $u(), ru: $r() },
+    { w: "حَصَّنَ مُلْكَهُ", si: 7, t: "muqabala", uz: $u(), ru: $r() },
+    { w: "فَمَا لَيْلُ مَجْرُوحِ الْفُؤَادِ بِنَائِمِ", si: 10, t: "mj_aqli", uz: $u(), ru: $r() },
+    { w: "بِلَا احْتِرَامٍ أُجِيبَ بِلَا احْتِشَامٍ", si: 15, t: "jn_lahiq", uz: $u(), ru: $r() },
+    { w: "بِمُسَالَمَةِ الزَّمَنِ", si: 16, t: "makniyya", uz: $u(), ru: $r() }
+  ],
+  vocab: "q3b_binya v_akhass q_walidan q_aqqa v_hassana v_ulia q3c_jandala b_rabiha v_musadafa v_mutawaa q3a_imtahana v_musaraa v_muhla q_akhadha".split(" "),
+  ex: { n: 1, own: 1, items: [
+    QX($u(), $r(), ["مَنْ ظَلَمَ يَتِيمًا ظَلَمَ أَوْلَادَهُ"]),
+    QX($u(), $r(), ["الصِّدْقُ أَفْضَلُ قَرِينٍ"]),
+    QX($u(), $r(), ["إِيَّاكَ وَالْبَغْيَ فَإِنَّهُ يُزِيلُ النِّعَمَ"]),
+    QX($u(), $r(), ["مَنْ طَالَ كَلَامُهُ سُئِمَ"]),
+    QX($u(), $r(), ["مَنْ سَالَمَ النَّاسَ رَبِحَ السَّلَامَةَ"]),
+    QX($u(), $r(), ["مَنْ قَالَ بِلَا احْتِرَامٍ أُجِيبَ بِلَا احْتِشَامٍ"]),
+    QX($u(), $r(), ["لَا تَظْلِمْ أَحَدًا تَلْقَ فِي كُلِّ الْأُمُورِ رُشْدًا"])
+  ] },
+  corr: [
+    { n: "u-72a", t: "fix", at: "10:2", uz: $u(), ru: $r() },
+    { n: "u-72b", t: "fix", at: "18:4", uz: $u(), ru: $r() },
+    { n: "u-72c", t: "fix", at: "20:5", uz: $u(), ru: $r() },
+    { n: "u-72d", t: "note", at: "19:9 19:12", uz: $u(), ru: $r() },
+    { n: "u-72e", t: "note", at: "11:1", uz: $u(), ru: $r() }
+  ] });
+Object.assign(D, {
+  v_akhass: DQ("أَخَسُّ", $u(), $r(), { s: { r: "خ س س", w: "أَفْعَلُ", t: "tafdil" } }),
+  v_hassana: DQ("حَصَّنَ", $u(), $r(), { f: "حَصَّنَ، يُحَصِّنُ، حَصِّنْ، تَحْصِينٌ", s: { r: "ح ص ن", w: "فَعَّلَ", bab: "tafil" } }),
+  v_ulia: DQ("أُولِعَ", $u(), $r(), { f: "أُولِعَ، يُولَعُ، لِيُولَعْ، إِيلَاعٌ", s: { r: "و ل ع", w: "أَفْعَلَ", bab: "ifal" } }),
+  v_musadafa: DQ("مُصَادَفَةٌ", $u(), $r(), { s: { r: "ص د ف", w: "مُفَاعَلَةٌ", t: "msd" } }),
+  v_mutawaa: DQ("مُطَاوَعَةٌ", $u(), $r(), { s: { r: "ط و ع", w: "مُفَاعَلَةٌ", t: "msd" } }),
+  v_musaraa: DQ("مُسَارَعَةٌ", $u(), $r(), { s: { r: "س ر ع", w: "مُفَاعَلَةٌ", t: "msd" } }),
+  v_muhla: DQ("مُهْلَةٌ", $u(), $r(), { s: { r: "م ه ل", w: "فُعْلَةٌ" } })
+});
+const UP873a = { p: "u_tbc", b: "wafir", uz: $u(), ru: $r() };
+const UP873b = { p: "u_tbc", b: "basit", uz: $u(), ru: $r() };
+const UP873c = { p: "u_tbc", b: "khafif", uz: $u(), ru: $r() };
+LESSONS.push({ id: 873, part: UNVP, n: 73, ar: "أَرْبَعَةٌ تُرْفَعُ عَنْهُمُ الرَّحْمَةُ", page: 0,
+  topic: { uz: $u(), ru: $r() },
+  info: { uz: $u(), ru: $r() },
+  text: [
+    UV(QS("لِ+|q_li|q_hj كُلِّ|p_kull|mjm.n.m وِلَايَةٍ|q_wilaya|mi.n لَا|q_la|h.laj بُدَّ|p_budd|ln.f عَزْلُ|v_azl|mbm.n || وَ+|q_wa|q_wa صَرْفُ|u_sarf|mb.n.m الدَّهْرِ|q3c_dahr|mi.n عَقْدٌ|u_aqd_t|kh.n ثُمَّ|p_thumma|p_thumma حَلُّ|p_hall|mtr.n|عَقْدٌ .",
+      $u(), $r()), UP873a),
+    UV(QS("وَ+|q_wa|q_wa أَحْسَنُ|q_ahsan|mb.n.m سِيرَةٍ|p_sira|mi.n تَبْقَى|p_baqiya|vu.A.hy.ni|سِيرَةٍ لِ+|q_li|q_hj وَالٍ|u_wali|mj.q|(تَبْقَى) || عَلَى|q_ala|q_hj الْأَيَّامِ|p_yawm|mj.n|(تَبْقَى) إِحْسَانٌ|u_ihsan|kh.n وَ+|q_wa|q_wa عَدْلُ|q2b_adl|mtr.n|إِحْسَانٌ .",
+      $u(), $r()), UP873a),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- حَكِيمٌ|q_hakim|fa.n : أَرْبَعَةٌ|q_arbaa|mb.n تُرْفَعُ|q_rafaa_v|vups.n.-.kr عَنْهُمُ|p_an|jd|(تُرْفَعُ) الرَّحْمَةُ|q_rahma|nb.n إِذَا|p_idha|q2f_idha_dl|(تُرْفَعُ) نَزَلَ|q_nazala|vm.f.-.id بِهِمُ|bi|jd|(نَزَلَ) الْمَكْرُوهُ|u_makruh_n|fa.n : مَنْ|b_man_mws|mw.s.bdr|أَرْبَعَةٌ كَذَبَ|p_kadhaba|vm.f.hw.sl طَبِيبَهُ|tabib|mf.n.p فِيمَا|q_fi|q_fima_t|(كَذَبَ) يَصِفُ|q_wasafa|vu.n.hw.sl لَهُ|q_li|jd|(يَصِفُ) مِنْ|q_min|q_hj دَائِهِ|daa|mjh.n.p ،",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa مَنْ|b_man_mws|mw.s.mtr|مَنْ تَعَاطَى|b_taata|vm.A.hw.sl مَا|b_ma_mws|mw.s.mf لَا|q_la|p_la_n يَسْتَقِلُّ|v_istaqalla|vu.n.hw.sl بِ+|bi|q_hj أَعْبَائِهِ|u_ib|mj.n.p|(يَسْتَقِلُّ) ، وَ+|q_wa|q_wa مَنْ|b_man_mws|mw.s.mtr|مَنْ أَضَاعَ|q2b_adaa|vm.f.hw.sl مَالَهُ|mal|mf.n.p فِي|q_fi|q_hj لَذَّاتِهِ|u_ladhdha|mj.n.p|(أَضَاعَ) ، وَ+|q_wa|q_wa مَنْ|b_man_mws|mw.s.mtr|مَنْ قَدِمَ|v_qadima|vm.f.hw.sl عَلَى|q_ala|q_hj مَا|b_ma_mws|mw.s.mj|(قَدِمَ) حُذِّرَ|v_hadhdhara|vmps.f.hw.sl مِنْ|q_min|q_hj آفَاتِهِ|u_afa|mj.n.p|(حُذِّرَ) .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- آخَرُ|q_akhar|fa.f : الْحِلْمُ|q3e_hilm|mb.n كَظْمُ|u_kazm|kh.n.m الْغَيْظِ|q_ghayz|mi.n ، وَ+|q_wa|q_wa الْكَرَمُ|u_karam|mb.n التَّنَزُّهُ|v_tanazzuh|kh.n عَنِ|p_an|q_hj الْعُيُوبِ|b_ayb|mj.n|(التَّنَزُّهُ) ، وَ+|q_wa|q_wa الْمُرُوءَةُ|u_muruwwa|mb.n تَرْكُ|q_tark|kh.n.m الظُّلْمِ|u_zulm|mi.n .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- آخَرُ|q_akhar|fa.f : الْعَالِمُ|alim|mb.n يَعْرِفُ|p_arafa|vu.n.hw.kr الْجَاهِلَ|jahil|mf.n لِأَنَّهُ|b_li_anna|annap.mj|يَعْرِفُ كَانَ|p_kana|vmnq.f.hw.ik|أَنَّ قَبْلَ|p_qabl|zf.n.m|(كَانَ) عِلْمِهِ|p_ilm|mi.n.p جَاهِلًا|jahil|kk.n|كَانَ ، وَ+|q_wa|q_wa الْجَاهِلُ|jahil|mb.n لَا|q_la|p_la_n يَعْرِفُ|p_arafa|vu.n.hw.kr الْعَالِمَ|alim|mf.n إِذْ|q_idh|q_idh_tal لَمْ|p_lam|p_lam يَكُنْ|p_kana|vjnq:lm.s.hw قَبْلَ|p_qabl|zf.n.m|(يَكُنْ) جَهْلِهِ|q_jahl|mi.n.p عَالِمًا|alim|kk.n|يَكُنْ .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- حُكَمَاءُ|q_hakim|fa.n.m الْهِنْدِ|v_hind|mi.n : لَا|q_la|h.laj ظَفَرَ|u_zafar|ln.f مَعَ|p_maa|zfl.n.m بَغْيٍ|u_baghy|mi.n ، وَ+|q_wa|q_wa لَا|q_la|h.laj صِحَّةَ|q_sihha|ln.f مَعَ|p_maa|zfl.n.m نَهَمٍ|v_naham|mi.n ، وَ+|q_wa|q_wa لَا|q_la|h.laj ثَنَاءَ|u_thana|ln.f مَعَ|p_maa|zfl.n.m كِبْرٍ|q3a_kibr|mi.n ، وَ+|q_wa|q_wa لَا|q_la|h.laj شَرَفَ|u_sharaf|ln.f مَعَ|p_maa|zfl.n.m سُوءِ|q2c_su|mi.n.m أَدَبٍ|q_adab|mi.n ،",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa لَا|q_la|h.laj بِرَّ|q_birr|ln.f مَعَ|p_maa|zfl.n.m شُحٍّ|q3a_shuhh|mi.n ، وَ+|q_wa|q_wa لَا|q_la|h.laj اجْتِنَابَ|v_ijtinab|ln_mud مُحَرَّمٍ|muharram|mi.n مَعَ|p_maa|zfl.n.m حِرْصٍ|q_hirs|mi.n ، وَ+|q_wa|q_wa لَا|q_la|h.laj وِلَايَةَ|q_wilaya|ln_mud حِكْمَةٍ|q_hikma|mi.n مَعَ|p_maa|zfl.n.m عَدَمِ|u_adam|mi.n.m فِقْهٍ|u_fiqh|mi.n ، وَ+|q_wa|q_wa لَا|q_la|h.laj سُؤْدَدَ|q3c_sudad|ln.f مَعَ|p_maa|zfl.n.m انْتِقَامٍ|u_intiqam|mi.n ، وَ+|q_wa|q_wa لَا|q_la|h.laj ثَبَاتَ|q3a_thabat|ln_mud مُلْكٍ|u_mulk|mi.n مَعَ|p_maa|zfl.n.m تَهَاوُنٍ|u_tahawun|mi.n .",
+      $u(), $r()),
+    UV(QS("فِي|q_fi|q_hj جَبْهَةِ|jabha|mjm.n.m الدَّهْرِ|q3c_dahr|mi.n سَطْرٌ|p_satr|mbm.n إِنْ|p_in|p_in_sh نَظَرْتَ|p_nazara|vm.T.-.fs لَهُ|q_li|jd|(نَظَرْتَ) || أَبْكَاكَ|b_abka|vm.A.-.fj.o مَضْمُونُهُ|v_madmun|fa.n.p مِنْ|q_min|q_hj مُقْلَتَيْكَ|q_muqla|mj.2.p|(أَبْكَاكَ) دَمَا|q_dam|mf2.n .",
+      $u(), $r()), UP873b),
+    UV(QS("اِحْذَرْ|q3e_hadhira|va.s.ht إِذَا|p_idha|q2f_idha_dl|(احْذَرْ) كَانَتِ|p_kana|vmnq.t.-.id الْأَيَّامُ|p_yawm|ki.n|كَانَتْ مُقْبِلَةً|q_muqbil|kk.n|كَانَتْ || مَنْ|b_man_sh|q_man_sh يَأْمَنِ|u_amina|vj:sh.k.hw.fs الدَّهْرَ|q3c_dahr|mf.n يَوْمًا|p_yawm|zf.n|(يَأْمَنْ) قَطُّ|p_qattu|q_qattu|سَلِمَ مَا|p_ma_n|p_ma_n سَلِمَا|q_salima|vm.F.hw.fj .",
+      $u(), $r()), UP873b),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- حَكِيمٌ|q_hakim|fa.n : رُمْ|p_rama|va.s.ht مَا|b_ma_mws|mw.s.mf شِئْتَ|shaa|vm.T.-.sl بِ+|bi|q_hj الْإِنْصَافِ|u_insaf|mj.n|(رُمْ) وَ+|q_wa|q_wa_ist أَنَا|ana|dm.s.mb زَعِيمٌ|v_zaim|kh.n لَكَ|q_li|jd|(زَعِيمٌ) بِ+|bi|q_hj الظَّفَرِ|u_zafar|mj.n|(زَعِيمٌ) بِهِ|bi|jd|(الظَّفَرِ) .",
+      $u(), $r()),
+    QS("يَنْبَغِي|p_inbagha|vu.Y.- لِلْعَاقِلِ|p_aqil|l:mj.n|(يَنْبَغِي) أَنْ|q_an|an.fa يَكُونَ|p_kana|vnnq:an.n.hw.sl فِي|q_fi|q_hj الدُّنْيَا|q3a_dunya|mj.A|(يَكُونَ) كَالْمَرِيضِ|marid|k:mjk.n|يَكُونَ ، لَا|q_la|h.laj بُدَّ|p_budd|ln.f لَهُ|q_li|jdl مِنْ|q_min|q_hj قُوتٍ|u_qut|mj.n|(بُدَّ) ، وَ+|q_wa|q_wa لَا|q_la|p_la_n يُوَافِقُهُ|q3a_wafaqa|vu.n.-.-.o كُلُّ|p_kull|fa.n.m طَعَامٍ|q_taam|mi.n .",
+      $u(), $r()),
+    QS("لَيْسَ|p_laysa|vmnq.f فِي|q_fi|q_hj الْجَنَّةِ|b_janna|mjq.n نَعِيمٌ|b_naim|kim.n|لَيْسَ أَعْظَمُ|q_azam|ntr.n مِنْ|q_min|q_hj عِلْمِ|p_ilm|mj.n.m|(أَعْظَمُ) أَنَّهَا|p_anna|annap.mi لَا|q_la|p_la_n تَزُولُ|b_zala|vu.n.hy.ik|أَنَّ .",
+      $u(), $r()),
+    QS("اِحْفَظْ|u_hafiza|va.s.ht مَا|b_ma_mws|mw.s.mf بَيْنَ|q_bayna|zfs.n.m فَكَّيْكَ|q_fakk|mi.2.p إِلَّا|q_illa|h.illa مِنَ|q_min|q_hj الصَّدِيقِ|sadiq|mj.n|(احْفَظْ) ، وَ+|q_wa|q_wa مَا|b_ma_mws|mw.s.mta|مَا بَيْنَ|q_bayna|zfs.n.m رِجْلَيْكَ|rijl|mi.2.p إِلَّا|q_illa|h.illa مِنَ|q_min|q_hj الْحَلَالِ|q_halal|mj.n|(احْفَظْ) .",
+      $u(), $r()),
+    QS("رَوْضَةٌ|q2d_rawda|khh.n|هَذِهِ رَائِقَةٌ|u_raiq|ntr.n . سُئِلَ|p_saala|vmps.f.- أَنُوشِرْوَانُ|v_anushirwan|nb.n عَنِ|p_an|q_hj السِّيَاسَةِ|u_siyasa|mj.n|(سُئِلَ) فَ+|q_fa|q_fa قَالَ|q_qala|vm.f.hw : اسْتِجْلَابُ|v_istijlab|khh.n.m|هِيَ مَحَبَّةِ|u_mahabba|mi.n.m الْخَاصَّةِ|u_khassa|mi.n بِ+|bi|q_hj إِكْرَامِهَا|u_ikram|mj.n.p|(اسْتِجْلَابُ) ، وَ+|q_wa|q_wa اسْتِعْبَادُ|v_istibad|mtr.n.m|اسْتِجْلَابُ الْعَامَّةِ|b_amma_n|mi.n بِ+|bi|q_hj إِنْصَافِهَا|u_insaf|mj.n.p|(اسْتِعْبَادُ) .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- الْأَحْنَفُ|u_ahnaf|fa.n بْنُ|p_ibn|ntr.n.m قَيْسٍ|b_qays|mi.n : السُّؤْدَدُ|q3c_sudad|mb.n تَرْكُ|q_tark|kh.n.m الظُّلْمِ|u_zulm|mi.n وَ+|q_wa|q_wa الْهِبَةُ|b_hiba_n|mtr.n|تَرْكُ قَبْلَ|p_qabl|zfh.n.m السُّؤَالِ|u_sual|mi.n .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- آخَرُ|q_akhar|fa.f : لَا|q_la|h.laj سِيَادَةَ|v_siyada|ln.f مَعَ|p_maa|zfl.n.m بَغْيٍ|u_baghy|mi.n ، وَ+|q_wa|q_wa لَا|q_la|h.laj مُلْكَ|u_mulk|ln.f مَعَ|p_maa|zfl.n.m انْتِقَامٍ|u_intiqam|mi.n .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- آخَرُ|q_akhar|fa.f : اِتَّخِذِ|q_ittakhadha|va.k.ht النَّاسَ|q_nas|mf.n أَبًا|p_ab|mf2.n وَ+|q_wa|q_wa أَخًا|p_akh|mta.n|أَبًا وَ+|q_wa|q_wa ابْنًا|p_ibn|mta.n|أَبًا ، ثُمَّ|p_thumma|p_thumma بِرَّ|q_barra|u_udda أَبَاكَ|p_ab|mf.5.p ، وَ+|q_wa|q_wa صِلْ|q3a_wasala_r|va.s.ht أَخَاكَ|p_akh|mf.5.p ، وَ+|q_wa|q_wa ارْحَمِ|u_rahima|va.k.ht ابْنَكَ|p_ibn|mf.n.p .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- ابْنُ|p_ibn|fa.n.m الْمُعْتَزِّ|u_mutazz|mi.n : عَظِّمِ|u_azzama|va.k.ht الْكَبِيرَ|p_kabir|mf.n فَ+|q_fa|p_fa_tal إِنَّهُ|p_inna|p_inna_pr عَرَفَ|p_arafa|vm.f.hw.ik|إِنَّ اللهَ|allah|mf.n قَبْلَكَ|p_qabl|zf.n.p|(عَرَفَ) ، وَ+|q_wa|q_wa ارْحَمِ|u_rahima|va.k.ht الصَّغِيرَ|p_saghir|mf.n فَ+|q_fa|p_fa_tal إِنَّهُ|p_inna|p_inna_pr أَغَرُّ|v_agharr|ik.n|إِنَّ بِ+|bi|q_hj الدُّنْيَا|q3a_dunya|mj.A|(أَغَرُّ) مِنْكَ|q_min|jd|(أَغَرُّ) .",
+      $u(), $r()),
+    UV(QS("أَيُّهَا|q_ayyuha|q_ayyuha الشَّامِتُ|u_shamit|q_nat_ayy الْمُعَيِّرُ|v_muayyir|q_nat_ayy شَيْبِي|b_shayb|mfi.M.p|الْمُعَيِّرُ || لَيْسَ|p_laysa|vmnq.f.- هَذَا|hadha|is.s.ki|لَيْسَ الشَّبَابُ|b_shabab|bdr.n|هَذَا مِنْكَ|q_min|jd|(افْتِخَارًا) افْتِخَارًا|q2c_iftikhar|kk.n|لَيْسَ .",
+      $u(), $r()), UP873c),
+    UV(QS("قَدْ|p_qad_m|p_qad_t لَبِسْنَا|p_labisa|vm.N.- الْمَشِيبَ|b_mashib|mf.n ثَوْبًا|p_thawb|hl.n|الْمَشِيبَ جَدِيدًا|q_jadid|nta.n || فَ+|q_fa|q_fa رَأَيْنَا|p_raa|vm.N.- الشَّبَابَ|b_shabab|mf.n ثَوْبًا|p_thawb|mf2.n مُعَارًا|v_muar|nta.n .",
+      $u(), $r()), UP873c)
+  ],
+  bal: [
+    { w: "وَصَرْفُ الدَّهْرِ عَقْدٌ ثُمَّ حَلُّ", si: 0, t: "tibaq", uz: $u(), ru: $r() },
+    { w: "الْعَالِمُ يَعْرِفُ الْجَاهِلَ", si: 5, t: "aks", uz: $u(), ru: $r() },
+    { w: "وَأَنَا زَعِيمٌ لَكَ بِالظَّفَرِ بِهِ", si: 10, t: "kinaya", uz: $u(), ru: $r() },
+    { w: "فِي جَبْهَةِ الدَّهْرِ سَطْرٌ", si: 8, t: "makniyya", uz: $u(), ru: $r() },
+    { w: "كَالْمَرِيضِ", si: 11, t: "ts_mursal", uz: $u(), ru: $r() },
+    { w: "بَيْنَ فَكَّيْكَ", si: 13, t: "kinaya", uz: $u(), ru: $r() },
+    { w: "لَبِسْنَا الْمَشِيبَ ثَوْبًا جَدِيدًا", si: 20, t: "muqabala", uz: $u(), ru: $r() }
+  ],
+  vocab: "v_azl p_hall p_kadhaba b_taata v_istaqalla v_qadima v_hadhdhara v_tanazzuh v_hind v_naham q3a_shuhh v_ijtinab muharram q3a_thabat jabha p_satr v_madmun q_muqla p_qattu v_zaim q_halal v_anushirwan v_istijlab v_istibad v_siyada q_barra v_agharr v_muayyir b_shayb b_shabab q2c_iftikhar b_mashib v_muar".split(" "),
+  ex: { n: 1, own: 1, items: [
+    QX($u(), $r(), ["الْحِلْمُ كَظْمُ الْغَيْظِ"]),
+    QX($u(), $r(), ["الْمُرُوءَةُ تَرْكُ الظُّلْمِ"]),
+    QX($u(), $r(), ["الْجَاهِلُ لَا يَعْرِفُ الْعَالِمَ"]),
+    QX($u(), $r(), ["لَا ثَنَاءَ مَعَ كِبْرٍ"]),
+    QX($u(), $r(), ["رُمْ مَا شِئْتَ بِالْإِنْصَافِ"]),
+    QX($u(), $r(), ["لَا يُوَافِقُهُ كُلُّ طَعَامٍ"]),
+    QX($u(), $r(), ["بِرَّ أَبَاكَ وَصِلْ أَخَاكَ وَارْحَمِ ابْنَكَ"])
+  ] },
+  corr: [
+    { n: "u-73a", t: "fix", at: "8:1", uz: $u(), ru: $r() },
+    { n: "u-73b", t: "note", at: "9:10", uz: $u(), ru: $r() },
+    { n: "u-73c", t: "note", at: "2:14", uz: $u(), ru: $r() }
+  ] });
+Object.assign(D, {
+  v_azl: DQ("عَزْلٌ", $u(), $r(), { s: { r: "ع ز ل", w: "فَعْلٌ", t: "msd" } }),
+  v_istaqalla: DQ("اِسْتَقَلَّ", $u(), $r(), { f: "اِسْتَقَلَّ، يَسْتَقِلُّ، اِسْتَقِلَّ، اِسْتِقْلَالٌ", s: { r: "ق ل ل", w: "اِسْتَفْعَلَ", bab: "istifal" } }),
+  v_qadima: DQ("قَدِمَ", $u(), $r(), { f: "قَدِمَ، يَقْدَمُ، اِقْدَمْ، قُدُومٌ", s: { r: "ق د م", w: "فَعِلَ", bab: "alima" } }),
+  v_hadhdhara: DQ("حَذَّرَ", $u(), $r(), { f: "حَذَّرَ، يُحَذِّرُ، حَذِّرْ، تَحْذِيرٌ", s: { r: "ح ذ ر", w: "فَعَّلَ", bab: "tafil" } }),
+  v_tanazzuh: DQ("تَنَزُّهٌ", $u(), $r(), { s: { r: "ن ز ه", w: "تَفَعُّلٌ", t: "msd" } }),
+  v_naham: DQ("نَهَمٌ", $u(), $r(), { s: { r: "ن ه م", w: "فَعَلٌ", t: "msd" } }),
+  v_ijtinab: DQ("اِجْتِنَابٌ", $u(), $r(), { s: { r: "ج ن ب", w: "اِفْتِعَالٌ", t: "msd" } }),
+  v_madmun: DQ("مَضْمُونٌ", $u(), $r(), { s: { r: "ض م ن", w: "مَفْعُولٌ", t: "maful" } }),
+  v_istijlab: DQ("اِسْتِجْلَابٌ", $u(), $r(), { s: { r: "ج ل ب", w: "اِسْتِفْعَالٌ", t: "msd" } }),
+  v_istibad: DQ("اِسْتِعْبَادٌ", $u(), $r(), { s: { r: "ع ب د", w: "اِسْتِفْعَالٌ", t: "msd" } }),
+  v_anushirwan: DQ("أَنُوشِرْوَانُ", $u(), $r(), { s: { t: "alam" } }),
+  v_siyada: DQ("سِيَادَةٌ", $u(), $r(), { s: { r: "س و د", w: "فِعَالَةٌ", t: "msd" } }),
+  v_muayyir: DQ("مُعَيِّرٌ", $u(), $r(), { s: { r: "ع ي ر", w: "مُفَعِّلٌ", t: "fail" } }),
+  v_muar: DQ("مُعَارٌ", $u(), $r(), { s: { r: "ع و ر", w: "مُفْعَلٌ", t: "maful" } }),
+  v_agharr: DQ("أَغَرُّ", $u(), $r(), { s: { r: "غ ر ر", w: "أَفْعَلُ", t: "tafdil" } }),
+  v_zaim: DQ("زَعِيمٌ", $u(), $r(), { s: { r: "ز ع م", w: "فَعِيلٌ", t: "sifa" } }),
+  v_hind: DQ("اَلْهِنْدُ", $u(), $r(), { s: { t: "alam" } })
+});
+const UP874a = { p: "u_tbc", b: "kamil", uz: $u(), ru: $r() };
+const UP874b = { p: "u_tbc", b: "tawil", uz: $u(), ru: $r() };
+LESSONS.push({ id: 874, part: UNVP, n: 74, ar: "كُلُّ إِنْسَانٍ يُنْسَبُ إِلَى مَا كَانَ يَفْعَلُهُ", page: 0,
+  topic: { uz: $u(), ru: $r() },
+  info: { uz: $u(), ru: $r() },
+  text: [
+    QS("كُلُّ|p_kull|mb.n.m إِنْسَانٍ|p_insan|mi.n يُنْسَبُ|q2e_nasaba|vups.n.hw.kr إِلَى|q_ila|q_hj مَا|b_ma_mws|mw.s.mj|(يُنْسَبُ) كَانَ|p_kana|vmnq.f.hw.sl يَفْعَلُهُ|q_faala|vu.n.hw.kk.o|كَانَ ، وَ+|q_wa|q_wa يُذْكَرُ|b_dhakara|vups.n.hw بِمَا|b_ma_mws|mw.s.mj|(يُذْكَرُ) كَانَ|p_kana|vmnq.f.hw.sl يَعْمَلُهُ|p_amila|vu.n.hw.kk.o|كَانَ ، فَ+|q_fa|p_fa_ist ازْرَعْ|zaraa|va.s.ht بَذْرَ|p_badhr|mf.n.m الْإِحْسَانِ|u_ihsan|mi.n ، وَ+|q_wa|q_wa انْفِ|b_nafa|va.h.ht عَنْ|p_an|q_hj نَفْسِكَ|p_nafs|mj.n.p|(انْفِ) عَيْبَ|b_ayb|mf.n.m الْعُدْوَانِ|q3c_udwan|mi.n .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa_ist إِيَّاكَ|q_iyyaka|q_iyyaka وَ+|q_wa|q_wa الذِّكْرَ|u_dhikr|mta.n|إِيَّاكَ الْقَبِيحَ|u_qabih|nta.n بَعْدَ|p_bada|zf.n.m|(الذِّكْرَ) حُلُولِكَ|v_hulul|mi.n.p بِ+|bi|q_hj الضَّرِيحِ|v_darih|mj.n|(حُلُولِ) ، فَ+|q_fa|p_fa_tal إِنَّمَا|p_innama|p_innama النَّاسُ|q_nas|mb.n أَخْبَارٌ|q_khabar_n|kh.n ، وَ+|q_wa|q_wa الدُّنْيَا|q3a_dunya|mb.A أَسْمَارٌ|v_samar|kh.n .",
+      $u(), $r()),
+    UV(QS("لَا|q_la|p_la_z تَدْخُلَنَّكَ|dakhala|u_yahmilannaka ضَجْرَةٌ|v_dajra|fa.n مِنْ|q_min|q_hj سَائِلٍ|u_sail|mj.n|(ضَجْرَةٌ) || فَ+|q_fa|p_fa_tal خِيَارُ|u_khiyar_a|mb.n.m يَوْمِكَ|p_yawm|mi.n.p أَنْ|q_an|an.kh تُرَى|p_raa|vnps:an.A.ht.sl مَسْؤُولَا|b_masul|mf2.n .",
+      $u(), $r()), UP874a),
+    UV(QS("وَ+|q_wa|q_wa اعْلَمْ|p_alima|va.s.ht بِ+|bi|q_hj أَنَّكَ|p_anna|annap.mj|اعْلَمْ عَنْ|p_an|q_hj قَرِيبٍ|p_qarib|mj.n|(صَائِرٌ) صَائِرٌ|v_sair|ik.n|أَنَّ || خَبَرًا|q_khabar_n|kk.n|صَائِرٌ فَ+|q_fa|q_fa كُنْ|p_kana|vanq.s.ht خَبَرًا|q_khabar_n|kk.n|كُنْ يَرُوقُ|b_raqa|vu.n.hw.na|خَبَرًا جَمِيلَا|p_jamil|hl.n|يَرُوقُ .",
+      $u(), $r()), UP874a),
+    QS("الْمَدْحُ|b_madh|mb.n بَعْدَ|p_bada|zf.n.m|(الْمَدْحُ) الْمَوْتِ|q3a_mawt|mi.n حَيَاةٌ|q_hayat|kh.n ، وَ+|q_wa|q_wa الْمَذَمَّةُ|u_madhamma|mb.n فِي|q_fi|q_hj الْحَيَاةِ|q_hayat|mj.n|(الْمَذَمَّةُ) مَوْتٌ|q3a_mawt|kh.n .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa سُئِلَ|p_saala|vmps.f.- ذُو|q_dhu|nb.5.m الْقَرْنَيْنِ|v_qarnayn|mi.2 : أَيُّ|q_ayy|mb.n.m شَيْءٍ|p_shay|mi.n مِنْ|q_min|q_hj مَمْلَكَتِكَ|q3d_mamlaka|mjn.n.p أَنْتَ|anta|dm.f.mb فِيهِ|q_fi|jd|(سُرُورًا) أَكْثَرُ|p_akthar|kh.n سُرُورًا|surur|tz.n ؟",
+      $u(), $r()),
+    QS("فَ+|q_fa|q_fa قَالَ|q_qala|vm.f.hw : شَيْئَانِ|p_shay|khh.2|هُمَا ، أَحَدُهُمَا|b_ahad|mb.n.p الْعَدْلُ|q2b_adl|kh.n ، وَ+|q_wa|q_wa الثَّانِي|thani|mb.Y أَنْ|q_an|an.kh أُكَافِئَ|q_kafaa|vn:an.n.ha.sl مَنْ|b_man_mws|mw.s.mf أَحْسَنَ|u_ahsana|vm.f.hw.sl إِلَيَّ|q_ila|jd|(أَحْسَنَ) بِ+|bi|q_hj أَكْثَرَ|p_akthar|mj.g|(أُكَافِئَ) مِنْ|q_min|q_hj إِحْسَانِهِ|u_ihsan|mj.n.p|(أَكْثَرَ) .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- آخَرُ|q_akhar|fa.f : ثَمَرَةُ|u_thamara|mb.n.m الْحِكْمَةِ|q_hikma|mi.n الرَّاحَةُ|q_raha|kh.n ، وَ+|q_wa|q_wa ثَمَرَةُ|u_thamara|mb.n.m الْمَالِ|mal|mi.n التَّعَبُ|p_taab|kh.n .",
+      $u(), $r()),
+    QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- آخَرُ|q_akhar|fa.f : أَيُّ|q_ayy|mb.n.m شَيْءٍ|p_shay|mi.n أَقْرَبُ|u_aqrab_t|kh.n ؟ فَ+|q_fa|q_fa قَالَ|q_qala|vm.f.hw : الْأَجَلُ|u_ajal|khh.n|هُوَ ، فَ+|q_fa|q_fa قَالَ|q_qala|vm.f.hw لَهُ|q_li|jd|(قَالَ) : أَيُّ|q_ayy|mb.n.m شَيْءٍ|p_shay|mi.n أَبْعَدُ|u_abad|kh.n ؟ فَ+|q_fa|q_fa قَالَ|q_qala|vm.f.hw : الْأَمَلُ|u_amal|khh.n|هُوَ .",
+      $u(), $r()),
+    QS("ظُلْمُ|u_zulm|mb.n.m الظَّالِمِ|q2b_zalim|mi.n يَقُودُهُ|q2c_qada|vu.n.hw.kr.o إِلَى|q_ila|q_hj الْهَلَاكِ|q_halak|mj.n|(يَقُودُ) ، وَ+|q_wa|q_wa عُقُوبَتُهُ|u_uquba|mb.n.p سُرْعَةُ|q_sura|kh.n.m الْمَوْتِ|q3a_mawt|mi.n .",
+      $u(), $r()),
+    QS("كَفَى|q2c_kafa|vm.A بِ+|bi|q_b_ba_z الشَّيْبِ|b_shayb|u_ba_fail دَاءً|daa|tz.n .",
+      $u(), $r()),
+    QS("كَفَى|q2c_kafa|vm.A بِ+|bi|q_b_ba_z الْحَسُودِ|u_hasud|mfba حَسَدُهُ|q3e_hasad|fa.n.p .",
+      $u(), $r()),
+    QS("كَفَاكَ|q3b_kaffa|vm.A.-.-.o مِنْ|q_min|q_hj عُيُوبِ|b_ayb|mj.n.m|(كَفَى) الدُّنْيَا|q3a_dunya|mi.A أَنْ|q_an|an.fa لَا|q_la|p_la_n تَبْقَى|p_baqiya|vn:an.A.hy.sl .",
+      $u(), $r()),
+    QS("كَفَاكَ|q3b_kaffa|vm.A.-.-.o هَمًّا|q_hamm|tz.n عِلْمُكَ|p_ilm|fa.n.p بِ+|bi|q_hj الْمَوْتِ|q3a_mawt|mj.n|(عِلْمُ) .",
+      $u(), $r()),
+    UV(QS("وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh يَأْمَنِ|u_amina|vj:sh.k.hw.fs الدَّهْرَ|q3c_dahr|mf.n الْخَؤُونَ|v_khaun|nta.n فَ+|q_fa|p_fa_sh إِنَّنِي|p_inna|p_inna_pr || بِ+|bi|q_hj رَأْيِ|q_ray|mj.n.m|(مُقْتَدِي) الَّذِي|q_alladhi|mw.s.mi لَا|q_la|p_la_n يَأْمَنُ|u_amina|vu.n.hw.sl الدَّهْرَ|q3c_dahr|mf.n مُقْتَدِي|v_muqtadin|ik.Y|إِنَّ .",
+      $u(), $r()), UP874b),
+    QS("لَيْسَ|p_laysa|vmnq.f لِلْحَسُودِ|u_hasud|l:mjq.n رَاحَةٌ|q_raha|kim.n|لَيْسَ ، لِ+|q_li|q_hj كُلِّ|p_kull|mjm.n.m عَدَاوَةٍ|q_adawa|mi.n مَصْلَحَةٌ|v_maslaha|mbm.n إِلَّا|q_illa|q_illa_istithna عَدَاوَةَ|q_adawa|mst.n.m الْحَسُودِ|u_hasud|mi.n .",
+      $u(), $r()),
+    QS("مَهْلَكَةُ|u_mahlaka|mb.n.m الْمَرْءِ|q_mar|mi.n حِدَّةُ|u_hidda|kh.n.m طَبْعِهِ|q_tab|mi.n.p ، هَلَكَ|q_halaka|vm.f.- الْحَرِيصُ|u_haris|fa.n وَ+|q_wa|q_wa_hal هُوَ|huwa|dm.f.mb لَا|q_la|p_la_n يَعْلَمُ|p_alima|vu.n.hw.kr .",
+      $u(), $r()),
+    QS("لَا|q_la|h.laj فَقْرَ|q3e_faqr|ln.f لِلْعَاقِلِ|p_aqil|l:mjl.n ، لَا|q_la|h.laj حُرْمَةَ|q2f_hurma|ln.f لِلْفَاسِقِ|u_fasiq|l:mjl.n .",
+      $u(), $r()),
+    QS("سُئِلَ|p_saala|vmps.f.- حَكِيمٌ|q_hakim|nb.n : أَيُّ|q_ayy|mb.n.m شَيْءٍ|p_shay|mi.n يَقْبُحُ|u_qabuha|vu.n.hw.kr مِنَ|q_min|q_hj الْعَاقِلِ|p_aqil|mj.n|(يَقْبُحُ) ؟ فَ+|q_fa|q_fa قَالَ|q_qala|vm.f.hw : مَدْحُهُ|b_madh|khh.n.p|هُوَ نَفْسَهُ|p_nafs|mfs.n.p|مَدْحُ ، لِأَنَّهُ|b_li_anna|annap.mj|يَقْبُحُ مَعَ|p_maa|zf.n.m|(يُسْأَمُ) الصِّدْقِ|u_sidq|mi.n يُسْأَمُ|u_saima|vups.n.hw.ik|أَنَّ ، وَ+|q_wa|q_wa مَعَ|p_maa|zf.n.m|(يُلَامُ) الْكَذِبِ|kadhib|mi.n يُلَامُ|q_lama|vups.n.hw .",
+      $u(), $r()),
+    QS("لَا|q_la|p_la_n تَجِدُ|p_wajada|vu.n.ht ذَا|q_dhu|mf.5.m غَضَبٍ|q_ghadab|mi.n مَسْرُورًا|u_masrur|mf2.n ، وَ+|q_wa|q_wa لَا|q_la|p_la_n عَاقِلًا|p_aqil|mta.n|ذَا حَرِيصًا|u_haris|mta.n|مَسْرُورًا ، وَ+|q_wa|q_wa لَا|q_la|p_la_n كَرِيمًا|u_karim_s|mta.n|ذَا حَاسِدًا|u_hasid|mta.n|مَسْرُورًا ، وَ+|q_wa|q_wa لَا|q_la|p_la_n قَنُوطًا|v_qanut|mta.n|ذَا غَنِيًّا|ghaniyy|mta.n|مَسْرُورًا .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh لَمْ|p_lam|p_lam يُنْصِفْ|b_ansafa|vj:lm.s.hw.fs مِنْ|q_min|q_hj نَفْسِهِ|p_nafs|mj.n.p|(يُنْصِفْ) لَمْ|p_lam|p_lam يَخْلُصْ|q_khalasa|vj:lm.s.hw.fj مِنْ|q_min|q_hj حُزْنِهِ|p_huzn|mj.n.p|(يَخْلُصْ) .",
+      $u(), $r()),
+    QS("مَنْ|b_man_sh|q_man_sh أَطْلَقَ|q_atlaqa|vm.f.hw.fs يَدَهُ|p_yad|mf.n.p بِ+|bi|q_hj الْعَطَاءِ|u_ataa|mj.n|(أَطْلَقَ) أَشْرَقَ|b_ashraqa|vm.f.-.fj وَجْهُهُ|p_wajh|fa.n.p بِ+|bi|q_hj الضِّيَاءِ|v_diya|mj.n|(أَشْرَقَ) .",
+      $u(), $r())
+  ],
+  bal: [
+    { w: "بَذْرَ الْإِحْسَانِ", si: 0, t: "tashbih_b", uz: $u(), ru: $r() },
+    { w: "فَإِنَّمَا النَّاسُ أَخْبَارٌ", si: 1, t: "qt_innama", uz: $u(), ru: $r() },
+    { w: "الْمَدْحُ بَعْدَ الْمَوْتِ حَيَاةٌ", si: 4, t: "muqabala", uz: $u(), ru: $r() },
+    { w: "ثَمَرَةُ الْحِكْمَةِ الرَّاحَةُ", si: 7, t: "istiara", uz: $u(), ru: $r() },
+    { w: "الْأَجَلُ", si: 8, t: "jn_lahiq", uz: $u(), ru: $r() },
+    { w: "ظُلْمُ الظَّالِمِ يَقُودُهُ", si: 9, t: "makniyya", uz: $u(), ru: $r() },
+    { w: "أَطْلَقَ يَدَهُ بِالْعَطَاءِ", si: 21, t: "kinaya", uz: $u(), ru: $r() }
+  ],
+  vocab: "q2e_nasaba v_hulul v_darih v_samar v_dajra b_masul v_sair b_raqa v_qarnayn q_kafaa v_khaun v_muqtadin v_maslaha v_qanut q_khalasa b_ashraqa v_diya".split(" "),
+  ex: { n: 1, own: 1, items: [
+    QX($u(), $r(), ["الْمَدْحُ بَعْدَ الْمَوْتِ حَيَاةٌ"]),
+    QX($u(), $r(), ["ثَمَرَةُ الْحِكْمَةِ الرَّاحَةُ وَثَمَرَةُ الْمَالِ التَّعَبُ"]),
+    QX($u(), $r(), ["أَيُّ شَيْءٍ أَقْرَبُ؟"]),
+    QX($u(), $r(), ["كَفَى بِالْحَسُودِ حَسَدُهُ"]),
+    QX($u(), $r(), ["لَا فَقْرَ لِلْعَاقِلِ"]),
+    QX($u(), $r(), ["هَلَكَ الْحَرِيصُ وَهُوَ لَا يَعْلَمُ"]),
+    QX($u(), $r(), ["ظُلْمُ الظَّالِمِ يَقُودُهُ إِلَى الْهَلَاكِ"])
+  ] },
+  corr: [
+    { n: "u-74a", t: "fix", at: "10:3", uz: $u(), ru: $r() },
+    { n: "u-74b", t: "fix", at: "18:12", uz: $u(), ru: $r() },
+    { n: "u-74c", t: "note", at: "14:14", uz: $u(), ru: $r() }
+  ] });
+Object.assign(D, {
+  v_sair: DQ("صَائِرٌ", $u(), $r(), { s: { r: "ص ي ر", w: "فَاعِلٌ", t: "fail" } }),
+  v_hulul: DQ("حُلُولٌ", $u(), $r(), { s: { r: "ح ل ل", w: "فُعُولٌ", t: "msd" } }),
+  v_darih: DQ("ضَرِيحٌ", $u(), $r(), { pl: "أَضْرِحَةٌ", s: { r: "ض ر ح", w: "فَعِيلٌ" } }),
+  v_samar: DQ("سَمَرٌ", $u(), $r(), { pl: "أَسْمَارٌ", s: { r: "س م ر", w: "فَعَلٌ" } }),
+  v_dajra: DQ("ضَجْرَةٌ", $u(), $r(), { s: { r: "ض ج ر", w: "فَعْلَةٌ", t: "msd" } }),
+  v_qarnayn: DQ("قَرْنٌ", $u(), $r(), { pl: "قُرُونٌ", s: { r: "ق ر ن", w: "فَعْلٌ" } }),
+  v_khaun: DQ("خَؤُونٌ", $u(), $r(), { s: { r: "خ و ن", w: "فَعُولٌ", t: "muba" } }),
+  v_muqtadin: DQ("مُقْتَدٍ", $u(), $r(), { s: { r: "ق د و", w: "مُفْتَعِلٌ", t: "fail" } }),
+  v_maslaha: DQ("مَصْلَحَةٌ", $u(), $r(), { pl: "مَصَالِحُ", s: { r: "ص ل ح", w: "مَفْعَلَةٌ" } }),
+  v_qanut: DQ("قَنُوطٌ", $u(), $r(), { s: { r: "ق ن ط", w: "فَعُولٌ", t: "muba" } }),
+  v_diya: DQ("ضِيَاءٌ", $u(), $r(), { s: { r: "ض و ء", w: "فِعَالٌ" } })
+});
 const UNX = {
-  jmx: "801:1:10>3 801:2:15>6 801:7:8>0 801:8:7>2 801:9:1>p0 801:9:9>1 801:5:4>jx 801:7:0>is 801:8:0>is 801:10:0>is 801:11:0>is 801:12:0>is 801:13:0>is 801:14:0>is 801:15:0>is 801:16:0>is 801:17:0>is 802:1:4>mf0 802:3:2>du 802:3:6>2 802:3:8>mf1 802:4:5>1 802:5:6>2 802:5:10>7 802:7:0>mfp8 802:7:11>7 802:8:1>p7 802:12:7>3 802:13:6>3 803:2:2>du 804:0:6>mf0 804:0:11>6 804:1:7>4 804:1:11>4 804:4:7>2 804:5:7>3 804:14:3>mf1 804:14:12>is 805:8:7>2 805:15:6>jz1 805:15:16>jz11 805:16:7>jz2 805:24:3>xx 805:24:7>3 805:31:3>kh0 805:31:9>3 805:33:4>nt3 805:33:8>is 805:36:3>is 806:10:7>2 806:14:1>p6 806:14:9>1 806:17:1>p10 806:22:8>kh0 806:24:3>is 806:26:2>p7 806:26:11>6 806:27:2>p2 806:27:8>4 807:4:9>4 807:11:1>jwp0 807:11:10>7 807:20:11>sl9 807:22:8>2 807:23:7>2 807:24:8>is 808:0:11>7 808:1:12>8 808:2:12>9 808:3:9>kh4 808:4:6>kh1 808:5:6>kh1 808:8:6>2 808:16:4>sl3 808:16:12>9 808:17:4>nt2 808:17:6>kh1 808:17:10>is 808:19:14>9 808:21:4>1 808:23:8>is 808:25:0>mfp1 808:25:3>is 808:25:12>kh9 808:26:5>jw2 808:26:11>3 808:26:13>jx 808:27:7>is 808:28:8>6 808:28:12>8 809:6:3>jn 809:10:4>jx 809:15:1>p5 809:16:8>is 809:20:10>hw2 809:21:10>7 809:22:4>jx 809:23:1>p0 809:23:6>jx 809:24:1>p1 809:24:6>jx 809:26:10>is 809:28:3>jm 809:28:9>3 809:29:10>7 810:10:8>0 810:13:10>5 810:13:15>5 810:14:12>7 810:15:9>2 810:21:9>jw1 810:27:4>2 810:27:11>9 810:29:13>jw9 811:4:7>1 811:5:2>jwp0 811:8:9>3 811:8:12>hl3 811:13:9>is 811:16:4>1 811:16:9>hl4 811:17:6>kh5 811:18:8>kh7 811:23:9>3 811:24:1>p0 811:24:7>mf1 811:25:1>p1 811:26:1>p1 811:26:3>mf1 811:27:5>0 811:28:4>mf3 811:28:6>is 811:28:10>mf9 812:2:5>0 812:6:6>0 812:7:2>kh1 812:7:10>7 812:11:9>hw3 812:12:5>2 812:12:11>kh1 812:15:2>is 812:18:2>hwp6 812:18:9>p6 812:18:13>9 812:18:17>13 812:21:1>jm 812:26:7>0 812:27:7>0 812:30:10>nt8 812:32:2>hl1 812:32:4>2 812:32:9>4 813:2:1>p1 813:3:1>p1 813:3:7>1 813:4:9>jz7 813:5:6>du 813:6:11>jz9 813:7:8>jw0 813:8:8>0 813:9:10>4 813:9:13>hw10 813:12:14>10 813:19:12>8 813:20:1>p3 813:20:4>1 813:20:10>hw4 813:24:2>jm 813:25:8>1 813:28:3>kh0 813:29:4>kh1 813:30:13>8 814:9:2>kh1 814:9:4>jw2 814:17:9>4 814:18:8>3 814:19:10>hw0 814:23:6>2 814:23:10>6 814:23:16>jw0 814:24:12>5 814:25:9>2 814:25:17>jz2 814:29:10>xx 815:0:22>nt20 815:1:3>xx 815:1:9>4 815:1:13>4 815:1:18>13 815:2:6>2 815:2:10>6 815:6:0>ntp9 815:6:4>0 815:6:7>ntp9 815:6:11>7 815:7:1>is 815:8:1>p8 815:8:15>hw9 815:8:20>jx 815:9:1>is 815:9:7>3 815:9:16>jx 815:10:1>is 815:10:6>is 815:11:6>is 815:12:6>is 815:13:6>is 815:14:6>is 815:15:6>is 815:16:6>is 815:17:6>is 815:18:9>4 815:19:5>mf0 815:19:7>is 815:20:13>mf4 815:20:16>4 815:23:8>jw0 815:23:11>sl10 815:24:4>sl3 815:24:12>sl11 815:25:8>3 815:27:11>4 815:27:18>hw11 815:28:7>3 816:0:17>12 816:1:7>1 816:5:13>jz9 816:6:8>jw0 816:10:4>jw0 816:10:11>jw7 816:14:5>jw0 816:15:1>jx 816:15:3>nt2 816:15:8>3 816:20:2>is 816:20:6>hw2 816:21:2>jx 816:28:11>4 816:29:2>p4 816:29:9>2 816:33:6>hw0 816:34:6>hw2 816:35:1>is 816:35:4>jq3 816:35:6>mf4 817:3:7>0 817:6:2>jx 817:7:1>is 817:17:4>jw0 817:19:1>fs0 817:19:5>jm 817:25:9>2 817:26:2>is 818:1:7>3 818:3:5>jw0 818:4:6>0 818:5:9>1 818:6:8>3 818:7:10>6 818:11:1>p1 818:12:7>jz3 818:12:16>jz12 818:14:1>xx 818:15:12>5 818:18:1>is 818:20:3>mf0 818:20:7>is 818:21:2>mz0 818:23:6>jw1 818:23:14>jw10 818:24:2>is 818:24:4>2 818:24:6>2 818:24:12>ib 818:26:7>jw2 818:28:4>jw0 818:28:6>mf4 818:30:3>xx 818:30:8>xx 818:32:2>is 818:32:11>kh6 818:33:2>p2 818:34:5>1 819:3:10>kh6 819:4:5>bd3 819:4:12>bd10 819:8:2>kh0 819:11:0>ib 819:11:7>3 819:12:8>p7 819:15:0>ib 819:16:1>p3 819:16:9>1 819:17:1>p9 819:17:6>1 819:18:1>p1 819:19:11>hw3 819:20:11>hw8 819:22:1>is 819:22:12>ib 819:22:18>12 819:23:1>is 819:23:13>jw4 819:23:14>jq13 819:24:9>4 819:25:1>is 819:26:1>p1 820:1:3>du 820:1:7>3 820:1:13>du 820:3:1>is 820:4:1>is 820:5:1>is 820:11:1>is 820:12:7>2 820:12:14>2 820:12:18>2 820:13:2>is 820:13:9>2 820:15:8>2 820:15:12>9 820:15:16>9 820:16:1>p9 820:16:6>p9 820:16:10>6 820:17:1>is 820:17:8>1 820:19:1>is 820:20:1>is 820:21:1>is 820:21:20>hw 820:22:1>is 820:23:1>is 820:25:1>is 820:25:12>9 821:0:1>is 821:0:3>du 821:0:8>mf1 821:2:5>1 821:3:1>is 821:4:1>is 821:4:10>7 821:5:7>4 821:7:6>0 821:8:4>is 821:12:1>is 821:13:1>is 821:14:1>is 821:15:1>is 821:16:1>is 821:17:1>is 821:17:3>du 821:17:7>mf1 822:4:7>1 822:17:2>is 822:20:9>0 822:23:4>sl3 822:30:4>1 822:34:7>3 823:1:10>jm 823:8:1>is 823:9:2>p11 823:9:7>is 823:9:13>7 823:18:4>du 823:18:8>mf0 823:19:8>2 823:21:1>is 823:24:1>is 823:25:1>is 824:12:4>hw1 824:12:8>4 824:27:7>3 824:28:8>3 824:29:9>5 824:31:8>3 824:33:9>5 824:34:11>7 825:2:6>0 825:3:1>p6 825:3:7>1 825:3:13>7 825:5:6>2 825:5:10>6 825:10:17>13 825:13:8>2 825:14:8>is 825:15:14>is 825:15:18>14 825:16:12>hw2 825:16:15>13 825:16:21>15 825:17:1>is 825:18:10>6 825:19:7>3 825:20:8>3 825:21:9>3 825:22:7>3 825:23:7>3 825:33:9>4 826:1:5>0 826:3:7>3 826:5:6>1 826:5:9>is 826:9:5>jz1 826:10:3>jm 826:11:1>p3 826:12:11>7 826:12:15>11 826:12:19>15 826:13:7>3 826:14:17>12 826:15:5>0 826:16:8>1 826:17:6>0 826:22:13>6 826:24:5>0 826:26:7>2 826:27:1>p7 826:27:6>1 826:29:6>1 827:0:12>7 827:1:2>jm 827:1:9>du 827:2:8>mf2 827:6:3>kh0 827:8:7>3 827:9:6>2 827:10:9>kh8 827:11:6>0 827:12:9>1 827:14:10>6 827:15:1>is 827:16:2>p1 827:17:2>p2 827:18:8>is 827:23:3>jt 827:24:1>is 827:25:7>4 827:25:12>7 827:25:15>12 827:27:7>kh5 827:29:8>2 827:30:7>jq3 828:3:6>1 828:6:7>ib 828:7:7>4 828:8:1>p7 828:10:1>is 828:11:3>fs1 828:11:15>10 828:12:12>7 828:14:1>is 828:15:1>p1 828:15:5>1 828:16:1>p1 828:16:7>1 828:17:8>p7 828:18:5>3 828:18:8>5 828:18:12>8 828:18:14>12 828:21:6>du 828:22:11>p9 828:23:13>4 828:24:6>2 828:25:1>p8 828:25:4>1 828:25:10>4 828:25:14>10 828:26:8>is 828:27:7>jw1 828:28:6>2 828:28:10>6 828:28:16>10 828:28:20>ib 828:29:11>6 828:30:1>p11 828:30:5>1 828:30:9>5 828:31:1>p9 828:33:1>p4 828:33:9>1 828:37:1>p4 828:37:8>1 829:1:4>2 829:1:9>7 829:1:15>13 829:1:22>19 829:2:1>is 829:3:1>is 829:4:4>kh0 829:4:8>4 829:5:4>1 829:7:4>du 829:7:13>2 829:8:7>is 829:8:9>7 829:10:11>is 829:10:13>11 829:11:6>nt4 829:11:13>nt11 829:12:1>is 829:13:1>is 829:22:9>4 829:22:13>jz4 829:27:7>2 829:28:1>p7 829:28:9>jwp0 829:29:6>2 829:29:9>2 829:29:13>9 830:0:7>is 830:0:15>is 830:5:11>7 830:6:13>8 830:10:4>ib 830:15:11>7 830:17:1>is 830:22:5>is 830:22:9>is 830:26:20>15 830:27:5>is 830:29:8>6 831:3:1>is 831:3:3>du 831:4:21>4 831:4:25>21 831:4:27>25 831:5:9>is 831:6:16>6 831:6:24>16 831:7:10>jz0 831:8:9>mf6 831:8:15>9 831:9:1>is 831:9:5>1 831:9:14>sl13 831:9:23>sl22 831:14:9>0 831:14:13>sl12 831:17:3>nt2 831:18:4>0 831:22:3>0 831:24:1>is 832:0:6>mf4 832:0:13>nt10 832:1:6>0 832:1:12>mz6 832:2:9>2 832:5:7>0 832:5:10>7 832:6:6>0 832:6:8>mf6 832:8:9>is 832:16:13>sm12 832:20:1>kh0 832:20:5>1 832:20:10>kh9 832:20:14>10 832:22:0>is 832:22:5>mf0 832:22:9>kh5 832:23:11>5 832:24:0>is 832:24:7>0 832:24:13>is 832:26:19>14 832:29:13>jz10 832:30:2>0 832:30:5>0 832:30:7>5 832:30:9>is 832:30:15>9 832:31:0>is 832:31:4>0 832:32:1>is 833:0:5>0 833:0:9>is 833:1:10>5 833:1:14>5 833:4:9>1 833:9:10>7 833:10:9>6 833:10:12>9 833:11:6>is 833:12:7>1 833:19:4>sl3 833:34:6>0 833:35:1>p6 833:35:7>1 834:0:14>0 834:3:7>xx 834:5:1>p1 834:5:5>is 834:7:0>is 834:29:11>0 834:33:3>jz0 834:36:6>2 835:1:11>jw0 835:3:9>0 835:7:8>1 835:23:8>hw2 835:24:1>jwp1 835:30:7>3 835:31:4>jw0 835:31:11>jz7 836:0:1>ib 836:0:12>mf10 836:1:1>p1 836:1:12>mf10 836:4:5>hw2 836:5:4>0 836:6:6>2 836:7:1>is 836:7:9>4 836:7:14>9 836:7:20>14 836:8:1>p20 836:8:7>1 836:8:12>7 836:9:1>p12 836:9:6>1 836:9:11>6 836:10:1>p11 836:10:8>1 836:10:13>8 836:11:1>p13 836:11:9>1 836:11:14>9 836:11:20>14 836:12:1>p20 836:12:6>1 836:12:12>6 836:12:17>12 836:13:1>p17 836:13:6>1 836:13:11>6 836:13:16>11 836:14:1>p16 836:14:8>1 836:14:13>8 836:14:18>13 836:14:23>18 836:15:1>is 836:15:13>6 836:15:17>13 836:15:24>17 836:16:16>jw12 836:17:10>4 836:18:4>jw0 836:19:11>4 836:20:8>1 836:22:7>0 836:22:11>7 836:23:1>p0 836:24:7>1 836:27:8>3 836:28:1>p8 836:28:12>9 836:29:1>p1 836:30:1>p1 836:31:1>p1 836:31:12>1 836:32:1>p12 836:32:12>is 836:33:1>p12 836:33:9>is 836:33:14>11 836:34:1>p9 836:35:0>is 836:35:5>kh2 836:36:1>p0 837:0:0>is 837:2:1>p4 837:3:6>hw2 837:4:1>p2 837:6:1>mt 837:6:8>is 837:7:1>p1 837:7:5>1 837:7:21>11 837:8:1>p1 837:8:7>1 837:9:1>p1 837:9:13>10 837:10:11>nt9 837:10:16>7 837:11:2>hw0 837:11:9>hw7 837:11:16>7 837:12:1>mt 837:12:7>1 837:13:1>p1 837:13:8>mf1 837:14:1>p1 837:14:4>1 837:15:15>kh9 837:16:1>p6 837:16:7>1 837:17:1>p1 837:17:12>is 837:17:22>12 837:18:1>p1 837:19:1>p1 837:19:15>nt11 837:20:9>6 837:21:1>p9 837:22:1>p1 837:22:8>hw5 837:23:13>6 837:24:7>nt6 837:25:1>hwp2 837:25:3>kh1 837:26:7>2 837:27:1>mt 837:27:3>1 837:27:5>3 838:8:13>sl12 838:14:2>p21 838:17:12>sl11 838:24:7>nt5 808:11:16>mf0 839:1:13>mf1 839:19:4>kh1 839:19:11>kh8 839:21:9>4 839:19:8>1 839:2:4>is 840:12:17>13 840:14:7>hl1 841:1:17>15 841:11:11>kh1 841:1:10>8 841:11:5>2 842:21:3>kh1 842:8:12>7 842:10:12>6 842:17:10>1 842:19:2>is 842:20:7>is 842:23:8>is 842:13:0>is 842:12:11>5 842:12:15>5 842:12:19>15 842:22:10>5 842:11:15>4 843:2:1>p1 843:10:5>kh3 843:10:13>11 843:14:10>3 843:17:11>kh9 843:18:9>is 843:3:5>1 843:3:9>5 843:4:6>1 843:4:11>6 843:6:9>1 843:7:9>1 843:20:8>1 844:4:14>7 844:12:8>is 844:13:6>kh4 844:13:7>kk6 844:19:1>p0 844:21:9>2 844:22:11>kh7 844:23:9>is 844:23:10>mf9 844:18:10>is 844:19:11>is 845:13:2>is 845:20:13>is 846:18:5>mf1 846:20:13>kh10 846:21:3>hl2 846:22:4>nt3 846:22:10>kk9 846:25:10>sm9 846:28:8>hl2 846:28:20>hl14 846:21:8>3 847:6:7>3 847:7:10>6 847:11:5>iv 847:15:9>3 847:18:6>3 848:5:1>p1 848:7:4>ib 848:8:4>ib 848:10:2>is 848:31:2>p15 848:32:8>5 848:34:1>is 849:0:7>1 849:2:9>3 849:10:1>p12 849:11:8>3 849:14:10>4 849:29:2>p4 849:29:9>mf7 849:31:8>3 849:2:14>9 849:13:1>p5 850:7:9>is 850:12:7>3 850:12:11>3 850:12:15>3 850:21:2>p0 850:28:1>is 850:29:11>kh1 850:33:7>5 850:33:19>16 850:34:1>p2 850:34:5>1 850:34:7>1 850:34:10>1 850:35:1>p1 850:35:3>1 850:36:1>p1 850:36:4>1 850:36:8>4 850:40:16>12 850:40:20>12 850:40:25>12 850:41:2>p30 850:42:4>jw1 850:43:1>p4 850:43:3>kh2 851:2:3>du 851:0:30>25 851:9:7>2 851:14:1>kh0 851:18:3>hl2 851:20:3>hl2 851:21:3>nt2 851:21:6>nt2 851:22:2>jq0 852:12:12>8 852:27:10>mt 853:7:8>4 853:8:2>p20 853:10:1>p14 853:11:15>11 853:14:15>kh6 853:17:4>1 854:4:8>1 854:5:23>18 854:6:2>p18 854:6:6>2 854:6:10>6 854:7:2>iv 854:7:4>2 854:7:11>mf10 854:8:8>2 854:9:5>1 854:11:5>3 854:11:8>5 854:11:10>8 854:17:1>jwp0 854:17:9>1 855:13:7>3 855:13:11>7 855:13:16>1 856:6:3>jwp0 856:6:8>3 856:8:17>jw11 856:8:20>9 856:14:8>kh6 856:19:8>mt 856:22:6>2 856:22:10>2 856:27:11>hl5 856:28:10>hl5 857:8:9>3 857:11:8>p7 857:12:2>p8 857:12:11>mf10 857:13:8>is 857:16:9>3 857:17:5>sm4 857:17:14>sm13 857:20:8>6 858:16:14>9 858:24:16>is 858:24:20>16 858:25:10>nt8 858:26:30>is 858:24:24>20 858:26:33>31 859:7:9>4 859:12:7>2 859:12:11>7 859:13:1>jwp0 859:13:4>is 859:13:7>is 859:13:10>7 859:17:7>2 859:18:1>p7 859:21:7>2 859:25:14>9 860:1:2>mz1 860:1:7>is 860:1:12>7 860:5:11>8 860:7:10>sm9 860:8:11>5 860:12:2>mz0 860:12:7>2 860:17:14>fs11 860:18:9>4 860:19:9>mf8 860:19:11>1 860:20:9>jw2 861:0:10>3 861:0:13>11 861:0:19>13 861:0:24>19 861:1:1>p10 861:1:12>2 861:1:19>12 861:2:1>p19 861:2:3>1 861:2:9>3 861:3:14>11 861:3:23>19 861:3:25>23 861:5:7>2 861:5:13>10 861:5:17>13 861:7:11>3 861:7:15>11 861:7:24>15 861:9:12>5 861:9:14>12 861:9:18>14 861:9:24>18 861:10:14>1 861:10:18>14 861:10:23>18 861:12:15>kh14 861:17:23>15 861:19:9>5 861:19:13>is 861:19:25>19 861:21:12>4 861:22:21>mf18 861:23:9>4 861:23:15>9 861:25:8>5 861:28:18>10 861:31:11>7 861:32:9>7 861:32:15>9 861:32:18>15 861:32:21>18 861:32:29>jw5 862:1:6>2 862:1:19>11 862:2:6>du 862:4:2>is 862:4:9>du 862:5:15>6 862:10:4>2 862:10:10>2 862:11:12>mf2 862:12:3>kh1 862:13:9>1 862:15:8>mt 862:16:6>0 862:18:7>mt 862:19:3>mf2 862:19:8>mf6 862:20:10>mt 863:9:6>0 863:11:5>2 863:12:0>is 863:12:5>0 863:16:13>0 863:17:7>0 863:18:8>3 863:20:20>13 863:21:10>5 863:21:15>5 863:22:4>mt 863:23:7>2 864:0:19>17 864:1:12>9 864:2:11>jw7 864:3:5>mt 864:5:5>mt 864:7:8>1 864:8:1>jwp0 864:8:11>mt 864:10:11>sm10 864:12:11>mt 864:14:5>mt 864:15:3>is 864:16:8>2 864:16:10>mf8 864:17:1>jwp0 864:20:8>is 864:21:6>2 864:21:9>6 864:24:7>5 864:26:3>jz0 864:26:12>jz9 864:26:9>mt 865:2:7>jw0 865:3:7>mt 865:3:14>mt 865:3:21>mt 865:4:1>mt 865:4:8>mt 865:4:15>mt 865:4:22>mt 865:5:1>mt 865:5:8>mt 865:5:15>mt 865:5:22>mt 865:5:29>mt 865:9:7>nt6 865:16:6>0 865:17:5>mt 865:20:10>jw0 865:20:12>mf10 865:21:6>mt 865:23:11>2 865:24:3>iv 865:8:5>is 865:9:3>mt 865:25:1>du 865:25:7>du 865:26:9>7 866:0:6>is 866:0:11>9 866:1:7>jz1 866:3:6>mt 866:4:9>mt 866:5:8>is 866:6:8>1 866:6:13>is 866:7:6>1 866:8:8>is 866:8:17>is 866:9:8>jw0 866:11:5>mt 866:13:7>5 866:16:3>nt2 866:16:8>1 866:17:7>mt 866:18:5>mt 866:22:10>mt 866:23:6>mt 866:24:8>is 866:25:9>mt 866:1:9>is 867:0:11>7 867:0:14>2 867:0:23>19 867:1:3>1 867:1:8>is 867:1:11>jw9 867:2:5>2 867:2:11>7 867:3:8>2 867:3:15>jz12 867:3:19>13 867:3:21>jz12 867:4:9>1 867:5:6>mt 867:6:6>mt 867:6:9>6 867:6:13>9 867:7:4>mt 867:7:13>8 867:10:4>mt 867:10:8>mt 867:14:6>mt 867:15:9>jz3 867:15:13>9 867:19:8>1 867:20:6>2 867:21:7>mt 867:23:4>2 867:24:5>2 867:25:9>hw0 867:26:7>mt 867:27:7>0 867:28:8>is 867:29:11>is 867:30:5>1 867:30:12>mf5 867:18:9>mt 868:0:5>jw0 868:0:9>5 868:0:14>5 868:1:11>nt9 868:1:16>11 868:2:7>jw1 868:2:13>7 868:3:5>jw1 868:3:9>5 868:4:8>2 868:4:14>jw1 868:4:20>14 868:4:26>14 868:5:2>p14 868:5:8>2 868:5:13>2 868:5:19>2 868:6:4>jw1 868:6:8>4 868:6:15>4 868:7:9>hl5 868:7:13>9 868:8:9>4 868:8:14>4 868:8:20>4 868:9:16>5 868:10:7>1 868:10:14>1 868:10:21>1 868:11:2>p1 868:11:9>2 868:11:16>2 868:11:26>23 868:12:7>0 868:12:14>0 868:13:9>1 868:15:2>mt 868:15:16>2 868:15:21>2 868:17:4>jw1 868:17:8>4 868:17:13>4 868:17:18>4 868:18:12>1 868:18:20>hl12 868:18:24>20 868:19:16>mt 868:22:1>p4 868:22:8>1 869:0:11>6 869:0:18>6 869:0:24>18 869:1:1>is 869:1:9>1 869:1:11>9 869:1:16>11 869:1:20>16 869:1:23>16 869:2:1>p23 869:2:10>1 869:3:1>p10 869:3:24>1 869:4:1>p24 869:4:4>1 869:5:1>p4 869:5:5>1 869:5:8>5 869:5:12>5 869:5:16>12 869:6:1>p16 869:6:6>1 869:6:12>6 869:7:1>p12 869:7:24>is 869:9:1>is 869:9:14>is 869:10:8>1 869:10:11>8 869:11:1>p11 869:11:5>1 869:12:1>p5 869:13:1>p1 869:13:14>4 869:14:1>p1 869:14:4>1 869:14:11>4 869:15:1>p11 869:15:21>1 869:16:7>is 869:16:13>is 869:16:17>mt 869:17:3>jw1 869:18:17>is 869:19:20>12 869:20:16>jw1 869:20:26>22 869:20:30>26 869:21:4>jw1 869:21:12>4 869:21:18>12 869:21:24>18 869:21:29>24 869:21:35>29 869:24:1>p1 869:24:4>1 869:24:6>4 869:25:5>2 869:25:8>2 869:25:13>jw1 869:26:1>p13 869:26:7>1 869:27:1>p7 869:27:10>1 869:27:12>10 869:27:15>12 869:27:20>15 869:28:1>p20 869:28:10>jw6 869:29:12>jw9 869:29:14>12 869:31:1>p2 869:32:1>p1 869:33:8>3 869:33:13>8 869:35:9>6 869:35:14>12 869:36:1>p1 869:36:7>1 869:36:12>9 869:37:1>p7 869:37:11>1 869:37:14>11 869:38:1>p14 869:38:7>1 869:39:7>jw1 869:39:13>nt12 869:40:1>p7 869:40:7>1 869:40:12>7 869:40:16>12 869:40:19>16 869:40:24>19 869:8:13>sh12 869:29:6>sm5 869:32:21>sm20 869:23:6>mf1 869:30:2>is", /* жумланинг ўрни: JMX форматида */
+  jmx: "801:1:10>3 801:2:15>6 801:7:8>0 801:8:7>2 801:9:1>p0 801:9:9>1 801:5:4>jx 801:7:0>is 801:8:0>is 801:10:0>is 801:11:0>is 801:12:0>is 801:13:0>is 801:14:0>is 801:15:0>is 801:16:0>is 801:17:0>is 802:1:4>mf0 802:3:2>du 802:3:6>2 802:3:8>mf1 802:4:5>1 802:5:6>2 802:5:10>7 802:7:0>mfp8 802:7:11>7 802:8:1>p7 802:12:7>3 802:13:6>3 803:2:2>du 804:0:6>mf0 804:0:11>6 804:1:7>4 804:1:11>4 804:4:7>2 804:5:7>3 804:14:3>mf1 804:14:12>is 805:8:7>2 805:15:6>jz1 805:15:16>jz11 805:16:7>jz2 805:24:3>xx 805:24:7>3 805:31:3>kh0 805:31:9>3 805:33:4>nt3 805:33:8>is 805:36:3>is 806:10:7>2 806:14:1>p6 806:14:9>1 806:17:1>p10 806:22:8>kh0 806:24:3>is 806:26:2>p7 806:26:11>6 806:27:2>p2 806:27:8>4 807:4:9>4 807:11:1>jwp0 807:11:10>7 807:20:11>sl9 807:22:8>2 807:23:7>2 807:24:8>is 808:0:11>7 808:1:12>8 808:2:12>9 808:3:9>kh4 808:4:6>kh1 808:5:6>kh1 808:8:6>2 808:16:4>sl3 808:16:12>9 808:17:4>nt2 808:17:6>kh1 808:17:10>is 808:19:14>9 808:21:4>1 808:23:8>is 808:25:0>mfp1 808:25:3>is 808:25:12>kh9 808:26:5>jw2 808:26:11>3 808:26:13>jx 808:27:7>is 808:28:8>6 808:28:12>8 809:6:3>jn 809:10:4>jx 809:15:1>p5 809:16:8>is 809:20:10>hw2 809:21:10>7 809:22:4>jx 809:23:1>p0 809:23:6>jx 809:24:1>p1 809:24:6>jx 809:26:10>is 809:28:3>jm 809:28:9>3 809:29:10>7 810:10:8>0 810:13:10>5 810:13:15>5 810:14:12>7 810:15:9>2 810:21:9>jw1 810:27:4>2 810:27:11>9 810:29:13>jw9 811:4:7>1 811:5:2>jwp0 811:8:9>3 811:8:12>hl3 811:13:9>is 811:16:4>1 811:16:9>hl4 811:17:6>kh5 811:18:8>kh7 811:23:9>3 811:24:1>p0 811:24:7>mf1 811:25:1>p1 811:26:1>p1 811:26:3>mf1 811:27:5>0 811:28:4>mf3 811:28:6>is 811:28:10>mf9 812:2:5>0 812:6:6>0 812:7:2>kh1 812:7:10>7 812:11:9>hw3 812:12:5>2 812:12:11>kh1 812:15:2>is 812:18:2>hwp6 812:18:9>p6 812:18:13>9 812:18:17>13 812:21:1>jm 812:26:7>0 812:27:7>0 812:30:10>nt8 812:32:2>hl1 812:32:4>2 812:32:9>4 813:2:1>p1 813:3:1>p1 813:3:7>1 813:4:9>jz7 813:5:6>du 813:6:11>jz9 813:7:8>jw0 813:8:8>0 813:9:10>4 813:9:13>hw10 813:12:14>10 813:19:12>8 813:20:1>p3 813:20:4>1 813:20:10>hw4 813:24:2>jm 813:25:8>1 813:28:3>kh0 813:29:4>kh1 813:30:13>8 814:9:2>kh1 814:9:4>jw2 814:17:9>4 814:18:8>3 814:19:10>hw0 814:23:6>2 814:23:10>6 814:23:16>jw0 814:24:12>5 814:25:9>2 814:25:17>jz2 814:29:10>xx 815:0:22>nt20 815:1:3>xx 815:1:9>4 815:1:13>4 815:1:18>13 815:2:6>2 815:2:10>6 815:6:0>ntp9 815:6:4>0 815:6:7>ntp9 815:6:11>7 815:7:1>is 815:8:1>p8 815:8:15>hw9 815:8:20>jx 815:9:1>is 815:9:7>3 815:9:16>jx 815:10:1>is 815:10:6>is 815:11:6>is 815:12:6>is 815:13:6>is 815:14:6>is 815:15:6>is 815:16:6>is 815:17:6>is 815:18:9>4 815:19:5>mf0 815:19:7>is 815:20:13>mf4 815:20:16>4 815:23:8>jw0 815:23:11>sl10 815:24:4>sl3 815:24:12>sl11 815:25:8>3 815:27:11>4 815:27:18>hw11 815:28:7>3 816:0:17>12 816:1:7>1 816:5:13>jz9 816:6:8>jw0 816:10:4>jw0 816:10:11>jw7 816:14:5>jw0 816:15:1>jx 816:15:3>nt2 816:15:8>3 816:20:2>is 816:20:6>hw2 816:21:2>jx 816:28:11>4 816:29:2>p4 816:29:9>2 816:33:6>hw0 816:34:6>hw2 816:35:1>is 816:35:4>jq3 816:35:6>mf4 817:3:7>0 817:6:2>jx 817:7:1>is 817:17:4>jw0 817:19:1>fs0 817:19:5>jm 817:25:9>2 817:26:2>is 818:1:7>3 818:3:5>jw0 818:4:6>0 818:5:9>1 818:6:8>3 818:7:10>6 818:11:1>p1 818:12:7>jz3 818:12:16>jz12 818:14:1>xx 818:15:12>5 818:18:1>is 818:20:3>mf0 818:20:7>is 818:21:2>mz0 818:23:6>jw1 818:23:14>jw10 818:24:2>is 818:24:4>2 818:24:6>2 818:24:12>ib 818:26:7>jw2 818:28:4>jw0 818:28:6>mf4 818:30:3>xx 818:30:8>xx 818:32:2>is 818:32:11>kh6 818:33:2>p2 818:34:5>1 819:3:10>kh6 819:4:5>bd3 819:4:12>bd10 819:8:2>kh0 819:11:0>ib 819:11:7>3 819:12:8>p7 819:15:0>ib 819:16:1>p3 819:16:9>1 819:17:1>p9 819:17:6>1 819:18:1>p1 819:19:11>hw3 819:20:11>hw8 819:22:1>is 819:22:12>ib 819:22:18>12 819:23:1>is 819:23:13>jw4 819:23:14>jq13 819:24:9>4 819:25:1>is 819:26:1>p1 820:1:3>du 820:1:7>3 820:1:13>du 820:3:1>is 820:4:1>is 820:5:1>is 820:11:1>is 820:12:7>2 820:12:14>2 820:12:18>2 820:13:2>is 820:13:9>2 820:15:8>2 820:15:12>9 820:15:16>9 820:16:1>p9 820:16:6>p9 820:16:10>6 820:17:1>is 820:17:8>1 820:19:1>is 820:20:1>is 820:21:1>is 820:21:20>hw 820:22:1>is 820:23:1>is 820:25:1>is 820:25:12>9 821:0:1>is 821:0:3>du 821:0:8>mf1 821:2:5>1 821:3:1>is 821:4:1>is 821:4:10>7 821:5:7>4 821:7:6>0 821:8:4>is 821:12:1>is 821:13:1>is 821:14:1>is 821:15:1>is 821:16:1>is 821:17:1>is 821:17:3>du 821:17:7>mf1 822:4:7>1 822:17:2>is 822:20:9>0 822:23:4>sl3 822:30:4>1 822:34:7>3 823:1:10>jm 823:8:1>is 823:9:2>p11 823:9:7>is 823:9:13>7 823:18:4>du 823:18:8>mf0 823:19:8>2 823:21:1>is 823:24:1>is 823:25:1>is 824:12:4>hw1 824:12:8>4 824:27:7>3 824:28:8>3 824:29:9>5 824:31:8>3 824:33:9>5 824:34:11>7 825:2:6>0 825:3:1>p6 825:3:7>1 825:3:13>7 825:5:6>2 825:5:10>6 825:10:17>13 825:13:8>2 825:14:8>is 825:15:14>is 825:15:18>14 825:16:12>hw2 825:16:15>13 825:16:21>15 825:17:1>is 825:18:10>6 825:19:7>3 825:20:8>3 825:21:9>3 825:22:7>3 825:23:7>3 825:33:9>4 826:1:5>0 826:3:7>3 826:5:6>1 826:5:9>is 826:9:5>jz1 826:10:3>jm 826:11:1>p3 826:12:11>7 826:12:15>11 826:12:19>15 826:13:7>3 826:14:17>12 826:15:5>0 826:16:8>1 826:17:6>0 826:22:13>6 826:24:5>0 826:26:7>2 826:27:1>p7 826:27:6>1 826:29:6>1 827:0:12>7 827:1:2>jm 827:1:9>du 827:2:8>mf2 827:6:3>kh0 827:8:7>3 827:9:6>2 827:10:9>kh8 827:11:6>0 827:12:9>1 827:14:10>6 827:15:1>is 827:16:2>p1 827:17:2>p2 827:18:8>is 827:23:3>jt 827:24:1>is 827:25:7>4 827:25:12>7 827:25:15>12 827:27:7>kh5 827:29:8>2 827:30:7>jq3 828:3:6>1 828:6:7>ib 828:7:7>4 828:8:1>p7 828:10:1>is 828:11:3>fs1 828:11:15>10 828:12:12>7 828:14:1>is 828:15:1>p1 828:15:5>1 828:16:1>p1 828:16:7>1 828:17:8>p7 828:18:5>3 828:18:8>5 828:18:12>8 828:18:14>12 828:21:6>du 828:22:11>p9 828:23:13>4 828:24:6>2 828:25:1>p8 828:25:4>1 828:25:10>4 828:25:14>10 828:26:8>is 828:27:7>jw1 828:28:6>2 828:28:10>6 828:28:16>10 828:28:20>ib 828:29:11>6 828:30:1>p11 828:30:5>1 828:30:9>5 828:31:1>p9 828:33:1>p4 828:33:9>1 828:37:1>p4 828:37:8>1 829:1:4>2 829:1:9>7 829:1:15>13 829:1:22>19 829:2:1>is 829:3:1>is 829:4:4>kh0 829:4:8>4 829:5:4>1 829:7:4>du 829:7:13>2 829:8:7>is 829:8:9>7 829:10:11>is 829:10:13>11 829:11:6>nt4 829:11:13>nt11 829:12:1>is 829:13:1>is 829:22:9>4 829:22:13>jz4 829:27:7>2 829:28:1>p7 829:28:9>jwp0 829:29:6>2 829:29:9>2 829:29:13>9 830:0:7>is 830:0:15>is 830:5:11>7 830:6:13>8 830:10:4>ib 830:15:11>7 830:17:1>is 830:22:5>is 830:22:9>is 830:26:20>15 830:27:5>is 830:29:8>6 831:3:1>is 831:3:3>du 831:4:21>4 831:4:25>21 831:4:27>25 831:5:9>is 831:6:16>6 831:6:24>16 831:7:10>jz0 831:8:9>mf6 831:8:15>9 831:9:1>is 831:9:5>1 831:9:14>sl13 831:9:23>sl22 831:14:9>0 831:14:13>sl12 831:17:3>nt2 831:18:4>0 831:22:3>0 831:24:1>is 832:0:6>mf4 832:0:13>nt10 832:1:6>0 832:1:12>mz6 832:2:9>2 832:5:7>0 832:5:10>7 832:6:6>0 832:6:8>mf6 832:8:9>is 832:16:13>sm12 832:20:1>kh0 832:20:5>1 832:20:10>kh9 832:20:14>10 832:22:0>is 832:22:5>mf0 832:22:9>kh5 832:23:11>5 832:24:0>is 832:24:7>0 832:24:13>is 832:26:19>14 832:29:13>jz10 832:30:2>0 832:30:5>0 832:30:7>5 832:30:9>is 832:30:15>9 832:31:0>is 832:31:4>0 832:32:1>is 833:0:5>0 833:0:9>is 833:1:10>5 833:1:14>5 833:4:9>1 833:9:10>7 833:10:9>6 833:10:12>9 833:11:6>is 833:12:7>1 833:19:4>sl3 833:34:6>0 833:35:1>p6 833:35:7>1 834:0:14>0 834:3:7>xx 834:5:1>p1 834:5:5>is 834:7:0>is 834:29:11>0 834:33:3>jz0 834:36:6>2 835:1:11>jw0 835:3:9>0 835:7:8>1 835:23:8>hw2 835:24:1>jwp1 835:30:7>3 835:31:4>jw0 835:31:11>jz7 836:0:1>ib 836:0:12>mf10 836:1:1>p1 836:1:12>mf10 836:4:5>hw2 836:5:4>0 836:6:6>2 836:7:1>is 836:7:9>4 836:7:14>9 836:7:20>14 836:8:1>p20 836:8:7>1 836:8:12>7 836:9:1>p12 836:9:6>1 836:9:11>6 836:10:1>p11 836:10:8>1 836:10:13>8 836:11:1>p13 836:11:9>1 836:11:14>9 836:11:20>14 836:12:1>p20 836:12:6>1 836:12:12>6 836:12:17>12 836:13:1>p17 836:13:6>1 836:13:11>6 836:13:16>11 836:14:1>p16 836:14:8>1 836:14:13>8 836:14:18>13 836:14:23>18 836:15:1>is 836:15:13>6 836:15:17>13 836:15:24>17 836:16:16>jw12 836:17:10>4 836:18:4>jw0 836:19:11>4 836:20:8>1 836:22:7>0 836:22:11>7 836:23:1>p0 836:24:7>1 836:27:8>3 836:28:1>p8 836:28:12>9 836:29:1>p1 836:30:1>p1 836:31:1>p1 836:31:12>1 836:32:1>p12 836:32:12>is 836:33:1>p12 836:33:9>is 836:33:14>11 836:34:1>p9 836:35:0>is 836:35:5>kh2 836:36:1>p0 837:0:0>is 837:2:1>p4 837:3:6>hw2 837:4:1>p2 837:6:1>mt 837:6:8>is 837:7:1>p1 837:7:5>1 837:7:21>11 837:8:1>p1 837:8:7>1 837:9:1>p1 837:9:13>10 837:10:11>nt9 837:10:16>7 837:11:2>hw0 837:11:9>hw7 837:11:16>7 837:12:1>mt 837:12:7>1 837:13:1>p1 837:13:8>mf1 837:14:1>p1 837:14:4>1 837:15:15>kh9 837:16:1>p6 837:16:7>1 837:17:1>p1 837:17:12>is 837:17:22>12 837:18:1>p1 837:19:1>p1 837:19:15>nt11 837:20:9>6 837:21:1>p9 837:22:1>p1 837:22:8>hw5 837:23:13>6 837:24:7>nt6 837:25:1>hwp2 837:25:3>kh1 837:26:7>2 837:27:1>mt 837:27:3>1 837:27:5>3 838:8:13>sl12 838:14:2>p21 838:17:12>sl11 838:24:7>nt5 808:11:16>mf0 839:1:13>mf1 839:19:4>kh1 839:19:11>kh8 839:21:9>4 839:19:8>1 839:2:4>is 840:12:17>13 840:14:7>hl1 841:1:17>15 841:11:11>kh1 841:1:10>8 841:11:5>2 842:21:3>kh1 842:8:12>7 842:10:12>6 842:17:10>1 842:19:2>is 842:20:7>is 842:23:8>is 842:13:0>is 842:12:11>5 842:12:15>5 842:12:19>15 842:22:10>5 842:11:15>4 843:2:1>p1 843:10:5>kh3 843:10:13>11 843:14:10>3 843:17:11>kh9 843:18:9>is 843:3:5>1 843:3:9>5 843:4:6>1 843:4:11>6 843:6:9>1 843:7:9>1 843:20:8>1 844:4:14>7 844:12:8>is 844:13:6>kh4 844:13:7>kk6 844:19:1>p0 844:21:9>2 844:22:11>kh7 844:23:9>is 844:23:10>mf9 844:18:10>is 844:19:11>is 845:13:2>is 845:20:13>is 846:18:5>mf1 846:20:13>kh10 846:21:3>hl2 846:22:4>nt3 846:22:10>kk9 846:25:10>sm9 846:28:8>hl2 846:28:20>hl14 846:21:8>3 847:6:7>3 847:7:10>6 847:11:5>iv 847:15:9>3 847:18:6>3 848:5:1>p1 848:7:4>ib 848:8:4>ib 848:10:2>is 848:31:2>p15 848:32:8>5 848:34:1>is 849:0:7>1 849:2:9>3 849:10:1>p12 849:11:8>3 849:14:10>4 849:29:2>p4 849:29:9>mf7 849:31:8>3 849:2:14>9 849:13:1>p5 850:7:9>is 850:12:7>3 850:12:11>3 850:12:15>3 850:21:2>p0 850:28:1>is 850:29:11>kh1 850:33:7>5 850:33:19>16 850:34:1>p2 850:34:5>1 850:34:7>1 850:34:10>1 850:35:1>p1 850:35:3>1 850:36:1>p1 850:36:4>1 850:36:8>4 850:40:16>12 850:40:20>12 850:40:25>12 850:41:2>p30 850:42:4>jw1 850:43:1>p4 850:43:3>kh2 851:2:3>du 851:0:30>25 851:9:7>2 851:14:1>kh0 851:18:3>hl2 851:20:3>hl2 851:21:3>nt2 851:21:6>nt2 851:22:2>jq0 852:12:12>8 852:27:10>mt 853:7:8>4 853:8:2>p20 853:10:1>p14 853:11:15>11 853:14:15>kh6 853:17:4>1 854:4:8>1 854:5:23>18 854:6:2>p18 854:6:6>2 854:6:10>6 854:7:2>iv 854:7:4>2 854:7:11>mf10 854:8:8>2 854:9:5>1 854:11:5>3 854:11:8>5 854:11:10>8 854:17:1>jwp0 854:17:9>1 855:13:7>3 855:13:11>7 855:13:16>1 856:6:3>jwp0 856:6:8>3 856:8:17>jw11 856:8:20>9 856:14:8>kh6 856:19:8>mt 856:22:6>2 856:22:10>2 856:27:11>hl5 856:28:10>hl5 857:8:9>3 857:11:8>p7 857:12:2>p8 857:12:11>mf10 857:13:8>is 857:16:9>3 857:17:5>sm4 857:17:14>sm13 857:20:8>6 858:16:14>9 858:24:16>is 858:24:20>16 858:25:10>nt8 858:26:30>is 858:24:24>20 858:26:33>31 859:7:9>4 859:12:7>2 859:12:11>7 859:13:1>jwp0 859:13:4>is 859:13:7>is 859:13:10>7 859:17:7>2 859:18:1>p7 859:21:7>2 859:25:14>9 860:1:2>mz1 860:1:7>is 860:1:12>7 860:5:11>8 860:7:10>sm9 860:8:11>5 860:12:2>mz0 860:12:7>2 860:17:14>fs11 860:18:9>4 860:19:9>mf8 860:19:11>1 860:20:9>jw2 861:0:10>3 861:0:13>11 861:0:19>13 861:0:24>19 861:1:1>p10 861:1:12>2 861:1:19>12 861:2:1>p19 861:2:3>1 861:2:9>3 861:3:14>11 861:3:23>19 861:3:25>23 861:5:7>2 861:5:13>10 861:5:17>13 861:7:11>3 861:7:15>11 861:7:24>15 861:9:12>5 861:9:14>12 861:9:18>14 861:9:24>18 861:10:14>1 861:10:18>14 861:10:23>18 861:12:15>kh14 861:17:23>15 861:19:9>5 861:19:13>is 861:19:25>19 861:21:12>4 861:22:21>mf18 861:23:9>4 861:23:15>9 861:25:8>5 861:28:18>10 861:31:11>7 861:32:9>7 861:32:15>9 861:32:18>15 861:32:21>18 861:32:29>jw5 862:1:6>2 862:1:19>11 862:2:6>du 862:4:2>is 862:4:9>du 862:5:15>6 862:10:4>2 862:10:10>2 862:11:12>mf2 862:12:3>kh1 862:13:9>1 862:15:8>mt 862:16:6>0 862:18:7>mt 862:19:3>mf2 862:19:8>mf6 862:20:10>mt 863:9:6>0 863:11:5>2 863:12:0>is 863:12:5>0 863:16:13>0 863:17:7>0 863:18:8>3 863:20:20>13 863:21:10>5 863:21:15>5 863:22:4>mt 863:23:7>2 864:0:19>17 864:1:12>9 864:2:11>jw7 864:3:5>mt 864:5:5>mt 864:7:8>1 864:8:1>jwp0 864:8:11>mt 864:10:11>sm10 864:12:11>mt 864:14:5>mt 864:15:3>is 864:16:8>2 864:16:10>mf8 864:17:1>jwp0 864:20:8>is 864:21:6>2 864:21:9>6 864:24:7>5 864:26:3>jz0 864:26:12>jz9 864:26:9>mt 865:2:7>jw0 865:3:7>mt 865:3:14>mt 865:3:21>mt 865:4:1>mt 865:4:8>mt 865:4:15>mt 865:4:22>mt 865:5:1>mt 865:5:8>mt 865:5:15>mt 865:5:22>mt 865:5:29>mt 865:9:7>nt6 865:16:6>0 865:17:5>mt 865:20:10>jw0 865:20:12>mf10 865:21:6>mt 865:23:11>2 865:24:3>iv 865:8:5>is 865:9:3>mt 865:25:1>du 865:25:7>du 865:26:9>7 866:0:6>is 866:0:11>9 866:1:7>jz1 866:3:6>mt 866:4:9>mt 866:5:8>is 866:6:8>1 866:6:13>is 866:7:6>1 866:8:8>is 866:8:17>is 866:9:8>jw0 866:11:5>mt 866:13:7>5 866:16:3>nt2 866:16:8>1 866:17:7>mt 866:18:5>mt 866:22:10>mt 866:23:6>mt 866:24:8>is 866:25:9>mt 866:1:9>is 867:0:11>7 867:0:14>2 867:0:23>19 867:1:3>1 867:1:8>is 867:1:11>jw9 867:2:5>2 867:2:11>7 867:3:8>2 867:3:15>jz12 867:3:19>13 867:3:21>jz12 867:4:9>1 867:5:6>mt 867:6:6>mt 867:6:9>6 867:6:13>9 867:7:4>mt 867:7:13>8 867:10:4>mt 867:10:8>mt 867:14:6>mt 867:15:9>jz3 867:15:13>9 867:19:8>1 867:20:6>2 867:21:7>mt 867:23:4>2 867:24:5>2 867:25:9>hw0 867:26:7>mt 867:27:7>0 867:28:8>is 867:29:11>is 867:30:5>1 867:30:12>mf5 867:18:9>mt 868:0:5>jw0 868:0:9>5 868:0:14>5 868:1:11>nt9 868:1:16>11 868:2:7>jw1 868:2:13>7 868:3:5>jw1 868:3:9>5 868:4:8>2 868:4:14>jw1 868:4:20>14 868:4:26>14 868:5:2>p14 868:5:8>2 868:5:13>2 868:5:19>2 868:6:4>jw1 868:6:8>4 868:6:15>4 868:7:9>hl5 868:7:13>9 868:8:9>4 868:8:14>4 868:8:20>4 868:9:16>5 868:10:7>1 868:10:14>1 868:10:21>1 868:11:2>p1 868:11:9>2 868:11:16>2 868:11:26>23 868:12:7>0 868:12:14>0 868:13:9>1 868:15:2>mt 868:15:16>2 868:15:21>2 868:17:4>jw1 868:17:8>4 868:17:13>4 868:17:18>4 868:18:12>1 868:18:20>hl12 868:18:24>20 868:19:16>mt 868:22:1>p4 868:22:8>1 869:0:11>6 869:0:18>6 869:0:24>18 869:1:1>is 869:1:9>1 869:1:11>9 869:1:16>11 869:1:20>16 869:1:23>16 869:2:1>p23 869:2:10>1 869:3:1>p10 869:3:24>1 869:4:1>p24 869:4:4>1 869:5:1>p4 869:5:5>1 869:5:8>5 869:5:12>5 869:5:16>12 869:6:1>p16 869:6:6>1 869:6:12>6 869:7:1>p12 869:7:24>is 869:9:1>is 869:9:14>is 869:10:8>1 869:10:11>8 869:11:1>p11 869:11:5>1 869:12:1>p5 869:13:1>p1 869:13:14>4 869:14:1>p1 869:14:4>1 869:14:11>4 869:15:1>p11 869:15:21>1 869:16:7>is 869:16:13>is 869:16:17>mt 869:17:3>jw1 869:18:17>is 869:19:20>12 869:20:16>jw1 869:20:26>22 869:20:30>26 869:21:4>jw1 869:21:12>4 869:21:18>12 869:21:24>18 869:21:29>24 869:21:35>29 869:24:1>p1 869:24:4>1 869:24:6>4 869:25:5>2 869:25:8>2 869:25:13>jw1 869:26:1>p13 869:26:7>1 869:27:1>p7 869:27:10>1 869:27:12>10 869:27:15>12 869:27:20>15 869:28:1>p20 869:28:10>jw6 869:29:12>jw9 869:29:14>12 869:31:1>p2 869:32:1>p1 869:33:8>3 869:33:13>8 869:35:9>6 869:35:14>12 869:36:1>p1 869:36:7>1 869:36:12>9 869:37:1>p7 869:37:11>1 869:37:14>11 869:38:1>p14 869:38:7>1 869:39:7>jw1 869:39:13>nt12 869:40:1>p7 869:40:7>1 869:40:12>7 869:40:16>12 869:40:19>16 869:40:24>19 869:8:13>sh12 869:29:6>sm5 869:32:21>sm20 869:23:6>mf1 869:30:2>is 870:0:1>du 870:0:33>24 870:1:3>du 870:1:10>1 870:6:9>0 870:7:4>1 870:10:9>2 870:11:11>kh4 870:16:6>2 871:1:8>1 871:5:9>kh8 871:6:6>kh3 871:11:6>jn 871:12:7>is 871:12:10>7 871:17:3>nt1 871:19:8>is 871:21:7>3 872:8:9>6 872:9:4>1 872:12:8>5 872:18:4>2 872:18:10>4 873:0:3>iv 873:8:5>nt3 873:11:9>is 873:11:16>9 873:17:13>4 873:17:17>4 873:17:21>4 873:18:14>5 873:19:5>jn 873:20:7>1 874:0:9>2 874:0:20>15 874:3:10>1 874:5:9>kh 874:6:5>nt3 874:14:6>jz 874:16:8>hl6 874:18:23>18", /* жумланинг ўрни: JMX форматида */
   mbw: { /* накра мубтадонинг сабаби: MBWX форматида */
     "851:14:0": NT($u(), $r()),
     "811:28:4": NT($u(), $r()),
@@ -10262,9 +10753,10 @@ const UNX = {
     "835:30:0": NT($u(), $r()),
     "846:13:8": NT($u(), $r()),
     "846:13:11": NT($u(), $r()),
-    "849:25:0": NT($u(), $r())
+    "849:25:0": NT($u(), $r()),
+    "873:2:4": NT($u(), $r())
   },
-  gma: { an: "u_adnan u_salman u_luqman", aj: "u_buzurjmihr u_jalinus u_zulaykha u_ibrahim_n u_faris", tn: "u_uyayna u_saqar", wf: "u_aktham" }, /* ғайри мунсариф атоқли отлар: GMA форматида */
+  gma: { an: "u_adnan u_salman u_luqman", aj: "u_buzurjmihr u_jalinus u_zulaykha u_ibrahim_n u_faris v_anushirwan", tn: "u_uyayna u_saqar", wf: "u_aktham" }, /* ғайри мунсариф атоқли отлар: GMA форматида */
   alt: [ /* иккинчи эъроб: at — жойлари, h — сарлавҳа */
     { at: "857:13:8", h: NT($u(), $r()), ar: "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ(أَنْ) مُضْمَرَةٍ وُجُوبًا بَعْدَ وَاوِ الْمَعِيَّةِ، وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ",
       uz: $u(),
@@ -10307,7 +10799,10 @@ const UNX = {
       ru: $r(), k: ["hadhf_mub"] },
     { at: "837:13:4", h: NT($u(), $r()), ar: "اسْمُ شَرْطٍ جَازِمٌ فِي مَحَلِّ نَصْبٍ ظَرْفُ زَمَانٍ",
       uz: $u(),
-      ru: $r(), k: ["kf_shart"] }
+      ru: $r(), k: ["kf_shart"] },
+    { at: "873:15:10", h: NT($u(), $r()), ar: "مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَ(قَبْلَ) ظَرْفٌ مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٌ",
+      uz: $u(),
+      ru: $r(), k: ["atf_amil"] }
   ],
   lnt: { 801: [
     { at: "801:5:1", h: NT($u(), $r()), go: ["nahv", 21], k: ["u_wabadu"],
@@ -10795,6 +11290,34 @@ const UNX = {
     { at: "869:14:11", h: NT($u(), $r()), go: ["nahv",15],
       uz: $u(),
       ru: $r(), k: ["muqaraba"] }
+  ],
+  870: [
+    { at: "870:14:5", h: NT($u(), $r()), go: ["nahv",24],
+      uz: $u(),
+      ru: $r(), k: ["mustathna"] }
+  ],
+  871: [
+    { at: "871:19:3", h: NT($u(), $r()), go: ["nahv",9],
+      uz: $u(),
+      ru: $r(), k: ["kf_an_muq"] }
+  ],
+  872: [
+    { at: "872:4:11", h: NT($u(), $r()), go: ["nahv",10],
+      uz: $u(),
+      ru: $r(), k: ["kf_lam"] }
+  ],
+  873: [
+    { at: "873:7:8", h: NT($u(), $r()), go: ["nahv",24],
+      uz: $u(),
+      ru: $r(), k: ["la_jins"] }
+  ],
+  874: [
+    { at: "874:11:2", h: NT($u(), $r()), go: ["nahv",10],
+      uz: $u(),
+      ru: $r(), k: ["kf_ba_zaida"] },
+    { at: "874:3:8", h: NT($u(), $r()), go: ["nahv",20],
+      uz: $u(),
+      ru: $r(), k: ["af_naqisa"] }
   ]
   } /* дарс остидаги изоҳлар: LNT форматида */
 };
