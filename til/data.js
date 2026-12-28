@@ -7480,6 +7480,7 @@ Object.assign(ROLES, {
   inna_ism: { ar: "اسْمُ إِنَّ (أَوْ أُخْتِهَا)", uz: $u(), ru: $r() },
   inna_kh: { ar: "خَبَرُ إِنَّ (أَوْ أُخْتِهَا)", uz: $u(), ru: $r() },
   la_ism: { ar: "اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ", uz: $u(), ru: $r() },
+  mafulmaah: { ar: "مَفْعُولٌ مَعَهُ", uz: $u(), ru: $r() },
   mafullih: { ar: "مَفْعُولٌ لِأَجْلِهِ", uz: $u(), ru: $r() },
   tawkid: { ar: "تَوْكِيدٌ", uz: $u(), ru: $r() },
   mustathna: { ar: "مُسْتَثْنًى", uz: $u(), ru: $r() }
