@@ -304,7 +304,13 @@ const showCases = (l) => lpart(l) < CASE_TO.part || (lpart(l) === CASE_TO.part &
 const fill = (s, tq, tk) => (/^\(.*\)$/.test(tq || "") ? s.replace(/\(\{tq\}\)/g, "{tq}") : s).replace(/\{tq\}/g, (tq || "هُوَ").replace(/[¹²³⁴]/g, "")).replace(/\{tk\}/g, (tk || "…").replace(/_/g, " "));
 /* arMix + **қора ёзув** */
 /* ۞сифат маъмул۩ — 18 ҳолатдаги аҳсан мисол, тоифа рангида; белгилар араб блокидан, шунинг учун гап бўлинмайди ва сўз тартиби бузилмайди */
-function bMix(s) { if (String(s).includes("۞")) return bMix(String(s).replace(/۞/g, "ۖ").replace(/۩/g, "ۗ")).replace(/ۖ(\S+) (\S+?)ۗ/g, '<span class="hxi hs-a">$1 <b>$2</b></span>'); if (String(s).includes("〔")) return String(s).split(/〔(.+?)〕/).map((x, i) => (i % 2 ? `<span class="ar exl" lang="ar" dir="rtl">${esc(x).replace(/⟦(.+?)⟧/g, "<b>$1</b>")}</span>` : bMix(x))).join(""); /* 〔…〕 — арабча мисол (бўлинмайди), ичида ⟦…⟧ — ажратилган бўлак */
+/* «…: زَيْدٌ قَامَ أَبُوهُ. كَانَ нинг хабари…» — арабча билан тугаган гапдан кейинги гап ҳам арабча бошланса, иккаласи ёнма-ён туриб, ўнгдан битта гапдек
+   ўқилади («كَانَ زَيْدٌ قَامَ أَبُوهُ»). Шунинг учун янгиси янги қатордан: «.» дан кейин доим, «;» дан кейин фақат иккала томонида изоҳ бўлса (соф арабча рўйхат бўлинмайди) */
+const GBR = /(<\/span>(?:<\/?b>|<\/span>|<button class="fx\b[^>]*>[^<]*<\/button>|[»)])*)([.;])((?:<\/?b>|[»)])*)\s+(?=(?:<b>|[«(])*<span class="(?:ar|jw|jwp|arj|nwr)\b)/g;
+function gapBr(h) { if (!/[.;]/.test(h)) return h; const tx = (x) => x.replace(/<[^>]*>/g, ""), cy = /[A-Za-zА-яЁёЎўҚқҒғҲҳ]/; if (!cy.test(tx(h))) return h;
+  return h.replace(GBR, (m, a, d, c, i) => { if (d === ";" && !(cy.test(tx(h.slice(0, i)).split(/[.;]|\{¶\}/).pop()) && cy.test(tx(h.slice(i + m.length)).split(/[.;]|\{¶\}/)[0]))) return m; return a + d + c + "<br>"; }); }
+function bMix(s) { return gapBr(bMix0(s)); }
+function bMix0(s) { if (String(s).includes("۞")) return bMix0(String(s).replace(/۞/g, "ۖ").replace(/۩/g, "ۗ")).replace(/ۖ(\S+) (\S+?)ۗ/g, '<span class="hxi hs-a">$1 <b>$2</b></span>'); if (String(s).includes("〔")) return String(s).split(/〔(.+?)〕/).map((x, i) => (i % 2 ? `<span class="ar exl" lang="ar" dir="rtl">${esc(x).replace(/⟦(.+?)⟧/g, "<b>$1</b>")}</span>` : bMix0(x))).join(""); /* 〔…〕 — арабча мисол (бўлинмайди), ичида ⟦…⟧ — ажратилган бўлак */
   s = arJoin(esc(s).replace(/\*\*(.+?)\*\*/g, "\uE000$1\uE000")); let on = false, o = "", p = 0; /* \uE000 — қора ёзув чегараси: арабча гапни бўлмайди */
   const bw = (t) => arUn(t.split("\uE000").map((x, k) => { if (k) on = !on; return x && on ? `<b>${x}</b>` : x; }).join(""));
   for (const m of s.matchAll(ARR)) { o += bw(s.slice(p, m.index)) + `<span class="ar" lang="ar">${bw(m[0])}</span>`; p = m.index + m[0].length; } return o + bw(s.slice(p)); }
@@ -322,7 +328,7 @@ function arJoin(s) { const A = "[؀-ۿ](?:[؀-ۿ\\s\\uE000]*[؀-ۿ])?";
   s = s.replace(/([؀-ۿ])!(\s+)(?=[؀-ۿ])/g, (m) => arEnc(m));
   s = s.replace(new RegExp(`${A}(?:\\s*[–—/=→]\\s*${A})+`, "g"), (z) => { const c0 = (z.match(/^[^،=]*[–—]\s*(?=.*=)/) || [""])[0], m = z.slice(c0.length), x = m.split(/[–—/=→]/); /* «صُبْحٌ — صَبَاحًا = فَعَالًا»: биринчиси алоҳида */ return x.slice(1, -1).some((t) => /،/.test(t) || (x.length === 3 && /^\s*وَ\S+ /.test(t))) || (x.length === 2 && /[–—]/.test(m) && /^\s*[وف]َ/.test(x[1]) && x.every((t) => t.trim().split(/\s+/).length > 2)) ? c0 + arEnc(m) : z; });
   return s; }
-function arMix(s) { return arUn(arJoin(esc(s)).replace(ARR, '<span class="ar" lang="ar">$&</span>')); }
+function arMix(s) { return gapBr(arUn(arJoin(esc(s)).replace(ARR, '<span class="ar" lang="ar">$&</span>'))); }
 
 /* ---------- v22: мутааллақ — жор-мажрур ва зарф қаерга боғланган (стрелка билан) ---------- */
 let MUTX = null;
@@ -1330,9 +1336,9 @@ function arjOf(P) { const J = {}, w = (p) => (/^\{~?[^|#!@~}]+\}$/.test(p || "")
   return J; }
 function inlineAr(s) { if (String(s).includes("{;}")) return String(s).split("{;}").map((x) => `<span class="nwr">${inlineAr(x)}</span>`).join(""); // {ар|вазн} белгиси
   const parts = String(s).split(/(\{[^}]+\})/), J = arjOf(parts);
-  return parts.map((p, i) => { let el = ""; /* «{كَانَ يَجِبُ عَلَيْكَ} …»: «…» ҳам гапники */
+  return gapBr(parts.map((p, i) => { let el = ""; /* «{كَانَ يَجِبُ عَلَيْكَ} …»: «…» ҳам гапники */
     if (i % 2 && /^\{~?[^|#!@~}]*[ء-ي][^|#!@}]*\}$/.test(p) && !(J[i] === 1) && (J[i] || !inJ(i))) { const m = parts[i + 1].match(/^(\s*(?:…|\.\.\.)!?)(?!\s+[А-ЯЎҚҒҲA-Z])/); if (m && (parts[i + 1].length > m[0].length || i + 2 >= parts.length)) { el = m[1]; parts[i + 1] = parts[i + 1].slice(el.length); } }
-    return (J[i] === 1 || (el && !J[i]) ? `<span class="arj" dir="rtl">` : "") + one(p) + el + (J[i] === 2 || el ? "</span>" : ""); }).join("");
+    return (J[i] === 1 || (el && !J[i]) ? `<span class="arj" dir="rtl">` : "") + one(p) + el + (J[i] === 2 || el ? "</span>" : ""); }).join(""));
   function inJ(i) { for (let k = i; k > 0; k -= 2) { if (J[k] === 2) return false; if (J[k] === 1) return true; } return false; }
   function one(p) { const fx = p.match(/^\{!(\w+)\}$/); if (fx) return fxMark(fx[1]); const rl = p.match(/^\{#(\w+)\}$/); if (rl) return rulChip(rl[1]); const pl = p.match(/^\{~([^}]+)\}$/); if (pl) return `<span class="jw" lang="ar" dir="rtl">${esc(pl[1])}</span>`; const ns = p.match(/^\{@(\w+)\}$/); if (ns && NS[ns[1]]) return nSent(`s:${ns[1]}`, NS[ns[1]].split(" ")); const m = p.match(/^\{([^|}]+)(?:\|([^|}]+))?(\|=)?\}$/); if (!m) return esc(p); const [, w, wz, eq] = m;
     const jw = `<span class="jw" lang="ar" dir="rtl" data-jw="${esc(w)}" data-jz="${esc(wz || "")}">${wz ? colorWazn(w, wz) : esc(w)}</span>`;
