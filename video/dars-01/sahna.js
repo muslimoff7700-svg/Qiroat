@@ -38,8 +38,8 @@ Object.assign(B,{
   const E=e.st-.3,x=sent(a.t,830,140,a.st,a.st+Math.max(1,a.d)),y=sent(c.t,1060,140,c.st,c.st+Math.max(1,c.d)),n=at(d,'Сўзнинг охирига'),l=rc(y.w[1].querySelector('.lc'));
   gold(y.w[1],n);const k=st(circ(l.cx,l.y+l.h*.5,l.w/2+34,82,GD),n,n+.6,{hand:1});const m=at(d,'тои марбута'),g1=T('ة',300,1290,190,{c:'a',col:GD}),g2=T('тои марбута',650,1360,60,{col:NV,css:AP}),g3=T('яъни думалоқ «то»',650,1450,46,{col:BR}),g4=T('муаннаснинг энг кўп учрайдиган белгиси',540,1620,40,{col:GR});
   add('pop',g1,m-.2,m+.15);fade(g2,m);fade(g3,at(d,'думалоқ'));fade(g4,at(d,'муаннаснинг'));for(const w of[x.e,y.e,k,g1,g2,g3,g4])out(w,E);
-  const col=(ev,X,cl,G)=>ev.t.split('، ').forEach((w,i)=>{const r=T(words(w),X,830+i*155,112,{c:'a',mx:460}),t=at(ev,w);wr(r,t,t+.6);if(G)add('gold',r.querySelector('.lc'),t+.6,t+.8)});col(e,300,GD,1);col(h,780,NV,0);
-  fade(T('Бошқа белгилари кейинги дарсларда',540,1540,46,{col:BR}),at(z,'Улар билан'))},
+  const col=(ev,X,cl,G)=>ev.t.split('، ').forEach((w,i)=>{const r=T(words(w),X,830+i*172,112,{c:'a',mx:460}),t=at(ev,w);wr(r,t,t+.6);if(G)add('gold',r.querySelector('.lc'),t+.6,t+.8)});col(e,300,GD,1);col(h,780,NV,0);
+  fade(T('Бошқа белгилари кейинги дарсларда',540,1580,46,{col:BR}),at(z,'Улар билан'))},
  q4:([a,b,c])=>{head('Хабар олдинга ўтганда');ttl3('Хабар олдинга ўтиши мумкин',310,a.st+.4);
   const t=at(a,'Улардан');dash(120,460,840,170,t);fade(T('Сабабларидан бири: <span style="color:'+GD+'">сўроқ сўзи</span>',540,475,46,{col:BR}),t+.1);fade(T('у гапнинг бошида туради',540,550,42,{col:GR}),at(a,'у гапнинг'));
   const x=sent(b.t,760,175,b.st,b.st+1.4),E=rc(x.e),yb=E.y+E.h,p=c.st+.2,q=at(c,'«Доска»');
