@@ -4778,7 +4778,7 @@ LESSONS.push({ id: 829, part: UNVP, n: 29, ar: "وَصِيَّةُ عَلِيٍ�
       $u(), $r()),
     QS("وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh كَثُرَ|u_kathura|vm.f.-.fs كَلَامُهُ|p_kalam|fa.n.p كَثُرَ|u_kathura|vm.f.-.fj خَطَؤُهُ|q2e_khata|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh كَثُرَ|u_kathura|vm.f.-.fs خَطَؤُهُ|q2e_khata|fa.n.p قَلَّ|u_qalla|vm.f.-.fj حَيَاؤُهُ|q_haya|fa.n.p ،",
       $u(), $r()),
-    QS("وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh قَلَّ|u_qalla|vm.f.-.fs حَيَاؤُهُ|q_haya|fa.n.p قَلَّ|u_qalla|vm.f.-.fj وَرَعُهُ|u_wara|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh قَلَّ|u_qalla|vm.f.-.fs وَرَعُهُ|u_wara|fa.n.p مَاتَ|p_mata|vm.f.-.fj قَلْبُهُ|q_qalb|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh مَاتَ|p_mata|vm.f.-.fs قَلْبُهُ|q_qalb|fa.n.p دَخَلَ|dakhala|vm.f.hw.fj النَّارَ|q_nar|mf.n .",
+    QS("وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh قَلَّ|u_qalla|vm.f.-.fs حَيَاؤُهُ|q_haya|fa.n.p قَلَّ|u_qalla|vm.f.-.fj وَرَعُهُ|u_wara|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh قَلَّ|u_qalla|vm.f.-.fs وَرَعُهُ|u_wara|fa.n.p مَاتَ|p_mata|vm.f.-.fj قَلْبُهُ|q_qalb|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh مَاتَ|p_mata|vm.f.-.fs قَلْبُهُ|q_qalb|fa.n.p دَخَلَ|dakhala|vm.f.hw.fj النَّارَ|q_nar|dakhala_obj_t|(دَخَلَ) .",
       $u(), $r()),
     QS("يَا|ya|ya بُنَيَّ|p_bunayy|p_munada_bunayy ، مَنْ|b_man_sh|q_man_sh نَظَرَ|p_nazara|vm.f.hw.fs فِي|q_fi|q_hj عُيُوبِ|b_ayb|mj.n.m|(نَظَرَ) النَّاسِ|q_nas|mi.n ثُمَّ|p_thumma|p_thumma رَضِيَهَا|u_radiya|vm.f.hw.-.o لِ+|q_li|q_hj نَفْسِهِ|p_nafs|mj.n.p|(رَضِيَ) فَ+|q_fa|p_fa_sh ذَاكَ|q_dhaka|is.s.mb هُوَ|huwa|q_fasl الْأَحْمَقُ|p_ahmaq|kh.n بِ+|bi|q_b_ba_z عَيْنِهِ|q3e_ayn_t|u_bi_ayn|الْأَحْمَقُ ،",
       $u(), $r()),
