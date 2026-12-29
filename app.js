@@ -2006,7 +2006,7 @@ function balHTML(l) {
 /* Русчада «Мабдаъул қироат» китоби йўқ: китоб хатоси ҳақидаги изоҳларда ru ёзилмайди, улар русчада чиқмайди; қолгани («Примечания») турсиз кўрсатилади */
 const pgN = (p, nb) => S.lang === "ru" && (nb || !SOLO) ? "" : `${esc(T("pageN"))}: ${p} · `; /* ўзбекча китобларнинг бети русчада керак эмас */
 const corrOf = (l) => (l.corr || []).filter((c) => S.lang !== "ru" || c.ru);
-function corrHTML(l, a) { return (a || corrOf(l)).map((c) => `<div class="cr">${S.lang === "ru" ? "" : `<div class="h"><span class="${c.t === "new" ? "nw" : ""}">${esc(L(CT[c.t]))}</span></div>`}<p>${lnk(arMix(L(c)), l.id)}</p></div>`).join(""); }
+function corrHTML(l, a) { return (a || corrOf(l)).map((c) => `<div class="cr">${S.lang === "ru" ? "" : `<div class="h"><span class="${c.t === "new" ? "nw" : ""}">${esc(L(CT[c.t]))}</span></div>`}${L(c).split("{¶}").map((x) => `<p>${lnk(arMix(x), l.id)}</p>`).join("")}</div>`).join(""); }
 /* «Китобдан фарқлар» пардаси (қироат дарслари). Ўзимизнинг китоб чиққанда KFARQ = false қилинса, парда ҳамма дарсда йўқолади */
 const KFARQ = true;
 /* Дарс охири: аввал қоидалар (ўқувчига керагидан бошлаб), кейин таҳлил ва китобдан фарқлар — алоҳида сарлавҳа остида */
