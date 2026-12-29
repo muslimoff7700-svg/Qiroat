@@ -304,7 +304,8 @@ const showCases = (l) => lpart(l) < CASE_TO.part || (lpart(l) === CASE_TO.part &
 const fill = (s, tq, tk) => (/^\(.*\)$/.test(tq || "") ? s.replace(/\(\{tq\}\)/g, "{tq}") : s).replace(/\{tq\}/g, (tq || "هُوَ").replace(/[¹²³⁴]/g, "")).replace(/\{tk\}/g, (tk || "…").replace(/_/g, " "));
 /* arMix + **қора ёзув** */
 /* ۞сифат маъмул۩ — 18 ҳолатдаги аҳсан мисол, тоифа рангида; белгилар араб блокидан, шунинг учун гап бўлинмайди ва сўз тартиби бузилмайди */
-function bMix(s) { if (String(s).includes("۞")) return bMix(String(s).replace(/۞/g, "ۖ").replace(/۩/g, "ۗ")).replace(/ۖ(\S+) (\S+?)ۗ/g, '<span class="hxi hs-a">$1 <b>$2</b></span>'); return arMix(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+function bMix(s) { if (String(s).includes("۞")) return bMix(String(s).replace(/۞/g, "ۖ").replace(/۩/g, "ۗ")).replace(/ۖ(\S+) (\S+?)ۗ/g, '<span class="hxi hs-a">$1 <b>$2</b></span>'); if (String(s).includes("〔")) return String(s).split(/〔(.+?)〕/).map((x, i) => (i % 2 ? `<span class="ar exl" lang="ar" dir="rtl">${esc(x).replace(/⟦(.+?)⟧/g, "<b>$1</b>")}</span>` : bMix(x))).join(""); /* 〔…〕 — арабча мисол (бўлинмайди), ичида ⟦…⟧ — ажратилган бўлак */
+  return arMix(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
 /* қавсли ёки «…» ли арабча гап битта бўлак: акс ҳолда бўлаклари чапдан ўнгга терилиб, тескари ўқилади */
 function arMix(s) { return esc(s).replace(/((?:\([؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?\)\s+(?=[؀-ۿ]))?[؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?(?:\s+\([؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?\)\s+[؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?|\s*(?:…|\.\.\.)\s*[؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?)*!?)/g, '<span class="ar" lang="ar">$1</span>'); }
 
@@ -1967,7 +1968,7 @@ function openSheet(html) { QW = null; sheet.querySelector(".shin").innerHTML = h
 function closeSheet() { QW = null; tgSyncLater(); sheet.classList.remove("open"); bd.classList.remove("open"); sheet.setAttribute("aria-hidden", "true"); V.sel = null; document.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on")); MUTX = null; markMut(); }
 function refBtn(k) {
   const r = K[k]; if (!r) return "";
-  return `<div class="ref"><button data-ref><span>${esc(T("basis"))}: <b>${esc(L(SRC[r.s]))}</b>${r.p ? `, ${esc(r.p)}-${esc(T("page"))}` : ""}</span><span>＋</span></button><div class="rq"><p class="ar" lang="ar">${esc(r.ar)}</p><p>${arMix(L(r))}</p>${r.u ? `<a href="${r.u}" target="_blank" rel="noopener">${esc(r.up ? LL(`Бошқа нашрда очиш (${r.up}-бет)`, `Открыть в другом издании (с. ${r.up})`) : /shamela|aljam3/.test(r.u) ? T("open") : LL("Сайтда очиш", "Открыть на сайте"))} ↗</a>` : ""}</div></div>`;
+  return `<div class="ref"><button data-ref><span>${esc(T("basis"))}: <b>${esc(L(SRC[r.s]))}</b>${r.p ? `, ${esc(r.p)}-${esc(T("page"))}` : ""}</span><span>＋</span></button><div class="rq">${r.ar.split("{¶}").map((x) => `<p class="ar" lang="ar">${esc(x)}</p>`).join("")}${L(r).split("{¶}").map((x) => `<p>${bMix(x)}</p>`).join("")}${r.u ? `<a href="${r.u}" target="_blank" rel="noopener">${esc(r.up ? LL(`Бошқа нашрда очиш (${r.up}-бет)`, `Открыть в другом издании (с. ${r.up})`) : /shamela|aljam3/.test(r.u) ? T("open") : LL("Сайтда очиш", "Открыть на сайте"))} ↗</a>` : ""}</div></div>`;
 }
 /* Манбалар: битта бўлса — ўзи, кўп бўлса — битта ёпиқ парда ичида */
 /* «Дурусул балоға» иқтибослари текширилган онлайн нашрлар: калит:бет. Нашри бошқа — бети китобникидан фарқ қилади, шунинг учун ҳаволада ўз бети ёзилади (up) */
