@@ -304,9 +304,25 @@ const showCases = (l) => lpart(l) < CASE_TO.part || (lpart(l) === CASE_TO.part &
 const fill = (s, tq, tk) => (/^\(.*\)$/.test(tq || "") ? s.replace(/\(\{tq\}\)/g, "{tq}") : s).replace(/\{tq\}/g, (tq || "هُوَ").replace(/[¹²³⁴]/g, "")).replace(/\{tk\}/g, (tk || "…").replace(/_/g, " "));
 /* arMix + **қора ёзув** */
 /* ۞сифат маъмул۩ — 18 ҳолатдаги аҳсан мисол, тоифа рангида; белгилар араб блокидан, шунинг учун гап бўлинмайди ва сўз тартиби бузилмайди */
-function bMix(s) { if (String(s).includes("۞")) return bMix(String(s).replace(/۞/g, "ۖ").replace(/۩/g, "ۗ")).replace(/ۖ(\S+) (\S+?)ۗ/g, '<span class="hxi hs-a">$1 <b>$2</b></span>'); return arMix(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
-/* қавсли ёки «…» ли арабча гап битта бўлак: акс ҳолда бўлаклари чапдан ўнгга терилиб, тескари ўқилади */
-function arMix(s) { return esc(s).replace(/((?:\([؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?\)\s+(?=[؀-ۿ]))?[؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?(?:\s+\([؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?\)\s+[؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?|\s*(?:…|\.\.\.)\s*[؀-ۿ](?:[؀-ۿ\s]*[؀-ۿ])?)*!?)/g, '<span class="ar" lang="ar">$1</span>'); }
+function bMix(s) { if (String(s).includes("۞")) return bMix(String(s).replace(/۞/g, "ۖ").replace(/۩/g, "ۗ")).replace(/ۖ(\S+) (\S+?)ۗ/g, '<span class="hxi hs-a">$1 <b>$2</b></span>'); if (String(s).includes("〔")) return String(s).split(/〔(.+?)〕/).map((x, i) => (i % 2 ? `<span class="ar exl" lang="ar" dir="rtl">${esc(x).replace(/⟦(.+?)⟧/g, "<b>$1</b>")}</span>` : bMix(x))).join(""); /* 〔…〕 — арабча мисол (бўлинмайди), ичида ⟦…⟧ — ажратилган бўлак */
+  s = arJoin(esc(s).replace(/\*\*(.+?)\*\*/g, "\uE000$1\uE000")); let on = false, o = "", p = 0; /* \uE000 — қора ёзув чегараси: арабча гапни бўлмайди */
+  const bw = (t) => arUn(t.split("\uE000").map((x, k) => { if (k) on = !on; return x && on ? `<b>${x}</b>` : x; }).join(""));
+  for (const m of s.matchAll(ARR)) { o += bw(s.slice(p, m.index)) + `<span class="ar" lang="ar">${bw(m[0])}</span>`; p = m.index + m[0].length; } return o + bw(s.slice(p)); }
+/* Арабча гап битта бўлак бўлиб чиқади: бўлинса, бўлаклари чапдан ўнгга терилиб, тескари ўқилади («قُلْتُ: أَنَا تِلْمِيذٌ» → «أَنَا تِلْمِيذٌ» олдинда).
+   Гап ичидаги белги вақтинча \uE001… га айланади (arJoin), ARR уни ажратмайди, arUn қайтаради. Рўйхат ва «сўз: изоҳ» бўлаклари бирлашмайди */
+const ARP = ":!«».–—/=→…", ARR = /(?:\uE00B[\s\uE000]*)?(?:\([؀-ۿ](?:[؀-ۿ\s\uE000-\uE00F]*[؀-ۿ])?\)\s*(?=[ء-ۿ]))?[ء-ۿ](?:[؀-ۿ\s\uE000-\uE00F]*[؀-ۿ\uE004])?(?:[\s\uE000]*\([؀-ۿ](?:[؀-ۿ\s\uE000]*[؀-ۿ])?\)[\s\uE000]*[ء-ۿ](?:[؀-ۿ\s\uE000-\uE00F]*[؀-ۿ\uE004])?|\([؀-ۿ]+\)|[\s\uE000]*(?:…|\.\.\.)[\s\uE000]*[؀-ۿ](?:[؀-ۿ\s\uE000-\uE00F]*[؀-ۿ\uE004])?)*(?:[\s\uE000]*(?:…|\.\.\.)(?![\s\uE000]+[А-ЯЎҚҒҲA-Z]))?!?/g;
+const arEnc = (t) => t.replace(/[:!«».–—/=→…]/g, (c) => String.fromCharCode(0xE001 + ARP.indexOf(c))), arUn = (t) => t.replace(/[\uE001-\uE00F]/g, (c) => { const x = ARP[c.charCodeAt(0) - 0xE001]; return x === "→" ? "←" : x; });
+/* қавл феъли ёки «яъни»: кейинги гап шу гапнинг ичида */
+const ARQ = /(?:^|\s)[وف]?(?:قال|قالا|قالوا|قالت|قلت|قلنا|قيل|يقول|تقول|يقولون|يقال|قل|تقل|اقول|اجاب|اجابت|سال|سالت|صرخ|نادى|يعني|معناه|المراد|اللغة|ركنان)(?:\s|$)|(?:^|\s)اي$/;
+function arJoin(s) { const A = "[؀-ۿ](?:[؀-ۿ\\s\\uE000]*[؀-ۿ])?";
+  s = s.replace(new RegExp(`«(?:…|\\.\\.\\.)?\\s*${A}(?:\\s*(?:[:!.…]|\\.\\.\\.)\\s*${A})+[.!…]*»`, "g"), (m) => "«" + m.slice(1, -1).replace(/(\.{2,}|…)|[:!.](?=[\s\uE000]*[ء-ۿ])/g, (c, d) => d || arEnc(c)) + "»");
+  s = s.replace(new RegExp(`(${A})([\\s\\uE000]*:[\\s\\uE000]*)(?:(?=[؀-ۿ])|«(${A})»)`, "g"), (m, l, c, q) => { const w = strip(l.replace(/\uE000/g, "")).replace(/[أإآٱ]/g, "ا"); return ARQ.test(w) && !/أَي[\u064B-\u0650]*\u0651[\u064B-\u0650]*\s*$/.test(l) ? arEnc(m) : m; });
+  s = s.replace(new RegExp(`؟[\\s\\uE000]*[–—][\\s\\uE000]*${A}(?![\\s\\uE000–—؀-ۿ]*[A-Za-zА-яЁёЎўҚқҒғҲҳ])`, "g"), (m) => (/؟\s*$/.test(m) ? m : arEnc(m))); /* савол — жавоб */
+  s = s.replace(/([«(→][\s\uE000]*|:[\s\uE000]+)(?:…|\.\.\.)([\s\uE000]*)(?=[ء-ۿ])/g, "$1\uE00B$2"); /* «… مُضِرَّةٌ»: бошидаги «…» ҳам гапники */
+  s = s.replace(/([؀-ۿ])!(\s+)(?=[؀-ۿ])/g, (m) => arEnc(m));
+  s = s.replace(new RegExp(`${A}(?:\\s*[–—/=→]\\s*${A})+`, "g"), (z) => { const c0 = (z.match(/^[^،=]*[–—]\s*(?=.*=)/) || [""])[0], m = z.slice(c0.length), x = m.split(/[–—/=→]/); /* «صُبْحٌ — صَبَاحًا = فَعَالًا»: биринчиси алоҳида */ return x.slice(1, -1).some((t) => /،/.test(t) || (x.length === 3 && /^\s*وَ\S+ /.test(t))) || (x.length === 2 && /[–—]/.test(m) && /^\s*[وف]َ/.test(x[1]) && x.every((t) => t.trim().split(/\s+/).length > 2)) ? c0 + arEnc(m) : z; });
+  return s; }
+function arMix(s) { return arUn(arJoin(esc(s)).replace(ARR, '<span class="ar" lang="ar">$&</span>')); }
 
 /* ---------- v22: мутааллақ — жор-мажрур ва зарф қаерга боғланган (стрелка билан) ---------- */
 let MUTX = null;
@@ -1305,11 +1321,21 @@ NAHV.lessons.forEach((l) => { const sents = [];
   l.sum.forEach((p) => (String(p.uz || p.ru).match(/\{@(\w+)\}/g) || []).forEach((m) => { const id = m.slice(2, -1); if (NS[id]) sents.push([`s:${id}`, NS[id].split(" ")]); }));
   l.ex.forEach((e, ei) => { e._sid = `nahv-${l.n}:${ei}`; (e.irb || []).forEach((t, si) => sents.push([`x:${e._sid}:${si}`, t.split(" ")])); });
   l.ex.forEach((e) => { if (e.type === "irb") e._sents = e.irb && l.n > 8 ? e.irb.map((t, si) => [`x:${e._sid}:${si}`, t.split(" ")]) : sents; }); });
+/* {…} билан ажратилган битта гап («{قَالَ}: {أَنَا طَالِبٌ}», «{وَ}({قَامَ}) {عَمْرٌو}»): arMix уни битта бўлак деб билса, умумий RTL қобиққа олинади. 1 — бошланиши, 2 — охири */
+function arjOf(P) { const J = {}, w = (p) => (/^\{~?[^|#!@~}]+\}$/.test(p || "") ? p.replace(/[{}~]/g, "") : null);
+  for (let i = 1; i < P.length; i += 2) { if (w(P[i]) == null) continue; let n = i, t = w(P[i]); const E = [];
+    while (w(P[n + 2]) != null && n - i < 14 && /[^\s،]/.test(P[n + 1] + (/^و[\u064B-\u0652]*[ء-ي]/.test(w(P[n + 2])) && / /.test(w(P[i])) && !P[n + 1].trim() && P[n + 1] ? "+" : "")) && !/[^\s()«»:!…–—.=→]/.test(P[n + 1])) { t += P[n + 1] + w(P[n + 2]); n += 2; E.push([n, t]); }
+    const e = E.reverse().find(([, x]) => /^<span[^>]*>[^<]*<\/span>$/.test(arMix(x))); if (e) { J[i] = 1; J[e[0]] = 2; i = e[0]; } }
+  return J; }
 function inlineAr(s) { if (String(s).includes("{;}")) return String(s).split("{;}").map((x) => `<span class="nwr">${inlineAr(x)}</span>`).join(""); // {ар|вазн} белгиси
-  const parts = String(s).split(/(\{[^}]+\})/);
-  return parts.map((p) => { const fx = p.match(/^\{!(\w+)\}$/); if (fx) return fxMark(fx[1]); const rl = p.match(/^\{#(\w+)\}$/); if (rl) return rulChip(rl[1]); const pl = p.match(/^\{~([^}]+)\}$/); if (pl) return `<span class="jw" lang="ar" dir="rtl">${esc(pl[1])}</span>`; const ns = p.match(/^\{@(\w+)\}$/); if (ns && NS[ns[1]]) return nSent(`s:${ns[1]}`, NS[ns[1]].split(" ")); const m = p.match(/^\{([^|}]+)(?:\|([^|}]+))?(\|=)?\}$/); if (!m) return esc(p); const [, w, wz, eq] = m;
+  const parts = String(s).split(/(\{[^}]+\})/), J = arjOf(parts);
+  return parts.map((p, i) => { let el = ""; /* «{كَانَ يَجِبُ عَلَيْكَ} …»: «…» ҳам гапники */
+    if (i % 2 && /^\{~?[^|#!@~}]*[ء-ي][^|#!@}]*\}$/.test(p) && !(J[i] === 1) && (J[i] || !inJ(i))) { const m = parts[i + 1].match(/^(\s*(?:…|\.\.\.)!?)(?!\s+[А-ЯЎҚҒҲA-Z])/); if (m && (parts[i + 1].length > m[0].length || i + 2 >= parts.length)) { el = m[1]; parts[i + 1] = parts[i + 1].slice(el.length); } }
+    return (J[i] === 1 || (el && !J[i]) ? `<span class="arj" dir="rtl">` : "") + one(p) + el + (J[i] === 2 || el ? "</span>" : ""); }).join("");
+  function inJ(i) { for (let k = i; k > 0; k -= 2) { if (J[k] === 2) return false; if (J[k] === 1) return true; } return false; }
+  function one(p) { const fx = p.match(/^\{!(\w+)\}$/); if (fx) return fxMark(fx[1]); const rl = p.match(/^\{#(\w+)\}$/); if (rl) return rulChip(rl[1]); const pl = p.match(/^\{~([^}]+)\}$/); if (pl) return `<span class="jw" lang="ar" dir="rtl">${esc(pl[1])}</span>`; const ns = p.match(/^\{@(\w+)\}$/); if (ns && NS[ns[1]]) return nSent(`s:${ns[1]}`, NS[ns[1]].split(" ")); const m = p.match(/^\{([^|}]+)(?:\|([^|}]+))?(\|=)?\}$/); if (!m) return esc(p); const [, w, wz, eq] = m;
     const jw = `<span class="jw" lang="ar" dir="rtl" data-jw="${esc(w)}" data-jz="${esc(wz || "")}">${wz ? colorWazn(w, wz) : esc(w)}</span>`;
-    return eq && wz ? `<span class="jwp" lang="ar" dir="rtl">${jw}<span class="jeq">=</span><span class="jz">${esc(wz)}</span></span>` : jw; }).join("");
+    return eq && wz ? `<span class="jwp" lang="ar" dir="rtl">${jw}<span class="jeq">=</span><span class="jz">${esc(wz)}</span></span>` : jw; }
 }
 
 /* >>mhz — «Эъроб» ёқилганда гап ичида маҳзуф сўзлар қавсда чиқади. mzAll(дарс, гап) → [{i, a, w, k, …}]: i — токен, a — ундан кейин (1) ёки олдин (0) */
@@ -1967,7 +1993,7 @@ function openSheet(html) { QW = null; sheet.querySelector(".shin").innerHTML = h
 function closeSheet() { QW = null; tgSyncLater(); sheet.classList.remove("open"); bd.classList.remove("open"); sheet.setAttribute("aria-hidden", "true"); V.sel = null; document.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on")); MUTX = null; markMut(); }
 function refBtn(k) {
   const r = K[k]; if (!r) return "";
-  return `<div class="ref"><button data-ref><span>${esc(T("basis"))}: <b>${esc(L(SRC[r.s]))}</b>${r.p ? `, ${esc(r.p)}-${esc(T("page"))}` : ""}</span><span>＋</span></button><div class="rq"><p class="ar" lang="ar">${esc(r.ar)}</p><p>${arMix(L(r))}</p>${r.u ? `<a href="${r.u}" target="_blank" rel="noopener">${esc(r.up ? LL(`Бошқа нашрда очиш (${r.up}-бет)`, `Открыть в другом издании (с. ${r.up})`) : /shamela|aljam3/.test(r.u) ? T("open") : LL("Сайтда очиш", "Открыть на сайте"))} ↗</a>` : ""}</div></div>`;
+  return `<div class="ref"><button data-ref><span>${esc(T("basis"))}: <b>${esc(L(SRC[r.s]))}</b>${r.p ? `, ${esc(r.p)}-${esc(T("page"))}` : ""}</span><span>＋</span></button><div class="rq">${r.ar.split("{¶}").map((x) => `<p class="ar" lang="ar">${esc(x)}</p>`).join("")}${L(r).split("{¶}").map((x) => `<p>${bMix(x)}</p>`).join("")}${r.u ? `<a href="${r.u}" target="_blank" rel="noopener">${esc(r.up ? LL(`Бошқа нашрда очиш (${r.up}-бет)`, `Открыть в другом издании (с. ${r.up})`) : /shamela|aljam3/.test(r.u) ? T("open") : LL("Сайтда очиш", "Открыть на сайте"))} ↗</a>` : ""}</div></div>`;
 }
 /* Манбалар: битта бўлса — ўзи, кўп бўлса — битта ёпиқ парда ичида */
 /* «Дурусул балоға» иқтибослари текширилган онлайн нашрлар: калит:бет. Нашри бошқа — бети китобникидан фарқ қилади, шунинг учун ҳаволада ўз бети ёзилади (up) */
