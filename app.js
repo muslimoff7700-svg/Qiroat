@@ -1154,10 +1154,11 @@ const jplTag = (z) => { const p = JPS[z.pl]; return p ? `<span class="jpt jpt-${
 /* битта жумланинг қатори: матни, ўрни (белги), ўзбекча изоҳ ва арабча эъроб */
 const jplRow = (ts, z, me, on) => `<li${on ? ' class="on"' : ""}><div class="jpw" lang="ar">${jplW(ts, z, me)}</div><p>${jplTag(z)}${z.uz ? arMix(LL(z.uz, z.ru)) : ""}</p><p class="ar jpa" lang="ar">${esc(z.ar)}</p></li>`;
 const JPQ = ({ uz: "Қавсдаги сўз — тушиб қолгани. «…» — ўртасида ё охирида бошқа жумла бор.", ru: "Слово в скобках опущено. «…» — внутри или в конце стоит другое предложение." });
-function jplCard(X) { const A = jplAll(X.li, X.si); if (!A || !A.a.length) return ""; const me = A.a.find((z) => z.i === X.ti), In = A.a.filter((z) => z.u.includes(X.ti)).sort((a, b) => a.u.length - b.u.length || b.i - a.i)[0], Bn = me || In ? [] : A.a.filter((z) => z.tg === X.ti), row = (z) => jplRow(A.ts, z, X.ti, z === In);
+/* alt — иккинчи эъроблар: асосий эъробнинг тагида, «Гапдаги ҳамма жумлалар» пардасидан олдин туради */
+function jplCard(X, alt = "") { const A = jplAll(X.li, X.si); if (!A || !A.a.length) return alt; const me = A.a.find((z) => z.i === X.ti), In = A.a.filter((z) => z.u.includes(X.ti)).sort((a, b) => a.u.length - b.u.length || b.i - a.i)[0], Bn = me || In ? [] : A.a.filter((z) => z.tg === X.ti), row = (z) => jplRow(A.ts, z, X.ti, z === In);
   let h = ""; if (!me && In) h += `<div class="mtb jpb"><p class="mtl">${esc(LL("Бу сўз кирган жумланинг эъробдаги ўрни", "Место в и‘рабе предложения с этим словом"))}</p><ul class="jpl">${row(In)}</ul></div>`;
   else if (Bn.length) h += `<div class="mtb jpb"><p class="mtl">${esc(LL("Бу сўзга боғлиқ жумлаларнинг эъробдаги ўрни", "Место в и‘рабе предложений, связанных с этим словом"))}</p><ul class="jpl">${Bn.map(row).join("")}</ul></div>`;
-  if (A.a.length > 1) h += rqBox(esc(LL(`Гапдаги ҳамма жумлалар ва ўрни (${A.a.length})`, `Все предложения внутри фразы и их место (${A.a.length})`)), `<ul class="jpl">${A.a.map(row).join("")}</ul><p class="note">${esc(L(JPQ))}</p>${refBtn("mahall")}`); return h; }
+  h += alt; if (A.a.length > 1) h += rqBox(esc(LL(`Гапдаги ҳамма жумлалар ва ўрни (${A.a.length})`, `Все предложения внутри фразы и их место (${A.a.length})`)), `<ul class="jpl">${A.a.map(row).join("")}</ul><p class="note">${esc(L(JPQ))}</p>${refBtn("mahall")}`); return h; }
 /* дарснинг ҳамма жумлалари (матн остидаги парда); рўйхат парда очилганда тузилади (jplFill) */
 const jplLes = (l) => `<details class="pinfo jpls" data-jpl="${l.id}"><summary>${esc(LL("Дарсдаги ҳамма жумлалар ва эъробдаги ўрни", "Все предложения урока и их место в и‘рабе"))}</summary><div class="jplb"></div></details>`;
 function jplFill(d) { const b = d.querySelector(".jplb"), l = LESSONS.find((x) => x.id === +d.dataset.jpl); if (!b || !l || b.firstChild) return; const n = {}; let all = 0, h = "";
@@ -2177,7 +2178,7 @@ function cardHTML(t, dk) {
     h += balCard(MUTX, t);
   } else if (tab === "n") {
     h += `<div class="irb" lang="ar">${esc(fill(ir.ar, t.tq, t.tk) + (MUTX ? jplAr(MUTX) : ""))}</div><p>${arMix(fill(L(ir), t.tq, t.tk))}</p>`;
-    /* Тартиб: аввал асосий эъроб тўлиқ (изоҳи, стрелкалари, жумласи, манбаси), иккинчи эъроблар (A) — энг охирида */
+    /* Тартиб: аввал асосий эъроб (изоҳи, стрелкалари, жумласи), унинг тагида иккинчи эъроблар (A), кейин гапдаги ҳамма жумлалар, ҳаволалар ва манбалар */
     let A = "";
     if (t.ra && /^mudari/.test(ir.r || "")) A += `<div class="alt2 hi"><b>${esc(LL("Иккинчи эъроби: рафъ", "Второй и‘раб: раф‘"))}</b><div class="irb ira" lang="ar">${esc(`وَيَجُوزُ: (${t.ra}) بِالرَّفْعِ عَلَى الِاسْتِئْنَافِ، فَتَكُونُ الْجُمْلَةُ اسْتِئْنَافِيَّةً لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ`)}</div><p>${arMix(LL(`Қавс ичидаги (${t.ra}) — рафъ билан ўқилиши ҳам жоиз: унда бу буйруқнинг жавоби эмас, янги гап (истиъноф) бўлади ва эъробда ўрни бўлмайди.`, `В скобках (${t.ra}) — допустимо и чтение с рафом: тогда это не ответ на повеление, а новое предложение (исти'наф), не имеющее места в и'рабе.`))}</p></div>`;
     if (t && MUTX) { h += ishtCard(MUTX) + ishnCard(MUTX); A += ishtAlt(MUTX); }
@@ -2185,8 +2186,8 @@ function cardHTML(t, dk) {
     if (t && MUTX) h += mubWhyCard(MUTX);
     if (t && MUTX) h += sakCard(MUTX) + nhtCard(MUTX);
     if (t && MUTX) { const ia = irAlt(MUTX); A += istAlt(MUTX) + ia + (!ALTX[`${MUTX.li}:${MUTX.si}:${MUTX.ti}`] && /ҳол|наът|сифат|халь|на‘т|на'т/.test(ia) ? "" : hsAlt(MUTX)); h += gmCard(MUTX, t); }
-    if (t && MUTX) h += mutCard(MUTX) + relCard(MUTX) + mubCard(MUTX) + amlCard(MUTX) + mhfCard(MUTX) + jmCard(MUTX) + jplCard(MUTX);
-    h += `<div class="row" style="margin-top:12px">${refChips("nahv", nahvRefs(ir, t).filter((n) => !(h + A).includes(`data-go="nahv-${n}"`)))}</div>` + srcBox(ir.k) + A; // вазифаси эъроб матнида айтилган: алоҳида қатор қилинмайди
+    if (t && MUTX) h += mutCard(MUTX) + relCard(MUTX) + mubCard(MUTX) + amlCard(MUTX) + mhfCard(MUTX) + jmCard(MUTX) + jplCard(MUTX, A); else h += A;
+    h += `<div class="row" style="margin-top:12px">${refChips("nahv", nahvRefs(ir, t).filter((n) => !h.includes(`data-go="nahv-${n}"`)))}</div>` + srcBox(ir.k); // вазифаси эъроб матнида айтилган: алоҳида қатор қилинмайди
   } else {
     const hw = !t && !(s.il || []).some((x) => x.k === "amr" && x.f === "amr" && /^[يت]/.test(x.a)) ? "" : hwaCard(dk, t); if (t) h += hw;
     h += `<dl class="kv">`;
@@ -5293,7 +5294,7 @@ function ishtBox(o, ts) { const V = nf(ts[o.vi].w), p = /p$/.test(o.t), tl = /^a
       : LL(`**2) Насб ҳам жоиз:** ${o.a}. Унда у тушган феълнинг мафъули бўлади: ${un}. ${p ? "Замир ҳарфи жар билан келгани учун маъноси яқин феъл тақдир қилинади." : "Ўша феълни айтиб бўлмайди, чунки кейинги феъл уни билдириб турибди."}`, `**2) Насб тоже допустим:** ${o.a}. Тогда это мафъуль опущенного глагола: ${un}. ${p ? "Местоимение пришло через предлог, поэтому подразумевают близкий по смыслу глагол." : "Произнести этот глагол нельзя: на него уже указывает следующий."}`)); }
   return nhBox(LL("Иштиғол: феъл замир билан банд", "Иштигаль: глагол занят местоимением"), `<span>${esc(nm)}</span><i>←</i><span class="red">${esc(V)}${p ? " " + esc(o.z) : ""}</span>`, P.concat(ishtRule().split("{¶}")), ["ishtighal", "ishtighal_aq", "ishtighal_raf", "ishtighal_shart", "ishtighal_sadr"].concat(o.t === "m" ? ["ishtighal_nfy"] : [], o.q ? [o.q.k] : []), `<div class="row">${refChips("nahv", [18])}</div>`); }
 /* Иштиғолга ишора: эъроб матнининг остида, очиқ кўринади (исм, феъл ва ҳарфи жар карточкасида); қоидаси — ishtBox пардасида */
-/* иштиғолдаги исмнинг иккинчи эъроби — карточка охирида, бошқа иккинчи эъроблар билан бирга */
+/* иштиғолдаги исмнинг иккинчи эъроби — асосийсининг тагида, бошқа иккинчи эъроблар билан бирга */
 function ishtAlt(M) { const o = ISHT[`${M.li}:${M.si}:${M.ti}`]; if (!o || M.ti >= o.vi) return ""; const tl = /^a/.test(o.t);
   return o.t === "n" ? altBox(LL("Иккинчи эъроби: рафъ", "Второй и‘раб: раф‘"), "الرَّفْعُ عَلَى الِابْتِدَاءِ", [LL("Рафъ ҳам жоиз: унда у мубтадо, кейинги феъл жумласи — хабари бўлади.", "Допустим и раф‘: тогда это мубтада, а следующее глагольное предложение — его хабар.")], [])
     : altBox(LL("Иккинчи эъроби: насб", "Второй и‘раб: насб"), `النَّصْبُ: (${o.a}) مَفْعُولٌ بِهِ لِفِعْلٍ مَحْذُوفٍ يُفَسِّرُهُ الْمَذْكُورُ بَعْدَهُ، تَقْدِيرُهُ (${o.v})`, [LL(`Насб ҳам жоиз${tl ? " (буйруқ ва қайтариқдан олдин ҳатто афзал)" : o.t === "m" ? " (инкордан кейин ҳатто афзал)" : ""}: унда ${o.a} — тушган феълнинг мафъули.`, `Допустим и насб${tl ? " (перед повелением и запретом даже лучше)" : o.t === "m" ? " (после отрицания даже лучше)" : ""}: тогда ${o.a} — мафъуль опущенного глагола.`)], []); }
