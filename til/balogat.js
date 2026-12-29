@@ -1553,7 +1553,7 @@ LESSONS.push(
       QS("وَ+|q_wa|q_wa مِنْهَا|q_min|jdm : ذِكْرُ|q_dhikr|mbm.n.m الْعَامِّ|b_amm|mi.n بَعْدَ|p_bada|zf.n.m|(ذِكْرُ) الْخَاصِّ|b_khass|mi.n ، كَ+|p_ka|bi_ka_kh قَوْلِهِ|q_qawl|bi_mj_ka_pr|ذَلِكَ تَعَالَى|q_taala|q_taala :",
         $u(),
         $r()),
-      QB(QS("رَبِّ|q2c_rabb|bi_rabbi اغْفِرْ|q3d_ghafara|va.s.ht لِي|q_li|jd|(اغْفِرْ) وَ+|q_wa|q_wa لِ+|q_li|q_hj وَالِدَيَّ|p_walid|mj.2.p|(اغْفِرْ) وَ+|q_wa|q_wa لِ+|q_li|q_hj مَنْ|b_man_mws|mw.s.mj|(اغْفِرْ) دَخَلَ|dakhala|vm.f.hw.sl بَيْتِيَ|bayt|mf.M.p مُؤْمِنًا|q_mumin|hlf.n|دَخَلَ وَ+|q_wa|q_wa لِلْمُؤْمِنِينَ|q_mumin|l:mj.j|(اغْفِرْ) وَ+|q_wa|q_wa الْمُؤْمِنَاتِ|q_mumin|mti.n|لِلْمُؤْمِنِينَ .",
+      QB(QS("رَبِّ|q2c_rabb|bi_rabbi اغْفِرْ|q3d_ghafara|va.s.ht لِي|q_li|jd|(اغْفِرْ) وَ+|q_wa|q_wa لِ+|q_li|q_hj وَالِدَيَّ|p_walid|mj.2.p|(اغْفِرْ) وَ+|q_wa|q_wa لِ+|q_li|q_hj مَنْ|b_man_mws|mw.s.mj|(اغْفِرْ) دَخَلَ|dakhala|vm.f.hw.sl بَيْتِيَ|bayt|dakhala_obj_ya|(دَخَلَ) مُؤْمِنًا|q_mumin|hlf.n|دَخَلَ وَ+|q_wa|q_wa لِلْمُؤْمِنِينَ|q_mumin|l:mj.j|(اغْفِرْ) وَ+|q_wa|q_wa الْمُؤْمِنَاتِ|q_mumin|mti.n|لِلْمُؤْمِنِينَ .",
         $u(),
         $r()), [
         BN("لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ", "it_amm", $u(), $r(), ["db_itnab_1"])]),
@@ -3430,7 +3430,7 @@ LESSONS.push(
       $u(), $r()),
       [BN("السَّاعَةَ", "al_dhikri", $u(), $r(), ["db_al_ahd"]),
         BN("الرَّسُولَ", "al_ilmi", $u(), $r(), ["db_al_ahd"])]),
-    QB(QS("ادْخُلِ|dakhala|va.k.ht السُّوقَ|p_suq|mf.n ، وَ+|q_wa|q_wa اشْتَرِ|p_ishtara|va.h.ht اللَّحْمَ|lahm|mf.n . زَيْدٌ|b_zayd|mb.n الشُّجَاعُ|shuja|kh.n ،",
+    QB(QS("ادْخُلِ|dakhala|va.k.ht السُّوقَ|p_suq|dakhala_obj_t|(ادْخُلِ) ، وَ+|q_wa|q_wa اشْتَرِ|p_ishtara|va.h.ht اللَّحْمَ|lahm|mf.n . زَيْدٌ|b_zayd|mb.n الشُّجَاعُ|shuja|kh.n ،",
       $u(), $r()),
       [BN("ادْخُلِ السُّوقَ", "al_fard", $u(), $r(), ["db_al_jins"]),
         BN("زَيْدٌ الشُّجَاعُ", "al_qasr", $u(), $r(), ["db_al_qasr"])]),
