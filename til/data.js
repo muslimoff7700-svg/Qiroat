@@ -17647,9 +17647,9 @@ LESSONS.push({
   text: [
     QS("ثَلَاثَةُ|thalatha|q_b_kh_hdf_mud|هَذِهِ كُتُبٍ|kitab|q_b_tamyiz_mj .", $u(), $r()),
     QS("تِسْعَةُ|tisa|q_b_kh_hdf_mud|هَذِهِ أَقْلَامٍ|qalam|q_b_tamyiz_mj .", $u(), $r()),
-    QS("عَشَرَةُ|q_ashara|q_b_kh_hdf_mud|هَذِهِ كَرَارِيسَ|kurrasa|q_b_tamyiz_mj_gm .", $u(), $r(), ["q1-21b"]),
+    QS("عَشْرُ|q_ashara|q_b_kh_hdf_mud|هَذِهِ كَرَارِيسَ|kurrasa|q_b_tamyiz_mj_gm .", $u(), $r(), ["q1-21b"]),
     QS("خَمْسَةُ|khamsa|q_b_kh_hdf_mud|هَذِهِ أَلْوَاحٍ|lawh|q_b_tamyiz_mj .", $u(), $r()),
-    QS("سَبْعَةُ|sabaa|q_b_kh_hdf_mud|هَذِهِ مَسَاطِرَ|mistara|q_b_tamyiz_mj_gm .", $u(), $r(), ["q1-21b"]),
+    QS("سَبْعُ|sabaa|q_b_kh_hdf_mud|هَذِهِ مَسَاطِرَ|mistara|q_b_tamyiz_mj_gm .", $u(), $r(), ["q1-21b"]),
     QS("سِتَّةُ|p_sitta|q_b_kh_hdf_mud|هَذِهِ فُصُولٍ|fasl|q_b_tamyiz_mj .", $u(), $r()),
     QS("ثَمَانِيَةُ|thamaniya|q_b_kh_hdf_mud|هَذِهِ شَبَابِيكَ|shubbak|q_b_tamyiz_mj_gm .", $u(), $r()),
     QS("أَرْبَعَةُ|q_arbaa|q_b_kh_hdf_mud|هَذِهِ سَكَاكِينَ|sikkin|q_b_tamyiz_mj_gm .", $u(), $r()),
@@ -17684,7 +17684,7 @@ LESSONS.push({
     QX($u(), $r(), ["أَرْبَعَةُ أَقْدَاحٍ."]),
     QX($u(), $r(), ["سِتَّةُ سُرُرٍ."]),
     QX($u(), $r(), ["شَرِبْتُ أَرْبَعَةَ فَنَاجِينَ شَايًا."]),
-    QX($u(), $r(), ["اِشْتَرَيْتُ سِتَّةَ دَفَاتِرَ.", "اِشْتَرَيْتُ سِتَّ كُرَّاسَاتٍ."], ["q1-21e"]),
+    QX($u(), $r(), ["اِشْتَرَيْتُ سِتَّةَ دَفَاتِرَ.", "اِشْتَرَيْتُ سِتَّ كَرَارِيسَ.", "اِشْتَرَيْتُ سِتَّ كُرَّاسَاتٍ."], ["q1-21e"]),
     QX($u(), $r(), ["هَذَا الْكِتَابُ يُسَاوِي تِسْعَةَ مَلِّيمَاتٍ."], ["q1-21e"]),
     QX($u(), $r(), ["هَذَا الْقَلَمُ يُسَاوِي خَمْسَةَ مَلِّيمَاتٍ."], ["q1-21e"]),
     QX($u(), $r(), ["وَهَذَا يُسَاوِي أَرْبَعَةَ مَلِّيمَاتٍ.", "هَذَا يُسَاوِي أَرْبَعَةَ مَلِّيمَاتٍ.", "وَهَذَا أَرْبَعَةَ مَلِّيمَاتٍ."], ["q1-21e"]),
@@ -17695,7 +17695,7 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-21a", t: "nahw", uz: $u(), ru: $r() },
-    { n: "q1-21b", t: "note", uz: $u(), ru: $r() },
+    { n: "q1-21b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q1-21c", t: "sys", uz: $u() },
     { n: "q1-21d", t: "tr", uz: $u(), ru: $r() },
     { n: "q1-21e", t: "nahw", uz: $u() },
@@ -17729,7 +17729,7 @@ LESSONS.push({
       $u(), $r()),
     QS("هَذَا|hadha|hadha_mub الْكِتَابُ|kitab|q_badal يُسَاوِي|sawa|q_b_mud_y_kh|هُوَ عِشْرِينَ|q_ishrun|q_b_maful_in مَلِّيمًا|mallim|q_b_tamyiz وَ+|q_wa|q_wa ذَلِكَ|p_dhalika|q_dhalika_mub ثَلَاثِينَ|thalathun|q_b_maful_in_hdf|يُسَاوِي مَلِّيمًا|mallim|q_b_tamyiz .",
       $u(), $r()),
-    QS("بَاعَ|p_baa|q_madi_f الْكُتُبِيُّ|kutubi|q_fail عِشْرِينَ|q_ishrun|q_b_maful_in قَلَمًا|qalam|q_b_tamyiz وَ+|q_wa|q_wa سِتَّةَ|p_sitta|p_mt_ns_mud كَرَارِيسَ|kurrasa|q_b_tamyiz_mj_gm وَ+|q_wa|q_wa أَرْبَعَةَ|q_arbaa|p_mt_ns_mud أَلْوَاحٍ|lawh|q_b_tamyiz_mj وَ+|q_wa|q_wa ثَلَاثِينَ|thalathun|q_b_mt_ns_in مِسْطَرَةً|mistara|q_b_tamyiz وَ+|q_wa|q_wa مِحْبَرَةً|mihbara|q_mt_ns .",
+    QS("بَاعَ|p_baa|q_madi_f الْكُتُبِيُّ|kutubi|q_fail عِشْرِينَ|q_ishrun|q_b_maful_in قَلَمًا|qalam|q_b_tamyiz وَ+|q_wa|q_wa سِتَّ|p_sitta|p_mt_ns_mud كَرَارِيسَ|kurrasa|q_b_tamyiz_mj_gm وَ+|q_wa|q_wa أَرْبَعَةَ|q_arbaa|p_mt_ns_mud أَلْوَاحٍ|lawh|q_b_tamyiz_mj وَ+|q_wa|q_wa ثَلَاثِينَ|thalathun|q_b_mt_ns_in مِسْطَرَةً|mistara|q_b_tamyiz وَ+|q_wa|q_wa مِحْبَرَةً|mihbara|q_mt_ns .",
       $u(), $r(), ["q1-22e"]),
     QS("خَرَجَ|kharaja|q_madi_f الْخَادِمُ|khadim|q_fail إِلَى|q_ila|q_hj السُّوقِ|p_suq|q_mjt|(خَرَجَ) فَ+|q_fa|q_fa اشْتَرَى|p_ishtara|p_madi_a|هُوَ ثَلَاثِينَ|thalathun|q_b_maful_in رِطْلًا|ratl|q_b_tamyiz عِنَبًا|p_inab|p_tamyiz .",
       $u(), $r()),
@@ -17769,7 +17769,7 @@ LESSONS.push({
     { n: "q1-22b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q1-22c", t: "note", uz: $u(), ru: $r() },
     { n: "q1-22d", t: "note", uz: $u(), ru: $r() },
-    { n: "q1-22e", t: "note", uz: $u(), ru: $r() },
+    { n: "q1-22e", t: "nahw", uz: $u(), ru: $r() },
   ],
 });
 
@@ -18867,7 +18867,7 @@ LESSONS.push({
     QS("جَوْرَبُ|jawrab|p_mub_mud قُطْنٍ|qutn|q_mi أَرْخَصُ|arkhas|p_kh_gm مِنْ|min|q_hj جَوْرَبِ|jawrab|q_mjt_mud|(أَرْخَصُ) صُوفٍ|p_suf|q_mi .", $u(), $r()),
     QS("هَذِهِ|hadhihi|hadhihi_mub الْقُبَّعَةُ|qubbaa|q_badal أَكْبَرُ|q_akbar|p_kh_gm مِنْ|min|q_hj تِلْكَ|q_tilka|q_b_tilka_mjt|أَكْبَرُ الْقُبَّعَةِ|qubbaa|p_badal_jr .", $u(), $r()),
     QS("بَاعَ|p_baa|q_madi_f التَّاجِرُ|tajir|q_fail الْمَتَاعَ|mataa|q_maful .", $u(), $r()),
-    QS("خَرَجْتُ|kharaja|p_madi_tu إِلَى|q_ila|q_hj السُّوقِ|p_suq|q_mjt|(خَرَجْتُ) فَ+|q_fa|q_fa دَخَلْتُ|dakhala|p_madi_tu دُكَّانًا|dukkan|dakhala_obj_t|(دَخَلْتُ) فَ+|q_fa|q_fa اشْتَرَيْتُ|p_ishtara|p_madi_tu ثَمَانِيَةَ|thamaniya|q_maful_mud أَذْرُعٍ|q_dhira|q_b_tamyiz_mj قُمَاشًا|qumash|p_tamyiz .",
+    QS("خَرَجْتُ|kharaja|p_madi_tu إِلَى|q_ila|q_hj السُّوقِ|p_suq|q_mjt|(خَرَجْتُ) فَ+|q_fa|q_fa دَخَلْتُ|dakhala|p_madi_tu دُكَّانًا|dukkan|dakhala_obj_t|(دَخَلْتُ) فَ+|q_fa|q_fa اشْتَرَيْتُ|p_ishtara|p_madi_tu ثَمَانِيَ|thamaniya|q_maful_mud أَذْرُعٍ|q_dhira|q_b_tamyiz_mj قُمَاشًا|qumash|p_tamyiz .",
       $u(), $r(), ["q1-38b"]),
     QS("اِلْبَسِ|p_labisa|amr_kasr الْقُفَّازَ|quffaz|q_maful أَيَّامَ|p_yawm|q_zarfn_mud|(اِلْبَسْ) الشِّتَاءِ|p_shita|q_mi .", $u(), $r()),
     QS("الْعُلَمَاءُ|alim|q_mub يُكْرَمُونَ|akrama|q_b_mud5_mj_kh .", $u(), $r()),
@@ -18902,7 +18902,7 @@ LESSONS.push({
   ] },
   corr: [
     { n: "q1-38a", t: "orth", uz: $u() },
-    { n: "q1-38b", t: "note", uz: $u(), ru: $r() },
+    { n: "q1-38b", t: "nahw", uz: $u(), ru: $r() },
     { n: "q1-38c", t: "nahw", uz: $u() },
   ],
 });
