@@ -32,6 +32,7 @@ const SRC = {
   lys: { uz: $u(), ru: $r() },
   hmw: { uz: $u(), ru: $r() },
   azh: { uz: $u(), ru: $r() },
+  nih: { uz: $u(), ru: $r() },
   tsr: { uz: $u(), ru: $r() },
   mkd: { uz: $u(), ru: $r() },
   msb: { uz: $u(), ru: $r() },
@@ -4618,7 +4619,7 @@ SHR(4, [
   [7, $m(),
     $u(),
     $r(),
-    "sh_mud", { tb: TW($m(), $m()),
+    "sh_mud sh_ihmarra", { tb: TW($m(), $m()),
       nt: AT($u(),
         $r()) }]
 ]);
@@ -4710,7 +4711,7 @@ SHR(6, [
   [5, $m(),
     $u(),
     $r(),
-    "sh_bab sh_faila", { nt: AT($u(),
+    "sh_bab sh_bab_waw msad_marra sh_faila", { nt: AT($u(),
         $r()) }]
 ]);
 { const S = SARF.lessons.find((x) => x.n === 6).sum, p = S[S.length - 1]; p.h = JT($u(), $r()); p.kf = 1; p.k = []; }
@@ -4747,11 +4748,17 @@ SHR(7, [
   [10, $m(),
     $u(),
     $r(),
+    "nih_kathara nih_makthur sh_mughalaba", { tb: TW($m(), $m()),
+      nt: AT($u(),
+        $r()) }],
+  [10, $m(),
+    $u(),
+    $r(),
     "sh_afal sh_infial sh_faala", { tb: TW($m(), $m()),
       nt: AT($u(),
         $r()) }]
 ]);
-{ const S = SARF.lessons.find((x) => x.n === 7).sum, a = S[9], b = S[10], c = S[11], d = S[14];
+{ const S = SARF.lessons.find((x) => x.n === 7).sum, a = S[9], b = S[10], c = S[11], d = S[15];
   a.h = JT($u(), $r());
   b.h = JT($u(), $r());
   c.h = JT($u(), $r());
@@ -4759,6 +4766,53 @@ SHR(7, [
   [a, b, c, d].forEach((x) => { x.kf = 1; x.k = []; }); }
 SARF.lessons.find((x) => x.n === 7).ex.push(
   { extra: true, xk: "x1", lb: JT($u(), $r()), type: "mc", tp: "bab", q: JT($u(), $r()), pr: JT($u(), $r()), rt: 1, items: MX($m()) });
+/* ---- 1–13-дарслар: қоидаларнинг тўлиқ шарти ---- */
+Object.assign(K, {
+  nih_kathara: { s: "nih", p: "4/152", u: "https://shamela.ws/book/23691/1624",
+    ar: "يُقَال: كاثَرْتُه فكَثَرْتُه إِذَا غَلَبْتَه وكُنْتَ أَكْثَرَ مِنْهُ.",
+    uz: $u(),
+    ru: $r() },
+  nih_makthur: { s: "nih", p: "4/153", u: "https://shamela.ws/book/23691/1625",
+    ar: "المَكْثُور: المَغْلُوب، وَهُوَ الَّذِي تَكاثَر عَلَيْهِ النَّاسُ فَقَهَروه",
+    uz: $u(),
+    ru: $r() },
+  sh_mughalaba: { s: "sh", p: "62–63", u: "https://shamela.ws/book/122235/4",
+    ar: "وباب المغالبة يبنى على فعلته أفعله بالضم، نحو: كارمني فكرمته أكرمه، إلاّ باب (وعدت) و (بعت) و (رميت) فإنّه أفعله بالكسر",
+    uz: $u(),
+    ru: $r() },
+  sh_bab_waw: { s: "sh", p: "64", u: "https://shamela.ws/book/122235/6",
+    ar: "ولزموا الضّمّ في الأجوف بالواو، والمنقوص بها، والكسر فيهما بالياء",
+    uz: $u(),
+    ru: $r() },
+  msad_marra: { s: "msad", p: "2/595", u: "https://shamela.ws/book/133358/1191",
+    ar: "والتزم الكسر أيضاً في المضاعف اللام، غير المحفوظ ضمه - نحو: حن يحن، وند يند ... ومما حكى فيه الضم وجوباً: مر يمر، وحل يحُلُّ.",
+    uz: $u(),
+    ru: $r() },
+  sh_ihmarra: { s: "sh", p: "65", u: "https://shamela.ws/book/122235/7",
+    ar: "وإن كان غير ذلك كسر ما قبل الآخر ما لم يكن أوّل ماضيه تاء زائدة، نحو: تعلّم، وتجاهل، فلا يغيّر، أو لم تكن اللاّم مكرّرة، نحو: احمرّ واحمارّ، فتدغم.",
+    uz: $u(),
+    ru: $r() },
+  sh_qiyam: { s: "sh", p: "91", u: "https://shamela.ws/book/122235/33",
+    ar: "وتقلب الواو المكسور ما قبلها في المصادر ياء، نحو (قياما) و (عياذا) و (قيما)؛ لإعلال أفعالها",
+    uz: $u(),
+    ru: $r() },
+  rs_waw_sakin: { s: "rs", p: "3/83", u: "https://shamela.ws/book/21567/777",
+    ar: "اعلم أن الواو إذا كانت ساكنة غير مدغمة وقبلها كسرة، فلا بد من قلبها ياء",
+    uz: $u(),
+    ru: $r() },
+  rs_naql: { s: "rs", p: "3/144", u: "https://shamela.ws/book/21567/838",
+    ar: "إذا تحرك الواو والياء وسكن ما قبلهما فالقياس أن لا يعلا بنقل ولا بقلب، لأن ذلك خفيف، لكن إن اتفق أن يكون ذلك في فعل قد أعل أصله بإسكان العين، أو في اسم محمول عليه سُكّن عين ذلك الفعل والمحمول عليه، إتباعاً لأصله",
+    uz: $u(),
+    ru: $r() },
+  rs_zaby: { s: "rs", p: "1/82", u: "https://shamela.ws/book/21567/86",
+    ar: "فالضمة والكسرة لا تُسْتَثْقَلانِ على الواو والياء إذا سكن ما قبلهما كما في ظَبْيٍ ودَلْوٍ",
+    uz: $u(),
+    ru: $r() },
+  tsr_yaidu: { s: "tsr", p: "2/752", u: "https://shamela.ws/book/9985/1506",
+    ar: "ولحذف الواو من المضارع ثلاثة شروط. أحدها: أن تكون الياء مفتوحة، فلا يحذف من \"يوعد\"، مضارع، \"أوعد\". ثانيها: أن تكون عينه مكسورة ... وثالثها: أن يكون ذلك في فعل",
+    uz: $u(),
+    ru: $r() }
+});
 /* ---- 8-дарс ---- */
 Object.assign(K, {
   kf_majh_wasl: { s: "kf", p: "46", u: "https://shamela.ws/book/122234/44",
@@ -5005,7 +5059,7 @@ SHR(13, [
   [2, $m(),
     $u(),
     $r(),
-    "sh_waw_ya sh_rabia"],
+    "sh_waw_ya rs_waw_sakin sh_rabia sh_qiyam"],
   [2, $m(),
     $u(),
     $r(),
@@ -5013,7 +5067,9 @@ SHR(13, [
   [2, $m(),
     $u(),
     $r(),
-    "sh_ghazaw sh_sahha", { tb: TW($m(), $m()) }],
+    "sh_ghazaw sh_sahha rs_naql rs_zaby", { tb: TW($m(), $m()),
+      nt: AT($u(),
+        $r()) }],
   [3, $m(),
     $u(),
     $r(),
@@ -5131,7 +5187,7 @@ SHR(14, [
   [6, $m(),
     $u(),
     $r(),
-    "sh_yaidu sh_yaidu_q sh_yadau", { tb: TW($m(), $m()),
+    "tsr_yaidu sh_yaidu sh_yaidu_q sh_yadau", { tb: TW($m(), $m()),
       nt: AT($u(),
         $r()) }],
   [8, $m(),
