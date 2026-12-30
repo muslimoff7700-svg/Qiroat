@@ -57,9 +57,11 @@ const CLS = { "ما": "REL NEG PREV SUB SUP INTG COND", "مَن": "REL COND INTG
 
 /* ---- Иловадаги сўзлар: қўлда ---- */
 /* Шакли бир хил, маъноси бутунлай бошқа: тугма чиқмасин */
-const DROP = new Set(("v_hami u_ayn_j u_ankar_af u_tazahara u_qasara_an u_hama_v u_khaluqa u_hawa_2 u_uyun u_marra_t u_qala_f u_asil u_rafiq_s u_mulqa u_sadr_k u_ajuz u_qadh u_yani u_aqala_l u_fasl u_ayn_k u_haddu u_hadd_s u_ada_m u_nazaa_a u_khassa u_jariha musa_alat q_hayy b_hayya b_khalisa b_nashr b_nashr_t b_bayn futur qitt sharib b_insan_a q3e_ayn_t b_ayn_dh b_bayt_sh b_shatr b_kaf b_nun q_nusb hijr q3b_uff q3b_tasrih q3e_maqsura q3c_jariya q3e_jariya p_sayr2 b_salam_sh muharram ahad_d jadd q2f_tayr_m q3d_hawl_q b_amm_n b_qasr b_qalb_n u_qalb u_ana_v u_amalla u_dhakka u_farsh u_baliya u_khalla u_labab u_rikab u_sufr_n u_aslama_t u_muslim_n u_taha_k " +
+const DROP = new Set(("v_hawaj v_aqiba_z v_hami u_ayn_j u_ankar_af u_tazahara u_qasara_an u_hama_v u_khaluqa u_hawa_2 u_uyun u_marra_t u_qala_f u_asil u_rafiq_s u_mulqa u_sadr_k u_ajuz u_qadh u_yani u_aqala_l u_fasl u_ayn_k u_haddu u_hadd_s u_ada_m u_nazaa_a u_khassa u_jariha musa_alat q_hayy b_hayya b_khalisa b_nashr b_nashr_t b_bayn futur qitt sharib b_insan_a q3e_ayn_t b_ayn_dh b_bayt_sh b_shatr b_kaf b_nun q_nusb hijr q3b_uff q3b_tasrih q3e_maqsura q3c_jariya q3e_jariya p_sayr2 b_salam_sh muharram ahad_d jadd q2f_tayr_m q3d_hawl_q b_amm_n b_qasr b_qalb_n u_qalb u_ana_v u_amalla u_dhakka u_farsh u_baliya u_khalla u_labab u_rikab u_sufr_n u_aslama_t u_muslim_n u_taha_k " +
   "q2c_hasan_n b_fadl_n b_walid_n q_ma_taajjub p_ma_ibh b_lam_ist b_ayy_kamal q2c_rubba q2c_anna b_fasl_b q3d_nahw_tarz b_sabt q_sabata p_ha_sawt q3e_ay b_ay_n b_khal_z q2f_awa q_hawa_v b_sayyara q2c_hara q2e_ana p_qaruba q3d_hasaba q2f_aqala_b q2c_kamil_n q_halan q2d_bikhayr iqd q2b_qaida qima").split(" "));
 /* Кўплиги бор, лекин Қуръондаги кўплик унинг эмас */
+/* Наҳв/сарф сўзини излашда олинмайди: шакли китобдаги бошқа сўз билан бир хил (كَادَ «макр қилди», سَاقٍ «косагул») */
+const NWS = new Set("v_kada_m v_akram_t v_saqi".split(" "));
 const NPL = new Set("q_manzila q3d_mawqia q_nisab b_alam_n q3e_alam".split(" "));
 /* Калит → манбадаги сўз (id) */
 const NN = (r, l) => `N|${r}|${N(l)}`;
@@ -167,7 +169,7 @@ async function appWords() {
 
   /* 3. Наҳв ва сарф сўзлари: сўз шакли → калит ёки гуруҳ */
   const FI = {}, fadd = (s, v, x) => { const k = N(s); if (k) (FI[k] = FI[k] || []).push([v, x]); };
-  for (const d of A.D) { if (DROP.has(d.k) && !d.f) continue; if (d.t === "alam" && !K[d.k]) { (FI[N(d.ar)] = FI[N(d.ar)] || []).push(["N", "-" + d.k]); continue; } if (d.t === "harf" || /ـ/.test(d.ar)) continue; if (d.f) (A.vb[d.k] || []).forEach((s) => fadd(s, "V", d.k)); else if (!/\s/.test(d.ar)) { FI[NW(d.ar)] = FI[NW(d.ar)] || []; FI[NW(d.ar)].push(["N", d.k]); d.pl.replace(/\([^)]*\)/g, "").split(/[،,/]/).forEach((x) => x.trim() && !/\s/.test(x.trim()) && fadd(x.trim(), "N", d.k)); } }
+  for (const d of A.D) { if (NWS.has(d.k) || DROP.has(d.k) && !d.f) continue; if (d.t === "alam" && !K[d.k]) { (FI[N(d.ar)] = FI[N(d.ar)] || []).push(["N", "-" + d.k]); continue; } if (d.t === "harf" || /ـ/.test(d.ar)) continue; if (d.f) (A.vb[d.k] || []).forEach((s) => fadd(s, "V", d.k)); else if (!/\s/.test(d.ar)) { FI[NW(d.ar)] = FI[NW(d.ar)] || []; FI[NW(d.ar)].push(["N", d.k]); d.pl.replace(/\([^)]*\)/g, "").split(/[،,/]/).forEach((x) => x.trim() && !/\s/.test(x.trim()) && fadd(x.trim(), "N", d.k)); } }
   const SF = {}; for (const id in G) { const g = G[id]; if (g.p === "N" || g.p === "V") for (const s in g.sf) add(SF, g.p + s, id); }
   const val = (k) => K[k] ? "g" + K[k] : KR[k] ? "r" + KR[k] : "-";
   const res = (w, cl) => { if (!w || /\s|ـ/.test(w) || w.length < 3) return null; const wz = wid(w); if (w !== "ذَا" && FMI[wz] && G[wz]) return "g" + wz; if (/^@/.test(FMX[wz])) return "r" + FMX[wz]; const f = [...new Set([N(w), NW(w)])]; let a = []; if (!cl && /[ًٌٍ]|^الْ|^ال.ّ/.test(w)) cl = "N"; for (const z of f) (FI[z] || []).forEach((x) => { if (!cl || x[0] === cl) a.push(x[1][0] === "-" ? "-" : val(x[1])); });
