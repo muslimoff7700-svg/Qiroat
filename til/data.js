@@ -4499,6 +4499,56 @@ SHR(1, [
 SARF.lessons.find((x) => x.n === 1).ex.push(
   { extra: true, xk: "x1", lb: JT($u(), $r()), type: "mc", tp: "wazn", q: JT($u(), $r()), pr: JT($u(), $r()), rt: 1, items: MX($m()) },
   { extra: true, xk: "x2", lb: JT($u(), $r()), type: "mc", tp: "wazn", q: JT($u(), $r()), pr: JT($u(), $r()), rt: 1, items: MX($m()) });
+/* ---- 2-дарс ---- */
+Object.assign(K, {
+  sh_mudari: { s: "sh", p: "64", u: "https://shamela.ws/book/122235/6",
+    ar: "المضارع بزيادة حرف المضارعة على الماضي. فإن كان مجرّدا على فعل كسرت عينه أو ضمّت.",
+    uz: $u(),
+    ru: $r() },
+  sh_zalzal: { s: "sh", p: "83", u: "https://shamela.ws/book/122235/25",
+    ar: "والزّائد في نحو (كرّم) الثّاني، وقال الخليل: الأوّل، وجوّز سيبويه الأمرين ... ونحو (زلزل) ... رباعيّ وليس بتكرير لفاء ولا عين؛ للفصل.",
+    uz: $u(),
+    ru: $r() },
+  sh_ashya: { s: "sh", p: "60", u: "https://shamela.ws/book/122235/2",
+    ar: "نحو (أشياء) فإنّها لفعاء، وقال الكسائيّ: أفعال، وقال الفرّاء: أفعاء وأصلها أفعلاء.",
+    uz: $u(),
+    ru: $r() }
+});
+SHR(2, [
+  [0, $m(),
+    $u(),
+    $r(),
+    "ziyada", { tb: TW($m(), $m()),
+      nt: AT($u(),
+        $r()) }],
+  [1, $m(),
+    $u(),
+    $r(),
+    "abniya sh_zalzal", { tb: TW($m(), $m()),
+      nt: AT($u(),
+        $r()) }],
+  [2, $m(),
+    $u(),
+    $r(),
+    "sh_mudari", { tb: TW($m(), $m()),
+      nt: AT($u(),
+        $r()) }],
+  [3, $m(),
+    $u(),
+    $r(),
+    "ziyada mizan", { tb: TW($m(), $m()),
+      nt: AT($u(),
+        $r()) }],
+  [4, $m(),
+    $u(),
+    $r(),
+    "qalb sh_ashya", { tb: TW($m(), $m()),
+      nt: AT($u(),
+        $r()) }]
+]);
+SARF.lessons.find((x) => x.n === 2).ex.push(
+  { extra: true, xk: "x1", lb: JT($u(), $r()), type: "mc", tp: "wazn", q: JT($u(), $r()), pr: JT($u(), $r()), rt: 1, items: MX($m()) },
+  { extra: true, xk: "x2", lb: JT($u(), $r()), type: "mc", tp: "wazn", q: JT($u(), $r()), pr: JT($u(), $r()), rt: 1, items: MX($m()) });
 /* ---- 13-дарс ---- */
 Object.assign(K, {
   sh_ilal: { s: "sh", p: "88", u: "https://shamela.ws/book/122235/30",
