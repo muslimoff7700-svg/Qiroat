@@ -4778,7 +4778,7 @@ LESSONS.push({ id: 829, part: UNVP, n: 29, ar: "وَصِيَّةُ عَلِيٍ�
       $u(), $r()),
     QS("وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh كَثُرَ|u_kathura|vm.f.-.fs كَلَامُهُ|p_kalam|fa.n.p كَثُرَ|u_kathura|vm.f.-.fj خَطَؤُهُ|q2e_khata|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh كَثُرَ|u_kathura|vm.f.-.fs خَطَؤُهُ|q2e_khata|fa.n.p قَلَّ|u_qalla|vm.f.-.fj حَيَاؤُهُ|q_haya|fa.n.p ،",
       $u(), $r()),
-    QS("وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh قَلَّ|u_qalla|vm.f.-.fs حَيَاؤُهُ|q_haya|fa.n.p قَلَّ|u_qalla|vm.f.-.fj وَرَعُهُ|u_wara|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh قَلَّ|u_qalla|vm.f.-.fs وَرَعُهُ|u_wara|fa.n.p مَاتَ|p_mata|vm.f.-.fj قَلْبُهُ|q_qalb|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh مَاتَ|p_mata|vm.f.-.fs قَلْبُهُ|q_qalb|fa.n.p دَخَلَ|dakhala|vm.f.hw.fj النَّارَ|q_nar|mf.n .",
+    QS("وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh قَلَّ|u_qalla|vm.f.-.fs حَيَاؤُهُ|q_haya|fa.n.p قَلَّ|u_qalla|vm.f.-.fj وَرَعُهُ|u_wara|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh قَلَّ|u_qalla|vm.f.-.fs وَرَعُهُ|u_wara|fa.n.p مَاتَ|p_mata|vm.f.-.fj قَلْبُهُ|q_qalb|fa.n.p ، وَ+|q_wa|q_wa مَنْ|b_man_sh|q_man_sh مَاتَ|p_mata|vm.f.-.fs قَلْبُهُ|q_qalb|fa.n.p دَخَلَ|dakhala|vm.f.hw.fj النَّارَ|q_nar|dakhala_obj_t|(دَخَلَ) .",
       $u(), $r()),
     QS("يَا|ya|ya بُنَيَّ|p_bunayy|p_munada_bunayy ، مَنْ|b_man_sh|q_man_sh نَظَرَ|p_nazara|vm.f.hw.fs فِي|q_fi|q_hj عُيُوبِ|b_ayb|mj.n.m|(نَظَرَ) النَّاسِ|q_nas|mi.n ثُمَّ|p_thumma|p_thumma رَضِيَهَا|u_radiya|vm.f.hw.-.o لِ+|q_li|q_hj نَفْسِهِ|p_nafs|mj.n.p|(رَضِيَ) فَ+|q_fa|p_fa_sh ذَاكَ|q_dhaka|is.s.mb هُوَ|huwa|q_fasl الْأَحْمَقُ|p_ahmaq|kh.n بِ+|bi|q_b_ba_z عَيْنِهِ|q3e_ayn_t|u_bi_ayn|الْأَحْمَقُ ،",
       $u(), $r()),
@@ -7659,6 +7659,10 @@ LESSONS.push({ id: 850, part: UNVP, n: 50, ar: "الدِّيكُ وَالصَّ�
     { n: "u-50i", t: "note", at: "34:5", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
+  u_tadmin_ala: { s: "byd", p: "4/183", u: "https://shamela.ws/book/23588/827",
+    ar: "وأصله فعموا عن الأنباء لكنه عكس مبالغة … وتعدية الفعل بعلى لتضمنه معنى الخفاء.",
+    uz: $u(),
+    ru: $r() },
   u_munada_ibn: { s: "kf", p: "20", u: "https://shamela.ws/book/122234/18",
     ar: "والعلم الموصوف ب‍ (ابن) مضافا إلى علم آخر يختار فتحه.",
     uz: $u(),
@@ -8885,8 +8889,8 @@ LESSONS.push({ id: 859, part: UNVP, n: 59, ar: "الشَّرِكَةُ فِي ا
     { n: "u-59i", t: "new", at: "25:6", uz: $u(), ru: $r() }
   ] });
 Object.assign(K, {
-  u_imma: { s: "mgh", p: "85", u: "https://shamela.ws/book/6972/74",
-    ar: "ولإما خمسة معان: أحدها الشك نحو جاءني إما زيد وإما عمرو إذا لم تعلم الجائي منهما",
+  u_imma: { s: "mgh", p: "85–86", u: "https://shamela.ws/book/6972/74",
+    ar: "ولإما خمسة معان: أحدها الشك نحو جاءني إما زيد وإما عمرو إذا لم تعلم الجائي منهما ... والثاني الإبهام ... والثالث التخيير ... والرابع الإباحة نحو تعلم إما فقها وإما نحوا ... والخامس التفصيل",
     uz: $u(), ru: $r() },
   u_an_shadh: { s: "aql", p: "4/24", u: "https://shamela.ws/book/9904/1032",
     ar: "حذف أن والنصب بها في غير ما ذكر شاذ لا يقاس عليه",
@@ -9003,8 +9007,8 @@ Object.assign(K, {
   u_kalla: { s: "mgh", p: "249", u: "https://shamela.ws/book/6972/237",
     ar: "وهي عند سيبويه والخليل والمبرد والزجاج وأكثر البصريين حرف معناه الردع والزجر لا معنى لها عندهم إلا ذلك",
     uz: $u(), ru: $r() },
-  u_amma_shart: { s: "mgh", p: "82", u: "https://shamela.ws/book/6972/71",
-    ar: "ويفصل بين أما وبين الفاء بواحد من أمور ستة أحدها المبتدأ ... والثاني الخبر نحو أما في الدار فزيد ... والثالث جملة الشرط",
+  u_amma_shart: { s: "mgh", p: "82–83", u: "https://shamela.ws/book/6972/71",
+    ar: "ويفصل بين أما وبين الفاء بواحد من أمور ستة أحدها المبتدأ ... والثاني الخبر نحو أما في الدار فزيد ... والثالث جملة الشرط ... والرابع اسم منصوب لفظا أو محلا بالجواب ... والخامس اسم كذلك معمول لمحذوف يفسره ما بعد الفاء نحو أما زيدا فاضربه ... والسادس ظرف معمول لأما ... نحو أما اليوم فإني ذاهب",
     uz: $u(), ru: $r() },
 });
 Object.assign(D, { /* 61-дарс */
@@ -9165,7 +9169,7 @@ LESSONS.push({ id: 861, part: UNVP, n: 61, ar: "جَهْلُكَ بِذَنْب�
     { n: "u-61j", t: "fix", at: "31:29", uz: $u(), ru: $r() },
     { n: "u-61k", t: "note", at: "32:30", uz: $u(), ru: $r() }
   ] });
-Object.assign(SRC, { utt: { uz: $u(), ru: $r() } });
+Object.assign(SRC, { byd: { uz: $u(), ru: $r() }, utt: { uz: $u(), ru: $r() } });
 Object.assign(K, {
   u_min_qail: { s: "utt", p: "260", u: "https://shamela.ws/book/9976/250",
     ar: "وقد تزاد قبله \"من\" مثل: قال الله عز مِنْ قائل ... قائل: تمييز منصوب بفتحة مقدرة منع من ظهورها اشتغال المحل لحركة حرف الجر الزائد. وتقدير الجملة: قال الله عز قائلا.",
@@ -12774,7 +12778,7 @@ LESSONS.push({ id: 889, part: UNVP, n: 89, ar: "حِكَمٌ فِي الْأَر
       $u(), $r()),
     QS("وَ+|q_wa|q_wa عَجِبْتُ|u_ajiba|vm.T.- مِمَّنْ|p_man|mw.s.mj|(عَجِبْتُ) يَسْتَحْسِنُ|q_istahsana|vu.n.hw.sl شَيْئًا|p_shay|mf.n وَ+|q_wa|q_wa يَخَافُ|q_khafa|vu.n.hw عَلَيْهِ|q_ala|jd|(يَخَافُ) الْعَيْنَ|v_ayn_h|mf.n كَيْفَ|p_kayfa|st.f.hl لَا|q_la|p_la_n يَقُولُ|q_qala|vu.n.hw : مَا|b_ma_mws|mw.s.khh|الْأَمْرُ شَاءَ|shaa|vm.f.-.sl اللهُ|allah|fa.n ، لَا|q_la|h.laj قُوَّةَ|u_quwwa|ln.f إِلَّا|q_illa|h.illa بِ+|bi|q_hj اللهِ|allah|mjl.n .",
       $u(), $r()),
-    QS("وَ+|q_wa|q_wa_hal اللهُ|allah|mb.n تَعَالَى|q_taala|vm.A.hw يَقُولُ|q_qala|vu.n.hw.kr : وَ+|q_wa|q_wa لَوْلَا|q3c_lawla|x_lawla_th إِذْ|q_idh|zr.s.zf|(قُلْتَ) دَخَلْتَ|dakhala|vm.T.-.id جَنَّتَكَ|b_janna|mf.n.p قُلْتَ|q_qala|vm.T : مَا|b_ma_mws|mw.s.khh|الْأَمْرُ شَاءَ|shaa|vm.f.-.sl اللهُ|allah|fa.n ، لَا|q_la|h.laj قُوَّةَ|u_quwwa|ln.f إِلَّا|q_illa|h.illa بِ+|bi|q_hj اللهِ|allah|mjl.n .",
+    QS("وَ+|q_wa|q_wa_hal اللهُ|allah|mb.n تَعَالَى|q_taala|vm.A.hw يَقُولُ|q_qala|vu.n.hw.kr : وَ+|q_wa|q_wa لَوْلَا|q3c_lawla|x_lawla_th إِذْ|q_idh|zr.s.zf|(قُلْتَ) دَخَلْتَ|dakhala|vm.T.-.id جَنَّتَكَ|b_janna|dakhala_obj_pr|(دَخَلَ) قُلْتَ|q_qala|vm.T : مَا|b_ma_mws|mw.s.khh|الْأَمْرُ شَاءَ|shaa|vm.f.-.sl اللهُ|allah|fa.n ، لَا|q_la|h.laj قُوَّةَ|u_quwwa|ln.f إِلَّا|q_illa|h.illa بِ+|bi|q_hj اللهِ|allah|mjl.n .",
       $u(), $r()),
     QS("وَ+|q_wa|q_wa قَالَ|q_qala|vm.f.- بَعْضُهُمْ|q_bad|fa.n.p : عَلَامَاتُ|b_alama|mb.n.m الْعَقْلِ|q_aql|mi.n أَرْبَعٌ|q_arbaa|kh.n : أَنْ|q_an|an.bdr|أَرْبَعٌ لَا|q_la|q_la يَشْكُوَ|p_shaka|vn:an.f.hw.sl مِنَ|q_min|q_hj الْمَصَائِبِ|q2e_musiba|mj.n|(يَشْكُوَ) ،",
       $u(), $r()),
@@ -14029,7 +14033,10 @@ const UNX = {
       ru: $r(), k: ["u_qasr_mamdud"] },
     { at: "863:17:3", h: NT($u(), $r()), go: ["nahv",18],
       uz: $u(),
-      ru: $r(), k: ["u_alla_lugha"] }
+      ru: $r(), k: ["u_alla_lugha"] },
+    { at: "863:20:21", h: NT($u(), $r()), go: ["nahv", 18], k: ["u_tadmin_ala", "iv_tadmin"],
+      uz: $u(),
+      ru: $r() }
   ],
   864: [
     { at: "864:2:2", h: NT($u(), $r()), go: ["nahv",22],
