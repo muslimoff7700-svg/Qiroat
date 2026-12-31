@@ -15,13 +15,13 @@ if (!BAL && /^#(q9|dars-9\d\d|sinov-q9\d\d)$/.test(location.hash)) { BAL = true;
 var UNV = !BAL && /[?&]kitob=unvon(&|$)/.test(location.search);
 if (!BAL && !UNV && /^#(q8|dars-8\d\d|sinov-q8\d\d)$/.test(location.hash)) { UNV = true; try { history.replaceState(null, "", "?kitob=unvon" + location.hash); } catch (x) {} }
 /* Иловага хос: s — тил ва манба файлининг қўшимчаси, src — дарслари, lp — «тил танланган» белгиси.
-   Хотира калитлари: hk — localStorage, ck — Telegram CloudStorage (ck + 0, 1, …) ва cn — ундаги бўлаклар сони, sv ва sy — sessionStorage (нусха рақами; тил алмашгандаги ўрин).
+   Хотира калитлари: hk — localStorage, ck — Telegram CloudStorage (ck + 0, 1, …) ва cn — ундаги бўлаклар сони, sv, sy ва bk — sessionStorage (нусха рақами; тил алмашгандаги ўрин; «орқага» жойлари — учаласига битта: бир иловадан бошқасига ўтилади).
    Қироат ва балоғатники умумий, «Унвонул баён»ники ўзиники. «Кофия»ники (arkitob…) шу доменда ва шу ботда: унга тўқнашадиган ном қўйма */
 var KIT = BAL ? { t: "Дурусул балоға", ar: "دُرُوسُ الْبَلَاغَةِ", s: "-b", src: "til/balogat.js", lp: "lpb" }
   : UNV ? { t: "Унвонул баён", ar: "عُنْوَانُ الْبَيَانِ", s: "-u", src: "til/unvon.js", lp: "lpu" }
   : { t: "", ar: "مَبْدَأُ الْقِرَاءَةِ", s: "", src: "", lp: "lp" };
-Object.assign(KIT, UNV ? { hk: "unvon.v1", ck: "unvon_", cn: "unvon_n", sv: "unvon_v", sy: "unvon.y" }
-  : { hk: "mq.v1", ck: "mq", cn: "mqn", sv: "qiroat_v", sy: "mq.y" });
+Object.assign(KIT, UNV ? { hk: "unvon.v1", ck: "unvon_", cn: "unvon_n", sv: "unvon_v", sy: "unvon.y", bk: "mq.bk" }
+  : { hk: "mq.v1", ck: "mq", cn: "mqn", sv: "qiroat_v", sy: "mq.y", bk: "mq.bk" });
 </script>
 <script>
 /* Янгиланиш: Telegram WebView эски нусхани кешдан очиб қолмаслиги учун.
