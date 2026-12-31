@@ -5912,12 +5912,15 @@ function bBody0(l) {
   let h = `<h2 class="lt">${esc(lname(V.book, l.n))}. ${esc(L(l.t))}</h2><p class="note" style="margin:0">${pgN(l.page, 1)}${esc(T("colors"))}</p>`;
   if (fxOn() && l.sum.some((p) => ((L(p) + JSON.stringify([p.tb, p.tbs])).match(/\{!\w+/g) || []).some((x) => !fxInf(x.slice(2))))) h += `<p class="note fxl">${esc(T("fxLegend"))}</p>`;
   const bd = (x) => lnk(inlineAr(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"));
-  l.sum.forEach((p) => { if (p.kf) { h += `<details class="pinfo jp kfn"><summary>${arMix(L(p.h))}</summary>${L(p).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("")}${p.tb ? jTable(p.tb) : ""}${p.nt ? L(p.nt).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("") : ""}${p.k.length > 4 ? srcBox(p.k) : p.k.map(refBtn).join("")}</details>`; return; }
-    h += `<div class="jp">${p.h ? `<h3>${esc(L(p.h))}</h3>` : ""}${L(p).split("{¶}").map((x, i) => i ? `<div class="jpg">${inlineAr(x)}</div>` : inlineAr(x)).join("")}${p.tb ? jTable(p.tb) : ""}${p.tbs ? p.tbs.map((x) => `<details class="cjd"><summary><b>${arMix(L(x.t))}</b></summary>${jTable(x.tb)}</details>`).join("") : ""}${p.cj ? cjList(p) : ""}${p.hsn ? hsnHTML() : ""}</div>`; });
+  const kfB = (p) => `<details class="pinfo jp kfn"><summary>${arMix(L(p.h))}</summary>${L(p).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("")}${p.tb ? jTable(p.tb) : ""}${p.nt ? L(p.nt).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("") : ""}${p.k.length > 4 ? srcBox(p.k) : p.k.map(refBtn).join("")}</details>`;
+  /* `ic: [жадвал, қатор]` — парда олдинги банддаги очиладиган жадвалнинг ичида, шу қатордан кейин туради */
+  l.sum.forEach((p, pi) => { if (p.kf) { if (!p.ic) h += kfB(p); return; }
+    const inn = (ti) => { const o = {}; for (let j = pi + 1; l.sum[j] && l.sum[j].kf; j++) { const q = l.sum[j]; if (q.ic && q.ic[0] === ti) o[q.ic[1]] = (o[q.ic[1]] || "") + kfB(q); } return o; };
+    h += `<div class="jp">${p.h ? `<h3>${esc(L(p.h))}</h3>` : ""}${L(p).split("{¶}").map((x, i) => i ? `<div class="jpg">${inlineAr(x)}</div>` : inlineAr(x)).join("")}${p.tb ? jTable(p.tb) : ""}${p.tbs ? p.tbs.map((x, ti) => `<details class="cjd"><summary><b>${arMix(L(x.t))}</b></summary>${jTable(x.tb, inn(ti))}</details>`).join("") : ""}${p.cj ? cjList(p) : ""}${p.hsn ? hsnHTML() : ""}</div>`; });
   if (l.k) { const kd = new Set(l.sum.flatMap((p) => p.kf ? p.k : [])); h += srcBox(l.k.filter((k) => !kd.has(k))); }
   return h + qRefs(V.book, l.n) + relHTML({ book: V.book, n: l.n });
 }
-function jTable(tb) { return `<div class="jtw"><table class="jtb${tb.fz ? " fz" : ""}${tb.vs ? " vs" : ""}${tb.st ? " st" : ""}"><thead><tr>${tb.h.map((c) => `<th>${inlineAr(L(c))}</th>`).join("")}</tr></thead><tbody>${tb.r.map((r) => `<tr>${r.map((c) => `<td${r.length === 1 ? ` class="tgr" colspan="${tb.h.length}"` : ""}>${L(c).includes("〔") ? bMix(L(c)) : inlineAr(L(c)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+function jTable(tb, ins = {}) { return `<div class="jtw"><table class="jtb${tb.fz ? " fz" : ""}${tb.vs ? " vs" : ""}${tb.st ? " st" : ""}"><thead><tr>${tb.h.map((c) => `<th>${inlineAr(L(c))}</th>`).join("")}</tr></thead><tbody>${tb.r.map((r, ri) => `<tr>${r.map((c) => `<td${r.length === 1 ? ` class="tgr" colspan="${tb.h.length}"` : ""}>${L(c).includes("〔") ? bMix(L(c)) : inlineAr(L(c)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</td>`).join("")}</tr>${ins[ri] ? `<tr><td class="jin" colspan="${tb.h.length}">${ins[ri]}</td></tr>` : ""}`).join("")}</tbody></table></div>`; }
 /* Машқ калити: қўшимча машқларда `xk` (берилмаса "x"), китобникида рақами */
 function exKey(e) { return e.extra ? e.xk || "x" : e.xk || e.n; }
 function bExHTML(l) {
@@ -6593,7 +6596,7 @@ function afterSetView() {
 function afterRender() {
   if (V.flash != null && V.view === "qles") { const e = document.querySelector(`.sn[data-si="${V.flash}"]`); if (e) { e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "center" }), 60); } }
   if (V.fnote != null) { const x = V.fnote, e = V.view === "qles" ? (x === "asl" ? document.querySelector("#main details.aslp") : x === "kf" ? document.querySelector("#main details.kf") : document.querySelector(`#main details[data-ln="${x}"]`)) : document.querySelectorAll("#main .jp")[+x];
-    if (e) { if (e.tagName === "DETAILS") e.open = true; e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "start" }), 60); } }
+    if (e) { for (let q = e; q; q = q.parentElement) if (q.tagName === "DETAILS") q.open = true; e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "start" }), 60); } }
   if (V.ftx != null) { const e = document.querySelectorAll("#main .tx")[V.ftx]; if (e) { e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "center" }), 60); } }
   V.flash = null; V.fnote = null; V.ftx = null;
 }

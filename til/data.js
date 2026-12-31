@@ -4849,7 +4849,7 @@ SHR(7, [
   [12, $m(),
     $u(),
     $r(),
-    "mrz_fadala khf_makthur asb_makthur asb_mafdul nih_kathara nih_makthur sh_mughalaba", { tb: TW($m(), $m()),
+    "mrz_fadala khf_makthur asb_makthur asb_mafdul nih_kathara nih_makthur sh_mughalaba", { ic: [2, 1], tb: TW($m(), $m()),
       nt: AT($u(),
         $r()) }],
   [12, $m(),
