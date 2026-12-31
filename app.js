@@ -74,7 +74,7 @@ function lat(s) {
   }
   return o;
 }
-const L = (o) => { if (o == null) return ""; if (typeof o === "string") return S.lang === "uzl" ? lat(o) : o; return S.lang === "ru" ? (o.ru ?? o.uz) : (S.lang === "uzl" ? lat(o.uz) : o.uz); };
+const L = (o) => { if (o == null) return ""; if (typeof o === "string") return S.lang === "uzl" ? lat(o) : o; return S.lang === "ru" ? (o.ru ?? o.uz) : (S.lang === "uzl" ? lat(o.uz || "") : o.uz); };
 const LL = (uz, ru) => L({ uz, ru });
 const UI = {
   home: { uz: "Китоблар", ru: "Книги" }, proto: { uz: "Синов нусха", ru: "Пробная версия" },
@@ -1207,7 +1207,7 @@ function jplFill(d) { const b = d.querySelector(".jplb"), l = LESSONS.find((x) =
     h += `<li><p class="jpn">${esc(LL(`${si + 1}-гап`, `Фраза ${si + 1}`))}${a.length > 1 ? ` · ${esc(LL(`${a.length} та жумла`, `предложений: ${a.length}`))}` : ""}</p>${a.length ? `<ul class="jpl">${a.map((z) => jplRow(A.ts, z, -1)).join("")}</ul>` : `<div class="jpw" lang="ar">${A.ts.map((t) => (t.p ? (t.p === "||" ? "· " : t.p + " ") : esc(t.w) + (t.j ? "" : " "))).join("")}</div><p class="note">${esc(LL("Алоҳида жумла эмас: олдинги гапнинг давоми ёки жавоб юкламаси.", "Не отдельное предложение: продолжение предыдущей фразы или частица-ответ."))}</p>`}</li>`; });
   const T = [["rf", "рафъ ўрнида", "в позиции раф‘а"], ["ns", "насб ўрнида", "в позиции насба"], ["jr", "жарр ўрнида", "в позиции джарра"], ["jz", "жазм ўрнида", "в позиции джазма"], ["at", "ўрни боғланган жумласиники каби", "место как у предложения, к которому присоединено"], ["no", "эъробда ўрни йўқ", "места в и‘рабе нет"]].filter((t) => n[t[0]]);
   b.innerHTML = `<p><b>${esc(LL(`Дарсда ${all} та жумла бор`, `В уроке предложений: ${all}`))}</b>: ${T.map((t) => `${n[t[0]]} — ${esc(LL(t[1], t[2]))}`).join("; ")}.</p><p class="note">${esc(L(JPQ))}</p><ol class="jplo">${h}</ol>${refBtn("mahall")}`; }
-document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.open && d.dataset && d.dataset.jpl) jplFill(d); }, true);
+document.addEventListener("toggle", (e) => { const d = e.target; if (!d || !d.open || !d.dataset) return; if (d.dataset.jpl) jplFill(d); if (d.dataset.qx) qxFill(d); if (d.dataset.sfl) sfFill(d); }, true);
 /* <<jpl */
 /* маҳзуф мубтадо: унинг ўз эъроби ва хабари билан бирга жумланинг эъробдаги ўрни */
 function mubIr(w) { const sk = strip(w);
@@ -2010,7 +2010,7 @@ function corrHTML(l, a) { return (a || corrOf(l)).map((c) => `<div class="cr">${
 /* «Китобдан фарқлар» пардаси (қироат дарслари). Ўзимизнинг китоб чиққанда KFARQ = false қилинса, парда ҳамма дарсда йўқолади */
 const KFARQ = true;
 /* Дарс охири: аввал қоидалар (ўқувчига керагидан бошлаб), кейин таҳлил ва китобдан фарқлар — алоҳида сарлавҳа остида */
-function lesEnd(l) { const a = lntHTML(l), b = jplLes(l) + kfHTML(l); return (a ? `<h3 class="lsec">${esc(LL("Дарс қоидалари", "Правила урока"))}</h3>${a}` : "") + (b ? `<h3 class="lsec">${esc(LL("Таҳлил", "Разбор"))}</h3>${b}` : ""); }
+function lesEnd(l) { const a = lntHTML(l), b = jplLes(l) + sfLes(l) + kfHTML(l); return (a ? `<h3 class="lsec">${esc(LL("Дарс қоидалари", "Правила урока"))}</h3>${a}` : "") + (b ? `<h3 class="lsec">${esc(LL("Таҳлил", "Разбор"))}</h3>${b}` : ""); }
 function kfHTML(l) { return !KFARQ || l.part === 9 || !corrOf(l).length ? "" : `<details class="pinfo kf"><summary>${esc(LL("Китобдан фарқлар ва изоҳлар", "Примечания"))} (${corrOf(l).length})</summary>${S.lang === "ru" ? "" : `<p class="note">${esc(L("Китобда қандай эди, иловада нима учун бошқача ёзилди. «Калит» — китоб охиридаги жавоблар."))}</p>`}${corrHTML(l)}</details>`; }
 function gridHTML(l) {
   const hd = (x) => typeof x === "string" ? `<td dir="rtl" class="a"><small>${esc(x)}</small></td>` : `<td><small>${esc(L(x))}</small></td>`;
@@ -2256,7 +2256,7 @@ function cardHTML(t, dk) {
     h += vbHTML(dk, t);
     if (TSF[dk]) h += tsfTable(dk);
     if (s.r && !(d.ar || "").includes(" ")) h += famHTML(s.r, d.ar);
-    h += `<div class="row" style="margin-top:12px">${refChips("sarf", sarfRefs(dk, t))}</div>`;
+    h += sfCard(dk, t);
   }
   return h;
 }
@@ -2611,8 +2611,6 @@ DT("sifa", "p_kathir ghaniyy p_faqir p_qalil p_kabir p_saghir q_tawil q_qasir p_
 DT("tafdil", "ala_a asfal q_akbar aghla arkhas ahabbu p_asghar"); DT("muba", "tabbakh hallaq khayyat fallah najjar ghaffar rahim q3e_nattah q3e_natuh q3d_jahul q3e_mifdal b_ghafur b_wadud b_kafur b_siddiq b_zahuq"); DT("maful", "q3e_tarida q3e_tariha"); DT("nisba", "q3b_fulani q3b_mai q3b_badani q3b_afani q3b_adabi"); DT("tasg", "ubayd buhayra junayna"); DT("fail", "p_sahib sahiba ghal mushin mutaakhkhiran raib");
 /* Макон ва олат исмларида қоида (Аш-Шофия) ҳаммасида бир хил чиқсин */
 Object.values(D).forEach((d) => { const s = d.s; if (!s || !s.w) return; const w = nf(s.w), k = s.t === "ala" && /^مِفْعَ(ا?لٌ|لَةٌ)$/.test(w) ? "sh_ala" : s.t === "makan" && /^مَفْع[َِ]ل(َةٌ|ٌ)$/.test(w) ? "sh_makan" : ""; if (k && !(s.k || []).includes(k)) s.k = [k].concat(s.k || []); });
-/* Турдан дарсга: «Жаноҳ ут-толиб» дарси */
-const TYS = { fail: 22, fa: 22, if: 22, maful: 23, mf: 23, sifa: 24, tafdil: 25, muba: 25, makan: 26, ala: 27, tasg: 28, nisba: 29, jamid: 21, masdar: 21, msd: 21, jins: 20, wahda: 20, jam: 20, ruba: 2, ishara: 3, harf: 3, mabni: 3 };
 /* Ясалиши: "калит;асос;асос маъноси uz|ru;ясалган сўз маъноси uz|ru". Берилмаган исми фоил/мафъулда луғатдаги ўша ўзакли феълдан ўзи топади (drvAuto) */
 const DRV = {}; const DR = (s) => s.trim().split("\n").forEach((l) => { const [ks, a, m, x] = l.split(";"), [mu, mr] = m.split("|"), [xu, xr] = x.split("|"); ks.trim().split(" ").forEach((k) => { DRV[k] = { a, m: { uz: mu, ru: mr }, x: { uz: xu, ru: xr } }; }); });
 DR(`b_qadin;قَضَى;ҳукм қилди|вершил суд;ҳукм қилувчи|вершащий, решающий
@@ -2790,10 +2788,95 @@ function drvRule(k, M) { const s = D[k].s || {}, t = s.t, w = drvW(k), J = (uz, 
   if (t === "ala" && /^مِ/.test(w)) return J("Олат исми феълнинг ўзагидан ясалади: бошига مِـ қўшилади.", "Имя орудия образуется от корня глагола: в начало добавляется مِـ."); return ""; }
 function drvHTML(k, all) { const v = drvOf(k); if (!v) return ""; const g = (y) => y.replace(/^\([^)]*\)\s*/, "").split(/[;(]/)[0].replace(/,\s*$/, "").trim() || y, m = (x) => { const o = { uz: g(x.uz), ru: g(x.ru) }; if (x === v.m && x.f) { o.uz = o.uz.split(",")[0].replace(/моқ$/, "ди"); o.ru = o.ru.split(",")[0]; } return L(o); }, w = D[k].ar, U = drvMud(k, v), t = (D[k].s || {}).t, vb = !U && t !== "nisba" && /[َىا]ّ?$/.test(nf(v.a)), ru = U || vb ? drvRule(k, U && nf(U[0])) : "", rf = t === "makan" ? "makan_mud" : /^(fail|fa|if)$/.test(t) ? "ism_fail" : /^(maful|mf)$/.test(t) ? "ism_maful" : "";
   return `<div class="drv"><b>${esc(LL("Қандай ясалган", "Как образовано"))}</b><div class="drl" dir="rtl"><span class="drw"><span class="ar" lang="ar">${esc(U ? nf(U[0]) : v.a)}</span><small dir="ltr">${esc(U ? (U[1] ? LL("мажҳул музореъ", "пассив наст. вр.") : LL("музореъ", "наст. время")) : (vb ? LL("мозий: ", "прош. вр.: ") : "") + m(v.m))}</small></span><i>←</i><span class="drw"><span class="ar" lang="ar">${D[k].s.w ? colorLemma(w, D[k].s.w) : esc(w)}</span><small dir="ltr">${esc(m(v.x))}</small></span></div>${ru ? `<p>${arMix(ru)}</p>` : ""}${U ? `<p class="mut">${arMix(LL(`Феълнинг мозийси: ${v.a} — «${m(v.m)}».`, `Прошедшее время глагола: ${v.a} — «${m(v.m)}».`))}</p>` : ""}${(U || vb) && rf && (all || !(D[k].s.k || []).includes(rf)) ? refBtn(rf) : ""}</div>`; }
-/* Сўзнинг ўз дарслари: сарф */
-function sarfRefs(k, t) { const d = D[k] || {}, s = d.s || {}, o = [], r = String(s.r || "").split(" "), put = (n) => { if (n && !o.includes(n)) o.push(n); };
-  if (d.f && vbSpec(k)) { put(vbMuj(k) ? 6 : 7); const w = (c) => /^[وي]$/.test(c), ir = t && IR[t.i]; if (r.length === 3) { if (w(r[2]) && (w(r[1]) || w(r[0]))) put(17); else if (w(r[2])) put(16); else if (w(r[1])) put(15); else if (w(r[0])) put(14); else if (r[1] === r[2]) put(12); } if (ir && /لِلْمَجْهُولِ/.test(ir.ar)) put(8); if (ir && ir.r === "amr") put(10); return o; }
-  put(TYS[s.t]); if (t && d.pl && t.w && strip(t.w).includes(strip(ilWd(d.pl))) && strip(t.w) !== strip(d.ar)) put(20); if (!o.length) put(s.w ? 9 : 3); return o; }
+/* >>sfq: «Жаноҳ ут-толиб» ↔ «Мабдаъул қироат» — икки томонлама ҳаволалар
+   QXI: «Матндан топинг» машқларидаги гаплар (465 та) қироат матнидаги ўрни билан: гапи, дарси ва сўзи ўзи топилади (изоҳидаги «1-қисм, 18-дарс» дан).
+   sfRules: сўз → «Жаноҳ» қоидаси [дарс, банд] (банд — SARF.lessons[…].sum даги тартиби: SHR га банд қўшилса, SFB ни ҳам сур). */
+const QXD = /\((\d)-(?:қисм|qism), (\d+)-(?:дарс|dars)\)|\(часть (\d), урок (\d+)\)/;
+const qxN = (x) => nf(String(x)).replace(/[^\u0621-\u063A\u0641-\u0652\u0670\u0671]/g, ""), QXT = {};
+/* дарс гапларининг туташ матни ва ҳар токеннинг чегараси */
+function qxLes(id) { if (QXT[id]) return QXT[id]; const l = LESSONS.find((x) => x.id === id); return (QXT[id] = !l ? [] : l.text.map((s) => { let w = "", o = []; s.a.map(tok).forEach((t, i) => { if (t.p) return; const x = qxN(t.w); o.push([i, w.length, w.length + x.length]); w += x; }); return { w, o }; })); }
+/* g — «гап [сўз]»: [гап рақами, сўз токенлари] */
+function qxPos(id, g) { const [a, b = "", c = ""] = String(g).split(/[[\]]/), A = qxN(a), B = qxN(b), T = qxLes(id), si = T.findIndex((s) => s.w.includes(A + B + qxN(c))); if (si < 0) return null;
+  const f = T[si].w.indexOf(A + B + qxN(c)) + (B ? A.length : 0), e = f + (B || A).length; return [si, T[si].o.filter(([, x, y]) => x < e && y > f).map(([i]) => i)]; }
+/* машқ изоҳидаги дарс номи — айнан шу гапга ҳавола */
+const qxL = (h, g) => lnk(h).replace(/data-go="dars-(\d+)"/g, (m, id) => { const p = qxPos(+id, g); return p ? `data-sgo="dars-${id}|text|${p[0]}"` : m; });
+/* сарф дарсидаги мисоллар: [{g гап, a жавоб, m маъно, y изоҳ, id, si, ti}] */
+const QXC = {};
+function qxOf(l) { if (QXC[l.n]) return QXC[l.n]; const o = []; if (!SOLO) l.ex.forEach((ex, ei) => { if (ex.type !== "mc" && ex.type !== "qz") return; ex.items.forEach((it) => {
+    const mc = ex.type === "mc", m = mc ? it[4] ? L(it[4]) : "" : LL(it[2] || "", it[3] || ""), y = mc ? L(ex.why && ex.why[it[3]] || it[3]) || "" : LL(it[4] || "", it[5] || ""), d = `${m} ${y}`.match(QXD); if (!d) return;
+    const p = +(d[1] || d[3]), id = (p > 1 ? p * 100 : 0) + +(d[2] || d[4]), z = qxPos(id, it[0]); if (!z) return;
+    const an = mc ? [it[1].includes("¦") ? mcTx(it[1]) : it[1]] : it[1].split(" ").flatMap((x) => { const [k, v] = x.split(":"); return v.split("/").map((j) => P2(ex, k)[+j]).map((q) => typeof q === "string" ? q : q.ar ? `${q.ar} (${L(q)})` : L(q)); });
+    o.push({ g: it[0], a: an.join(" / "), m, y, id, si: z[0], ti: z[1], ei, ex }); }); });
+  return (QXC[l.n] = o); }
+const qxHTML = (l) => { const n = qxOf(l).length; return n ? `<details class="pinfo qrf" data-qx="${l.n}"><summary>${esc(LL("Қироатдаги мисоллари", "Примеры из уроков чтения"))} (${n})</summary><div class="qxb"></div></details>` : ""; };
+function qxFill(d) { const b = d.querySelector(".qxb"), l = SARF.lessons.find((x) => x.n === +d.dataset.qx); if (!b || !l || b.firstChild) return; let e = -1;
+  b.innerHTML = `<p class="note">${esc(LL("Булар «Матндан топинг» машқининг гаплари, жавоби билан. Аввал машқни ечиб кўринг. Дарс номи босилса, матндаги ўша гап очилади.", "Это предложения из упражнения «Найдите в тексте» вместе с ответами. Сначала решите упражнение. Нажмите на номер урока — откроется это предложение в тексте."))}</p>` + qxOf(l).map((x, i) => { const h = x.ei !== e && x.ex.lb ? `<h4>${arMix(L(x.ex.lb).replace(/^[^:]+:\s*/, "").replace(/^./, (c) => c.toUpperCase()))}</h4>` : ""; e = x.ei;
+    return `${h}<div class="qxr" data-qr="${i}"><div class="qs" lang="ar">${esc(x.g).replace(/\[([^\]]+)\]/g, '<span class="tg">$1</span>')}</div><p><b>${arMix(x.a)}</b>${x.m ? ` — ${qxL(rulMix(x.m), x.g)}` : ""}</p>${x.y ? qxL(rulY(x.y), x.g) : ""}</div>`; }).join(""); }
+function qxRow(i) { const d = document.querySelector("#main details[data-qx]"); if (!d) return null; qxFill(d); return d.querySelector(`[data-qr="${i}"]`); }
+/* қироат токени → шу сўз мисол бўлган сарф дарслари */
+let QXI = null;
+const qxAt = (key) => { if (!QXI) { QXI = {}; SARF.lessons.forEach((l) => qxOf(l).forEach((x, i) => x.ti.forEach((t) => { const k = `${x.id}:${x.si}:${t}`; (QXI[k] = QXI[k] || []).push({ n: l.n, i, x }); }))); } return QXI[key] || []; };
+/* «Жаноҳ» бандларида мисол бўлиб ёзилган сўзлар: шакли (охирги ҳаракатисиз) → [[дарс, банд]] */
+let SFW = null;
+const sfN = (x) => nf(String(x)).replace(/[ـ\s]/g, "").replace(/^الْ?/, "").replace(/[\u064B-\u0650\u0652]$/, "");
+function sfWord(x) { if (!SFW) { SFW = {}; const add = (w, n, i) => { const k = sfN(w); if (k.length < 3) return; const a = (SFW[k] = SFW[k] || []); if (!a.some((y) => y[0] === n && y[1] === i)) a.push([n, i]); };
+    SARF.lessons.forEach((l) => l.sum.forEach((p, i) => { JSON.stringify([p.uz || p.ru, p.tb, p.tbs, p.nt]).replace(/\{~[^{}]*\}/g, " ").split(/[^\u0621-\u0652\u0670\u0671]+/).forEach((w) => { if (/[\u064B-\u0652]/.test(w)) add(w, l.n, i); }); (p.cj || []).forEach(([v]) => { const f = cjF(v, "madi"); if (f && f[0]) add(f[0], l.n, i); }); })); }
+  return SFW[sfN(x)] || []; }
+/* Қоида → [дарс, банд] */
+const SFB = { g: [12, 3], s: [13, 2], l: [13, 4], f: [14, 1], f0: [16, 1], hf: [22, 5] }, SFR = (k) => SFB[k] || SFB[k[0]];
+let SMS = null;
+const sfAl = (x) => x.replace(/^(?:الْ?|لِلْ?(?!َّ|ِّ|ُّ))/, "");
+/* матндаги сўз луғатдаги кўплигими: охирида фақат замир қолиши мумкин (رِيشَةٌ — رِيشٌ эмас) */
+const sfPl = (w, pl, one) => { const f = (x) => strip(x).replace(/[أإئؤ]/g, "ء").replace(/ة$/, "ت"), x = f(w).replace(/^[وفبك]?ال|^لل/, ""), p = f(sfAl(pl)), q = x.slice(p.length); return !!p && x !== f(one) && x.startsWith(p) && /^(?:ه|ها|هم|هن|هما|ك|كم|كن|كما|نا|ي|ا)?$/.test(q) && !(q === "" && /ت$/.test(p) && /ة/.test(strip(w)) && !/ة/.test(pl)); };
+function sfRules(k, t) { const d = D[k] || {}, s = d.s || {}, o = [], r = String(s.r || "").split(" "), put = (n, i) => { if (!o.some((x) => x[0] === n && x[1] === i)) o.push([n, i]); }, w = (c) => /^[وي]$/.test(c), ir = (t && IR[t.i]) || {}, ar = ir.ar || "",
+    msd = (x) => { const m = r[0] !== "م", y = strip(x); if (m && /^مَ/.test(x)) put(21, 13); else if ((/^إِ/.test(x) && !/^[ءأ]$/.test(r[0]) && y.length > 4) || /^ا?ست/.test(y) && r[0] !== "س") put(21, 6); else if ((/^ت/.test(y) && r[0] !== "ت" && /^تَ.ْ/.test(x)) || (m && /^مُ/.test(x))) put(21, 8); else if (/^ا/.test(y) || (/^تَ/.test(x) && r[0] !== "ت" && y.length > 3)) put(7, 1); else put(21, 4); };
+  if (d.f && vbSpec(k) && t && ar && !/فِعْل/.test(ar)) { /* луғатда феъли, матнда ундан ясалган исм: масдар (الرَّسْمُ), исми фоил ё мафъул (قَائِلًا) */
+    const x = sfAl(nf(t.w)), y = strip(x), e = x.replace(/ِّ?ينَ$|[\u064B\u064C\u064E-\u0650\u0652]$/, "");
+    if (/^مُ/.test(x) && r[0] !== "م" && (/^مُ(?:تَ|سْت)/.test(x) || !/[ةه]/.test(y.slice(-2)) || /ِ/.test(e))) put(...(/ِ|ٍ$/.test(e) ? [22, 2] : [23, 0]));
+    else if (/^.َا[^\u064B-\u0652]ِ/.test(x)) { put(22, 0); if (/^.َائِ/.test(x)) put(22, 5); } else if (/^مَ.ْ.ُو/.test(x) && r[0] !== "م") put(23, 0); else msd(x);
+    return o; }
+  if (d.f && vbSpec(k)) { const [M, U] = vbParts(k).map((x) => nf(x || "")), us = strip(U), mj = vbMuj(k), b = s.bab; put(...(r.length > 3 ? [7, 3] : mj ? [6, 2] : [7, 1])); if (/^اِ(?:صْط|ضْط|طَّ|زْد|دَّ|ظَّ)/.test(M)) put(7, 5);
+    if (r.length === 3) {
+      if (w(r[2]) && w(r[0])) put(17, 2); else if (w(r[2]) && w(r[1])) put(17, 0);
+      else if (w(r[2])) put(16, !mj ? 11 : /و$/.test(us) ? (b === "karuma" ? 7 : 4) : /ي$/.test(us) ? 3 : /ِيَ$/.test(M) ? (r[2] === "و" ? 5 : 6) : 0);
+      else if (w(r[1])) put(15, !mj ? 8 : us[2] === "ا" ? (r[1] === "ي" ? 3 : 4) : b === "karuma" ? 5 : us[2] === "ي" ? 1 : 2);
+      else if (w(r[0])) put(14, /^اِتّ/.test(M) ? 10 : r[0] === "ي" ? 6 : mj && us[1] !== "و" ? 4 : 9); else if (r[1] === r[2]) put(12, /^(?:تَ)?.َ(.)َ?ّ/.test(M) && !mj ? 10 : 3); }
+    if (/لِلْمَجْهُولِ/.test(ar)) put(8, mj ? 2 : 4);
+    if (ir.r === "amr") { put(10, 8); if (/^[ءأ] (?:خ ذ|ك ل|م ر)$/.test(s.r)) put(14, 11); }
+    if (/^ر [ءأ] [يى]$/.test(s.r) && ir.r !== "madi") put(14, 11);
+    if (ir.r === "mudari_ns") put(10, 3); if (ir.r === "mudari_jz") put(10, 5);
+    if (/نُونُ? ?ِ?التَّوْكِيدِ|بِنُونِ التَّوْكِيدِ/.test(ar)) put(17, 5);
+    return o; }
+  const T0 = s.t, w0 = sfAl(ilWd(d.ar)), pl = !!(t && d.pl && t.w) && sfPl(t.w, ilWd(d.pl), w0);
+  if (/^(fail|fa|if)$/.test(T0)) { put(22, /^مُ/.test(w0) ? 2 : 0); if (/^.َ?ائِ/.test(w0)) put(22, 5); }
+  else if (/^(maful|mf)$/.test(T0)) put(23, /^مَ|^مُ/.test(w0) ? 0 : 11);
+  else if (/^(masdar|msd)$/.test(T0)) { if (!pl) msd(w0); }
+  else if (T0 === "jins" || T0 === "wahda") put(19, 4);
+  else if (T0) { const x = { sifa: [24, 0], tafdil: [25, 0], muba: [25, 6], makan: [26, 0], ala: [27, 0], tasg: [28, 0], nisba: [29, 0], jamid: [21, 3], jam: [20, 0], ruba: [2, 2], ishara: [3, 0], harf: [3, 4], mabni: [3, 0] }[T0]; if (x) put(...x); }
+  if (t && !/^(harf|mabni|ishara)$/.test(T0)) {
+    if (/جَمْعُ مُذَكَّرٍ سَالِمٌ/.test(ar)) put(20, 6); else if (/مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ/.test(ar)) put(20, 10); else if (/مُثَنًّى/.test(ar)) put(19, 1);
+    else if (pl) put(20, /ات$/.test(strip(ilWd(d.pl))) && !/^(?:أ|بن)/.test(strip(ilWd(d.pl))) ? 7 : /^.َ.َا.ِ/.test(ilWd(d.pl)) ? 4 : 0); }
+  if (!SMS) SMS = new Set([...SMU, ...SMB].map((x) => sfN(x[0]))); if (s.t !== "harf" && w0 && SMS.has(sfN(w0))) put(18, 12);
+  if (!o.length) put(...(s.w ? [9, 0] : [3, 0])); return o; }
+/* Қоида банди: сўзнинг ўзи шу дарсда мисол бўлса, айнан ўша банд (аввал китоб баёни, кейин шарҳи). 6-дарсда доим олти боб жадвали; 8, 10, 19, 20 да сўзнинг луғатдаги эмас, матндаги шакли изланади */
+function sfAt(k, t) { const d = D[k] || {}, fs = d.f && vbSpec(k) ? vbParts(k).slice(0, 2) : [ilWd(d.ar)], A = fs.filter(Boolean).flatMap(sfWord), B = t ? sfWord(t.w).concat(d.pl ? sfWord(ilWd(d.pl)).filter((x) => x[0] === 20) : []) : [], S = (n) => SARF.lessons.find((l) => l.n === n).sum;
+  const o = sfRules(k, t).map(([n, i]) => { if (n === 3) return { n, i, w: false }; const h = ([8, 10, 19, 20].includes(n) ? B : A).filter((x) => x[0] === n), e = h.find((x) => x[1] === i) || h.find((x) => !S(n)[x[1]].kf) || h[0]; return { n, i: e && n !== 6 ? e[1] : i, w: !!e }; }), R = new Set(o.map((x) => x.n)), M = [...new Map(A.filter((x) => !R.has(x[0])).reverse().map((x) => [x[0], x])).values()].sort((a, b) => a[0] - b[0]);
+  return { o: o.filter((x, j) => o.findIndex((y) => y.n === x.n && y.i === x.i) === j), m: /^(harf|mabni)$/.test((d.s || {}).t) || M.length > 6 ? [] : M.slice(0, 3).map((x) => ({ n: x[0], i: x[1], w: true })) }; }
+const sfTtl = (n, i) => { const l = SARF.lessons.find((x) => x.n === n), p = l.sum[i]; return p && p.h ? L(p.h).replace(/^(?:Шарҳ|Разбор|Sharh): ./, (c) => c.slice(-1).toUpperCase()) : L(l.t); };
+const sfBtn = (x) => `<button class="qrr" data-sgo="sarf-${x.n}|sum|${x.i}"><small>${esc(`${T("nav_s")} · ${lname("sarf", x.n)}${SARF.lessons.find((l) => l.n === x.n).sum[x.i].h ? ": " + L(SARF.lessons.find((l) => l.n === x.n).t) : ""}`)}</small><span>${arMix(sfTtl(x.n, x.i))}</span>${x.w ? ` <i>· ${esc(LL("шу сўз мисол қилинган", "это слово там в примерах"))}</i>` : ""}</button>`;
+/* Карточкадаги «Сарф» бўлимининг охири */
+function sfCard(k, t) { const A = sfAt(k, t), Q = t && MUTX ? qxAt(`${MUTX.li}:${MUTX.si}:${MUTX.ti}`) : [];
+  return `<div class="jnh"><b>${esc(LL("«Жаноҳ ут-толиб»даги қоидаси", "Правило в «Джанах ат-талиб»"))}</b>${Q.map(({ n, i }) => `<button class="qrr" data-sgo="sarf-${n}|sum|qx${i}"><small>${esc(`${T("nav_s")} · ${lname("sarf", n)}: ${L(SARF.lessons.find((l) => l.n === n).t)}`)}</small><span>${esc(LL("Айнан шу гап мисол қилинган", "Именно это предложение — в примерах"))}</span></button>`).join("")}${A.o.concat(A.m).map(sfBtn).join("")}</div>`; }
+/* Дарс охиридаги парда: матндаги сўзлар «Жаноҳ» қоидалари бўйича; очилганда тузилади. Умумий турлар (жомид, 3 ва 9-дарс) кирмайди: деярли ҳар сўзда бор */
+const sfLes = (l) => SOLO ? "" : `<details class="pinfo" data-sfl="${l.id}"><summary>${esc(LL("Дарсдаги сўзлар «Жаноҳ» қоидалари бўйича", "Слова урока по правилам «Джанах ат-талиб»"))}</summary><div class="sfb"></div></details>`;
+function sfList(l) { const G = {}; l.text.forEach((s, si) => s.a.map(tok).forEach((t) => { if (t.p || !D[t.d]) return; const e = ([n, i]) => { const g = (G[`${n}:${i}`] = G[`${n}:${i}`] || { n, i, w: [] }); if (!g.w.some((y) => y.d === t.d)) g.w.push({ d: t.d, a: t.w, si }); };
+    sfRules(t.d, t).forEach((z) => { if (z[0] !== 3 && z[0] !== 9 && !(z[0] === 21 && z[1] === 3)) e(z); });
+    if (!(D[t.d].f && vbSpec(t.d))) ilAuto(t.d).filter((x) => x.f !== "pl" || strip(t.w).includes(strip(x.b))).flatMap((x) => x.p).forEach((p) => { const r = SFR(p); if (r) e(r); }); }));
+  return Object.values(G).sort((a, b) => a.n - b.n || a.i - b.i); }
+function sfFill(d) { const b = d.querySelector(".sfb"), l = LESSONS.find((x) => x.id === +d.dataset.sfl); if (!b || !l || b.firstChild) return;
+  b.innerHTML = `<p class="note">${esc(LL("Қоида номи босилса, «Жаноҳ»нинг ўша жойи очилади, сўз босилса — матндаги гапи.", "Нажмите на правило — откроется это место в «Джанах», нажмите на слово — его предложение в тексте."))}</p>` + sfList(l).map((g) => { const W = g.w.map((x) => `<button class="ar" data-sgo="dars-${l.id}|text|${x.si}">${esc(x.a)}</button>`), n = W.length > 14 ? 10 : W.length, w = (a) => `<div class="sfw" lang="ar" dir="rtl">${a.join("")}</div>`;
+    return `<div class="sfr">${sfBtn({ n: g.n, i: g.i })}${w(W.slice(0, n))}${n < W.length ? `<details><summary class="note">${esc(LL(`яна ${W.length - n} та сўз`, `ещё слов: ${W.length - n}`))}</summary>${w(W.slice(n))}</details>` : ""}</div>`; }).join(""); }
+/* <<sfq */
 /* …ва наҳв: эъроб изоҳидаги ўринга қараб */
 const NRF = [[/نَائِبُ فَاعِلٍ|نَائِبُ الْفَاعِلِ/, 13], [/^فَاعِلٌ|رَفْعٍ فَاعِلٌ/, 12], [/لَا النَّافِيَةِ لِلْجِنْسِ/, 28], [/اسْمُ \(?(إِنَّ|أَنَّ|كَأَنَّ|لَكِنَّ|لَعَلَّ|لَيْتَ)/, 28], [/خَبَرُ \(?(إِنَّ|أَنَّ|كَأَنَّ|لَكِنَّ|لَعَلَّ|لَيْتَ)/, 16]];
 const NRR = { mubtada: 14, khabar: 14, fail: 12, naib: 13, maful: 18, mudafilayh: 29, majrur: 29, harfjarr: 29, zarf: 21, munada: 26, harfnida: 26, badal: 34, nat: 31, matuf: 32, tawkid: 33, hal: 24, tamyiz: 25, mafmutlaq: 19, mafullih: 20, kana_ism: 15, kana_kh: 27, inna_ism: 28, inna_kh: 16, la_ism: 28, mustathna: 23, mudari: 10, mudari_ns: 8, mudari_jz: 9, amr: 5, madi: 5, bayan: 34 };
@@ -5764,7 +5847,7 @@ function qzQs(ex) { const its = ex.mx ? shuffle(ex.items).slice(0, ex.mx) : ex.i
     const lab = (o) => typeof o === "string" ? o : o.ar ? `${o.ar} (${L(o)})` : L(o);
     return kv.map(([k, ok]) => { const P = ex.pools[k], ids = P.map((_, j) => j).filter((j) => j === ok[0] || !ok.includes(j)), ch = P.length <= 4 ? ids : shuffle([ok[0], ...shuffle(ids.filter((j) => j !== ok[0])).slice(0, 3)]);
       return { prompt: () => `<p class="qp">${arMix(L(ex.ask[k]))}</p>${word}`, opts: ch.map((j) => { const o = P[j]; return typeof o === "string" ? { ar: o, ok: j === ok[0] } : o.ar ? { ar: o.ar, sm: () => L(o), ok: j === ok[0] } : { tx: () => L(o), ok: j === ok[0] }; }),
-        exp: () => `<p><span class="ar" lang="ar" style="font-size:24px">${esc(hl)}</span>${LL(uz, ru) ? ` — ${rulMix(LL(uz, ru))}` : ""}</p><p>${kv.map(([x, o]) => `<b class="ib2">${esc(L(ex.lab && ex.lab[x] || QZL[x]))}:</b> ${o.map((j) => arMix(lab(P2(ex, x)[j]))).join(" / ")}`).join("<br>")}</p>${LL(yu, yr) ? rulY(LL(yu, yr)) : ""}${ex.fxi && ex.fxi[hl] ? fxNote(ex.fxi[hl]) : ""}${(ex.k || []).map(refBtn).join("")}`,
+        exp: () => `<p><span class="ar" lang="ar" style="font-size:24px">${esc(hl)}</span>${LL(uz, ru) ? ` — ${rulMix(LL(uz, ru))}` : ""}</p><p>${kv.map(([x, o]) => `<b class="ib2">${esc(L(ex.lab && ex.lab[x] || QZL[x]))}:</b> ${o.map((j) => arMix(lab(P2(ex, x)[j]))).join(" / ")}`).join("<br>")}</p>${LL(yu, yr) ? qxL(rulY(LL(yu, yr)), w) : ""}${ex.fxi && ex.fxi[hl] ? fxNote(ex.fxi[hl]) : ""}${(ex.k || []).map(refBtn).join("")}`,
         tp: ex.tp || QZT[k] || "bab", w: hl }; }); }); }
 const P2 = (ex, k) => ex.pools[k];
 function conjTable(v, t, on) { const f = cjF(v, t); return `<table class="cjt" lang="ar">${PERS.map((p, i) => f[i] ? `<tr class="${i % 3 === 2 ? "b" : ""}${i === on ? " on" : ""}"><td class="pr">${esc(p[0])}</td><td class="ar">${esc(f[i])}${cjCode(v, t, i).map(rulChip).join("")}</td><td class="tx">${esc(LL(p[1], p[2]))}</td></tr>` : "").join("")}</table>`; }
@@ -5786,7 +5869,7 @@ const mcTx = (o) => { const [u, r] = o.split("¦"); return LL(u, r); };
 function mcOp(o) { if (!o.includes("¦")) return { ar: o }; const m = o.match(/^([\u0600-\u06FF ]+) — /); return m ? { ar: m[1], sm: () => mcTx(o).slice(m[0].length) } : { tx: () => mcTx(o) }; }
 function mcQs(ex) { return (ex.mx ? shuffle(ex.items).slice(0, ex.mx) : ex.items).map(([m, c, ds, why, mean]) => { const Y = ex.why && ex.why[why] || why, br = m.includes("["), pl = m.replace(/[[\]]/g, ""), cr = br ? m.replace(/\[[^\]]+\]/, `[${c}]`) : m.replace("…", c), hl = (x) => esc(x).replace(/\[([^\]]+)\]/g, '<span class="tg">$1</span>'); return { prompt: () => `<p class="qp">${arMix(L(ex.pr))}</p>${br ? `<div class="qs" lang="ar" style="text-align:center">${hl(m)}</div>` : `<div class="qs big1" lang="ar">${esc(m)}</div>`}`,
   opts: shuffle([c, ...ds]).map((o) => Object.assign(mcOp(o), { ok: o === c })),
-  exp: () => c.includes("¦") ? `<p class="ar" lang="ar" style="font-size:28px;text-align:center;margin:0">${hl(m)}</p><p>${arMix(mcTx(c))}</p>${mean ? `<p>${arMix(L(mean))}</p>` : ""}${L(Y) ? rulY(L(Y)) : ""}${ex.fxi && ex.fxi[pl] ? fxNote(ex.fxi[pl]) : ""}${(ex.k || []).map(refBtn).join("")}` : `<p class="ar" lang="ar" style="font-size:28px;text-align:center;margin:0">${ex.rt ? `<span class="qs">${hl(m)}</span><br><bdi>${esc((m.match(/\[(.+?)\]/) || [])[1] || m)}</bdi> ← <bdi>${esc(c)}</bdi>` : br || pl !== cr ? `<span class="qs">${hl(cr)}</span>` : `${m === c ? esc(m) : `${esc(m)} ← ${esc(c)}`}`}</p>${mean ? `<p>${arMix(L(mean))}</p>` : ""}${L(Y) ? rulY(L(Y)) : ""}${ex.fxw && ex.fxw[why] ? fxNote(ex.fxw[why]) : ""}${ex.fxi && ex.fxi[m] ? fxNote(ex.fxi[m]) : ""}${(ex.k || []).map(refBtn).join("")}`, tp: ex.tp || "mud", w: c }; }); }
+  exp: () => c.includes("¦") ? `<p class="ar" lang="ar" style="font-size:28px;text-align:center;margin:0">${hl(m)}</p><p>${arMix(mcTx(c))}</p>${mean ? `<p>${qxL(arMix(L(mean)), m)}</p>` : ""}${L(Y) ? rulY(L(Y)) : ""}${ex.fxi && ex.fxi[pl] ? fxNote(ex.fxi[pl]) : ""}${(ex.k || []).map(refBtn).join("")}` : `<p class="ar" lang="ar" style="font-size:28px;text-align:center;margin:0">${ex.rt ? `<span class="qs">${hl(m)}</span><br><bdi>${esc((m.match(/\[(.+?)\]/) || [])[1] || m)}</bdi> ← <bdi>${esc(c)}</bdi>` : br || pl !== cr ? `<span class="qs">${hl(cr)}</span>` : `${m === c ? esc(m) : `${esc(m)} ← ${esc(c)}`}`}</p>${mean ? `<p>${qxL(arMix(L(mean)), m)}</p>` : ""}${L(Y) ? rulY(L(Y)) : ""}${ex.fxw && ex.fxw[why] ? fxNote(ex.fxw[why]) : ""}${ex.fxi && ex.fxi[m] ? fxNote(ex.fxi[m]) : ""}${(ex.k || []).map(refBtn).join("")}`, tp: ex.tp || "mud", w: c }; }); }
 /* mc да `rt: 1` — жавоб гапдаги сўз ўрнига қўйилмайди (ўзак, вазн сўралганда): гап ўзи, остида «сўз ← жавоб» */
 /* Исм ҳолати (рафъ/насб/жарр) ва эъроб аломати — Наҳв 4-бўлим 8- ва 10-машқ */
 const CASEL = { rf: { ar: "مَرْفُوعٌ", uz: "Марфуъ", ru: "Раф'" }, ns: { ar: "مَنْصُوبٌ", uz: "Мансуб", ru: "Насб" }, jr: { ar: "مَجْرُورٌ", uz: "Мажрур", ru: "Джарр" } };
@@ -5921,7 +6004,7 @@ function bBody0(l) {
     const inn = (ti) => { const o = {}; for (let j = pi + 1; l.sum[j] && l.sum[j].kf; j++) { const q = l.sum[j]; if (q.ic && q.ic[0] === ti) o[q.ic[1]] = (o[q.ic[1]] || "") + kfB(q); } return o; };
     h += `<div class="jp">${p.h ? `<h3>${esc(L(p.h))}</h3>` : ""}${L(p).split("{¶}").map((x, i) => i ? `<div class="jpg">${inlineAr(x)}</div>` : inlineAr(x)).join("")}${p.tb ? jTable(p.tb) : ""}${p.tbs ? p.tbs.map((x, ti) => `<details class="cjd"><summary><b>${arMix(L(x.t))}</b></summary>${jTable(x.tb, inn(ti))}</details>`).join("") : ""}${p.cj ? cjList(p) : ""}${p.hsn ? hsnHTML() : ""}</div>`; });
   if (l.k) { const kd = new Set(l.sum.flatMap((p) => p.kf ? p.k : [])); h += srcBox(l.k.filter((k) => !kd.has(k))); }
-  return h + qRefs(V.book, l.n) + relHTML({ book: V.book, n: l.n });
+  return h + (V.book === "sarf" ? qxHTML(l) : "") + qRefs(V.book, l.n) + relHTML({ book: V.book, n: l.n });
 }
 function jTable(tb, ins = {}) { return `<div class="jtw"><table class="jtb${tb.fz ? " fz" : ""}${tb.vs ? " vs" : ""}${tb.st ? " st" : ""}"><thead><tr>${tb.h.map((c) => `<th>${inlineAr(L(c))}</th>`).join("")}</tr></thead><tbody>${tb.r.map((r, ri) => `<tr>${r.map((c) => `<td${r.length === 1 ? ` class="tgr" colspan="${tb.h.length}"` : ""}>${L(c).includes("〔") ? bMix(L(c)) : inlineAr(L(c)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</td>`).join("")}</tr>${ins[ri] ? `<tr><td class="jin" colspan="${tb.h.length}">${ins[ri]}</td></tr>` : ""}`).join("")}</tbody></table></div>`; }
 /* Машқ калити: қўшимча машқларда `xk` (берилмаса "x"), китобникида рақами */
@@ -6598,7 +6681,7 @@ function afterSetView() {
 }
 function afterRender() {
   if (V.flash != null && V.view === "qles") { const e = document.querySelector(`.sn[data-si="${V.flash}"]`); if (e) { e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "center" }), 60); } }
-  if (V.fnote != null) { const x = V.fnote, e = V.view === "qles" ? (x === "asl" ? document.querySelector("#main details.aslp") : x === "kf" ? document.querySelector("#main details.kf") : document.querySelector(`#main details[data-ln="${x}"]`)) : document.querySelectorAll("#main .jp")[+x];
+  if (V.fnote != null) { const x = V.fnote, e = /^qx/.test(x) ? qxRow(x.slice(2)) : V.view === "qles" ? (x === "asl" ? document.querySelector("#main details.aslp") : x === "kf" ? document.querySelector("#main details.kf") : document.querySelector(`#main details[data-ln="${x}"]`)) : document.querySelectorAll("#main .jp")[+x];
     if (e) { for (let q = e; q; q = q.parentElement) if (q.tagName === "DETAILS") q.open = true; e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "start" }), 60); } }
   if (V.ftx != null) { const e = document.querySelectorAll("#main .tx")[V.ftx]; if (e) { e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "center" }), 60); } }
   V.flash = null; V.fnote = null; V.ftx = null;
