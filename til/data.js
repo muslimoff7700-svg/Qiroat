@@ -3734,7 +3734,7 @@ Object.assign(FX, {
 /* Китобдан фарқли сўзлар: жадвал ва машқларда сўз ёнига ✱ (SFX — самоъий муаннаслар, JFX — жамъ вазнлари, калити — жамъи); CJFX — тусланиш катаклари {"феъл.замон": {сийға: "FX …"}} */
 const SFX = { "سَقَرُ": "jSaqar", "رَحِمٌ": "jRahim", "سَاقٌ": "jSaq", "كَأْسٌ": "jKas", "كَرِشٌ": "jKarish", "لَظَى": "jLaza", "نَعْلٌ": "jNal", "نَابٌ": "jNab", "هَيْفٌ": "jHayf", "إِزَارٌ": "jIzar", "خَمْرٌ": "jKhamr", "زُقَاقٌ": "jZuqaq", "عَضُدٌ": "jAdud", "قَفًا": "jQafa", "مَنْجَنِيقٌ": "jManjaniq" };
 const JFX = { "كُبَرٌ": "jKubar", "قِصَاعٌ": "jQasaa", "قِبَابٌ": "jQibab", "جَذْمَاءُ": "jJadhma", "حَرَامَى": "jHarama", "سُكَارَى": "jSukara", "قَوَاعِدُ": "jQaida", "مَكَاتِبُ": "jMaktab" };
-const CJFX = { ...Object.fromEntries(["hyb", "khf", "twl"].map((k) => [k + ".madi", Object.fromEntries([5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => [i, "jHazf3"]))])), "dww.jhd": { 6: "jTadu", 9: "jTadinna" }, "dww.mud.p": { 11: "jTudayna" }, "khy.mud": { 2: "jYakhsh", 4: "jYakhsh" } };
+const CJFX = { ...Object.fromEntries(["hyb", "khf", "twl"].map((k) => [k + ".madi", Object.fromEntries([5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => [i, "jHazf3"]))])), "qwl.madi": Object.fromEntries([...Array(14).keys()].map((i) => [i, "jQaala"])), "bya.madi.p": Object.fromEntries([5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => [i, "jBiMaj"])), "dww.jhd": { 6: "jTadu", 9: "jTadinna" }, "dww.mud.p": { 11: "jTudayna" }, "khy.mud": { 2: "jYakhsh", 4: "jYakhsh" } };
 /* китобда босилган жадвалларда алиф тушган (l1+f2) катаклар */
 "rmy.madi:234 rmy.mud.p:289 rmy.jhd.p:289 dww.madi:234 dww.mud.p:289 dww.jhd.p:289 rdw.mud:289 rdw.jhd:289 khy.mud:289 khy.jhd:289 qwy.mud:289 qwy.jhd:289 wqy.madi:234 wqy.mud.p:289 wqy.jhd.p:289".split(" ").forEach((x) => { const [k, n] = x.split(":"), o = CJFX[k] = CJFX[k] || {}; [...n].forEach((i) => { o[i] = "jHazf2" + (o[i] ? " " + o[i] : ""); }); });
 Object.assign(QZL, { nh: JT($u(), $r()), jns: JT($u(), $r()), fel: JT($u(), $r()), wz: JT($u(), $r()), jt: JT($u(), $r()) });
@@ -5160,9 +5160,9 @@ FX.jHazf3 = { k: ["sh_khifta_rs", "sh_ayn_hrk"], b: JT($u(), ""), n: JT("[ل1 + 
 FX.nMajF3 = { i: 1, k: ["sh_radu"], w: JT($u(), $r()) };
 FX.nTilt = { i: 1, w: JT($u(), $r()) };
 FX.nKhifta = { i: 1, k: ["sh_khifta_why"], w: JT($u(), $r()) };
+FX.jBiMaj = { k: ["sh_ayn", "sh_radu"], b: JT($u(), ""), n: JT("[ف3]", ""), w: JT($u(), "") };
 FX.nAlifYa = { i: 1, k: ["sh_alifya"], w: JT($u(), $r()) };
 SRC.mmt = { uz: $u(), ru: $r() };
-SRC.mqa = { uz: $u(), ru: $r() };
 SRC.izz = { uz: $u(), ru: $r() };
 Object.assign(K, {
   mmt_khafa: { s: "mmt", p: "290", u: "https://shamela.ws/book/8667/277",
@@ -5171,10 +5171,6 @@ Object.assign(K, {
     ru: $r() },
   lbb_mittu: { s: "lbb", p: "2/388", u: "https://shamela.ws/book/6986/859",
     ar: "الجيّدةُ ماتَ يَمُوتُ ودام يَدُوم كأخواتها فعلى هَذَا تَقول مُتُّ ودُمت - بِضَم الأول - ... واللغةُ الثَّانيةُ ماتَ يَمَاتُ ودَامَ يَدَام على فَعِل بكسرِ الْعين فِي الْمَاضِي وفتحِها فِي الْمُسْتَقْبل فعلى هَذَا تَقول مِتَّ تَمَاتُ ودِمتَ تَدَامُ مثل خِفْتَ تخافُ ... واللُّغة الثَّالثة مركَّبةٌ من اللُّغتين وَهِي مِتُّ ودِمْتُ بِكَسْر الْمِيم وَالدَّال أموتُ وأدومُ على اللُّغَة الأولى",
-    uz: $u(),
-    ru: $r() },
-  mqa_mittu: { s: "mqa", p: "1/278", u: "https://shamela.ws/book/8229/188",
-    ar: "القراءة العالية واللغة الفصيحة (مُت) و (مُتنا) ومن العرب من يقول: مَاتَ يَمَاتُ. ومثله: دُمْتُ أدُومُ، ودِمتُ أدام. والقراءة بكسر الميم من (مِتُّ) فاشية، وإن كان الضم أفْشَى",
     uz: $u(),
     ru: $r() },
   sh_khifta_q: { s: "sh", p: "91", u: "https://shamela.ws/book/122235/33",
@@ -5212,21 +5208,7 @@ SHR(14, [
   [1, $m(),
     $u(),
     $r(),
-    "sh_khifta_why sh_khifta_q sh_khifta_sh sh_khifta_iz", { tb: TW($m(), $m()),
-      nt: AT($u(),
-        $r()) }],
-  [1, $m(),
-    $u(),
-    $r(),
-    "sh_khifta_q mmt_khafa", { tb: TW($m(), $m()) }],
-  [1, $m(),
-    $u(),
-    $r(),
-    "lbb_mittu mqa_mittu mmt_khafa", { tb: TW($m(), `
-~مَوَتَ // مُتُّ // يَمُوتُ
-~مَوِتَ // مِتُّ // يَمَاتُ
-~دَوَمَ // دُمْتُ // يَدُومُ
-~دَوِمَ // دِمْتُ // يَدَامُ`),
+    "sh_khifta_q sh_khifta_why mmt_khafa lbb_mittu", { tb: TW($m(), $m()),
       nt: AT($u(),
         $r()) }],
   [6, $m(),
