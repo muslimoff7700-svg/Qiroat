@@ -5912,7 +5912,7 @@ function bBody0(l) {
   let h = `<h2 class="lt">${esc(lname(V.book, l.n))}. ${esc(L(l.t))}</h2><p class="note" style="margin:0">${pgN(l.page, 1)}${esc(T("colors"))}</p>`;
   if (fxOn() && l.sum.some((p) => ((L(p) + JSON.stringify([p.tb, p.tbs])).match(/\{!\w+/g) || []).some((x) => !fxInf(x.slice(2))))) h += `<p class="note fxl">${esc(T("fxLegend"))}</p>`;
   const bd = (x) => lnk(inlineAr(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"));
-  l.sum.forEach((p) => { if (p.kf) { h += `<details class="pinfo jp kfn"><summary>${arMix(L(p.h))}</summary>${L(p).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("")}${p.tb ? jTable(p.tb) : ""}${p.nt ? L(p.nt).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("") : ""}${p.k.map(refBtn).join("")}</details>`; return; }
+  l.sum.forEach((p) => { if (p.kf) { h += `<details class="pinfo jp kfn"><summary>${arMix(L(p.h))}</summary>${L(p).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("")}${p.tb ? jTable(p.tb) : ""}${p.nt ? L(p.nt).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("") : ""}${p.k.length > 4 ? srcBox(p.k) : p.k.map(refBtn).join("")}</details>`; return; }
     h += `<div class="jp">${p.h ? `<h3>${esc(L(p.h))}</h3>` : ""}${L(p).split("{¶}").map((x, i) => i ? `<div class="jpg">${inlineAr(x)}</div>` : inlineAr(x)).join("")}${p.tb ? jTable(p.tb) : ""}${p.tbs ? p.tbs.map((x) => `<details class="cjd"><summary><b>${arMix(L(x.t))}</b></summary>${jTable(x.tb)}</details>`).join("") : ""}${p.cj ? cjList(p) : ""}${p.hsn ? hsnHTML() : ""}</div>`; });
   if (l.k) { const kd = new Set(l.sum.flatMap((p) => p.kf ? p.k : [])); h += srcBox(l.k.filter((k) => !kd.has(k))); }
   return h + qRefs(V.book, l.n) + relHTML({ book: V.book, n: l.n });
