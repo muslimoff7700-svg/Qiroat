@@ -464,8 +464,21 @@ table.cjt td.pr{font-family:var(--arf);font-size:18px;color:var(--mut);direction
 table.cjt td.ar{font-size:24px;text-align:right;white-space:nowrap}
 table.cjt td.tx{font-family:"Noto Sans",system-ui,sans-serif;direction:ltr;color:var(--mut)}
 table.cjt tr.on td{background:var(--okbg);color:var(--ink)}
-.rul{display:inline-flex;align-items:center;direction:ltr;unicode-bidi:isolate;font:600 12px/1 "Noto Sans",system-ui,sans-serif;color:var(--red);background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:3px 5px;margin:0 3px;vertical-align:middle;white-space:nowrap;cursor:pointer}
-.rul bdi{font-family:var(--arf);font-size:16px;line-height:.9;margin-inline-end:1px}
+.r1,.rul.r1{--rc:var(--rf)}.r2,.rul.r2{--rc:var(--ns)}.r3,.rul.r3{--rc:var(--jr)}.r4,.rul.r4{--rc:var(--pf)}.r6,.rul.r6{--rc:var(--po)}.r7,.rul.r7{--rc:light-dark(#7a5a00,#dcc06a)}.r1d,.r2d,.r3d,.r5{--rc:var(--red)}
+.rul{display:inline-flex;align-items:center;justify-content:center;gap:1px;direction:ltr;unicode-bidi:isolate;box-sizing:border-box;min-width:21px;height:21px;padding:0 5px;margin:0 3px;border:0;border-radius:11px;font:600 13px/1 "Noto Sans",system-ui,sans-serif;color:var(--bg);background:var(--rc,var(--red));vertical-align:middle;white-space:nowrap}
+button.rul{cursor:pointer}.rul b{font-weight:700}.rul i{font-style:normal}
+.rtr{margin:10px 0;container-type:inline-size;font:13px/1.3 "Noto Sans",system-ui,sans-serif}
+.rt0{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;max-width:100%;margin:0 auto;padding:6px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:center}.rt0 .ar{font-family:var(--arf);font-size:28px;line-height:1.3}.rt0.x{margin-top:18px}
+.rt0::after{content:"";position:absolute;left:50%;top:100%;height:12px;border-left:2px solid var(--mut)}
+.rtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}.rtg.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rtn,.rtc{position:relative;padding:12px 2.5px 0}.rtn::before,.rtc::before{content:"";position:absolute;left:calc(50% - 1px);top:0;height:12px;border-left:2px solid var(--mut)}
+.rtn::after,.rtc::after{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid var(--mut)}.rtg .f::after{left:calc(50% - 1px)}.rtg .l::after{right:calc(50% - 1px)}.rtg .s::after{display:none}
+.rtn.w3{grid-column:span 3}.rtn>span{display:block;padding:5px 4px;border-radius:9px;background:var(--panel);border:1px solid var(--rule);text-align:center;font-weight:600;font-size:min(3.5cqw,13px)}
+.rtc{display:flex;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:center}.rtb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px 7px;border:1.5px solid var(--rc);border-radius:11px;background:color-mix(in srgb,var(--rc) 9%,transparent)}
+.rtc.s::before{border-color:var(--rc)}.rtq{font-size:min(3.35cqw,13px)}.rta{font-size:min(3.35cqw,13px);font-weight:700;color:var(--rc)}.rtq .ar,.rta .ar{font-size:1.25em}
+.rte{display:flex;align-items:center;justify-content:center;gap:4px;font-family:var(--arf);font-size:min(4.7cqw,19px);line-height:1.55;white-space:nowrap}.rte.st{flex-direction:column;gap:0;font-size:min(5.6cqw,23px);line-height:1.5;margin-top:auto;padding-top:5px}.rtc .rta+.rte:not(.st){margin-top:auto;padding-top:5px}.rte span{color:var(--mut)}.rte b{font-weight:400}.rte i{font:600 12px/1 "Noto Sans",sans-serif;color:var(--rc)}
+.rtc.dim .rtb{opacity:.38}
+table.jtb .nwr>.rul:first-child{margin:5px 2px 6px 0}
 .rulx{font-size:24px;line-height:1.9}
 .fb b.ib2{display:inline;margin:0}
 table.cjt5 td small{display:block;color:var(--mut);font-size:11.5px;line-height:1.3;white-space:nowrap}
@@ -638,14 +651,14 @@ var LANGS = [
 var VER = Date.parse(document.lastModified) / 1000 | 0;
 var FH = {/*>>fh*/
   "til/balogat.js": "d3b3acd9d3",
-  "til/data.js": "73996fe07a",
+  "til/data.js": "707fa4c5c6",
   "til/ru-b.js": "87880fcadd",
   "til/ru-u.js": "14722859cb",
-  "til/ru.js": "24d2ad7d77",
+  "til/ru.js": "4ba103682d",
   "til/unvon.js": "61e376d379",
   "til/uz-b.js": "10279f518e",
   "til/uz-u.js": "9990cb0aa3",
-  "til/uz.js": "2a935b14c7",
+  "til/uz.js": "e0e60cf463",
   "quron/t.js": "46af801a8b",
   "quron/x.js": "030cb67471",
   "tg.js": "2eebd49438"
