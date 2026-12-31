@@ -3084,7 +3084,7 @@ const RUL = {
   f2: RL("ف2", 14, [$u(), $r()], [$u(), $r()],
     [$u(), $r()], ["بَاعْتُ ← بِعْتُ", "قَالْتُ ← قُلْتُ", "يَخْشَاوْنَ ← يَخْشَوْنَ", "هَابْتُ ← هِبْتُ", "خَافْتُ ← خِفْتُ", "طَالْتُ ← طُلْتُ"]),
   f3: RL("ف3", 14, [$u(), $r()], [$u(), $r()],
-    [$u(), $r()], ["قُوِلْنَ ← قِلْنَ", "يَرْمِيُونَ ← يَرْمُونَ", "رَضِيُوا ← رَضُوا"]),
+    [$u(), $r()], ["قُوِلْتُ ← قِلْتُ", "بُيِعْتُ ← بِعْتُ", "خُوِفْتُ ← خِفْتُ", "هُيِبْتُ ← هِبْتُ", "طُوِلْتُ ← طِلْتُ", "قُوِلْنَ ← قِلْنَ", "يَرْمِيُونَ ← يَرْمُونَ", "رَضِيُوا ← رَضُوا"]),
   f4: RL("ف4", 14, [$u(), $r()], [$u(), $r()],
     [$u(), $r()], ["تَرْمِيِينَ ← تَرْمِينَ", "يَدْعُوُونَ ← يَدْعُونَ", "رَخُوُوا ← رَخُوا"]),
   f5: RL("ف5", 14, [$u(), $r()], [$u(), $r()],
@@ -3582,7 +3582,7 @@ SARF.lessons.push(
 { n: 13, ar: "الدَّرْسُ الثَّالِثَ عَشَرَ", t: JT($u(), $r()), page: 31, rel: { q: 24 }, k: ["sh_ayn", "sh_lam", "sh_khudh"],
   sum: [
     JT($u(), $r()),
-    { h: JT($u(), $r()), uz: "", ru: "", tb: { h: TH("|", $m(), $m()), r: ["s1", "s2", "s3"].map((k) => { const x = RUL[k].x.map((e) => e.split(" ← ").map((w, i, a) => i === a.length - 1 ? `{${w}}` : `{~${w}}`).join("\u00A0→\u00A0")).join("{;}"); return [JT(`{#${k}}`, `{#${k}}`), RUL[k].s, JT(x, x)]; }) } },
+    { h: JT($u(), $r()), uz: "", ru: "", tb: { h: TH("|", $m(), $m()), r: ["s1", "s2", "s3"].map((k) => { /* s3 — қайд қўшилган, ✱ */ const x = RUL[k].x.map((e) => e.split(" ← ").map((w, i, a) => i === a.length - 1 ? `{${w}}` : `{~${w}}`).join("\u00A0→\u00A0")).join("{;}"); return [JT(`{#${k}}`, `{#${k}}`), k === "s3" ? JT(RUL.s3.s.uz + "{!jTaskin3}", RUL.s3.s.ru) : RUL[k].s, JT(x, x)]; }) } },
     { h: JT($u(), $r()), uz: "", ru: "", tb: { h: TH("|", $m(), $m()), r: ["l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"].map((k) => { const x = RUL[k].x.map((e) => e.split(" ← ").map((w, i, a) => i === a.length - 1 ? `{${w}}` : `{~${w}}`).join("\u00A0→\u00A0")).join("{;}"); return [JT(`{#${k}}`, `{#${k}}`), RUL[k].s, JT(x, x)]; }) } },
     JT($u(),
       $r()),
@@ -3609,7 +3609,7 @@ SARF.lessons.push(
 { n: 14, ar: "الدَّرْسُ الرَّابِعَ عَشَرَ", t: JT($u(), $r()), page: 33, rel: { q: 14 }, k: ["mizan", "sh_ayn"],
   sum: [
     JT($u(), $r()),
-    { uz: "", ru: "", tb: { h: TH("|", $m(), $m()), r: ["f1", "f2", "f3", "f4", "f5"].map((k) => { const x = RUL[k].x.map((e) => e.split(" ← ").map((w, i, a) => i === a.length - 1 ? `{${w}}` : `{~${w}}`).join("\u00A0→\u00A0")).join("{;}").replace("{خِفْتُ}", "{خِفْتُ}{!nKhifta}").replace("{هِبْتُ}", "{هِبْتُ}{!jHazf3}").replace("{طُلْتُ}", "{طُلْتُ}{!jHazf3}"); return [JT(`{#${k}}`, `{#${k}}`), RUL[k].s, JT(x, x)]; }) } },
+    { uz: "", ru: "", tb: { h: TH("|", $m(), $m()), r: ["f1", "f2", "f3", "f4", "f5"].map((k) => { const x = RUL[k].x.map((e) => e.split(" ← ").map((w, i, a) => i === a.length - 1 ? `{${w}}` : `{~${w}}`).join("\u00A0→\u00A0")).join("{;}").replace("{خِفْتُ}", k === "f2" ? "{خِفْتُ}{!nKhifta}" : "{خِفْتُ}{!nMajF3}").replace("{هِبْتُ}", k === "f2" ? "{هِبْتُ}{!jHazf3}" : "{هِبْتُ}{!nMajF3}").replace("{طُلْتُ}", "{طُلْتُ}{!jHazf3}").replace("{طِلْتُ}", "{طِلْتُ}{!nTilt}"); return [JT(`{#${k}}`, `{#${k}}`), RUL[k].s, JT(x, x)]; }) } },
     { h: JT($u(), $r()), uz: $u(), ru: $r(), cj: [["wad", "mud"], ["wad", "amr"], ["wad", "mud.p"]] },
     { h: JT($u(), $r()), uz: $u(), ru: $r(), cj: [["wjl", "am2"]], cjx: 1 },
     { h: JT($u(), $r()), uz: $u(), ru: $r(), cj: [["ysr", "mud.p"], ["yqz", "am2"]], cjx: 1 },
@@ -3749,7 +3749,7 @@ Object.assign(FX, {
 /* Китобдан фарқли сўзлар: жадвал ва машқларда сўз ёнига ✱ (SFX — самоъий муаннаслар, JFX — жамъ вазнлари, калити — жамъи); CJFX — тусланиш катаклари {"феъл.замон": {сийға: "FX …"}} */
 const SFX = { "سَقَرُ": "jSaqar", "رَحِمٌ": "jRahim", "سَاقٌ": "jSaq", "كَأْسٌ": "jKas", "كَرِشٌ": "jKarish", "لَظَى": "jLaza", "نَعْلٌ": "jNal", "نَابٌ": "jNab", "هَيْفٌ": "jHayf", "إِزَارٌ": "jIzar", "خَمْرٌ": "jKhamr", "زُقَاقٌ": "jZuqaq", "عَضُدٌ": "jAdud", "قَفًا": "jQafa", "مَنْجَنِيقٌ": "jManjaniq" };
 const JFX = { "كُبَرٌ": "jKubar", "قِصَاعٌ": "jQasaa", "قِبَابٌ": "jQibab", "جَذْمَاءُ": "jJadhma", "حَرَامَى": "jHarama", "سُكَارَى": "jSukara", "قَوَاعِدُ": "jQaida", "مَكَاتِبُ": "jMaktab" };
-const CJFX = { ...Object.fromEntries(["hyb", "khf", "twl"].map((k) => [k + ".madi", Object.fromEntries([5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => [i, "jHazf3"]))])), "dww.jhd": { 6: "jTadu", 9: "jTadinna" }, "dww.mud.p": { 11: "jTudayna" }, "khy.mud": { 2: "jYakhsh", 4: "jYakhsh" } };
+const CJFX = { ...Object.fromEntries(["hyb", "khf", "twl"].map((k) => [k + ".madi", Object.fromEntries([5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => [i, "jHazf3"]))])), "qwl.madi": Object.fromEntries([...Array(14).keys()].map((i) => [i, "jQaala"])), "bya.madi.p": Object.fromEntries([5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => [i, "jBiMaj"])), "dww.jhd": { 6: "jTadu", 9: "jTadinna" }, "dww.mud.p": { 11: "jTudayna" }, "khy.mud": { 2: "jYakhsh", 4: "jYakhsh" } };
 /* китобда босилган жадвалларда алиф тушган (l1+f2) катаклар */
 "rmy.madi:234 rmy.mud.p:289 rmy.jhd.p:289 dww.madi:234 dww.mud.p:289 dww.jhd.p:289 rdw.mud:289 rdw.jhd:289 khy.mud:289 khy.jhd:289 qwy.mud:289 qwy.jhd:289 wqy.madi:234 wqy.mud.p:289 wqy.jhd.p:289".split(" ").forEach((x) => { const [k, n] = x.split(":"), o = CJFX[k] = CJFX[k] || {}; [...n].forEach((i) => { o[i] = "jHazf2" + (o[i] ? " " + o[i] : ""); }); });
 Object.assign(QZL, { nh: JT($u(), $r()), jns: JT($u(), $r()), fel: JT($u(), $r()), wz: JT($u(), $r()), jt: JT($u(), $r()) });
@@ -5281,10 +5281,28 @@ Object.assign(K, {
     ru: $r() }
 });
 FX.jHazf3 = { k: ["sh_khifta_rs", "sh_ayn_hrk"], b: JT($u(), ""), n: JT("[ل1 + ف2]", ""), w: JT($u(), "") };
+FX.jTaskin3 = { k: ["sh_ayn_hrk", "sh_radu", "mrh_tuwiya"], b: JT($u(), ""), n: JT($u(), ""), w: JT($u(), "") };
+FX.nMajF3 = { i: 1, k: ["sh_radu"], w: JT($u(), $r()) };
+FX.nTilt = { i: 1, w: JT($u(), $r()) };
 FX.nKhifta = { i: 1, k: ["sh_khifta_why"], w: JT($u(), $r()) };
+FX.jBiMaj = { k: ["sh_ayn", "sh_radu"], b: JT($u(), ""), n: JT("[ف3]", ""), w: JT($u(), "") };
 FX.nAlifYa = { i: 1, k: ["sh_alifya"], w: JT($u(), $r()) };
+SRC.mmt = { uz: $u(), ru: $r() };
+SRC.mrh = { uz: $u(), ru: $r() };
 SRC.izz = { uz: $u(), ru: $r() };
 Object.assign(K, {
+  mrh_tuwiya: { s: "mrh", p: "156", u: "https://shamela.ws/book/23140/157",
+    ar: "وطوى مجهول طوى، فإنه لو أعل الواو فيهما بقلبها ألفا أو بإسكانها لثقل الكسرة عليها ولم يلزم اجتماع الإعلالين إلا أنه لم يعل حملا على طوى",
+    uz: $u(),
+    ru: $r() },
+  mmt_khafa: { s: "mmt", p: "290", u: "https://shamela.ws/book/8667/277",
+    ar: "وأمَّا \"فَعِلَ\" المكسورةُ العين فيجيء مضارعها أبدًا على \"يَفعَلُ\" بفتح العين، نحو: كِدتَ تَكادُ وزِلتَ تَزالُ. ولم يشذَّ من ذلك شيء إِلَّا لفظتان، وهما: مِتَّ تَمُوتُ ودِمتَ تَدُومُ",
+    uz: $u(),
+    ru: $r() },
+  lbb_mittu: { s: "lbb", p: "2/388", u: "https://shamela.ws/book/6986/859",
+    ar: "الجيّدةُ ماتَ يَمُوتُ ودام يَدُوم كأخواتها فعلى هَذَا تَقول مُتُّ ودُمت - بِضَم الأول - ... واللغةُ الثَّانيةُ ماتَ يَمَاتُ ودَامَ يَدَام على فَعِل بكسرِ الْعين فِي الْمَاضِي وفتحِها فِي الْمُسْتَقْبل فعلى هَذَا تَقول مِتَّ تَمَاتُ ودِمتَ تَدَامُ مثل خِفْتَ تخافُ ... واللُّغة الثَّالثة مركَّبةٌ من اللُّغتين وَهِي مِتُّ ودِمْتُ بِكَسْر الْمِيم وَالدَّال أموتُ وأدومُ على اللُّغَة الأولى",
+    uz: $u(),
+    ru: $r() },
   sh_khifta_q: { s: "sh", p: "91", u: "https://shamela.ws/book/122235/33",
     ar: "وتحذفان في نحو (قلت) و (بعت)، و (قلن) و (بعن)، ويكسر الأوّل إن كانت العين ياء أو واوا مكسورة، ويضمّ في غيره.",
     uz: $u(),
@@ -5320,7 +5338,7 @@ SHR(14, [
   [1, $m(),
     $u(),
     $r(),
-    "sh_khifta_why sh_khifta_q sh_khifta_sh sh_khifta_iz", { tb: TW($m(), $m()),
+    "sh_khifta_q sh_khifta_why mmt_khafa lbb_mittu", { tb: TW($m(), $m()),
       nt: AT($u(),
         $r()) }],
   [6, $m(),
