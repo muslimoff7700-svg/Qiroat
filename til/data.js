@@ -4849,7 +4849,7 @@ SHR(7, [
   [12, $m(),
     $u(),
     $r(),
-    "nih_kathara nih_makthur sh_mughalaba", { tb: TW($m(), $m()),
+    "mrz_fadala khf_makthur asb_makthur asb_mafdul nih_kathara nih_makthur sh_mughalaba", { tb: TW($m(), $m()),
       nt: AT($u(),
         $r()) }],
   [12, $m(),
@@ -4891,6 +4891,11 @@ SARF.lessons.find((x) => x.n === 7).ex.push(
   { extra: true, xk: "x1", lb: JT($u(), $r()), type: "mc", tp: "bab", q: JT($u(), $r()), pr: JT($u(), $r()), rt: 1, items: MX($m()) },
   { extra: true, xk: "x2", lb: JT($u(), $r()), type: "mc", tp: "bab", q: JT($u(), $r()), pr: JT($u(), $r()), rt: 1, items: MX($m()) });
 /* ---- 1–13-дарслар: қоидаларнинг тўлиқ шарти ---- */
+Object.assign(SRC, {
+  mrz: { uz: $u(), ru: $r() },
+  khf: { uz: $u(), ru: $r() },
+  asb: { uz: $u(), ru: $r() }
+});
 Object.assign(K, {
   nih_kathara: { s: "nih", p: "4/152", u: "https://shamela.ws/book/23691/1624",
     ar: "يُقَال: كاثَرْتُه فكَثَرْتُه إِذَا غَلَبْتَه وكُنْتَ أَكْثَرَ مِنْهُ.",
@@ -4898,6 +4903,22 @@ Object.assign(K, {
     ru: $r() },
   nih_makthur: { s: "nih", p: "4/153", u: "https://shamela.ws/book/23691/1625",
     ar: "المَكْثُور: المَغْلُوب، وَهُوَ الَّذِي تَكاثَر عَلَيْهِ النَّاسُ فَقَهَروه",
+    uz: $u(),
+    ru: $r() },
+  mrz_fadala: { s: "mrz", p: "1260", u: "https://shamela.ws/book/26536/1235",
+    ar: "يقال: فاضلته ففضلته أفضله. ولذلك تعدى وإن كان فضل الشىء إذا زاد لا يتعدى.",
+    uz: $u(),
+    ru: $r() },
+  khf_makthur: { s: "khf", p: "1/167", u: "https://shamela.ws/book/1535/168",
+    ar: "يقال كاثرته فكثرته إذا غلبته في الكثرة فهو مكثور أي مغلوب، فلا يتوهم أنّ كثر بضم الثاء المخففة كقل لازم، فكيف بني منه اسم مفعول بغير واسطة",
+    uz: $u(),
+    ru: $r() },
+  asb_makthur: { s: "asb", p: "2/124", u: "https://shamela.ws/book/21568/822",
+    ar: "ورجل مكثور: مغلوب في الكثرة، ومكثور عليه: كثر من يطلب إليه المعروف.",
+    uz: $u(),
+    ru: $r() },
+  asb_mafdul: { s: "asb", p: "2/26", u: "https://shamela.ws/book/21568/724",
+    ar: "وفاضلني فلان ففضلته أفضله، وهو مفضول: مغلوب.",
     uz: $u(),
     ru: $r() },
   sh_mughalaba: { s: "sh", p: "62–63", u: "https://shamela.ws/book/122235/4",
@@ -5283,6 +5304,7 @@ Object.assign(K, {
 FX.jHazf3 = { k: ["sh_khifta_rs", "sh_ayn_hrk"], b: JT($u(), ""), n: JT("[ل1 + ف2]", ""), w: JT($u(), "") };
 FX.jTaskin3 = { k: ["sh_ayn_hrk", "sh_radu", "mrh_tuwiya"], b: JT($u(), ""), n: JT($u(), ""), w: JT($u(), "") };
 FX.nMajF3 = { i: 1, k: ["sh_radu"], w: JT($u(), $r()) };
+FX.nGhalabMf = { i: 1, k: ["mrz_fadala", "khf_makthur"], w: JT($u(), $r()) };
 FX.nTilt = { i: 1, w: JT($u(), $r()) };
 FX.nKhifta = { i: 1, k: ["sh_khifta_why"], w: JT($u(), $r()) };
 FX.jBiMaj = { k: ["sh_ayn", "sh_radu"], b: JT($u(), ""), n: JT("[ف3]", ""), w: JT($u(), "") };
