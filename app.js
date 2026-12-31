@@ -5917,7 +5917,7 @@ function bBody0(l) {
   if (l.k) { const kd = new Set(l.sum.flatMap((p) => p.kf ? p.k : [])); h += srcBox(l.k.filter((k) => !kd.has(k))); }
   return h + qRefs(V.book, l.n) + relHTML({ book: V.book, n: l.n });
 }
-function jTable(tb) { return `<div class="jtw"><table class="jtb${tb.fz ? " fz" : ""}${tb.vs ? " vs" : ""}"><thead><tr>${tb.h.map((c) => `<th>${inlineAr(L(c))}</th>`).join("")}</tr></thead><tbody>${tb.r.map((r) => `<tr>${r.map((c) => `<td${r.length === 1 ? ` class="tgr" colspan="${tb.h.length}"` : ""}>${L(c).includes("〔") ? bMix(L(c)) : inlineAr(L(c)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+function jTable(tb) { return `<div class="jtw"><table class="jtb${tb.fz ? " fz" : ""}${tb.vs ? " vs" : ""}${tb.st ? " st" : ""}"><thead><tr>${tb.h.map((c) => `<th>${inlineAr(L(c))}</th>`).join("")}</tr></thead><tbody>${tb.r.map((r) => `<tr>${r.map((c) => `<td${r.length === 1 ? ` class="tgr" colspan="${tb.h.length}"` : ""}>${L(c).includes("〔") ? bMix(L(c)) : inlineAr(L(c)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
 /* Машқ калити: қўшимча машқларда `xk` (берилмаса "x"), китобникида рақами */
 function exKey(e) { return e.extra ? e.xk || "x" : e.xk || e.n; }
 function bExHTML(l) {
