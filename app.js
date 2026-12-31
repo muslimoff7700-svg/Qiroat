@@ -1787,14 +1787,39 @@ function say(text) { if (!canSpeak(null, text)) return; stopRead(); stopRep(); i
 function sentText(s) { const a = s.a.map(tok); return a.map((t, k) => t.p ? (t.p === "–" ? " " : t.p === "||" ? "، " : t.p) : (k > 0 && a[k - 1].j ? "" : " ") + t.w).join("").trim(); }
 function hl(i) { document.querySelectorAll(".sn.rd").forEach((x) => x.classList.remove("rd")); if (i < 0) return;
   const e = document.querySelector(`.sn[data-si="${i}"]`); if (e) { e.classList.add("rd"); e.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
-function readBtn() { return `<button class="chip" data-act="read" aria-pressed="${SP.reading}">${SP.reading ? IC.stop : IC.play}${esc(T(SP.reading ? "stopL" : "listen"))}</button>`; }
+function readBtn() { return `<button class="chip" data-act="read" aria-pressed="${SP.reading}">${SP.reading ? IC.stop : IC.play}${esc(SP.reading && SP.load ? LL("Юкланмоқда…", "Загрузка…") : T(SP.reading ? "stopL" : "listen"))}</button>`; }
 function updReadBtn() { const b = document.querySelector('[data-act="read"]'); if (b) b.outerHTML = readBtn(); }
-function readLesson(l) { if (!l) return; stopRep(); const allA = l.text.every((_, i) => AUD[`s:${l.id}:${i}`]); if (!allA && !canSpeak()) return; if (SP.on) speechSynthesis.cancel(); const tk = ++SP.tok; SP.reading = true; SP.lid = l.id; SP.si = 0;
+function readLesson(l) { if (!l) return; stopRep(); if (OVZ[l.id]) { ovRead(l); return; } const allA = l.text.every((_, i) => AUD[`s:${l.id}:${i}`]); if (!allA && !canSpeak()) return; if (SP.on) speechSynthesis.cancel(); const tk = ++SP.tok; SP.reading = true; SP.lid = l.id; SP.si = 0;
   const sents = l.text.map(sentText);
   const next = () => { if (tk !== SP.tok || !SP.reading) return; if (SP.si >= sents.length) { stopRead(); return; } hl(SP.si);
     sayOne(sents[SP.si], () => { if (tk !== SP.tok || !SP.reading) return; SP.si++; next(); }, `s:${l.id}:${SP.si}`); };
   next(); updReadBtn(); }
-function stopRead() { if (!SP.reading) return; SP.reading = false; SP.tok++; if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause(); hl(-1); updReadBtn(); }
+function stopRead() { if (!SP.reading) return; SP.reading = SP.load = false; SP.tok++; if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause(); hl(-1); updReadBtn(); }
+
+/* >>ovz — дарс матнининг ёзилган овози (Hanafi): ovoz/<дарс>.mp3. OVZ — ҳар гапнинг бошланиш вақти (сониянинг юздан бири). Иккаласини tools/ovoz.js ясайди.
+   Файл «Тинглаш» босилгандагина юкланади ва кешда қолади (калити — fUrl), кейин интернетсиз ҳам чалинади. Рўйхатда йўқ дарсни телефоннинг ўз овози ўқийди (readLesson). */
+const OVZ = {/*>>ovz*/
+  1: [30,319,607,875,1146,1413,1680,1956,2235,2647,2922,3171,3438,3681],
+  2: [30,267,566,907,1157,1421,1804,2193,2529,2838,3092,3531,3880,4179,4592,5132,5519,5992]
+/*<<ovz*/};
+const OVB = {}, OVR = { 0.6: 0.75, 0.8: 1, 1: 1.25 }; /* OVB: дарс → хотирадаги манзили; OVR: созламадаги тезлик → ёзувники */
+const OV0 = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; /* бўш овоз: iPhone товушни фақат босиш пайтида бошлаган элементга рухсат беради */
+function ovLoad(id) {
+  if (OVB[id]) return Promise.resolve(OVB[id]);
+  const f = `ovoz/${id}.mp3`, u = fUrl(f); if (!/^http/.test(location.protocol)) return Promise.resolve(u);
+  const net = () => fetch(u).then((r) => { if (!r.ok) throw 0; return r; });
+  return (window.caches ? caches.open("qiroat").then((c) => keepFile(c, f).then(() => c.match(new URL(u, location.href).href))).then((r) => r || net()).catch(net) : net())
+    .then((r) => r.arrayBuffer()).then((b) => (OVB[id] = URL.createObjectURL(new Blob([b], { type: "audio/mpeg" }))));
+}
+function ovRead(l) {
+  if (SP.on) speechSynthesis.cancel(); const tk = ++SP.tok, at = OVZ[l.id], a = SP.au || (SP.au = new Audio()), my = () => tk === SP.tok && SP.reading;
+  const bad = () => { if (!my()) return; stopRead(); toast(LL("Овоз юкланмади. Интернетни текшириб, қайта босинг.", "Не удалось загрузить звук. Проверьте интернет и нажмите ещё раз.")); };
+  const go = (u) => { if (!my()) return; SP.load = false; updReadBtn(); a.onended = () => { if (my()) stopRead(); }; a.onerror = bad; a.src = u; a.playbackRate = OVR[S.rate] || 1; a.play().catch(bad);
+    const t = setInterval(() => { if (!my()) { clearInterval(t); return; } let i = at.length - 1; while (i > 0 && at[i] > a.currentTime * 100 + 5) i--; if (i !== SP.si) { SP.si = i; hl(i); } }, 80); };
+  Object.assign(SP, { reading: true, lid: l.id, si: -1, load: !OVB[l.id] }); a.onended = a.onerror = null;
+  if (OVB[l.id]) go(OVB[l.id]); else { a.src = OV0; a.play().catch(() => {}); updReadBtn(); ovLoad(l.id).then(go, bad); }
+}
+/* <<ovz */
 
 /* ================= Луғатни ёдлаш: сўзни ўқувчи танлаган сонча такрорлаш ================= */
 const repN = () => Math.min(50, Math.max(1, parseInt(S.rep, 10) || 1));
@@ -6068,7 +6093,7 @@ function settingsHTML() {
   <h3>${esc(T("fsize"))}: <span id="fsv">${S.fs}</span>px</h3><input type="range" min="22" max="48" step="1" value="${S.fs}" data-act="fs" aria-label="${esc(T("fsize"))}">
   <div class="prev" lang="ar">هَذَا كِتَابٌ. أَيْنَ الْقَلَمُ؟</div>
   <h3>${esc(T("rateT"))}</h3><div class="row">${[["0.6", "rSlow"], ["0.8", "rMid"], ["1", "rFast"]].map(([v, n]) => `<button class="chip" data-set="rate" data-val="${v}" aria-pressed="${S.rate === v}">${esc(T(n))}</button>`).join("")}<button class="chip" data-say="هَذَا كِتَابٌ. أَيْنَ الْقَلَمُ؟">${IC.play}${esc(T("listen"))}</button></div>
-  <p class="mut" style="font-size:13px">${esc(T("voiceT"))}: ${SP.on && pickVoice() ? esc(SP.voice.name + " (" + SP.voice.lang + ")") : esc(T(SP.on ? "noVoice" : "noSpeech"))}</p><p class="mut" style="font-size:13px">${esc(T("audNote"))}</p>
+  <p class="mut" style="font-size:13px">${esc(T("voiceT"))}: ${SP.on && pickVoice() ? esc(SP.voice.name + " (" + SP.voice.lang + ")") : esc(T(SP.on ? "noVoice" : "noSpeech"))}</p>${SOLO ? "" : `<p class="mut" style="font-size:13px">${esc(fmt("audNote", { n: Object.keys(OVZ).length }))}</p>`}
   <h3>${esc(T("tHelp").split(":")[0])}</h3><button class="chip" data-tour="reset">${IC.help}${esc(T("tReset"))}</button><p class="mut" style="font-size:13px">${esc(T("tResetN"))}</p></div>`;
 }
 
@@ -6191,7 +6216,7 @@ Object.assign(UI, {
   tsfNote: { uz: "Уч ҳарфли феълнинг масдари самоъий — луғатдан олинади.", ru: "Масдар трёхбуквенного глагола — сама'и, берётся из словаря." },
   lazimN: { uz: "Лозим феъл: исми мафъул бевосита ясалмайди, фақат жор-мажрур билан (масалан: مَذْهُوبٌ بِهِ).", ru: "Непереходный глагол: страдательное причастие образуется только с предлогом (напр.: مَذْهُوبٌ بِهِ)." },
   q_cls: { uz: "Белгиланган сўз исмми, феълми ёки ҳарфми?", ru: "Выделенное слово — имя, глагол или частица?" },
-  audNote: { uz: "Ҳозирча телефоннинг араб овози ишлатилади. Қори ёзувлари қўшилгач, ўша ёзувлар эшитилади.", ru: "Пока используется арабский голос телефона. Когда будут добавлены записи чтеца, зазвучат они." }
+  audNote: { uz: "Телефоннинг араб овози ўқийди. Овози алоҳида ёзилган дарсларда «Тинглаш» ўша ёзувни чалади (ҳозир {n} та).", ru: "Читает арабский голос телефона. В озвученных уроках кнопка «Слушать» включает запись (сейчас их {n})." }
 });
 IC.srch = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>';
 IC.rep = '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>';

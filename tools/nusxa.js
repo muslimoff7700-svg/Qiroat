@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* Файлларнинг нусха рақами: index.html даги FH жадвалини мазмундан (sha1) ёзади. Мазмуни ўзгармаган файл янги чиқарилишда қайта юкланмайди.
-   tools/til.js ва tools/quron.js ўзи чақиради. app.js бу ерда йўқ: у қўлда таҳрир қилинади, рақами — саҳифанинг санаси (VER). */
+   tools/til.js, tools/quron.js ва tools/ovoz.js ўзи чақиради. app.js бу ерда йўқ: у қўлда таҳрир қилинади, рақами — саҳифанинг санаси (VER). */
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, ".."), IX = path.join(ROOT, "index.html");
 const RE = /(\/\*>>fh\*\/)[\s\S]*?(\/\*<<fh\*\/)/;
-const list = () => ["til", "quron"].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith(".js")).sort().map((f) => `${d}/${f}`)).concat(fs.existsSync(path.join(ROOT, "tg.js")) ? ["tg.js"] : []);
+const list = () => ["til", "quron", "ovoz"].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).filter((f) => /\.(js|mp3)$/.test(f)).sort().map((f) => `${d}/${f}`)).concat(fs.existsSync(path.join(ROOT, "tg.js")) ? ["tg.js"] : []);
 const hash = (f) => require("crypto").createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 10);
 /* true — index.html аллақачон мос эди. check — ёзмасдан текшириш */
 module.exports = (check) => {
