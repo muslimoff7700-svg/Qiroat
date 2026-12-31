@@ -1207,7 +1207,10 @@ function jplFill(d) { const b = d.querySelector(".jplb"), l = LESSONS.find((x) =
     h += `<li><p class="jpn">${esc(LL(`${si + 1}-гап`, `Фраза ${si + 1}`))}${a.length > 1 ? ` · ${esc(LL(`${a.length} та жумла`, `предложений: ${a.length}`))}` : ""}</p>${a.length ? `<ul class="jpl">${a.map((z) => jplRow(A.ts, z, -1)).join("")}</ul>` : `<div class="jpw" lang="ar">${A.ts.map((t) => (t.p ? (t.p === "||" ? "· " : t.p + " ") : esc(t.w) + (t.j ? "" : " "))).join("")}</div><p class="note">${esc(LL("Алоҳида жумла эмас: олдинги гапнинг давоми ёки жавоб юкламаси.", "Не отдельное предложение: продолжение предыдущей фразы или частица-ответ."))}</p>`}</li>`; });
   const T = [["rf", "рафъ ўрнида", "в позиции раф‘а"], ["ns", "насб ўрнида", "в позиции насба"], ["jr", "жарр ўрнида", "в позиции джарра"], ["jz", "жазм ўрнида", "в позиции джазма"], ["at", "ўрни боғланган жумласиники каби", "место как у предложения, к которому присоединено"], ["no", "эъробда ўрни йўқ", "места в и‘рабе нет"]].filter((t) => n[t[0]]);
   b.innerHTML = `<p><b>${esc(LL(`Дарсда ${all} та жумла бор`, `В уроке предложений: ${all}`))}</b>: ${T.map((t) => `${n[t[0]]} — ${esc(LL(t[1], t[2]))}`).join("; ")}.</p><p class="note">${esc(L(JPQ))}</p><ol class="jplo">${h}</ol>${refBtn("mahall")}`; }
-document.addEventListener("toggle", (e) => { const d = e.target; if (!d || !d.open || !d.dataset) return; if (d.dataset.jpl) jplFill(d); if (d.dataset.qx) qxFill(d); if (d.dataset.sfl) sfFill(d); }, true);
+document.addEventListener("toggle", (e) => { const d = e.target; if (!d || !d.open || !d.dataset) return; lzFill(d); }, true);
+/* очилганда тўладиган пардалар: янгиси қўшилса, шу ерга ҳам ёз («орқага» уларни варақ ўрнидан олдин тўлдиради — bkShow) */
+const LZ = "details[data-jpl],details[data-qx],details[data-sfl]", lzFull = (d) => !!d.querySelector(".jplb,.qxb,.sfb").firstChild;
+function lzFill(d) { if (d.dataset.jpl) jplFill(d); if (d.dataset.qx) qxFill(d); if (d.dataset.sfl) sfFill(d); }
 /* <<jpl */
 /* маҳзуф мубтадо: унинг ўз эъроби ва хабари билан бирга жумланинг эъробдаги ўрни */
 function mubIr(w) { const sk = strip(w);
@@ -1833,7 +1836,7 @@ let LNGW = 0;
 function setLang(k, el) {
   if (langFile(k) === $til) { S.lang = k; save(); return true; }
   if (LNGW) return false; LNGW = 1; if (el) el.insertAdjacentHTML("beforeend", "<b>…</b>");
-  const go = () => { S.lang = k; save(); try { sessionStorage.setItem(KIT.sy, location.hash + "|" + window.scrollY); } catch (e) {} location.reload(); };
+  const go = () => { S.lang = k; save(); try { sessionStorage.setItem(KIT.sy, location.hash + "|" + window.scrollY); } catch (e) {} bkKeep(BK); location.reload(); };
   if (location.protocol === "file:") { go(); return false; }
   Promise.all(langFiles(k).map((f) => (window.caches ? caches.open("qiroat").then((c) => keepFile(c, f)) : Promise.reject()).catch(() => fetch(fUrl(f)).then((r) => { if (!r.ok) throw 0; return r.blob(); }))))
     .then(go, () => { LNGW = 0; const b = el && el.querySelector("b"); if (b) b.remove(); toast(T("langNo")); });
@@ -6089,27 +6092,39 @@ const bkOpen = () => [...app.querySelectorAll("details,.ref")];
 function bkPush() {
   const o = sheet.classList.contains("open"), sh = sheet.querySelector(".shin");
   BK.push({ h: V.h, tab: V.tab, ex: V.ex, hr: V.hr, ag: V.ag, bex: V.bex, rv: V.rv, run: V.view === "sinovx" ? RUN["mx-" + V.mx] : null, peek: [...V.peek], y: window.scrollY,
-    op: bkOpen().map((x) => (x.tagName === "DETAILS" ? x.open : x.classList.contains("open"))),
+    lz: [...app.querySelectorAll(LZ)].map(lzFull), op: bkOpen().map((x) => (x.tagName === "DETAILS" ? x.open : x.classList.contains("open"))),
     sh: o ? { html: sh.innerHTML, y: sh.scrollTop, cur: CUR, mut: MUTX, sel: V.sel, lang: S.lang } : null });
   if (BK.length > 30) BK.shift();
 }
 /* Босилган тугмага қараб: пастки меню ва бош саҳифа карточкалари — янги бошланиш, олдинги/кейинги дарс — ўзгаришсиз, қолгани — ҳавола */
 function navTo(h, el) {
-  { const m = h.match(/^dars-(\d+)$/); if (m && !LESSONS.some((l) => l.id === +m[1])) { location.href = location.pathname + (+m[1] > 900 ? "?kitob=balogat" : +m[1] > 800 ? "?kitob=unvon" : "") + "#" + h; return; } } /* дарси бошқа иловада */
-  if (el.getAttribute("aria-label") === "back") { const b = BK.pop(); if (b) { V.bk = b; h = b.h; } }
+  { const m = h.match(/^dars-(\d+)$/); if (m && !LESSONS.some((l) => l.id === +m[1])) { const u = location.pathname + (+m[1] > 900 ? "?kitob=balogat" : +m[1] > 800 ? "?kitob=unvon" : "") + "#" + h; bkPush(); bkKeep([{ x: BAL ? "?kitob=balogat" : UNV ? "?kitob=unvon" : "", bk: BK }]); location.href = u; return; } } /* дарси бошқа иловада */
+  if (el.getAttribute("aria-label") === "back") { const b = BK.pop(); if (b && b.bk) { bkKeep(b.bk, 1); location.replace(location.pathname + b.x + "#" + b.bk[b.bk.length - 1].h); return; } if (b) { V.bk = b; h = b.h; } }
   else if (el.closest(".bnav,.bk,.cont")) BK = [];
-  else if (!el.closest(".pn") && h !== V.h) bkPush();
+  else if (el.closest(".pn")) bkDrop();
+  else if (h !== V.h || !el.closest(".top")) bkPush(); /* шу саҳифанинг ўз ичидаги ҳавола ҳам: акс ҳолда «орқага» рўйхатга чиқариб юборади */
   go(h);
+}
+/* шу саҳифа ичидаги ўтишлар: саҳифадан чиқилганда керак эмас */
+function bkDrop() { while (BK.length && BK[BK.length - 1].h === V.h) BK.pop(); }
+/* BK саҳифа қайта юкланганда ҳам йўқолмасин: бошқа иловага ўтиш (BK да {x: келинган илова, bk: унинг BK си}), ундан қайтиш (show) ва тил алмашиши */
+function bkKeep(bk, show) {
+  const put = (a) => sessionStorage.setItem(KIT.bk, JSON.stringify({ bk: a, show: show ? 1 : 0 })), thin = (a) => a.map((b) => (b.bk ? { x: b.x, bk: thin(b.bk) } : { ...b, run: null, sh: null }));
+  try { put(bk.map((b) => (b.bk ? b : { ...b, run: null }))); } catch (e) { try { put(thin(bk)); } catch (e2) {} }
+}
+function bkLoad() {
+  try { const s = sessionStorage.getItem(KIT.bk); if (!s) return; sessionStorage.removeItem(KIT.bk); const o = JSON.parse(s); BK = o.bk; if (o.show) { const b = BK.pop(); if (b && b.h === curHash()) V.bk = b; } } catch (e) {}
 }
 function bkState(b) {
   ["tab", "ex", "hr", "ag", "bex", "rv"].forEach((k) => { V[k] = b[k]; });
   V.peek.clear(); b.peek.forEach((k) => V.peek.add(k)); if (b.run) RUN["mx-" + V.mx] = b.run;
 }
 function bkShow(b) {
+  app.querySelectorAll(LZ).forEach((x, i) => { if (b.lz && b.lz[i]) lzFill(x); });
   const op = bkOpen(); if (op.length === b.op.length) op.forEach((x, i) => { if (x.tagName === "DETAILS") x.open = b.op[i]; else if (b.op[i]) { x.classList.add("open"); x.firstElementChild.lastElementChild.textContent = "−"; } });
   window.scrollTo(0, b.y);
   const c = b.sh; if (!c || (c.lang !== S.lang && !c.cur)) return;
-  CUR = c.cur; MUTX = c.mut; V.sel = c.sel; openSheet(c.lang === S.lang ? c.html : cardHTML(c.cur.t, c.cur.dk)); sheet.querySelector(".shin").scrollTop = c.y;
+  CUR = c.cur; MUTX = c.mut; V.sel = c.sel; openSheet(c.lang === S.lang ? c.html : cardHTML(c.cur.t, c.cur.dk)); qFill(QF.x === 2); sheet.querySelector(".shin").scrollTop = c.y;
   const w = c.sel && document.querySelector(`[data-w="${c.sel}"]`); if (w) w.classList.add("on"); markMut();
 }
 function goView(h) {
@@ -6117,7 +6132,7 @@ function goView(h) {
   closeSheet(); kbToggle(false); render(); if (b) bkShow(b); else window.scrollTo(0, 0);
   if (window.sanoq) sanoq(V.view === "home" ? "" : h);
 }
-function route() { const h = curHash(), t = BK[BK.length - 1]; if (!V.nav && h !== V.h && t && t.h === h) V.bk = BK.pop(); goView(h); }
+function route() { const h = curHash(); if (!V.nav && V.h !== undefined && h !== V.h) { bkDrop(); const t = BK[BK.length - 1]; if (t && t.h === h) V.bk = BK.pop(); } goView(h); }
 function go(h) {
   if (curHash() === h) { goView(h); return; }
   V.nav = true;
@@ -6914,7 +6929,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet
 window.addEventListener("resize", () => requestAnimationFrame(drawMut));
 if (document.fonts && document.fonts.ready) { document.fonts.ready.then(() => requestAnimationFrame(drawMut)); document.fonts.addEventListener("loadingdone", () => requestAnimationFrame(drawMut)); }
 window.addEventListener("hashchange", route);
-route();
+bkLoad(); route();
 /* Тил алмашгандан кейин ўша жойга қайтиш (setLang) */
 try { const y = sessionStorage.getItem(KIT.sy); if (y) { sessionStorage.removeItem(KIT.sy); const [h, t] = y.split("|"); if (h === location.hash) setTimeout(() => window.scrollTo(0, +t), 60); } } catch (e) {}
 }
