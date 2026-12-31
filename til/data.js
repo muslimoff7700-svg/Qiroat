@@ -13,6 +13,7 @@ const SRC = {
   sh: { uz: $u(), ru: $r() },
   rs: { uz: $u(), ru: $r() },
   mly: { uz: $u(), ru: $r() },
+  shtb: { uz: $u(), ru: $r() },
   qtt: { uz: $u(), ru: $r() },
   rkn: { uz: $u(), ru: $r() },
   tt: { uz: $u(), ru: $r() },
@@ -4746,6 +4747,10 @@ Object.assign(K, {
     ar: "فلك فيه وجهان أحدهما أن تجيء به على لفظ التطير فتقول اطّيّر اطّيّرا واثّاقل اثّاقلا ... والآخر أن تبنيه على التفعال لأن من العرب من يقول تطيرت تطيارا ... فتقول على هذا في مصدر اطّيّر واثّاقل اطّيّار واثّيقال",
     uz: $u(),
     ru: $r() },
+  shtb_tifial: { s: "shtb", p: "4/363", u: "https://shamela.ws/book/20562/2352",
+    ar: "وفي (تَفَعَّلَ) قالوا: (تِفِعَّال) ... قال سيبويه: وأما الذين قالوا: كِذَّاباً فإنهم قالوا: تَحَمَّلْتُ تِحِمَّالاً ... فجميعُ هذا وما كان مثله موقوفٌ على السماع",
+    uz: $u(),
+    ru: $r() },
   qtt_masdar: { s: "qtt", p: "343", u: "https://shamela.ws/book/18251/255",
     ar: "فإن صرف الفعل على الإدغام قلت ... اطِّيَّاراً واطَّيُّرا فهو مُطَّيَّر",
     uz: $u(),
@@ -4813,7 +4818,7 @@ SHR(7, [
 ]);
 { const S = SARF.lessons.find((x) => x.n === 7).sum;
   [[9, $u(), $r(), "rs_iftial_idg"], [10, $u(), $r(), ""],
-    [11, $u(), $r(), "rs_tafa_idg rkn_tafa_hamza"], [12, $u(), $r(), "mly_masdar qtt_masdar iy_masdar tsr_masdar msad_masdar"],
+    [11, $u(), $r(), "rs_tafa_idg rkn_tafa_hamza"], [12, $u(), $r(), "mly_masdar shtb_tifial qtt_masdar iy_masdar tsr_masdar msad_masdar"],
     [13, $u(), $r(), ""], [18, $u(), $r(), ""]
   ].forEach(([i, u, r, k]) => Object.assign(S[i], { h: JT("Кейин ўқинг: " + u, "Прочтите позже: " + r), kf: 1, k: k ? k.split(" ") : [] }));
   Object.assign(S[12], { tb: TW($m(), $m()),
