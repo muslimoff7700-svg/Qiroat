@@ -34088,7 +34088,7 @@ LESSONS.push(
       $u(), $r()),
     QS("فَ+|q_fa|q_fa قَالَتْ|q_qala|p_madi_th لَهُ|q_li|q_jd|(قَالَتْ) : يَا|ya|ya ابْنِي|p_ibn|p_munada_y ! اِسْمَعْ|p_samia|amr_sukun مِنِّي|q_min|q_jd|(اِسْمَعْ) حِكَايَةَ|p_hikaya|q_maful_mud الصَّبِيِّ|p_sabiyy|q_mi الَّذِي|q_alladhi|q_alladhi_nat_jr لَمْ|p_lam|p_lam يَعْرِفِ|p_arafa|p_mud_jz_sila الْقِرَاءَةَ|p_qiraa|q_maful ، وَ+|q_wa|q_wa مَاذَا|madha|q_madha_mub حَدَثَ|q_hadatha|p_madi_kh_mt لَهُ|q_li|q_jd|(حَدَثَ) :",
       $u(), $r()),
-    QS("كَانَ|p_kana|p_kana_f وَلَدٌ|walad|p_kism|كَانَ سَائِرًا|q_sair|p_kkh|كَانَ فِي|q_fi|q_hj الطَّرِيقِ|p_tariq|q_mjt|(سَائِرًا) .",
+    QS("كَانَ|p_kana|p_kana_f وَلَدٌ|walad|p_kism|كَانَ سَائِرًا|q3d_sair_m|p_kkh|كَانَ فِي|q_fi|q_hj الطَّرِيقِ|p_tariq|q_mjt|(سَائِرًا) .",
       $u(), $r()),
     QS("فَ+|q_fa|q_fa وَصَلَ|p_wasala|q_madi_m إِلَى|q_ila|q_hj نَهْرٍ|p_nahr|q_mjt|(وَصَلَ) عَلَيْهِ|q_ala|q_jd_khm_nat|(نَهْرٍ) جِسْرٌ|jisr|mub_muakh مِنْ|q_min|q_hj خَشَبٍ|p_khashab|q_mjm_nat|(جِسْرٌ) .",
       $u(), $r()),
