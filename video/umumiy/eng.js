@@ -21,7 +21,7 @@ const add=(type,el,t0,t1,o={})=>{IT.push({type,el,t0,t1,...o});return el};
 const wr=(el,t0,t1,o={})=>add('write',el,t0,t1,{rtl:1,hand:1,...o}),fade=(el,t0,o)=>add('fade',el,t0,t0+.35,o),out=(el,t0)=>add('out',el,t0,t0+.3);
 function P(d,col,w,fill,dash){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('stroke',col);p.setAttribute('stroke-width',w);p.setAttribute('fill','none');p.setAttribute('stroke-linecap','round');if(dash)p.setAttribute('stroke-dasharray',dash);$('ov').append(p);p._L=p.getTotalLength();return p}
 const sm=(q)=>{let d='';for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];d+=i?`Q${a[0]} ${a[1]} ${m[0]} ${m[1]}`:`M${m[0]} ${m[1]}`}return d+`Q${q[0][0]} ${q[0][1]} ${(q[0][0]+q[1][0])/2} ${(q[0][1]+q[1][1])/2}Z`};
-function rr(x,y,w,h,col,lw=5){const r=26,q=[],j=()=>rnd()*3,ln=(x1,y1,x2,y2)=>{const n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/90));for(let i=0;i<=n;i++)q.push([x1+(x2-x1)*i/n+j(),y1+(y2-y1)*i/n+j()])};
+function rr(x,y,w,h,col,lw=5,r=26){const q=[],j=()=>rnd()*3,ln=(x1,y1,x2,y2)=>{const n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/90));for(let i=0;i<=n;i++)q.push([x1+(x2-x1)*i/n+j(),y1+(y2-y1)*i/n+j()])};
  ln(x+w-r,y,x+r,y);ln(x,y+r,x,y+h-r);ln(x+r,y+h,x+w-r,y+h);ln(x+w,y+h-r,x+w,y+r);return P(sm(q),col,lw)}
 function circ(x,y,a,b,col,lw=5){const q=[];for(let i=0;i<14;i++){const t=-Math.PI/2-i/14*2*Math.PI;q.push([x+Math.cos(t)*(a+rnd()*5),y+Math.sin(t)*(b+rnd()*5)])}return P(sm(q),col,lw)}
 const st=(p,t0,t1,o={})=>add('stroke',p,t0,t1,o),rc=(e)=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,cx:r.x+r.width/2}};

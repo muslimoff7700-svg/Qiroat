@@ -8,7 +8,7 @@ const arr=(x1,y1,x2,y2,b,t,col=GD,hand)=>{const p=P(`M${x1} ${y1}Q${(x1+x2)/2} $
 const RF='#0b5fa5',NS_='#0b7a5c',JR='#b35900',GG='#f0c14b',WH='#fdf8ea';
 Object.assign(IM,{kursi:'🪑',oqish:'📖',maktab:'🏫'});
 // сўз атрофига рангли рамка; ёрлиқ; охирги ҳаракатни белгилаш (касра пастда бўлади)
-const bx=(e,w,t,col)=>{const E=rc(e),r=rc(w);return st(rr(r.x-6,E.y+E.h*.12,r.w+10,E.h*.8,col,4),t,t+.5,{hand:1})};
+const bx=(e,w,t,col,a=.12,h=.8,l=0,R=26)=>{const E=rc(e),r=rc(w);return st(rr(r.x-6-l,E.y+E.h*a,r.w+10+l,E.h*h,col,4,R),t,t+.5,{hand:1})};
 const lb=(w,t,s,col,y,sz=36,mx)=>fade(T(s,Math.max(150,Math.min(930,rc(w).cx)),y,sz,{col,mx:mx||Math.max(240,rc(w).w+60)}),t);
 const oxr=(w,t,col=GD,b=78)=>{const l=rc(w.querySelector('.lc'));return st(circ(l.cx,l.y+l.h*.5,l.w/2+30,b,col),t,t+.5,{hand:1})};
 const rang=(w,t,col)=>add('gold',w.querySelector('.lc'),t,t+.4,{col});
@@ -30,9 +30,9 @@ Object.assign(B,{
  q2:([a,b,c,d])=>{head('Сўз турлари');ttl3('Сўз уч хил бўлади',300,at(a,'сўз уч'));
   const Z=[[720,'Исм','اِسْمٌ',NV,'исм'],[390,'Феъл','فِعْلٌ',GD,'феъл'],[60,'Ҳарф','حَرْفٌ',GN,'ҳарф']];
   for(const[x,n,ar,col,k]of Z){const t=at(a,k)-.1;card(x,430,300,300,col,t,n,{sz:58});fade(T(ar,x+150,520,96,{c:'a',col}),t+.4)}
-  const s=sent(b.t,770,150,b.st,b.st+Math.max(1.5,b.d)),yb=rc(s.e).y+rc(s.e).h;
+  const s=sent(b.t,786,150,b.st,b.st+Math.max(1.5,b.d)),yb=rc(s.e).y+rc(s.e).h;
   const D=[['Исм —',[0,2,4],'исм',NV,'киши ёки нарсанинг номи'],['Феъл —',[1],'феъл',GD,'замони бор иш-ҳаракат'],['Ҳарф эса',[3],'ҳарф',GN,'маъноси бошқа сўз билан билинади']];
-  D.forEach(([k,ws,n,col,tx],i)=>{const t=at(c,k),y=yb+110+i*105;ws.forEach((w,j)=>{bx(s.e,s.w[w],t+j*.35,col);lb(s.w[w],t+.3+j*.35,n,col,yb+6,38)});fade(T(`<span style="color:${col}">${n[0].toUpperCase()+n.slice(1)}</span> — ${tx}`,540,y,44,{col:BR,mx:940}),t+.5)});
+  D.forEach(([k,ws,n,col,tx],i)=>{const t=at(c,k),y=yb+110+i*105;ws.forEach((w,j)=>{bx(s.e,s.w[w],t+j*.35,col,-.05,1.09,w==4?26:w==1?7:0,w==1?16:26);lb(s.w[w],t+.3+j*.35,n,col,yb+20,38)});fade(T(`<span style="color:${col}">${n[0].toUpperCase()+n.slice(1)}</span> — ${tx}`,540,y,44,{col:BR,mx:940}),t+.5)});
   const g=at(c,'«синфда»');fade(T(`<span style="font-family:Am;font-size:1.5em;color:${GN};line-height:.8">فِي</span> = «-да»: синф<span style="color:${GN}">да</span>`,540,yb+440,54,{col:NV}),g);
   const p=d.st;st(rr(110,yb+560,860,150,JR),p,p+.8);fade(T('«Ҳарф» — алифбодаги ҳарф эмас,<br>сўзнинг бир тури',540,yb+575,42,{col:JR}),p+.2)},
 
