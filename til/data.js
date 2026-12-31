@@ -3567,7 +3567,7 @@ SARF.lessons.push(
 { n: 13, ar: "الدَّرْسُ الثَّالِثَ عَشَرَ", t: JT($u(), $r()), page: 31, rel: { q: 24 }, k: ["sh_ayn", "sh_lam", "sh_khudh"],
   sum: [
     JT($u(), $r()),
-    { h: JT($u(), $r()), uz: "", ru: "", tb: { h: TH("|", $m(), $m()), r: ["s1", "s2", "s3"].map((k) => { const x = RUL[k].x.map((e) => e.split(" ← ").map((w, i, a) => i === a.length - 1 ? `{${w}}` : `{~${w}}`).join("\u00A0→\u00A0")).join("{;}"); return [JT(`{#${k}}`, `{#${k}}`), RUL[k].s, JT(x, x)]; }) } },
+    { h: JT($u(), $r()), uz: "", ru: "", tb: { h: TH("|", $m(), $m()), r: ["s1", "s2", "s3"].map((k) => { /* s3 — қайд қўшилган, ✱ */ const x = RUL[k].x.map((e) => e.split(" ← ").map((w, i, a) => i === a.length - 1 ? `{${w}}` : `{~${w}}`).join("\u00A0→\u00A0")).join("{;}"); return [JT(`{#${k}}`, `{#${k}}`), k === "s3" ? JT(RUL.s3.s.uz + "{!jTaskin3}", RUL.s3.s.ru) : RUL[k].s, JT(x, x)]; }) } },
     { h: JT($u(), $r()), uz: "", ru: "", tb: { h: TH("|", $m(), $m()), r: ["l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"].map((k) => { const x = RUL[k].x.map((e) => e.split(" ← ").map((w, i, a) => i === a.length - 1 ? `{${w}}` : `{~${w}}`).join("\u00A0→\u00A0")).join("{;}"); return [JT(`{#${k}}`, `{#${k}}`), RUL[k].s, JT(x, x)]; }) } },
     JT($u(),
       $r()),
@@ -5157,6 +5157,7 @@ Object.assign(K, {
     ru: $r() }
 });
 FX.jHazf3 = { k: ["sh_khifta_rs", "sh_ayn_hrk"], b: JT($u(), ""), n: JT("[ل1 + ف2]", ""), w: JT($u(), "") };
+FX.jTaskin3 = { k: ["sh_ayn_hrk", "sh_radu"], b: JT($u(), ""), n: JT($u(), ""), w: JT($u(), "") };
 FX.nMajF3 = { i: 1, k: ["sh_radu"], w: JT($u(), $r()) };
 FX.nTilt = { i: 1, w: JT($u(), $r()) };
 FX.nKhifta = { i: 1, k: ["sh_khifta_why"], w: JT($u(), $r()) };
