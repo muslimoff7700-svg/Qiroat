@@ -1769,7 +1769,7 @@ function toast(msg) { let t = document.getElementById("toast"); if (!t) { t = do
   t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 7000); }
 /* Овоз учун тузатиш: танвинли алифи мақсура (مُصَلًّى، مَجْرًى، هُدًى) овоз двигателида «-и» ёки «-ā» бўлиб ўқилади — «-ан» деб ўқилиши учун ى → ا */
 const ttsFix = (t) => String(t).replace(/\u064B(\u0651?)\u0649(?![\u0621-\u064A])/g, "\u064B$1\u0627").replace(/(\u0651?)\u0649\u064B(?![\u0621-\u064A])/g, "$1\u064B\u0627");
-function sayOne(text, done, key) { const src = audSrc(key, text);
+function sayOne(text, done, key) { if (OWX[text]) { ovWord(text, done); return; } const src = audSrc(key, text);
   if (src) { const a = SP.au || (SP.au = new Audio()); a.onended = a.onerror = done || null; a.src = src; a.play().catch(() => { if (done) done(); }); return; }
   if (!SP.on) { if (done) done(); return; }
   const u = new SpeechSynthesisUtterance(ttsFix(text)); u.lang = SP.voice ? SP.voice.lang : "ar-SA"; if (SP.voice) u.voice = SP.voice; u.rate = parseFloat(S.rate) || 0.8;
@@ -1782,8 +1782,8 @@ function tgNoSound() {
   try { if (tgV("6.2")) TG.showConfirm(msg, (ok) => { if (ok) open(); }); else if (confirm(msg)) open(); } catch (e) { open(); }
   return true;
 }
-function canSpeak(key, text) { if (audSrc(key, text)) return true; if (TG && (TG.platform === "android" || TG.platform === "android_x" || !SP.on || !pickVoice()) && tgNoSound()) return false; if (!SP.on) { toast(T("noSpeech")); return false; } if (!pickVoice() && !SP.warned) { SP.warned = true; toast(T("noVoice")); } return true; }
-function say(text) { if (!canSpeak(null, text)) return; stopRead(); stopRep(); if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause(); sayOne(text); }
+function canSpeak(key, text) { if (OWX[text] || audSrc(key, text)) return true; if (TG && (TG.platform === "android" || TG.platform === "android_x" || !SP.on || !pickVoice()) && tgNoSound()) return false; if (!SP.on) { toast(T("noSpeech")); return false; } if (!pickVoice() && !SP.warned) { SP.warned = true; toast(T("noVoice")); } return true; }
+function say(text) { if (!canSpeak(null, text)) return; stopRead(); stopRep(); if (SP.on) speechSynthesis.cancel(); ovStop(); sayOne(text); }
 function sentText(s) { const a = s.a.map(tok); return a.map((t, k) => t.p ? (t.p === "–" ? " " : t.p === "||" ? "، " : t.p) : (k > 0 && a[k - 1].j ? "" : " ") + t.w).join("").trim(); }
 function hl(i) { document.querySelectorAll(".sn.rd").forEach((x) => x.classList.remove("rd")); if (i < 0) return;
   const e = document.querySelector(`.sn[data-si="${i}"]`); if (e) { e.classList.add("rd"); e.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
@@ -1794,7 +1794,7 @@ function readLesson(l) { if (!l) return; stopRep(); if (OVZ[l.id]) { ovRead(l); 
   const next = () => { if (tk !== SP.tok || !SP.reading) return; if (SP.si >= sents.length) { stopRead(); return; } hl(SP.si);
     sayOne(sents[SP.si], () => { if (tk !== SP.tok || !SP.reading) return; SP.si++; next(); }, `s:${l.id}:${SP.si}`); };
   next(); updReadBtn(); }
-function stopRead() { if (!SP.reading) return; SP.reading = SP.load = false; SP.tok++; if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause(); hl(-1); updReadBtn(); }
+function stopRead() { if (!SP.reading) return; SP.reading = SP.load = false; SP.tok++; if (SP.on) speechSynthesis.cancel(); ovStop(); hl(-1); updReadBtn(); }
 
 /* >>ovz — дарс матнининг ёзилган овози (Hanafi): ovoz/<дарс>.mp3. OVZ — ҳар гапнинг бошланиш вақти (сониянинг юздан бири). Иккаласини tools/ovoz.js ясайди.
    Файл «Тинглаш» босилгандагина юкланади ва кешда қолади (калити — fUrl), кейин интернетсиз ҳам чалинади. Рўйхатда йўқ дарсни телефоннинг ўз овози ўқийди (readLesson). */
@@ -1802,18 +1802,39 @@ const OVZ = {/*>>ovz*/
   1: [30,319,607,875,1146,1413,1680,1956,2235,2647,2922,3171,3438,3681],
   2: [30,267,566,907,1157,1421,1804,2193,2529,2838,3092,3531,3880,4179,4592,5132,5519,5992]
 /*<<ovz*/};
+/* Луғат сўзлари: ovoz/l<дарс>.mp3 — алоҳида mp3 лар кетма-кет, «сўз:охирги байти». Ҳаракатлари билан айнан шу сўз қаерда чиқса (луғат, карточка, наҳв, сарф), шу ёзув чалинади */
+const OVW = {/*>>ovw*/
+  1: "كِتَابٌ:6696|مِحْبَرَةٌ:14256|سَبُّورَةٌ:22464|قَلَمٌ:28080|كُرَّاسَةٌ:36072|مِسْطَرَةٌ:44280|وَرَقٌ:50544|هَذَا:56376|هَذِهِ:62856|حِبْرٌ:68904|أَيْنَ:73872|مَا:78408|هَاتِ:83376|رِيشَةٌ:90720",
+  2: "كُرْسِيٌّ:7128|مَقْعَدُ التِّلْمِيذِ:17496|مَكْتَبُ الْمُعَلِّمِ:27648|هُنَاكَ:33480|هُنَا:37800|فِي:42336"
+/*<<ovw*/};
+const OWX = {}; Object.keys(OVW).forEach((n) => { let a = 0; OVW[n].split("|").forEach((x) => { const [w, b] = x.split(":"); if (!OWX[w]) OWX[w] = [n, a, +b]; a = +b; }); });
 const OVB = {}, OVR = { 0.6: 0.75, 0.8: 1, 1: 1.25 }; /* OVB: дарс → хотирадаги манзили; OVR: созламадаги тезлик → ёзувники */
 const OV0 = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; /* бўш овоз: iPhone товушни фақат босиш пайтида бошлаган элементга рухсат беради */
-function ovLoad(id) {
-  if (OVB[id]) return Promise.resolve(OVB[id]);
-  const f = `ovoz/${id}.mp3`, u = fUrl(f); if (!/^http/.test(location.protocol)) return Promise.resolve(u);
+/* Файл (кешдан ёки тармоқдан) → хотирадаги нусхаси; file:// да нусха олиб бўлмайди (null) */
+const OVF = {};
+function ovGet(f) {
+  if (OVF[f]) return OVF[f]; const u = fUrl(f); if (!/^http/.test(location.protocol)) return Promise.resolve(null);
   const net = () => fetch(u).then((r) => { if (!r.ok) throw 0; return r; });
-  return (window.caches ? caches.open("qiroat").then((c) => keepFile(c, f).then(() => c.match(new URL(u, location.href).href))).then((r) => r || net()).catch(net) : net())
-    .then((r) => r.arrayBuffer()).then((b) => (OVB[id] = URL.createObjectURL(new Blob([b], { type: "audio/mpeg" }))));
+  const p = (window.caches ? caches.open("qiroat").then((c) => keepFile(c, f).then(() => c.match(new URL(u, location.href).href))).then((r) => r || net()).catch(net) : net()).then((r) => r.arrayBuffer());
+  p.catch(() => { delete OVF[f]; }); return (OVF[f] = p);
+}
+const ovBlob = (b) => URL.createObjectURL(new Blob([b], { type: "audio/mpeg" }));
+function ovLoad(id) { const f = `ovoz/${id}.mp3`; return OVB[id] ? Promise.resolve(OVB[id]) : ovGet(f).then((b) => b ? (OVB[id] = ovBlob(b)) : fUrl(f)); }
+const ovBad = () => toast(LL("Овоз юкланмади. Интернетни текшириб, қайта босинг.", "Не удалось загрузить звук. Проверьте интернет и нажмите ещё раз."));
+/* Битта сўз. Юкланаётганда бошқа нарса босилса (OWT), эскиси чалинмайди */
+let OWT = 0;
+function ovStop() { OWT++; if (SP.au) { SP.au.onended = SP.au.onerror = null; SP.au.pause(); } }
+function ovWord(w, done) {
+  const [n, x, y] = OWX[w], a = SP.au || (SP.au = new Audio()), tk = ++OWT, k = "w:" + w; let fin = false;
+  const end = () => { if (tk !== OWT || fin) return; fin = true; if (done) done(); }, bad = () => { if (tk !== OWT || fin) return; ovBad(); if (RP.on) stopRep(); else end(); };
+  const go = (u) => { if (tk !== OWT) return; a.onended = end; a.onerror = bad; a.src = u; a.playbackRate = OVR[S.rate] || 1; a.play().catch(bad); };
+  if (OVB[k]) { go(OVB[k]); return; }
+  a.onended = a.onerror = null; a.src = OV0; a.play().catch(() => {});
+  ovGet(`ovoz/l${n}.mp3`).then((b) => { if (!b) throw 0; go(OVB[k] = ovBlob(b.slice(x, y))); }).catch(bad);
 }
 function ovRead(l) {
-  if (SP.on) speechSynthesis.cancel(); const tk = ++SP.tok, at = OVZ[l.id], a = SP.au || (SP.au = new Audio()), my = () => tk === SP.tok && SP.reading;
-  const bad = () => { if (!my()) return; stopRead(); toast(LL("Овоз юкланмади. Интернетни текшириб, қайта босинг.", "Не удалось загрузить звук. Проверьте интернет и нажмите ещё раз.")); };
+  ovStop(); if (SP.on) speechSynthesis.cancel(); const tk = ++SP.tok, at = OVZ[l.id], a = SP.au || (SP.au = new Audio()), my = () => tk === SP.tok && SP.reading;
+  const bad = () => { if (!my()) return; stopRead(); ovBad(); };
   const go = (u) => { if (!my()) return; SP.load = false; updReadBtn(); a.onended = () => { if (my()) stopRead(); }; a.onerror = bad; a.src = u; a.playbackRate = OVR[S.rate] || 1; a.play().catch(bad);
     const t = setInterval(() => { if (!my()) { clearInterval(t); return; } let i = at.length - 1; while (i > 0 && at[i] > a.currentTime * 100 + 5) i--; if (i !== SP.si) { SP.si = i; hl(i); } }, 80); };
   Object.assign(SP, { reading: true, lid: l.id, si: -1, load: !OVB[l.id] }); a.onended = a.onerror = null;
@@ -1829,10 +1850,10 @@ function repMark(li, k, n) { document.querySelectorAll(".voc li.rd").forEach((x)
 function repAllBtn() { const on = RP.on && RP.all; return `<button class="chip" data-act="repall" aria-pressed="${on}">${on ? IC.stop : IC.play}${esc(T(on ? "stopL" : "repAll"))}</button>`; }
 function repBar() { return `<div class="repb row"><span class="lbl">${esc(T("repT"))}</span><button class="chip sm" data-act="repm" aria-label="−1">−</button><input class="repi" type="number" inputmode="numeric" min="1" max="50" value="${repN()}" data-act="rep" aria-label="${esc(T("repT"))}"><button class="chip sm" data-act="repp" aria-label="+1">+</button><span class="lbl">${esc(T("repX"))}</span>${repAllBtn()}<span id="repc" class="rc"></span><p class="note">${esc(T("repH"))}</p></div>`; }
 function setRep(v, inp) { S.rep = Math.min(50, Math.max(1, parseInt(v, 10) || 1)); save(); const e = inp || document.querySelector(".repi"); if (e && e.value !== String(S.rep)) e.value = S.rep; }
-function stopRep() { if (!RP.on) return; RP.on = false; RP.tk++; RP.btn = null; if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause(); repMark(null); const b = document.querySelector('[data-act="repall"]'); if (b) b.outerHTML = repAllBtn(); }
+function stopRep() { if (!RP.on) return; RP.on = false; RP.tk++; RP.btn = null; if (SP.on) speechSynthesis.cancel(); ovStop(); repMark(null); const b = document.querySelector('[data-act="repall"]'); if (b) b.outerHTML = repAllBtn(); }
 function playRep(btns, all) {
   if (!btns.length || !canSpeak(null, btns[0].dataset.say)) return;
-  stopRead(); stopRep(); if (SP.on) speechSynthesis.cancel(); if (SP.au) SP.au.pause();
+  stopRead(); stopRep(); if (SP.on) speechSynthesis.cancel(); ovStop();
   const tk = ++RP.tk, n = repN(); let i = 0, k = 0;
   Object.assign(RP, { on: true, all: !!all, btn: all ? null : btns[0] });
   const b0 = document.querySelector('[data-act="repall"]'); if (b0) b0.outerHTML = repAllBtn();
