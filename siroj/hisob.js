@@ -272,4 +272,17 @@ function ARH(txt) {
   const y = ish(1), m = ish(0);
   return { j, jn, jf, x, sn, d, tr, y, m, bir: y.N === m.N && x.every((z) => y.b[z.id] === m.b[z.id]), t };
 }
-if (typeof module !== "undefined") module.exports = { VR, VRK, hisob, VP, MP, MUN, ARH, gcd, lcm, fr, fadd };
+/* Икки тақдир (12-боб): «тур: меросхўрлар | 1-тақдир | 2-тақдир // изоҳ». Тур: x хунсо (эркак | аёл), h ҳомила (ўғил | қиз), m мафқуд (тирик | ўлик, иккинчиси ёзилмайди).
+   «-» — бу тақдирда ҳеч ким қўшилмайди. Хунсога кам чиққан тақдир олинади (ol: 0 | 1 | -1 фарқи йўқ), ҳомила ва мафқудда ҳар бирига ками берилиб, қолгани (mav) тўхтатилади.
+   x: [{k, n, a, b, c — ўша тақдирдаги саҳм (Na, Nb, Nc дан), j — ҳозир, da, db, dc — мавқуфдан кейин қўшиладигани (T дан)}], q: қўшилган киши {a, b} */
+const TQD = (txt) => {
+  const [l, t] = txt.split(" // "), m = l.match(/^([xhm]): (.+)$/); if (!m) throw new Error("тақдир: " + txt);
+  const [b, p, r] = m[2].split(" | "), y = m[1], h = VP(b), P = (z) => !z || z === "-" ? {} : VP(z), A = P(p), B = P(r);
+  const qo = (q) => { const o = { ...h }; for (const k in q) o[k] = (o[k] || 0) + q[k]; return hisob(o); }, R = [qo(A), qo(B), y === "h" ? qo({}) : null], N = R.map((z) => z && z.jami);
+  const bir = (z, k) => { const w = z && z.rows.find((v) => v.k === k); return w && w.s ? w.bir : 0; }, e = [A, B].map((q) => Object.keys(q)[0] || null);
+  const T = lcm(N[0], N[1]), tc = !!N[2] && T % N[2] === 0, x = VRK.filter((k) => h[k]).map((k) => { const s = R.map((z) => bir(z, k)), u = s.map((v, i) => N[i] ? v * T / N[i] : 0), j = Math.min(u[0], u[1]); return { k, n: h[k], a: s[0], b: s[1], c: s[2], j, d: u.map((v) => v - j) }; });
+  const q = [0, 1].map((i) => ({ k: e[i], n: e[i] ? [A, B][i][e[i]] : 0, b: bir(R[i], e[i]), u: bir(R[i], e[i]) * T / N[i] }));
+  const mav = T - x.reduce((s, z) => s + z.j * z.n, 0), f = q[0].b * N[1] - q[1].b * N[0];
+  return { y, t, h, A, B, R, N, T, tc, x, q, mav, ol: y !== "x" ? null : f < 0 ? 0 : f > 0 ? 1 : -1 };
+};
+if (typeof module !== "undefined") module.exports = { VR, VRK, hisob, VP, MP, MUN, ARH, TQD, gcd, lcm, fr, fadd };
