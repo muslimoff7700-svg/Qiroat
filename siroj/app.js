@@ -128,7 +128,7 @@ function les() {
   let h = "";
   if (V.tab === "matn") h = seg(d).filter((s) => s.m).map((s) => `<div class="sg"><p class="mtn ar" lang="ar">${esc(s.m.join(" "))}</p><p class="tar">${mx(s.t.join(" "))}</p></div>`).join("") + `<div class="acts"><button class="btn" data-a="tab" data-k="sharh">${L("Шарҳни ўқиш")}</button></div>`;
   if (V.tab === "sharh") h = segb("sv", S.sv, [["ikki", "Иккаласи"], ["ar", "Арабча"], ["uz", "Ўзбекча"]]) + seg(d).map((s) => `<div class="sg">${s.h ? (([a, u]) => `<h3>${ar(a)}<span>${esc(L(u || ""))}</span></h3>`)(s.h[0].split(" // ")) : ""}${s.m ? `<p class="mtn ar red" lang="ar">${esc(s.m.join(" "))}</p>` : ""}${s.m && S.sv === "uz" ? `<p class="tar">${mx(s.t.join(" "))}</p>` : ""}${S.sv !== "uz" && s.s ? `<div class="shr ar" lang="ar">${s.s.map((x) => `<p>${shr(x)}</p>`).join("")}</div>${izoh(s.i)}` : ""}${S.sv !== "ar" && s.b ? `<div class="byn"><small>${L("Баён")}</small>${baz(s.b)}</div>` : ""}</div>`).join("") + `<div class="acts"><button class="btn" data-a="oqi">${S.d[d.id] && S.d[d.id].o ? "✓ " + L("Ўқилган") : L("Ўқиб чиқдим")}</button><button class="btn sec" data-a="tab" data-k="mashq">${L("Машқларга")}</button></div>`;
-  if (V.tab === "qoida") h = d.qoida.map((q) => `<section class="qd"><h3>${mx(q.h)}</h3>${q.tb ? tbl(q.tb) : ""}${q.t ? `<p style="margin-top:10px">${mx(q.t)}</p>` : ""}</section>`).join("");
+  if (V.tab === "qoida") h = d.qoida.map((q) => `<section class="qd"><h3>${mx(q.h)}</h3>${q.tb ? tbl(q.tb) : ""}${q.t ? `<p style="margin-top:10px">${q.t.split("\n").map(mx).join("<br>")}</p>` : ""}</section>`).join("");
   if (V.tab === "mashq") h = mashq(d);
   return top_(`${d.id}-дарс`) + `<main class="wrap"><div class="lh">${ar(d.ar)}<h1>${esc(L(d.uz))}</h1><small>${L("китобда")} ${d.bet}-${L("бет")}</small></div>
 <div class="stk">${segb("tab", V.tab, [["matn", "Матн"], ["sharh", "Шарҳ"], ["qoida", "Қоида"], ["mashq", "Машқ"]])}</div>${h}
@@ -183,9 +183,10 @@ const TURK = {
   hajb: { uz: "Ким тўсилади?", i: "Ичида албатта тўсилган меросхўр бор", b: "u", k: [3, 5], sh: (r) => r.rows.some((x) => x.st === "mahjub") },
   asl: { uz: "Масаланинг асли", i: "Улуш, асл ва саҳмлар: авлсиз ва раддсиз", b: "uas", k: [2, 4], sh: (r) => r.tur === "odil" && r.zarb === 1 && r.rows.some((x) => x.f) && r.rows.length > 1 },
   avl: { uz: "Авл", i: "Улушлар аслдан ошиб кетади", b: "uas", k: [3, 5], sh: (r) => r.tur === "avl" && r.zarb === 1 },
-  radd: { uz: "Радд", i: "Мол ортиб қолади, асаба йўқ", b: "uas", k: [2, 4], sh: (r) => r.tur === "radd" && r.zarb === 1 },
+  radd: { uz: "Радд", i: "Мол ортиб қолади, асаба йўқ", b: "urs", k: [2, 4], sh: (r) => r.tur === "radd" && r.zarb === 1 },
+  raddt: { uz: "Радд: эр ёки хотин билан", i: "Эр-хотинга радд йўқ: махражи, қолгани ва тасҳиҳи", b: "rt", k: [2, 4], sh: (r) => r.tur === "radd" && !!r.rd.j && r.jami <= 480 },
   tash: { uz: "Тасҳиҳ", i: "Саҳмлар бош сонига бўлинмайди", b: "uat", k: [2, 4], sh: (r) => r.zarb > 1 && r.jami <= 360 && r.tur !== "raddsiz" && r.tur !== "radd" },
-  tarika: { uz: "Тарикани бўлиш", i: "Ҳар бирига молдан қанча тегишини топинг", b: "sp", k: [2, 4], pul: 1, sh: (r) => r.jami <= 72 && r.tur !== "raddsiz" && r.tur !== "radd" && r.rows.filter((x) => x.s).length > 1 },
+  tarika: { uz: "Тарикани бўлиш", i: "Ҳар бирига молдан қанча тегишини топинг", b: "sp", k: [2, 4], pul: 1, sh: (r) => r.jami <= 72 && r.tur !== "raddsiz" && r.rows.filter((x) => x.s).length > 1 },
   tahoruj: { uz: "Тахоруж", i: "Бир меросхўр келишиб чиқиб кетди, қолган мол қандай бўлинади?", b: "sp", k: [3, 4], pul: 1, chiq: 1, sh: (r) => r.jami <= 48 && r.tur !== "raddsiz" && r.tur !== "radd" && r.rows.filter((x) => x.s).length > 2 },
   nisbat: { uz: "Икки соннинг нисбати", i: "Тамосул, тадохул, тавофуқ ёки табоюн", sn: () => { const c = Math.random(), R = (a, b) => a + (Math.random() * (b - a + 1) | 0); let a, b;
     if (c < .1) a = b = R(3, 24); else if (c < .35) { a = R(2, 12); b = a * R(2, 6); } else if (c < .7) { const g = R(2, 12); do { a = R(2, 7); b = R(2, 9); } while (gcd(a, b) > 1); a *= g; b *= g; } else do { a = R(4, 24); b = R(5, 40); } while (gcd(a, b) > 1);
@@ -218,6 +219,7 @@ function kat(M) {
   const r = M.r, B = M.b[M.st], h = r.rows.filter((x) => x.st !== "mahjub"), bt = (x) => VR[x.k][0] + (x.n > 1 ? " (биттасига)" : "");
   if (B === "a") return [["asl", "Асли", r.asl]];
   if (B === "s") return [...(r.jami !== r.asl ? [["jami", "Жами", r.jami]] : []), ...h.map((x) => [x.k, nomi(x) + (x.n > 1 ? " (ҳаммасига)" : ""), x.s])];
+  if (B === "r") { const d = r.rd; return d.j ? [["rm", `${r.h[d.j] > 1 ? "Хотинлар" : d.j === "er" ? "Эр" : "Хотин"} улушининг махражи`, d.m], ["rr", "Ундан кейин қолган саҳм", d.r], ["rq", d.bir ? "Қолганларнинг бошлари сони" : "Қолганларнинг ўз масаласи (саҳмлари йиғиндиси)", d.q], ["rb", "Масала нечадан бўлди? (бошларга ҳали қарамай)", r.base]] : [["rb", d.bir ? "Бошлар сони: масала шундан" : "Саҳмлар йиғиндиси: масала шундан", r.base]]; }
   if (B === "t") return [["zarb", "Нечага кўпайтирамиз?", r.zarb], ["jami", "Жами неча саҳм бўлди?", r.jami], ...h.map((x) => [x.k, bt(x), x.bir])];
   if (B === "p") { const N = mxr(M); return [...(M.ch ? [["qol", "Қолганларнинг саҳмлари жами", N]] : []), ...olg(M).filter((y) => y.n).map((y) => [y.x.k, `${bt(y.x)}, ${M.bl}`, M.pul * y.x.bir / N])]; }
   return [];
@@ -234,8 +236,9 @@ function solver() {
   const inp = (k, lb, t) => { const v = M.f[k], ok = tek && +v === t; return `<label class="fl"><span>${mx(lb)}</span><input class="in${tek ? (ok ? " ok" : " no") : ""}" inputmode="numeric" data-f="${k}" value="${v == null ? "" : esc(v)}"${tek ? " disabled" : ""} autocomplete="off"></label>${tek && !ok ? `<div class="red" style="text-align:end">${t}</div>` : ""}`; };
   const kt = kat(M).map((x) => inp(...x)).join("");
   if (B === "a") h += `<p class="qq">${L("Масаланинг асли нечадан?")}</p>${kt}<div class="chips">${[["odil", "Тенг чиқди ёки асаба олди"], ["avl", "Авл"], ["radd", "Радд"]].map(([k, u]) => `<button class="chip${tek ? (k === r.tur ? " ok" : k === M.f.tur ? " no" : "") : ""}" data-a="tur" data-k="${k}" aria-pressed="${M.f.tur === k}"${tek ? " disabled" : ""}>${L(u)}</button>`).join("")}</div>`;
+  if (B === "r") h += `<p class="qq">${L(r.rd.j ? "Радд: эр-хотин ўз улушини олади, қолгани бошқаларга" : "Радд: ҳамма мол шуларга")}</p>${kt}`;
   if (B === "s") h += `<p class="qq">${L(r.zarb > 1 ? "Тасҳиҳдан кейин неча бўлади ва ҳар кимга неча саҳм?" : r.tur === "avl" ? "Авлдан кейин неча бўлади ва ҳар кимга неча саҳм?" : r.tur === "radd" ? "Раддан кейин неча бўлади ва ҳар кимга неча саҳм?" : "Ҳар кимга неча саҳм?")}</p>${r.jami !== r.asl ? "" : `<p class="mut">${L("Жами")}: ${r.jami}</p>`}${kt}`;
-  if (B === "t") h += `<p class="qq">${L("Саҳмлар бошларга бўлинадими?")}</p><p>${mx(`**${r.tur === "avl" ? `Асли ${r.asl}, авли ${r.sum}` : `Асли ${r.asl}`}.** Саҳмлар: ${guruh(r)}.`)}</p>${kt}<p class="mut">${L("Ҳаммаси бўлинса, 1 ёзинг.")}</p>`;
+  if (B === "t") h += `<p class="qq">${L("Саҳмлар бошларга бўлинадими?")}</p><p>${mx(`**${r.tur === "avl" ? `Асли ${r.asl}, авли ${r.sum}` : r.tur === "radd" ? `Раддан кейин ${r.base}` : `Асли ${r.asl}`}.** Саҳмлар: ${guruh(r)}.`)}</p>${kt}<p class="mut">${L("Ҳаммаси бўлинса, 1 ёзинг.")}</p>`;
   if (B === "p") h += `<p class="qq">${mx(M.ch ? `${M.ch[1] < r.h[M.ch[0]] ? "Битта " : ""}${VR[M.ch[0]][0]} келишиб чиқиб кетди. Қолган мол ${son(M.pul)} ${M.bl}: ҳар бирига қанча?` : `Бўлинадиган мол ${son(M.pul)} ${M.bl}. Ҳар бирига қанча?`)}</p><p class="mut">${L(`Саҳмлар: ${olg(M).map((y) => `${nomi(y.x)} — ${y.x.s}`).join("; ")}. Жами ${r.jami}.`)}</p>${kt}`;
   if (M.end) { h += `<section class="qd"><h3>${L("Тўлиқ ечими")}</h3>${yechim(r, M.pul && !M.ch ? M.pul : null)}${M.pul ? pulE(M) : ""}</section>`; }
   else if (tek) h += `<div class="fb" role="status"><b class="${M.ok ? "g" : "b"}">${L(M.ok ? "Тўғри" : "Хатоси бор: тўғриси кўрсатилди")}</b></div>`;
@@ -280,7 +283,11 @@ function qadam(r) {
   if (!F.length) o.push(`**Масаланинг асли ${r.asl}:** фарз улуш йўқ, асл — асабаларнинг бош сони (эркак 2, аёл 1 деб саналади${r.rows.some((x) => x.st === "asaba" && !VR[x.k][4]) && r.res.some((k) => VR[k][4]) ? "" : "; ҳаммаси бир жинсдан бўлса, бошлар сони"}).`);
   else o.push(`**Масаланинг асли ${r.asl}:** ${F.length > 1 ? `махражлари ${F.map((g) => g.f[1]).join(", ")}, ҳаммасига бўлинадиган энг кичик сон` : "ягона улушнинг махражи"}. Саҳмлар: ${F.map((g) => `${nom(g)} ${r.asl / g.f[1] * g.f[0]}`).join(", ")}.`);
   if (r.tur === "avl") o.push(`**Авл:** саҳмлар йиғиндиси ${r.sum}, аслдан (${r.asl}) ортиқ. Энди мол ${r.sum} га бўлинади, ҳамманинг улуши мутаносиб камаяди.`);
-  else if (r.tur === "radd") { const j = r.rows.find((x) => x.k === "er" || x.k === "xotin"); o.push(`**Радд:** ${r.sum} саҳм берилди, ${r.asl - r.sum} ортди, асаба йўқ. ${j ? `${VR[j.k][0][0].toUpperCase() + VR[j.k][0].slice(1)}га радд йўқ: у ўз улушини олади, қолгани бошқаларга улушлари нисбатида. Масала ${r.base} дан бўлди.` : `Ортгани улушлари нисбатида ўзларига қайтади, масала ${r.base} дан бўлди.`}`); }
+  else if (r.tur === "radd") { const d = r.rd, B = r.G.filter((g) => g.id !== d.j), nm = B.map(nom).join(" ва ");
+    o.push(`**Радд:** ${r.sum} саҳм берилди, ${r.asl - r.sum} ортди, асаба йўқ. ` + (!d.j
+      ? d.bir ? `Ҳамма мол битта жинсники, шунинг учун масала уларнинг бош сонидан: **${r.base}**.` : `Масала саҳмлар йиғиндисидан: **${r.base}**.`
+      : `${d.j === "er" ? "Эрга" : "Хотинга"} радд йўқ: унинг энг кичик махражи ${d.m}, ўзига 1, қолгани ${d.r}. ` + (d.bir ? `Қолгани (${nm}) битта жинсга: масала **${r.base}** дан.`
+        : `Қолганларнинг ўз масаласи ${d.q} (${d.u.join(" + ")}). ` + (d.r % d.q ? `${d.r} саҳм ${d.q} га бўлинмайди: ${d.m} × ${d.q} = **${r.base}**. ${d.j === "er" ? "Эрга" : "Хотинга"} 1 × ${d.q} = ${d.q}; ${B.map((g, i) => `${nom(g)}: ${d.u[i]} × ${d.r} = ${g.s}`).join("; ")}.` : `${d.r} саҳм ${d.q} га бўлинади: масала **${r.base}** дан.`)))); }
   else if (r.tur === "raddsiz") o.push(`**Қолгани (${r.asl - r.sum}/${r.asl})** кейинги мартабага ўтади: завил арҳом, мавлал мувалот… байтулмол. Эр-хотинга радд йўқ. Кейинги ҳанафий олимлари байтулмол тартибли бўлмаган замонда уларга ҳам қайтариш мумкин, дейишган.`);
   else if (r.res.length && F.length) o.push(r.qolgan ? `**Асабага** қолгани: ${r.asl} − ${r.sum} = ${r.qolgan}.` : "**Асабага** ҳеч нарса қолмади: фарз улушлар молни тўлиқ олди.");
   if (r.zarb > 1) o.push(`**Тасҳиҳ:** ${r.kas.map((g) => `${nom(g)}нинг ${g.s} саҳми ${g.bosh} бошга бўлинмайди (${gcd(g.s, g.bosh) > 1 ? `тавофуқ: бош сонининг вафқи ${g.k}` : `табоюн: ${g.k}`})`).join("; ")}. Масала ${r.zarb} га кўпайтирилади: ${r.base} × ${r.zarb} = ${r.jami}.`);

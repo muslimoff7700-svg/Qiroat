@@ -119,7 +119,7 @@ function hisob(h0) {
   const res = rows.filter((r) => r.st === "asaba" || r.st === "fardasaba").map((r) => r.k);
   const F = G.slice(), heads = (k) => h[k] * (VR[k][4] ? 2 : 1);
   const akr = (g) => g.asb && g.ks.length > 1 ? g.ks.reduce((s, k) => s + heads(k), 0) : g.ks.reduce((s, k) => s + h[k], 0);
-  let asl, tur = "odil", sum, base, qolgan = 0;
+  let asl, tur = "odil", sum, base, qolgan = 0, rd = null; /* rd — радд: { j эр ёки хотин гуруҳи, m махражи, r қолгани, q қолганларнинг масаласи, bir — битта жинс } */
   if (!F.length) { const g = { id: "asaba", ks: res, asb: 1, s: 0 }; G.push(g); asl = akr(g); g.s = asl; sum = asl; base = asl; }
   else {
     asl = F.reduce((m, g) => lcm(m, g.f[1]), 1);
@@ -131,11 +131,12 @@ function hisob(h0) {
       tur = "radd";
       const j = F.find((g) => g.id === "er" || g.id === "xotin"), B = F.filter((g) => g !== j);
       if (!B.length) { tur = "raddsiz"; } /* фақат эр ёки хотин: қолгани эгасиз */
-      else if (!j) { if (B.length === 1) { base = akr(B[0]); B[0].s = base; } else { base = sum; } }
+      else if (!j) { if (B.length === 1) { base = akr(B[0]); B[0].s = base; } else { const g0 = B.reduce((d, g) => gcd(d, g.s), 0); B.forEach((g) => { g.s /= g0; }); base = sum / g0; }
+        rd = { j: null, q: base, bir: B.length === 1 }; }
       else {
-        const m = j.f[1], r = m - j.f[0];
+        const m = j.f[1], r = m - j.f[0]; rd = { j: j.id, m, r, q: akr(B[0]), bir: B.length === 1, u: [] };
         if (B.length === 1) { base = m; j.s = j.f[0]; B[0].s = r; }
-        else { const g0 = B.reduce((d, g) => gcd(d, g.s), 0); B.forEach((g) => { g.s /= g0; }); const q = B.reduce((s, g) => s + g.s, 0);
+        else { const g0 = B.reduce((d, g) => gcd(d, g.s), 0); B.forEach((g) => { g.s /= g0; }); const q = B.reduce((s, g) => s + g.s, 0); rd.q = q; rd.u = B.map((g) => g.s);
           if (r % q === 0) { base = m; j.s = j.f[0]; B.forEach((g) => { g.s *= r / q; }); }
           else { base = m * q; j.s = j.f[0] * q; B.forEach((g) => { g.s *= r; }); } }
       }
@@ -148,7 +149,7 @@ function hisob(h0) {
   rows.forEach((r) => { r.s = 0; r.bir = 0; });
   G.forEach((g) => { g.S = g.s * zarb; const b = g.S / g.bosh;
     g.ks.forEach((k) => { const w = g.asb && g.ks.length > 1 && VR[k][4] ? 2 : 1; R[k].bir = b * w; R[k].s = b * w * h[k]; }); });
-  return { h, rows, G, asl, sum, tur, base, qolgan, zarb, kas, jami, res };
+  return { h, rows, G, asl, sum, tur, base, qolgan, zarb, kas, jami, res, rd };
 }
 /* Ёзув: "er, qiz 2, ona" → { er: 1, qiz: 2, ona: 1 } */
 const VP = (s) => Object.fromEntries(s.split(",").map((x) => x.trim().split(/\s+/)).map(([k, n]) => { if (!VR[k]) throw new Error("номаълум меросхўр: " + k); return [k, +(n || 1)]; }));

@@ -18,6 +18,7 @@ for (const d of D) {
   for (const c of A) if (!/^\n\d+\|\d*\|\d+ /.test(c.q) || !c.Q || !(c.A || c.o)) X.push(`${d.id}-дарс Азҳар машқи: ${c.q}`);
   for (const x of (d.sonlar || "").trim().split("\n").filter(Boolean)) { sn++; const p = x.split(" // "); if (!/^\d+, \d+$/.test(p[0]) && (p.length !== 3 || p[1].split("; ").some((y) => !/^[^=]+ = \d+$/.test(y)))) X.push(`${d.id}-дарс сонлар: ${x}`); }
   for (const x of (d.masala || "").trim().split("\n").filter(Boolean)) { ms++; const y = H.MP(x), r = H.hisob(y.h);
+    if (r && (d.masalaB || "").includes("r") && !r.rd) X.push(`${d.id}-дарс: радд эмас: ${x}`);
     if (r && y.pul) { const c = y.ch || [], l = r.rows.filter((z) => z.s).map((z) => [z.k, z.bir, z.n - (z.k === c[0] ? c[1] : 0)]).filter((z) => z[2] > 0), N = l.reduce((s, z) => s + z[1] * z[2], 0), o = l.map((z) => [z[0], y.pul * z[1] / N]); if (o.some((z) => z[1] % 1)) X.push(`${d.id}-дарс: бутун чиқмайди: ${x} → ${o.join(" ")}`); if (process.argv[2] === "--hamma") console.log("   мол:", o.map((z) => z.join("=")).join(" ")); } if (!r || !x.includes(" // ")) X.push(`${d.id}-дарс масала: ${x}`); else if (process.argv[2] === "--hamma") console.log(d.id, x, "→", sol(r)); }
 }
 /* Ҳисоблагич: маълум масалалар ва тасодифийлари */
