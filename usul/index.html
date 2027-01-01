@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ҳанафий усули фиқҳи</title>
+<!-- Алоҳида илова: 14 ҳанафий усул китоби, мавзу ва матн бўйича қидирув. Қироат коди билан боғлиқ эмас (фақат ../tg.js умумий). Режаси — docs/usul.md.
+     V, M — файлларнинг нусха рақами, `node tools/usul.js` ўзи ёзади. -->
+<script>var V = "3ba3e226", M = "1b99a719";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141416);--ink:light-dark(#17140f,#ece7df);--mut:light-dark(#6a645b,#a39d93);
+--rule:light-dark(#e6e1d8,#2c2c31);--panel:light-dark(#f7f5f1,#1c1c20);--red:light-dark(#b0122d,#ff8b97);
+--redbg:light-dark(#fbe9ec,#3a1f25);--mark:light-dark(#ffe9a8,#5a4612);
+--ar:24px;--arf:"Amiri","Noto Naskh Arabic","Scheherazade New","Traditional Arabic",serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--red)}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 96px}
+.ar{font-family:var(--arf);direction:rtl;unicode-bidi:isolate}
+.mut{color:var(--mut)}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+.topin{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:6px 8px;min-height:56px}
+.top b{flex:1;font-family:"Noto Serif",serif;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ib{min-width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center;flex:none;padding:0 8px}
+.ib:hover{background:var(--panel)}
+.ib svg,.sf svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{text-align:center;padding:24px 0 18px}
+.hero .ar{font-size:clamp(38px,11vw,56px);line-height:1.6;color:var(--red);font-weight:700}
+.hero p{margin:2px 0 0;color:var(--mut)}
+.sf{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:14px;padding:0 6px 0 12px;background:var(--bg)}
+.sf input{flex:1;border:0;background:none;outline:0;height:50px;font-size:17px}
+.sf:focus-within{border-color:var(--red)}
+.sf button{border:0;background:none;width:40px;height:40px;border-radius:10px}
+.hint{margin:8px 2px 0;font-size:14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{border:1px solid var(--rule);background:var(--panel);border-radius:99px;padding:8px 14px;font-size:15px;min-height:40px}
+.chip.ar{font-size:19px;line-height:1.2}
+h2.h{font-size:20px;margin:28px 0 10px}
+details.b{border:1px solid var(--rule);border-radius:14px;margin:0 0 8px;overflow:clip}
+details.b>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;font-weight:600}
+details.b>summary::-webkit-details-marker{display:none}
+details.b>summary .n{margin-left:auto;color:var(--mut);font-weight:400;font-size:14px;white-space:nowrap}
+details.b>summary::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin:-4px 2px 0}
+details.b[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.b[open]>summary{border-bottom:1px solid var(--rule)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:12px 14px;min-height:52px}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--panel)}
+.row .t{flex:1}
+.row .ar{font-size:20px;line-height:1.35;color:var(--red);text-align:right;max-width:46%}
+.row small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4}
+.ok{display:inline-block;font-size:12.5px;color:var(--red);background:var(--redbg);border-radius:6px;padding:0 7px;margin-top:3px}
+.card{border:1px solid var(--rule);border-radius:14px;overflow:clip}
+.ans{background:var(--redbg);border-radius:14px;padding:14px 16px;font-size:17px;margin:14px 0}
+.ans h3{font-size:14px;color:var(--red);margin:0 0 4px}
+.tt{text-align:center;padding:18px 0 2px}
+.tt .ar{font-size:32px;line-height:1.5;color:var(--red);font-weight:700}
+.tt h1{font-size:22px}
+.q{border-top:1px solid var(--rule);padding:14px 0}
+.q:first-of-type{border-top:0}
+.q h3{font-size:16px}
+.q h3+small{color:var(--mut);display:block;margin-bottom:4px}
+.q p{margin:6px 0 0}
+.q .ar{font-size:var(--ar);line-height:1.85;margin:4px 0}
+.src{border:0;background:none;padding:6px 0;color:var(--red);font-size:14.5px;text-align:left;min-height:40px}
+.pl{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:10px 14px}
+.pl:last-child{border-bottom:0}
+.pl:hover{background:var(--panel)}
+.pl .ar{display:block;font-size:calc(var(--ar) - 3px);line-height:1.8}
+.pl small{color:var(--mut);font-size:13.5px;display:block}
+.pl small .ar{display:inline;font-size:16px;line-height:1.5}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+.more{width:100%;border:0;background:var(--panel);padding:12px;min-height:44px;color:var(--red)}
+.pg{font-family:var(--arf);font-size:var(--ar);line-height:2;padding:10px 0;overflow-wrap:break-word}
+.pg p{margin:0 0 .45em}
+.pg .hd{font-weight:700;color:var(--red);text-align:center;margin:.5em 0}
+.lay{font:13px/1.5 "Noto Sans",system-ui,sans-serif;color:var(--mut);border-top:1px dashed var(--mut);margin:14px 0 0;padding-top:6px}
+.lay:first-child{border-top:0;margin-top:0}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+.nav>div{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px}
+.nav button{border:1px solid var(--rule);background:var(--panel);border-radius:12px;min-height:44px;padding:0 14px}
+.nav .m{flex:1}
+.nav button:disabled{opacity:.35}
+.note{font-size:14px;color:var(--mut);margin:22px 0 0}
+.load{padding:18px 0;color:var(--mut);text-align:center}
+#sheet{position:fixed;inset:0;z-index:40;display:none}
+#sheet.open{display:block}
+#sheet .sc{position:absolute;inset:0;background:#0007;border:0;width:100%}
+#sheet .bx{position:absolute;left:0;right:0;bottom:0;max-width:680px;margin:0 auto;max-height:82vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+#sheet h3{margin:4px 2px 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;border:1px solid var(--rule);background:var(--panel);border-radius:12px;min-height:46px;padding:0 10px}
+.seg button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:600}
+.go{display:flex;gap:8px;margin:0 0 12px}
+.go input{width:0;flex:1;border:1px solid var(--rule);background:var(--panel);border-radius:12px;height:46px;padding:0 12px}
+.go button{border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:0 18px}
+</style>
+</head>
+<body>
+<div id="app"><div class="load ar" style="font-size:34px;padding-top:30vh">أُصُولُ الْفِقْهِ</div></div>
+<div id="sheet" role="dialog" aria-modal="true"></div>
+<script>
+/* Юклагич: tg.js (Telegram), қидирув ядроси, илова. tg.js ишламаса ҳам илова очилади */
+(function () {
+  var L = ["../tg.js", "qidiruv.js?v=" + V, "app.js?v=" + V];
+  (function n(i) { if (i >= L.length) return; var s = document.createElement("script"); s.src = L[i]; s.onload = function () { n(i + 1); };
+    s.onerror = function () { if (!i) n(1); else document.getElementById("app").innerHTML = '<div class="wrap load">Интернет йўқ. · Нет интернета.<br><button class="chip" onclick="location.reload()">↻</button></div>'; }; document.body.appendChild(s); })(0);
+})();
+</script>
+</body>
+</html>
