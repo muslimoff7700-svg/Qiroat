@@ -1421,8 +1421,11 @@ function inlineAr(s) { if (String(s).includes("{;}")) return String(s).split("{;
     if (i % 2 && /^\{~?[^|#!@~}]*[ء-ي][^|#!@}]*\}$/.test(p) && !(J[i] === 1) && (J[i] || !inJ(i))) { const m = parts[i + 1].match(/^(\s*(?:…|\.\.\.)!?)(?!\s+[А-ЯЎҚҒҲA-Z])/); if (m && (parts[i + 1].length > m[0].length || i + 2 >= parts.length)) { el = m[1]; parts[i + 1] = parts[i + 1].slice(el.length); } }
     return (J[i] === 1 || (el && !J[i]) ? `<span class="arj" dir="rtl">` : "") + one(p) + el + (J[i] === 2 || el ? "</span>" : ""); }).join(""));
   function inJ(i) { for (let k = i; k > 0; k -= 2) { if (J[k] === 2) return false; if (J[k] === 1) return true; } return false; }
-  function one(p) { const fx = p.match(/^\{!(\w+)\}$/); if (fx) return fxMark(fx[1]); const rl = p.match(/^\{#(\w+)\}$/); if (rl) return rulChip(rl[1]); const pl = p.match(/^\{~([^}]+)\}$/); if (pl) return `<span class="jw" lang="ar" dir="rtl">${esc(pl[1])}</span>`; const ns = p.match(/^\{@(\w+)\}$/); if (ns && NS[ns[1]]) return nSent(`s:${ns[1]}`, NS[ns[1]].split(" ")); const m = p.match(/^\{([^|}]+)(?:\|([^|}]+))?(\|=)?\}$/); if (!m) return esc(p); const [, w, wz, eq] = m;
-    const jw = `<span class="jw" lang="ar" dir="rtl" data-jw="${esc(w)}" data-jz="${esc(wz || "")}">${wz ? colorWazn(w, wz) : esc(w)}</span>`;
+  /* {сўз|вазн} ёки {сўз|ў з к}: вазни тўғри келмайдиган сўз ўзагидан бўялади */
+  function isR(z) { return /^\S( \S)+$/.test(z || ""); }
+  function pnt(w, z) { return !z ? esc(w) : isR(z) ? rtR(w, "", z) : colorWazn(w, z); }
+  function one(p) { const fx = p.match(/^\{!(\w+)\}$/); if (fx) return fxMark(fx[1]); const rl = p.match(/^\{#(\w+)\}$/); if (rl) return rulChip(rl[1]); const pl = p.match(/^\{~([^}|]+)(?:\|([^}|]+))?\}$/); if (pl) return `<span class="jw" lang="ar" dir="rtl">${pnt(pl[1], pl[2])}</span>`; const ns = p.match(/^\{@(\w+)\}$/); if (ns && NS[ns[1]]) return nSent(`s:${ns[1]}`, NS[ns[1]].split(" ")); const m = p.match(/^\{([^|}]+)(?:\|([^|}]+))?(\|=)?\}$/); if (!m) return esc(p); const [, w, wz, eq] = m;
+    const jw = `<span class="jw" lang="ar" dir="rtl" data-jw="${esc(w)}" data-jz="${esc(isR(wz) ? "" : wz || "")}">${pnt(w, wz)}</span>`;
     return eq && wz ? `<span class="jwp" lang="ar" dir="rtl">${jw}<span class="jeq">=</span><span class="jz">${esc(wz)}</span></span>` : jw; }
 }
 
