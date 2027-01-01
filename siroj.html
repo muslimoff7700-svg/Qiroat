@@ -139,7 +139,7 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowra
 .opt{min-height:50px;text-align:start;border:1px solid var(--rule);border-radius:12px;background:var(--panel);padding:8px 14px;line-height:1.4}
 .opt .ar{font-size:24px}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--red);background:var(--redbg)}
-.opt:disabled{cursor:default}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt small{color:var(--mut)}.opt:disabled{cursor:default}
 .fb{border-radius:12px;padding:12px 14px;margin-top:12px;background:var(--panel)}
 .fb b.g{color:var(--ok)}.fb b.b{color:var(--red)}
 .hr{width:100%;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:none;margin-top:8px}
@@ -177,8 +177,8 @@ summary::-webkit-details-marker{display:none}summary:after{content:"＋";color:v
 /* Файлларнинг нусха рақами: node tools/nusxa.js ёзади, қўлда ўзгартирма */
 var SFH = {/*>>fh*/
   "tg.js": "2eebd49438",
-  "siroj/hisob.js": "4f18ce65b0",
-  "siroj/app.js": "20d0366de5",
+  "siroj/hisob.js": "05d688470b",
+  "siroj/app.js": "fafe7760d4",
   "siroj/b1.js": "0175eb4cf9",
   "siroj/b2.js": "c7b1356059",
   "siroj/b3.js": "2492c77ed0",
@@ -188,7 +188,9 @@ var SFH = {/*>>fh*/
   "siroj/b7.js": "a0ee1dbdc5",
   "siroj/b8.js": "e1f339dab1",
   "siroj/b9.js": "bc2e8b3a04",
-  "siroj/b10.js": "9afc1610a8"
+  "siroj/b10.js": "9afc1610a8",
+  "siroj/b11.js": "3b10419abe",
+  "siroj/b12.js": "00ca5b54fc"
 /*<<fh*/};
 (function () {
   var own = ["tg.js"].concat(Object.keys(SFH).filter(function (f) { return f !== "tg.js"; })), bad = false;
