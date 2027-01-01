@@ -215,4 +215,61 @@ function MUN(txt) {
   });
   return { o, d, T, t };
 }
-if (typeof module !== "undefined") module.exports = { VR, VRK, hisob, VP, MP, MUN, gcd, lcm, fr, fadd };
+/* Завил арҳом (11-боб): ARH("er, q>u>q 2, q>q>u // изоҳ"). Қариндош — марҳумдан бошланган занжир:
+   q қизи, u ўғли (1-тоифа); o онаси, t отаси (2-тоифа: o>t — онасининг отаси); akaT…opaM (3-тоифа); amaki/amma/toga/xola + T O M (4-тоифа ва болалари).
+   «=» — икки томондан қариндош: "q>q>q=q>u>q 2". er ё xotin бўлса, улушини олади, қолгани бўлинади.
+   → { j, jf, x: [{ id, n, e (эркак), p занжирлари, s тоифаси, no: тўсилиш сабаби }], sn, tr, y, m: { N, b: биттасига, q: қадамлар }, bir (икки қавл бир хил), t }
+   y — Абу Юсуф (баданлар бўйича), m — Муҳаммад (аслларнинг сифати, фаръларнинг сони). 2-тоифада иккаласи бир хил бўлинади (Ибн Обидин, 6/794). */
+const AEK = ["u", "t"], AR1 = /^(aka|opa|amaki|amma|toga|xola)([TOM])$/;
+const arE = (k) => { const m = AR1.exec(k); return m ? ["aka", "amaki", "toga"].includes(m[1]) : AEK.includes(k); };
+function ARH(txt) {
+  const [a, t] = txt.split(" // "), err = (x) => { throw new Error(`завил арҳом: ${x}: ${txt}`); }, x = []; let j = null, jn = 0;
+  a.split(",").map((s) => s.trim()).forEach((s) => {
+    const [w, c] = s.split(/\s+/), n = +(c || 1);
+    if (w === "er" || w === "xotin") { j = w; jn = n; return; }
+    const p = w.split("=").map((y) => y.split(">")), S = p.map((q) => { const m = AR1.exec(q[0]), r = q.slice(1);
+      if (!m) { const up = "ot".includes(q[0]); if (!q.every((k) => (up ? "ot" : "qu").includes(k))) err("занжир " + q);
+        if (up) { if (q.indexOf("o") < 0 || q.lastIndexOf("t") < q.indexOf("o")) err("завил арҳом эмас " + q); return 2; }
+        if (q.length < 2 || !q.slice(0, -1).includes("q")) err("завил арҳом эмас " + q); return 1; }
+      if (!r.every((k) => "qu".includes(k))) err("занжир " + q);
+      if (m[1] === "aka" || m[1] === "opa") { if (!r.length || (m[1] === "aka" && m[2] !== "M" && !r.includes("q"))) err("завил арҳом эмас " + q); return 3; }
+      if (m[1] === "amaki" && m[2] !== "M" && !r.includes("q")) err("завил арҳом эмас " + q); return 4; });
+    const e = arE(p[0][p[0].length - 1]); if (p.some((q) => arE(q[q.length - 1]) !== e || q.length !== p[0].length) || new Set(S).size > 1) err("занжирлар мос эмас");
+    x.push({ id: x.length, n, e, p, s: S[0], no: null });
+  });
+  if (!x.length) err("қариндош йўқ");
+  /* Келишилган саралаш: тоифа, даража, ворис фарзанди, 4-тоифада томон ичидаги куч */
+  const on = () => x.filter((y) => !y.no), out = (f, no) => { const l = on(), b = l.filter((y) => !f(y)); if (b.length && b.length < l.length) b.forEach((y) => { y.no = no; }); };
+  const sn = Math.min(...x.map((y) => y.s)), len = (y) => y.p[0].length, KU = { T: 0, O: 1, M: 2 }, ku = (q) => KU[AR1.exec(q[0])[2]], best = (y) => Math.min(...y.p.map(ku));
+  out((y) => y.s === sn, "sinf"); const d = Math.min(...on().map(len)); out((y) => len(y) === d, "daraja");
+  const ota = (q) => q.slice(0, -1); /* занжирдаги бевосита ота ё она меросхўрми? */
+  const vor = (y) => y.p.some((q) => { const r = ota(q), z = r.slice(1); if (sn === 1) return r.slice(0, -1).every((k) => k === "u"); if (sn === 2) return false; const m = AR1.exec(q[0]); return r.length > 0 && ["aka", "amaki"].includes(m[1]) && m[2] !== "M" && z.every((k) => k === "u"); });
+  const tom = (q) => q[0] === "t" || /^am/.test(q[0]) ? "t" : "o"; /* ота томонми, она томонми (2- ва 4-тоифа) */
+  if (sn === 1 || (sn === 3 && d > 2)) out(vor, "voris");
+  let tr = sn === 2 || sn === 4 ? ["t", "o"].filter((z) => on().some((y) => y.p.some((q) => tom(q) === z))) : ["t"];
+  if (sn === 4) for (const z of tr) { const l = on().filter((y) => tom(y.p[0]) === z), k = Math.min(...l.map(best)); l.forEach((y) => { if (best(y) > k) y.no = "kuch"; });
+    const v = l.filter((y) => !y.no && vor(y)); if (d > 1 && v.length) l.forEach((y) => { if (!y.no && !vor(y)) y.no = "asaba"; }); }
+  const jf = j ? (j === "er" ? [1, 2] : [1, 4]) : null, R0 = jf ? fr(jf[1] - jf[0], jf[1]) : [1, 1], mul = (f, p, q) => fr(f[0] * p, f[1] * q);
+  const ish = (yu) => {
+    const u = {}, q = [], add = (i, f) => { u[i] = u[i] ? fadd(u[i], f) : f; }, L = on().flatMap((y) => y.p.map((p) => ({ y, n: y.n, p }))), S = (l) => l.reduce((s, z) => s + z.n, 0);
+    /* l — бир тоифа (гуруҳ), A — улуши, k — қайси бўғиндан қаралади */
+    const bol = (l, A, k) => { const M = l.filter((z) => arE(z.p[k])), F = l.filter((z) => !arE(z.p[k])), end = k === d - 1;
+      if (!end && (!M.length || !F.length)) return bol(l, A, k + 1);
+      const m = S(M), f = S(F), W = 2 * m + f;
+      if (end) { q.push({ t: "oxir", A, m, f, l }); l.forEach((z) => add(z.y.id, mul(A, (arE(z.p[k]) ? 2 : 1) * z.n, W))); return; }
+      const a1 = mul(A, 2 * m, W), a2 = mul(A, f, W); q.push({ t: "bol", A, k: k + 1, m, f, a1, a2, l }); bol(M, a1, k + 1); bol(F, a2, k + 1); };
+    if (sn === 3) {
+      const g = (z) => z.p[0];
+      if (yu) { const k = Math.min(...L.map((z) => ku(z.p))), l = L.filter((z) => ku(z.p) === k); q.push({ t: "kuch", k, hm: l.length === L.length, l }); bol(l, R0, d - 1); }
+      else { const c = {}; L.forEach((z) => { c[g(z)] = (c[g(z)] || 0) + z.n; }); if (Object.entries(c).some(([k, v]) => v > VR[k][3])) err("сони кўп");
+        const r = hisobA(c), sh = Object.fromEntries(r.rows.map((z) => [z.k, fr(z.s, r.jami)])); q.push({ t: "ukalar", c, r, sh, R0 });
+        for (const k of ["akaT", "opaT", "akaO", "opaO"]) if (c[k] && sh[k][0]) bol(L.filter((z) => g(z) === k), mul(R0, ...sh[k]), 1);
+        const l = L.filter((z) => /M$/.test(g(z))); if (l.length) { const A = ["akaM", "opaM"].reduce((s, k) => sh[k] ? fadd(s, sh[k]) : s, [0, 1]), Q = mul(R0, ...A); q.push({ t: "teng", A: Q, n: S(l), l }); l.forEach((z) => add(z.y.id, mul(Q, z.n, S(l)))); } }
+    } else for (const z of tr) { const A = tr.length > 1 ? mul(R0, z === "t" ? 2 : 1, 3) : R0; if (tr.length > 1) q.push({ t: "tom", z, A }); const l = L.filter((w) => sn === 1 || tom(w.p) === z); bol(l, A, yu && sn !== 2 ? d - 1 : 0); }
+    const B = {}; x.forEach((y) => { B[y.id] = u[y.id] ? mul(u[y.id], 1, y.n) : [0, 1]; }); const J = jf ? mul(jf, 1, jn) : null;
+    const N = Object.values(B).reduce((s, f) => lcm(s, f[1]), J ? J[1] : 1); return { N, b: Object.fromEntries(Object.entries(B).map(([k, f]) => [k, f[0] * N / f[1]])), j: J ? J[0] * N / J[1] : 0, q };
+  };
+  const y = ish(1), m = ish(0);
+  return { j, jn, jf, x, sn, d, tr, y, m, bir: y.N === m.N && x.every((z) => y.b[z.id] === m.b[z.id]), t };
+}
+if (typeof module !== "undefined") module.exports = { VR, VRK, hisob, VP, MP, MUN, ARH, gcd, lcm, fr, fadd };
