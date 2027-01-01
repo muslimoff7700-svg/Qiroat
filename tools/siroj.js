@@ -51,4 +51,21 @@ for (const [q, t] of [["q>q>q>q>q>q, q>q>q>q>q>u, q>q>q>q>u>q, q>q>q>u>q>u, q>q>
 for (const [q, t] of [["er, opaT 2", "er=3 opaT=4 | 6 avl 7"], ["er, ota, ona", "er=3 ota=2 ona=1 | 6 odil 6"], ["xotin, ota, ona", "xotin=1 ota=2 ona=1 | 4 odil 4"], ["xotin, qiz 2, ota, ona", "xotin=3 qiz=16 ota=4 ona=4 | 24 avl 27"], ["qiz, ona", "qiz=3 ona=1 | 6 radd 4"]]) { const s = sol(H.hisob(H.VP(q))); if (s !== t) X.push(`ҳисоб: ${q}: ${s}, керак: ${t}`); }
 for (let z = 0; z < 50000; z++) { const h = {}; for (const k of H.VRK) if (Math.random() < .2) h[k] = 1 + (Math.random() * 4 | 0); if (h.er) delete h.xotin; const r = H.hisob(h); if (!r || r.tur === "raddsiz") continue;
   if (r.rows.reduce((s, x) => s + x.s, 0) !== r.jami || r.rows.some((x) => x.s % x.n)) { X.push("ҳисоб: " + JSON.stringify(h)); break; } }
+/* Ҳисоблагичдаги алоҳида ҳолатлар: EHT дарсдаги TQD билан, MNS (ҳар киши алоҳида) MUN билан бир хил чиқсин */
+const mnsL = (x) => { const a = x.split(" // ")[0].split(";"), R = H.MUN(x), l = [], eg = {}; /* eg: MUN гуруҳи → MNS даги тириклари */
+  const ol = (k, n, m) => Array.from({ length: n }, (_, j) => `${m}.${k}.${j + 1}`);
+  R.d.forEach((d, i) => { const w = i ? eg[d.w].pop() : null, r = {}, y = {}; if (i) for (const k in eg) for (const q of eg[k]) r[q] = "";
+    for (const z of d.x) { if (z.eski) eg[z.id].forEach((q) => { r[q] = z.k; }); else { eg[z.id] = ol(z.k, z.n, i + 1); y[z.k] = z.n; } } if (i) l.push({ w, r, y }); });
+  return { h: H.VP(a[0]), l, R, eg }; };
+for (const d of D) {
+  for (const x of (d.munos || "").trim().split("\n").filter(Boolean)) { const { h, l, R, eg } = mnsL(x), y = H.MNS(h, l), e = R.d[R.d.length - 1]; if (y.e || y.T !== R.T || y.U || Object.entries(eg).some(([k, q]) => q.some((i) => y.o.find((p) => p.id === i).s !== (e.s[k] || 0)))) X.push(`${d.id}-дарс MNS: ${x}: ${y.e} ${y.T}/${R.T}`); }
+  for (const x of (d.taqdir || "").trim().split("\n").filter(Boolean)) { const r = H.TQD(x); if (r.y === "x") continue; const y = H.EHT(r.h, [r.A, r.B]), f = y.T / r.T; if (y.e || f !== 1 || y.mav !== r.mav || y.x.some((z, i) => z.j !== r.x[i].j || z.d[0] !== r.x[i].d[0] || z.d[1] !== r.x[i].d[1])) X.push(`${d.id}-дарс EHT: ${x}`); }
+}
+for (let z = 0; z < 20000; z++) { const h = {}, r = (a) => a[Math.random() * a.length | 0]; for (const k of H.VRK) if (Math.random() < .2) h[k] = H.VR[k][3] === 1 ? 1 : 1 + (Math.random() * 3 | 0); if (h.er) delete h.xotin; if (!Object.keys(h).length) continue; const zd = z % 2;
+  const [p, q] = r([["ugil", "qiz"], ["nevaU", "nevaQ"], ["akaT", "opaT"], ["akaO", "opaO"], ["akaM", "opaM"], ["jiyanT"]]), y = H.EHT(h, z % 3 ? [{ [p]: 1 }, q ? { [q]: 1 } : {}, {}] : [{ [p]: 1 }, {}], zd);
+  if (y.mav < 0 || y.x.some((v) => v.d.some((w) => w < 0 || w % 1)) || y.R.some((v, i) => v && v.tur !== "raddsiz" && y.x.reduce((s, w) => s + w.d[i] * w.n, y.q[i].u) !== y.mav)) { X.push("EHT: " + JSON.stringify([h, p, zd])); break; }
+  const R = H.hisob(h, zd), l = R.rows.filter((v) => v.s), c = r(l), t = H.THJ(h, { [c.k]: 1 }, zd); if (t.c + t.q !== R.jami || t.c !== c.bir || R.tur !== "raddsiz" && t.x.reduce((s, v) => s + v.n * v.bir, 0) !== t.q) { X.push("THJ: " + JSON.stringify([h, c.k])); break; }
+  /* Кетма-кет муносаха: тахмин билан, номаълуми — меросхўр эмас; саҳмлар йиғиндиси доим жамига тенг */
+  const L = []; let M = H.MNS(h, L, zd, z % 5 === 0); for (let j = 0; j < 3 && !M.e; j++) { const tr = M.o.filter((v) => v.s); if (tr.length < 2) break; const w = r(tr), e = { w: w.id, r: {}, y: {} }; L.push(e); M = H.MNS(h, L, zd, z % 5 === 0); const Dd = M.d[M.d.length - 1]; for (const k in Dd.g) if (Dd.g[k] === "?") e.r[k] = ""; if (Dd.e === "yoq" || Object.keys(Dd.c).every((k) => !Dd.c[k])) e.y = { ugil: 1 }; M = H.MNS(h, L, zd, z % 5 === 0); }
+  if (M.e && !["kop", "yoq"].includes(M.e) || !M.e && (M.o.reduce((s, v) => s + v.s, M.U) !== M.T || M.o.some((v) => v.s % 1 || v.s < 0))) { X.push("MNS: " + M.e + JSON.stringify([h, L])); break; } }
 console.log(`${D.length} дарс, ${sv} савол, ${az} Азҳар машқи, ${ms} масала, ${sn} сонлар машқи, ${mu} муносаха, ${rh} завил арҳом, ${tq} икки тақдир масаласи`); X.forEach((x) => console.log("!", x)); process.exit(X.length ? 1 : 0);
