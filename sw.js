@@ -6,10 +6,11 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
   const q = e.request, u = new URL(q.url), root = new URL(self.registration.scope).pathname;
   if (q.method !== "GET" || u.origin !== self.location.origin) return;
-  const kesh = (k) => caches.open("qiroat").then((c) => c.match(k)).catch(() => undefined);
-  if (u.search.startsWith("?v=") && (u.pathname === root + "app.js" || u.pathname === root + "tg.js" || u.pathname.startsWith(root + "til/") || u.pathname.startsWith(root + "quron/"))) {
+  const sir = u.pathname === root + "siroj.html" || u.pathname.startsWith(root + "siroj/"); /* «Сирожийя» — алоҳида илова, ўз кеши бор (siroj.html, keep) */
+  const kesh = (k) => (u.pathname === root + "tg.js" ? caches.match(k) /* tg.js иккала кешда ҳам бўлиши мумкин */ : caches.open(sir ? "siroj" : "qiroat").then((c) => c.match(k))).catch(() => undefined);
+  if (u.search.startsWith("?v=") && (u.pathname === root + "app.js" || u.pathname === root + "tg.js" || u.pathname.startsWith(root + "til/") || u.pathname.startsWith(root + "quron/") || u.pathname.startsWith(root + "siroj/"))) {
     e.respondWith(kesh(q.url).then((r) => r || fetch(q)));
-  } else if (q.mode === "navigate" && (u.pathname === root || u.pathname === root + "index.html")) {
+  } else if (q.mode === "navigate" && (u.pathname === root || u.pathname === root + "index.html" || u.pathname === root + "siroj.html")) {
     const net = fetch(q.url, { cache: "no-cache", credentials: "same-origin" });
     /* ?v= ли манзил — янгилаш (index.html, go): унда эскиси фақат тармоқ бўлмаса берилади */
     e.respondWith(kesh(u.pathname).then((old) => old
