@@ -193,4 +193,26 @@ function hisobA(h0) {
 const VP = (s) => Object.fromEntries(s.split(",").map((x) => x.trim().split(/\s+/)).map(([k, n]) => { if (!VR[k]) throw new Error("номаълум меросхўр: " + k); return [k, +(n || 1)]; }));
 /* Дарс масаласи: "er, ona, amakiT = 60 млн - er // изоҳ" → { h, t, pul, bl, ch: [калит, нечтаси чиқди] } */
 const MP = (x) => { const [a, t] = x.split(" // "), [m, p] = a.split(" = "), h = VP(m), o = { h, t }; if (p) { const [q, c] = p.split(" - "), s = q.split(" "); o.pul = +s[0]; o.bl = s[1] || "млн"; if (c) { const y = c.split(" "); if (!h[y[0]]) throw new Error("чиқиб кетган меросхўр йўқ: " + x); o.ch = [y[0], +(y[1] || h[y[0]])]; } } return o; };
-if (typeof module !== "undefined") module.exports = { VR, VRK, hisob, VP, MP, gcd, lcm, fr, fadd };
+/* Муносаха (10-боб): мол бўлинмасдан туриб меросхўрлардан бири ҳам вафот этган.
+   MUN("er, qiz, ona; er: xotin, ota, ona; qiz: ugil 2, qiz, buviO=ona; ona: er, akaT 2 // изоҳ")
+   «;» — кейинги марҳум. «qiz:» — 1-масаладаги қиз (бир нечта бўлса, биттаси), 2-масаладаги киши — «2.xotin:». «buviO=ona» — бу меросхўр олдиндан бор киши (1-масаладаги она).
+   → { o: одамлар [{ id, m масала, k, n нечта қолган, b биттасига }], d: марҳумлар [{ w ким, kop, r ечими, x меросхўрлари [{ k, n, b, id, eski }], q қўлида, N ўз масаласи, g, tur ist|tav|tab, z нечага кўпаяди, v қўлининг вафқи, T жами, s: { id: биттасига }, c: { id: нечта } }], T, t изоҳи } */
+function MUN(txt) {
+  const [a, t] = txt.split(" // "), o = [], d = [], err = (x) => { throw new Error(`муносаха: ${x}: ${txt}`); }, top = (x) => o.find((y) => y.id === (/^\d/.test(x) ? x : "1." + x)) || err("топилмади " + x);
+  let T = 1;
+  a.split(";").forEach((p, i) => {
+    const m = i + 1, c = p.split(":"), w = i ? top(c[0].trim()) : null, L = {}, ls = c[c.length - 1].split(",").map((x) => x.trim());
+    const h = VP(ls.map((x) => { const y = x.split("="); if (y[1]) L[y[0].split(" ")[0]] = y[1]; return y[0]; }).join(", ")), r = hisob(h);
+    if (!r || r.tur === "raddsiz") err("эгасиз қолди");
+    const N = r.jami, kop = w && w.n > 1, q = w ? w.b : 0; if (w && (!q || !w.n)) err("марҳумнинг улуши йўқ");
+    const g = w ? gcd(q, N) : 1, z = w ? N / g : 1, v = w ? q / g : 1; T = w ? T * z : N;
+    if (w) { w.n--; o.forEach((y) => { y.b *= z; }); }
+    const x = r.rows.map((y) => { const e = L[y.k] ? top(L[y.k]) : null;
+      if (e) { if (e.n !== y.n) err(`сони тўғри келмади ${y.k} ${y.n} = ${e.id} ${e.n}`); if (VR[e.k][4] !== VR[y.k][4]) err("жинси бошқа " + y.k); e.b += y.bir * v; }
+      else o.push({ id: m + "." + y.k, m, k: y.k, n: y.n, b: y.bir * v });
+      return { k: y.k, n: y.n, b: y.bir, id: e ? e.id : m + "." + y.k, eski: !!e }; });
+    d.push({ w: w && w.id, kop, qol: w ? w.n + 1 : 0, r, x, q, N, g, tur: !w ? "" : z === 1 ? "ist" : g > 1 ? "tav" : "tab", z, v, T, s: Object.fromEntries(o.filter((y) => y.n).map((y) => [y.id, y.b])), c: Object.fromEntries(o.filter((y) => y.n).map((y) => [y.id, y.n])) });
+  });
+  return { o, d, T, t };
+}
+if (typeof module !== "undefined") module.exports = { VR, VRK, hisob, VP, MP, MUN, gcd, lcm, fr, fadd };
