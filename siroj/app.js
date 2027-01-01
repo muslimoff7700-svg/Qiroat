@@ -77,7 +77,7 @@ const seg = (d) => d._p || (d._p = parts(d.matn));
 const shr = (ln) => esc(ln).replace(/\{([^}]*)\}/g, (_, x) => `(<b>${x}</b>)`).replace(/\|(\d+)\|/g, (_, n) => `<span class="pg">${n}</span>`)
   .replace(/\^(\d|\*)/g, (_, n) => `<button class="fx" data-a="fx" aria-label="${L("Изоҳ")}">${n === "*" ? "✱" : "(" + n + ")"}</button>`);
 const izoh = (a) => a ? `<div class="iz" hidden>${a.map((x) => { const m = x.match(/^\^(\d|\*) (.*)$/), n = m ? m[1] : "", t = (m ? m[2] : x).split(" // ");
-  return `<p>${n === "*" ? "✱ " : ""}${/^[\u0600-\u06FF]/.test(t[0]) ? ar(t[0]) + (t[1] ? mx(t[1]) : "") : mx(t[0])}</p>`; }).join("")}</div>` : "";
+  return `<p>${n === "*" ? "✱ " : ""}${/^[\u0600-\u06FF]/.test(t[0]) ? `<span class="bl">${ar(t[0])}</span>` + (t[1] ? mx(t[1]) : "") : mx(t[0])}</p>`; }).join("")}</div>` : "";
 const baz = (a) => a.map((x) => `<p>${mx(x)}</p>`).join("");
 const tbl = (t) => `<div class="tw"><table><thead><tr>${t.h.map((x) => `<th>${mx(x)}</th>`).join("")}</tr></thead><tbody>${t.r.map((r) => `<tr>${r.map((x) => `<td>${mx(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 /* ================= Ҳолат ва саҳифалар ================= */
