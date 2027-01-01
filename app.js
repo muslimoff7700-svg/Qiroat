@@ -2022,6 +2022,7 @@ function renderQList() {
 function renderBList() {
   const B = BOOKS[V.book];
   return header(L(B.t), "", "") + `<div class="wrap"><div class="hero sm"><div class="ar">${esc(B.ar)}</div><p class="mut">${esc(L(B.sub))}</p></div>
+  ${(B.pre || []).map(([h, t]) => rqBox(esc(L(h)), L(t).split("{¶}").map((x) => `<p>${esc(x)}</p>`).join(""))).join("")}
   <div class="sec"><h2>${esc(T(V.book === "nahv" ? "sections" : "lessons"))}</h2>${B.lessons.map((l) => `<button class="lrow" data-go="${V.book}-${l.n}"><span class="n">${l.n}</span><span class="ar">${esc(l.ar)}</span><span class="tp">${esc(L(l.t))}</span>${pgMini(`${V.book}-${l.n}`)}</button>`).join("")}</div>
   <p class="note">${esc(L(B.note))}</p></div>`;
 }
@@ -6760,6 +6761,7 @@ function sIndex() { if (SIX) return SIX; const o = [];
     (l.vocab || []).forEach(([a, u, r]) => o.push({ g: "nahv", ar: a, mu: u, mr: r, src, act: tsfKeyOf(a) ? `data-tsf="${tsfKeyOf(a)}"` : `data-sgo="${src}|voc"` }));
     l.sum.forEach((p, i) => (String(p.uz || p.ru).match(/\{@(\w+)\}/g) || []).forEach((mm) => { const id = mm.slice(2, -1); if (NS[id]) o.push({ g: "nahv", ar: nsText(NS[id]), src, act: `data-sgo="${src}|sum|${i}"` }); }));
     exAdd(l, src); });
+  if (!SOLO) SARF.pre.forEach(([h]) => o.push({ g: "les", ar: SARF.ar, mu: h.uz, mr: h.ru, src: "sarf", act: `data-go="sarf"` }));
   if (!SOLO) SARF.lessons.forEach((l) => { const src = `sarf-${l.n}`; o.push({ g: "les", ar: l.ar, mu: l.t.uz, mr: l.t.ru, src, act: `data-go="${src}"` }); sums(l, src);
     const put = (w, wz, mu, mr, fx) => { if (w) o.push({ g: "sarf", ar: w, wz, mu, mr, fx, src, act: `data-jw="${esc(w)}" data-jz="${esc(wz || "")}"` }); };
     l.ex.forEach((ex) => { if (ex.lines) ex.lines.forEach((g) => g.items.forEach((it) => (ex.type === "rw" ? put(it[1], it[0]) : put(it[0], it[1]))));
