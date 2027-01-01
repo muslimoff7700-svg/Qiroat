@@ -1425,7 +1425,7 @@ function inlineAr(s) { if (String(s).includes("{;}")) return String(s).split("{;
   function isR(z) { return /^\S( \S)+$/.test(z || ""); }
   function pnt(w, z) { return !z ? esc(w) : isR(z) ? rtR(w, "", z) : colorWazn(w, z); }
   function one(p) { const fx = p.match(/^\{!(\w+)\}$/); if (fx) return fxMark(fx[1]); const rl = p.match(/^\{#(\w+)\}$/); if (rl) return rulChip(rl[1]); const pl = p.match(/^\{~([^}|]+)(?:\|([^}|]+))?\}$/); if (pl) return `<span class="jw" lang="ar" dir="rtl">${pnt(pl[1], pl[2])}</span>`; const ns = p.match(/^\{@(\w+)\}$/); if (ns && NS[ns[1]]) return nSent(`s:${ns[1]}`, NS[ns[1]].split(" ")); const m = p.match(/^\{([^|}]+)(?:\|([^|}]+))?(\|=)?\}$/); if (!m) return esc(p); const [, w, wz, eq] = m;
-    const jw = `<span class="jw" lang="ar" dir="rtl" data-jw="${esc(w)}" data-jz="${esc(isR(wz) ? "" : wz || "")}">${pnt(w, wz)}</span>`;
+    const jw = `<span class="jw${/^(\S+\s){4}/.test(w) ? " jwl" : ""}" lang="ar" dir="rtl" data-jw="${esc(w)}" data-jz="${esc(isR(wz) ? "" : wz || "")}">${pnt(w, wz)}</span>`;
     return eq && wz ? `<span class="jwp" lang="ar" dir="rtl">${jw}<span class="jeq">=</span><span class="jz">${esc(wz)}</span></span>` : jw; }
 }
 
@@ -6191,12 +6191,12 @@ function bBody0(l) {
   if (V.tab === "ex") return bExHTML(l);
   let h = `<h2 class="lt">${esc(lname(V.book, l.n))}. ${esc(L(l.t))}</h2><p class="note" style="margin:0">${pgN(l.page, 1)}${esc(T("colors"))}</p>`;
   if (fxOn() && l.sum.some((p) => ((L(p) + JSON.stringify([p.tb, p.tbs])).match(/\{!\w+/g) || []).some((x) => !fxInf(x.slice(2))))) h += `<p class="note fxl">${esc(T("fxLegend"))}</p>`;
-  const bd = (x) => lnk(inlineAr(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"));
+  const inlB = (x) => inlineAr(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"), bd = (x) => lnk(inlB(x));
   const kfB = (p) => `<details class="pinfo jp kfn"><summary>${arMix(L(p.h))}</summary>${L(p).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("")}${p.tb ? jTable(p.tb) : ""}${p.nt ? L(p.nt).split("{¶}").map((x) => `<p>${bd(x)}</p>`).join("") : ""}${p.k.length > 4 ? srcBox(p.k) : p.k.map(refBtn).join("")}</details>`;
   /* `ic: [жадвал, қатор]` — парда олдинги банддаги очиладиган жадвалнинг ичида, шу қатордан кейин туради */
   l.sum.forEach((p, pi) => { if (p.kf) { if (!p.ic) h += kfB(p); return; }
     const inn = (ti) => { const o = {}; for (let j = pi + 1; l.sum[j] && l.sum[j].kf; j++) { const q = l.sum[j]; if (q.ic && q.ic[0] === ti) o[q.ic[1]] = (o[q.ic[1]] || "") + kfB(q); } return o; };
-    h += `<div class="jp">${p.h ? `<h3>${esc(L(p.h))}</h3>` : ""}${L(p).split("{¶}").map((x, i) => i ? `<div class="jpg">${inlineAr(x)}</div>` : inlineAr(x)).join("")}${p.tb ? jTable(p.tb) : ""}${p.tbs ? p.tbs.map((x, ti) => `<details class="cjd"><summary><b>${arMix(L(x.t))}</b></summary>${jTable(x.tb, inn(ti))}</details>`).join("") : ""}${p.cj ? cjList(p) : ""}${p.hsn ? hsnHTML() : ""}${V.book === "sarf" ? sylOf(l.n, pi) : ""}</div>`; });
+    h += `<div class="jp">${p.h ? `<h3>${esc(L(p.h))}</h3>` : ""}${L(p).split("{¶}").map((x, i) => i ? `<div class="jpg">${inlB(x)}</div>` : inlB(x)).join("")}${p.tb ? jTable(p.tb) : ""}${p.tbs ? p.tbs.map((x, ti) => `<details class="cjd"><summary><b>${arMix(L(x.t))}</b></summary>${jTable(x.tb, inn(ti))}</details>`).join("") : ""}${p.cj ? cjList(p) : ""}${p.hsn ? hsnHTML() : ""}${V.book === "sarf" ? sylOf(l.n, pi) : ""}</div>`; });
   if (l.k) { const kd = new Set(l.sum.flatMap((p) => p.kf ? p.k : [])); h += srcBox(l.k.filter((k) => !kd.has(k))); }
   return h + (V.book === "sarf" ? qxHTML(l) : "") + qRefs(V.book, l.n) + relHTML({ book: V.book, n: l.n });
 }
