@@ -55,7 +55,7 @@ function tgColors() {
   try { const bg = getComputedStyle(document.body).backgroundColor; const hex = "#" + (bg.match(/\d+/g) || [255, 255, 255]).slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("");
     TG.setHeaderColor(hex); TG.setBackgroundColor(hex); if (tgV("7.10")) TG.setBottomBarColor(hex); } catch (e) {}
 }
-const V = { view: "home", book: null, lid: 1, tab: "text", ex: "tr", bex: 0, peek: new Set(), sel: null };
+const V = { view: "home", book: null, lid: 1, tab: "text", ex: "tr", bex: 0, peek: new Set(), sel: null, syl: {} };
 const BOOKS = { nahv: NAHV, sarf: SARF };
 
 /* ================= Тил: кирилл → янги лотин (2026) ================= */
@@ -2101,7 +2101,7 @@ function corrHTML(l, a) { return (a || corrOf(l)).map((c) => `<div class="cr">${
 /* «Китобдан фарқлар» пардаси (қироат дарслари). Ўзимизнинг китоб чиққанда KFARQ = false қилинса, парда ҳамма дарсда йўқолади */
 const KFARQ = true;
 /* Дарс охири: аввал қоидалар (ўқувчига керагидан бошлаб), кейин таҳлил ва китобдан фарқлар — алоҳида сарлавҳа остида */
-function lesEnd(l) { const a = lntHTML(l), b = jplLes(l) + sfLes(l) + kfHTML(l); return (a ? `<h3 class="lsec">${esc(LL("Дарс қоидалари", "Правила урока"))}</h3>${a}` : "") + (b ? `<h3 class="lsec">${esc(LL("Таҳлил", "Разбор"))}</h3>${b}` : ""); }
+function lesEnd(l) { const a = lntHTML(l), b = jplLes(l) + sfLes(l) + kfHTML(l); return (a ? `<h3 class="lsec">${esc(LL("Дарс қоидалари", "Правила урока"))}</h3>${a}` : "") + sylHTML(l) + (b ? `<h3 class="lsec">${esc(LL("Таҳлил", "Разбор"))}</h3>${b}` : ""); }
 function kfHTML(l) { return !KFARQ || l.part === 9 || !corrOf(l).length ? "" : `<details class="pinfo kf"><summary>${esc(LL("Китобдан фарқлар ва изоҳлар", "Примечания"))} (${corrOf(l).length})</summary>${S.lang === "ru" ? "" : `<p class="note">${esc(L("Китобда қандай эди, иловада нима учун бошқача ёзилди. «Калит» — китоб охиридаги жавоблар."))}</p>`}${corrHTML(l)}</details>`; }
 function gridHTML(l) {
   const hd = (x) => typeof x === "string" ? `<td dir="rtl" class="a"><small>${esc(x)}</small></td>` : `<td><small>${esc(L(x))}</small></td>`;
@@ -5226,6 +5226,13 @@ const qRefs = (b, n) => { if (SOLO) return ""; const a = Object.keys(LNT).map(Nu
   return a.length ? `<details class="pinfo qrf"><summary>${esc(LL("Қироат дарсларида", "В уроках чтения"))} (${a.length})</summary>${a.map(([id, i, p]) => `<button class="qrr" ${noteGo(id, i)}><small>${esc(lname("q", id))}</small><span>${arMix(L(p.h))}</span></button>`).join("")}</details>` : ""; };
 const lntBody = (p) => p.vrl ? `${L(p).split("{¶}").map((x) => `<p>${lnk(bMix(x), p.ls)}</p>`).join("")}${(p.k || []).map(refBtn).join("")}${vrnList()}` : p.hsn ? hsnHTML() + `${lntGo(p)}` : `${L(p).split("{¶}").map((x) => `<p>${lnk(bMix(x), p.ls)}</p>`).join("")}${p.tb ? jTable(p.tb) : ""}${p.nt ? L(p.nt).split("{¶}").map((x) => `<p>${lnk(bMix(x), p.ls)}</p>`).join("") : ""}${(p.k || []).map(refBtn).join("")}${lntGo(p)}`;
 const lntHTML = (l) => (LNT[l.id] || []).map((p, i) => `<details class="pinfo" data-ln="${i}"><summary>${arMix(L(p.h))}</summary>${lntBody(p)}</details>`).join("");
+/* «Шу дарснинг сарф қоидаси» (SYL, data.js): жадвал, қисқа қоида, битта савол. Жавоби V.syl да. sylOf — «Жаноҳ» бандида «таниш қоида» ҳаволаси */
+const sylOpts = (l) => { const o = SYL[l.id].o.map((x, i) => ({ x, ok: !i })), n = l.id % o.length; return o.slice(n).concat(o.slice(0, n)); };
+function sylQ(l) { const p = SYL[l.id], a = V.syl[l.id], O = sylOpts(l);
+  return `<p class="qp">${bMix(L(p.q))}</p><div class="opts sylo">${O.map((o, i) => `<button class="opt${a == null ? "" : o.ok ? " ok" : a === i ? " no" : ""}" data-syl="${l.id}:${i}"${a == null ? "" : " disabled"}>${typeof o.x === "string" ? `<span class="ar" lang="ar">${esc(o.x)}</span>` : `<span class="sytx">${esc(L(o.x))}</span>`}</button>`).join("")}</div>${a == null ? "" : `<div class="fb ${O[a].ok ? "ok" : "no"}"><b>${esc(T(O[a].ok ? "right" : "wrong"))}</b>${bMix(L(p.e))}</div>`}`; }
+function sylHTML(l) { const p = !SOLO && SYL[l.id]; if (!p) return "";
+  return `<h3 class="lsec">${esc(LL("Шу дарснинг сарф қоидаси", "Правило сарфа этого урока"))}</h3><details class="pinfo syl"><summary>${arMix(L(p.h))}</summary>${jTable(p.w)}${L(p).split("{¶}").map((x) => `<p>${lnk(bMix(x), l.id)}</p>`).join("")}<div class="sylq">${sylQ(l)}</div><button class="qrr" data-sgo="sarf-${p.go[0]}|sum|${p.go[1]}"><small>${esc(`${T("nav_s")} · ${lname("sarf", p.go[0])}`)}</small><span>${esc(LL("«Жаноҳ»даги тўлиқ қоидаси", "Полное правило в «Джанах ат-талиб»"))}</span></button></details>`; }
+const sylOf = (n, i) => SOLO ? "" : Object.keys(SYL).filter((k) => SYL[k].go[0] === n && SYL[k].go[1] === i).map((k) => `<button class="qrr sylb" data-sgo="dars-${k}|note|syl"><small>${esc(LL("Бу қоида сизга таниш", "Это правило вам знакомо"))} · ${esc(lname("q", +k))}</small><span>${arMix(L(SYL[k].h))}</span></button>`).join("");
 const lntAt = (key) => (LNT[key.split(":")[0]] || []).find((p) => p.at === key);
 /* corr нинг at и («гап:сўз гап:сўз»): китобдан фарқ айнан шу сўз ёнида ✱ билан; саноғи дарс бўйича кешланади */
 const CRA = {};
@@ -6136,7 +6143,7 @@ function bBody0(l) {
   /* `ic: [жадвал, қатор]` — парда олдинги банддаги очиладиган жадвалнинг ичида, шу қатордан кейин туради */
   l.sum.forEach((p, pi) => { if (p.kf) { if (!p.ic) h += kfB(p); return; }
     const inn = (ti) => { const o = {}; for (let j = pi + 1; l.sum[j] && l.sum[j].kf; j++) { const q = l.sum[j]; if (q.ic && q.ic[0] === ti) o[q.ic[1]] = (o[q.ic[1]] || "") + kfB(q); } return o; };
-    h += `<div class="jp">${p.h ? `<h3>${esc(L(p.h))}</h3>` : ""}${L(p).split("{¶}").map((x, i) => i ? `<div class="jpg">${inlineAr(x)}</div>` : inlineAr(x)).join("")}${p.tb ? jTable(p.tb) : ""}${p.tbs ? p.tbs.map((x, ti) => `<details class="cjd"><summary><b>${arMix(L(x.t))}</b></summary>${jTable(x.tb, inn(ti))}</details>`).join("") : ""}${p.cj ? cjList(p) : ""}${p.hsn ? hsnHTML() : ""}</div>`; });
+    h += `<div class="jp">${p.h ? `<h3>${esc(L(p.h))}</h3>` : ""}${L(p).split("{¶}").map((x, i) => i ? `<div class="jpg">${inlineAr(x)}</div>` : inlineAr(x)).join("")}${p.tb ? jTable(p.tb) : ""}${p.tbs ? p.tbs.map((x, ti) => `<details class="cjd"><summary><b>${arMix(L(x.t))}</b></summary>${jTable(x.tb, inn(ti))}</details>`).join("") : ""}${p.cj ? cjList(p) : ""}${p.hsn ? hsnHTML() : ""}${V.book === "sarf" ? sylOf(l.n, pi) : ""}</div>`; });
   if (l.k) { const kd = new Set(l.sum.flatMap((p) => p.kf ? p.k : [])); h += srcBox(l.k.filter((k) => !kd.has(k))); }
   return h + (V.book === "sarf" ? qxHTML(l) : "") + qRefs(V.book, l.n) + relHTML({ book: V.book, n: l.n });
 }
@@ -6679,6 +6686,7 @@ function sIndex() { if (SIX) return SIX; const o = [];
     o.push({ g: "dict", ar: d.ar, ax: [d.pl, d.f].filter(Boolean).join(" "), fx: d.f && (() => (vbSpec(k) ? sForms((x) => vbF(k, x)) : new Set())), wz: d.s && d.s.w, mu: d.uz, mr: d.ru, src: ls[0], act: `data-voc="${k}"` }); });
   LESSONS.forEach((l) => { const src = `dars-${l.id}`; o.push({ g: "les", ar: l.ar, mu: l.topic.uz, mr: l.topic.ru, src, act: `data-go="${src}"` });
     (LNT[l.id] || []).forEach((p, i) => o.push({ g: "note", h: 1, ar: "", mu: L0(p.h.uz), mr: L0(p.h.ru), tx: sumTx(p), src, act: `data-sgo="${src}|note|${i}"` }));
+    { const p = !SOLO && SYL[l.id]; if (p) o.push({ g: "note", h: 1, ar: "", mu: L0(p.h.uz), mr: L0(p.h.ru), tx: sumTx({ uz: p.uz, ru: p.ru, tb: p.w, nt: p.q }), src, act: `data-sgo="${src}|note|syl"` }); }
     if (ASL[l.id]) o.push({ g: "note", h: 1, ar: ASL[l.id].v.join(" ").replace(/[*|-]/g, ""), mu: "Шеърнинг асл матни ва дарсдан фарқлари", mr: "Оригинал стихотворения и отличия от урока", tx: () => [0, 1].map((j) => L0(ASL[l.id].n.map((x) => [x.o, x.d, j ? x.ru : x.uz].join(" ")).join(" "))), src, act: `data-sgo="${src}|note|asl"` });
     if (kfHTML(l)) corrOf(l).forEach((c) => o.push({ g: "note", ar: "", mu: "Китобдан фарқлар ва изоҳлар", mr: "Примечания", kf: 1, tx: () => [L0(c.uz), L0(c.ru)], src, act: `data-sgo="${src}|note|kf"` }));
     l.text.forEach((s, si) => o.push({ g: "text", ar: sentText(s), mu: s.uz, mr: s.ru, src, act: `data-sgo="${src}|text|${si}"` }));
@@ -6827,7 +6835,7 @@ function afterSetView() {
 }
 function afterRender() {
   if (V.flash != null && V.view === "qles") { const e = document.querySelector(`.sn[data-si="${V.flash}"]`); if (e) { e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "center" }), 60); } }
-  if (V.fnote != null) { const x = V.fnote, e = /^qx/.test(x) ? qxRow(x.slice(2)) : V.view === "qles" ? (x === "asl" ? document.querySelector("#main details.aslp") : x === "kf" ? document.querySelector("#main details.kf") : document.querySelector(`#main details[data-ln="${x}"]`)) : document.querySelectorAll("#main .jp")[+x];
+  if (V.fnote != null) { const x = V.fnote, e = /^qx/.test(x) ? qxRow(x.slice(2)) : V.view === "qles" ? (x === "asl" ? document.querySelector("#main details.aslp") : x === "kf" ? document.querySelector("#main details.kf") : x === "syl" ? document.querySelector("#main details.syl") : document.querySelector(`#main details[data-ln="${x}"]`)) : document.querySelectorAll("#main .jp")[+x];
     if (e) { for (let q = e; q; q = q.parentElement) if (q.tagName === "DETAILS") q.open = true; e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "start" }), 60); } }
   if (V.ftx != null) { const e = document.querySelectorAll("#main .tx")[V.ftx]; if (e) { e.classList.add("fl"); setTimeout(() => e.scrollIntoView({ block: "center" }), 60); } }
   V.flash = null; V.fnote = null; V.ftx = null;
@@ -6985,7 +6993,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-to
 
 /* ================= Ҳодисалар ================= */
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-qk],[data-qka],[data-mz],[data-nt],[data-say],[data-fx],[data-lnt],[data-act],[data-go],[data-uy],[data-lang],[data-lv],[data-tab],[data-w],[data-voc],[data-ctab],[data-ref],[data-ex],[data-hr],[data-ag],[data-bex],[data-run],[data-chk],[data-corr],[data-set],[data-jw],[data-ck],[data-clschk],[data-rul]");
+  const el = e.target.closest("[data-syl],[data-qk],[data-qka],[data-mz],[data-nt],[data-say],[data-fx],[data-lnt],[data-act],[data-go],[data-uy],[data-lang],[data-lv],[data-tab],[data-w],[data-voc],[data-ctab],[data-ref],[data-ex],[data-hr],[data-ag],[data-bex],[data-run],[data-chk],[data-corr],[data-set],[data-jw],[data-ck],[data-clschk],[data-rul]");
   if (!el) return; const d = el.dataset;
   if (d.qk) { qOpen(d.qk); return; }
   if (d.qka) { qAct(d.qka); return; }
@@ -7040,6 +7048,7 @@ document.addEventListener("click", (e) => {
   }
   if (d.set) { S[d.set] = d.val; save(); applySettings(); openSheet(settingsHTML()); return; }
   if (d.rul) { rulSheet(d.rul); return; }
+  if (d.syl) { const [id, i] = d.syl.split(":"), l = LESSONS.find((x) => x.id === +id); V.syl[id] = +i; el.closest(".sylq").innerHTML = sylQ(l); return; }
   if (d.jw) { CUR = null; openSheet(miniCard(d.jw.replace(/[؟!]$/, ""), d.jz)); return; }
   if (d.ck) { const [id, si, ti] = d.ck.split(":"); const s = CLS[id][+si]; if (s.done) s.done = false; const order = [null, "i", "f", "h"]; s.lab[+ti] = order[(order.indexOf(s.lab[+ti]) + 1) % 4]; reMain(); return; }
   if (d.clschk) { const [id, si] = d.clschk.split(":"), s = CLS[id][+si]; s.done = true;
