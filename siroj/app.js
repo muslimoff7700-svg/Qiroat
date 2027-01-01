@@ -541,19 +541,26 @@ function yechim(r, pul) {
 const mas = () => top_("Масалалар") + `<main class="wrap">${V.mz ? solver() : V.sn ? sonV() : V.mu ? munV() : V.rh ? arhV() : V.tq ? tqV() : `<p class="mut" style="margin-top:16px">${L("Ҳар сафар янги масала тузилади, жавобни илова ўзи ҳисоблаб текширади. Тугамайди.")}</p>${Object.entries(TURK).map(([k, t]) => { const s = S.ms[k]; return `<button class="lrow" style="grid-template-columns:minmax(0,1fr) auto" data-a="mzt" data-k="${k}"><span>${L(t.uz)}<small>${L(t.i)}</small></span><span class="pc">${s ? `${s[0]} / ${s[1]}` : ""}</span></button>`; }).join("")}`}</main>` + nav();
 const GUR = [["Эр-хотин", ["er", "xotin"]], ["Фарзандлар", ["ugil", "qiz", "nevaU", "nevaQ"]], ["Ота-она, бобо, буви", ["ota", "ona", "bobo", "buviO", "buviT"]], ["Ака-ука, опа-сингил", ["akaT", "opaT", "akaO", "opaO", "akaM", "opaM"]], ["Узоқроқ асабалар", ["jiyanT", "jiyanO", "amakiT", "amakiO", "amakivT", "amakivO"]]];
 const PUL = [["mol", "Бутун мол"], ["kafan", "Кафан ва дафн"], ["qarz", "Қарзлари"], ["vas", "Васияти"]];
+/* «1,5» → 1.5; «1.000.000», «1 000 000», «1,000,000» ва «1.500» → минглик ажратгичи; «0,125» → каср */
+function pulN(t) {
+  t = String(t || "").replace(/[^\d.,]/g, ""); const b = t.match(/[.,]/g) || [], o = Math.max(t.lastIndexOf("."), t.lastIndexOf(","));
+  if (!b.length) return +t || 0;
+  const ikki = new Set(b).size > 1, kasr = ikki ? b.filter((x) => x === t[o]).length === 1 : b.length === 1 && !/^[1-9]\d{0,2}[.,]\d{3}$/.test(t);
+  return +(kasr ? t.slice(0, o).replace(/[.,]/g, "") + "." + t.slice(o + 1) : t.replace(/[.,]/g, "")) || 0;
+}
 function pulH() { /* тўрт ҳақ тартиби билан */
-  const p = (k) => Math.max(0, +S.pul[k] || 0), mol = p("mol"); if (!mol) return null;
+  const p = (k) => pulN(S.pul[k]), mol = p("mol"); if (!mol) return null;
   const a = Math.max(0, mol - p("kafan")), qz = Math.min(a, p("qarz")), b = a - qz, v = Math.min(p("vas"), b / 3);
   return { mol, b, qz, v, q: b - v, kam: p("qarz") - qz, ort: p("vas") - v };
 }
 function hisV() {
   const r = hisob(S.m, S.zd), P = pulH();
-  return top_("Ҳисоблагич") + `<main class="wrap"><p class="mut" style="margin-top:16px">${L("Марҳумдан қолганларни белгиланг: ҳисоб дарров чиқади. Ҳанафий мазҳаби бўйича; «озод қилган хожа» ҳисобга кирмайди, завил арҳом масалалари эса «Масалалар» бўлимида.")}</p>
+  return top_("Ҳисоблагич") + `<main class="wrap"><p class="mut" style="margin-top:16px">${L("Марҳумдан қолганларни белгиланг: ҳисоб дарров чиқади. Ҳанафий мазҳаби бўйича; «озод қилган хожа» ҳисобга кирмайди, завил арҳом масалалари эса «Масалалар» бўлимида. Марҳумни ўлдирган ва дини бошқа қариндошни белгиламанг: улар мерос олмайди ва ҳеч кимни тўсмайди.")}</p>
 ${GUR.map(([t, ks], i) => `<details${i < 4 || ks.some((k) => S.m[k]) ? " open" : ""}><summary>${L(t)}</summary>${ks.map((k) => `<div class="ct"><span>${esc(L(VR[k][0]))}${ar(VR[k][1])}</span><span class="pm"><button data-a="pm" data-k="${k}" data-n="-1" aria-label="−">−</button><i class="${S.m[k] ? "" : "z"}">${S.m[k] || 0}</i><button data-a="pm" data-k="${k}" data-n="1" aria-label="+">+</button></span></div>`).join("")}</details>`).join("")}
 <details${P ? " open" : ""}><summary>${L("Мол миқдори (ихтиёрий)")}</summary>${PUL.map(([k, t]) => `<label class="fl"><span>${L(t)}</span><input class="in" inputmode="decimal" data-p="${k}" value="${esc(S.pul[k] || "")}" autocomplete="off"></label>`).join("")}<div style="height:12px"></div></details>
 <section class="qd" id="jv">${hisJ(r, P)}</section>${r ? `<div class="acts"><button class="btn sec" data-a="toz">${L("Тозалаш")}</button></div>` : ""}</main>` + nav();
 }
-const hisJ = (r, P) => `${P ? `<p>${L("Меросхўрларга қолгани")}: <b>${son(P.q)}</b>${P.kam > 0 ? `<br><span class="red">${L("Қарзга мол етмади")}: ${son(P.kam)}</span>` : ""}${P.ort > 0.005 ? `<br><span class="mut">${L("Васият қолганнинг учдан биридан ошди")}: ${son(P.v)} ${L("берилади, ортиғига меросхўрлар рухсати керак")}.</span>` : ""}</p>` : ""}${r && hisob(S.m, 1).jd ? `<p style="margin-top:14px">${L("Бобо ва ака-укалар ҳақида имомлар ихтилоф қилган (9-боб). Кимнинг қавли бўйича?")}</p>${segb("zd", S.zd ? "1" : "0", [["0", "Абу Ҳанифа"], ["1", "Абу Юсуф, Муҳаммад"]])}` : ""}${r ? `<h3>${L("Тақсимот")}</h3>${yechim(r, P ? P.q : null)}` : ""}`;
+const hisJ = (r, P) => `${!P && PUL.some(([k]) => pulN(S.pul[k])) ? `<p class="red">${L("Аввал «Бутун мол» катагини тўлдиринг.")}</p>` : ""}${P ? `<p>${L("Меросхўрларга қолгани")}: <b>${son(P.q)}</b>${P.kam > 0 ? `<br><span class="red">${L("Қарзга мол етмади")}: ${son(P.kam)}</span>` : ""}${P.ort > 0.005 ? `<br><span class="mut">${L("Васият қолганнинг учдан биридан ошди")}: ${son(P.v)} ${L("берилади, ортиғига меросхўрлар рухсати керак")}.</span>` : ""}</p>` : ""}${r && hisob(S.m, 1).jd ? `<p style="margin-top:14px">${L("Бобо ва ака-укалар ҳақида имомлар ихтилоф қилган (9-боб). Кимнинг қавли бўйича?")}</p>${segb("zd", S.zd ? "1" : "0", [["0", "Абу Ҳанифа"], ["1", "Абу Юсуф, Муҳаммад"]])}` : ""}${r ? `<h3>${L("Тақсимот")}</h3>${yechim(r, P ? P.q : null)}` : ""}`;
 function stV() {
   const q = DL.filter((d) => S.d[d.id] && S.d[d.id].q != null), o = DL.filter((d) => S.d[d.id] && S.d[d.id].o).length, m = Object.values(S.ms).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
   const a = Object.entries(S.az), k = a.filter((x) => x[1] < 0);
@@ -636,7 +643,7 @@ document.addEventListener("input", (e) => {
   if (t.dataset.u) { V.mu.f[t.dataset.u] = t.value = t.value.replace(/\D/g, ""); $("#tk").disabled = !mutol(V.mu); }
   if (t.dataset.rh) { V.rh.f[t.dataset.rh] = t.value = t.value.replace(/\D/g, ""); $("#tk").disabled = !rhTol(V.rh); }
   if (t.dataset.tq) { V.tq.f[t.dataset.tq] = t.value = t.value.replace(/\D/g, ""); $("#tk").disabled = !tqTol(V.tq); }
-  if (t.dataset.p) { S.pul[t.dataset.p] = t.value.replace(/[^\d.]/g, ""); save(); $("#jv").innerHTML = hisJ(hisob(S.m, S.zd), pulH()); }
+  if (t.dataset.p) { S.pul[t.dataset.p] = t.value.replace(/[^\d.,]/g, ""); save(); $("#jv").innerHTML = hisJ(hisob(S.m, S.zd), pulH()); }
 });
 /* Саноқ (Яндекс Метрика) — «Қироат» даги каби kofiya/sanoq.html орқали, фақат тоза йўл кетади: /Qiroat/siroj/<бўлим> */
 const sanoq = (() => {
