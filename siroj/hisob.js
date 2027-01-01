@@ -1,6 +1,7 @@
 /* Мерос ҳисоблагичи (ҳанафий мазҳаби, «Сирожийя» бўйича). Интерфейсга боғлиқ эмас: node да ҳам ишлайди (tools/siroj.js синайди).
    hisob({ er: 1, qiz: 2, ona: 1 }) → { rows, asl, sum, tur, base, zarb, jami, steps }.
-   Бобо масаласида асосий қавл — Абу Ҳанифаники: бобо ака-ука ва опа-сингилларни тўсади. */
+   Бобо масаласида асосий қавл — Абу Ҳанифаники: бобо ака-ука ва опа-сингилларни тўсади.
+   hisob(h, 1) — Абу Юсуф ва Муҳаммад қавли (Зайд ибн Собит усули): бобо улар билан бўлишади, ечим hisobZ дан, r.jd да. Бундай меросхўрлар бўлмаса, оддий ҳисоб. */
 "use strict";
 /* k: [ўзбекча, арабча бирлик, арабча жамъ, кўпи билан, жинси (1 эркак, 0 аёл)] */
 const VR = {
@@ -34,7 +35,44 @@ const gcd = (a, b) => b ? gcd(b, a % b) : a, lcm = (a, b) => a / gcd(a, b) * b;
 const fr = (a, b) => { const g = gcd(a, b); return [a / g, b / g]; };
 const fadd = (x, y) => fr(x[0] * y[1] + y[0] * x[1], x[1] * y[1]);
 
-function hisob(h0) {
+/* Зайд усули: бобо + туғишган ё ота бир ака-ука, опа-сингиллар. Оддий ҳисобнинг (R) фарз улушлари олинади, қолгани шу ерда бўлинади.
+   jd: { f фарзлар, D умумий сон, q қолгани, v: { mu, s3, s6 } бобога учта йўлда қанча (D дан), a афзал йўллар, k танлангани, bosh бошлар сони, ak Акдария, uz — туғишган сингил ярмигача олгани } */
+function hisobZ(r0) {
+  const h = r0.h, SB = ["akaT", "opaT", "akaO", "opaO"].filter((k) => h[k]);
+  if (!h.bobo || !SB.length || h.ota || h.ugil || h.nevaU) return null;
+  const sub = (x, y) => { const z = fadd(x, [-y[0], y[1]]); return z[1] < 0 ? [-z[0], -z[1]] : z; }, mul = (x, a, b) => fr(x[0] * a, x[1] * b), cmp = (x, y) => x[0] * y[1] - y[0] * x[1];
+  const rows = r0.rows.map((x) => ({ ...x })), R = Object.fromEntries(rows.map((x) => [x.k, x])), F = r0.G.filter((g) => g.f && g.id !== "bobo" && !SB.includes(g.id)).map((g) => ({ id: g.id, ks: g.ks, f: g.f }));
+  const sum = F.reduce((s, g) => fadd(s, g.f), [0, 1]), q = sub([1, 1], sum), nT = (h.akaT || 0) + (h.opaT || 0), nO = (h.akaO || 0) + (h.opaO || 0);
+  const bosh = 2 + 2 * (h.akaT || 0) + 2 * (h.akaO || 0) + (h.opaT || 0) + (h.opaO || 0), kam = q[0] < 0, Q = kam ? [0, 1] : q;
+  const w = { mu: mul(Q, 2, bosh), s3: mul(Q, 1, 3) }; if (F.length) w.s6 = [1, 6];
+  const mx = Object.values(w).reduce((m, x) => cmp(x, m) > 0 ? x : m), D = [...F.map((g) => g.f), Q, ...Object.values(w)].reduce((m, x) => lcm(m, x[1]), 1), v = {}; for (const k in w) v[k] = w[k][0] * D / w[k][1];
+  const a = Object.keys(w).filter((k) => !cmp(w[k], mx)), ak = !!(h.er && h.ona && nT + nO === 1 && !h.akaT && !h.akaO && !cmp(Q, [1, 6]) && F.length === 2), J = a.includes("mu") ? "mu" : a[0];
+  const jd = { f: F, D, q: Q[0] * D / Q[1], v, a: ak ? ["ak"] : a, k: ak ? "ak" : J, bosh, ak, yol: w, fsum: sum }, u = {}; let tur = "odil", asl = F.reduce((m, g) => lcm(m, g.f[1]), 1), S = asl;
+  const put = (k, st, why, z) => { const x = R[k]; Object.assign(x, { st, why, f: null, by: null, z: z || null }); };
+  const bol = (ks, x) => { const n = ks.reduce((s, k) => s + h[k] * (VR[k][4] ? 2 : 1), 0); ks.forEach((k) => { u[k] = mul(x, VR[k][4] && ks.length > 1 ? 2 : ks.length > 1 ? 1 : VR[k][4] ? 2 : 1, n); }); };
+  F.forEach((g) => { const n = g.ks.reduce((s, k) => s + h[k], 0); g.ks.forEach((k) => { u[k] = mul(g.f, 1, n); }); });
+  const yoq = (ks, t) => ks.forEach((k) => { u[k] = [0, 1]; put(k, "asaba", t, "yq"); });
+  if (ak) { /* ўн олтидан: 3 + 2 + 1 + 3 = 9; бобо ва сингил қўшиб, 2 : 1 */
+    tur = "avl"; asl = 6; S = 9; const k = SB[0]; u.er = [3, 9]; u.ona = [2, 9]; u.bobo = [8, 27]; u[k] = [4, 27];
+    put("bobo", "asaba", "Акдария: аввал 1/6 берилади, кейин сингилнинг улушига қўшиб, иккови 2 : 1 бўлишади.", "ak"); put(k, "asaba", "Акдария: қуруқ қолмаслиги учун аввал ярим ёзилади, кейин бобонинг улушига қўшилиб, 2 : 1 бўлинади.", "ak2"); }
+  else {
+    const ot = { mu: "Муқосама афзал: битта ака каби бўлишади.", s3: F.length ? "Қолганининг учдан бири афзал." : "Бутун молнинг учдан бири афзал.", s6: "Бутун молнинг олтидан бири афзал." }[J];
+    put("bobo", "asaba", (a.length > 1 ? "Йўллар тенг чиқди: " + a.map((k) => ({ mu: "муқосама", s3: F.length ? "қолганининг 1/3" : "1/3", s6: "1/6" })[k]).join(" ва ") + "." : ot), J === "s3" && F.length ? "tb" : J); u.bobo = mx;
+    const t = fadd(sum, mx);
+    if (cmp(t, [1, 1]) > 0) { tur = "avl"; asl = lcm(asl, 6); S = t[0] * asl / t[1]; for (const k in u) u[k] = mul(u[k], asl, S); }
+    const qs = tur === "avl" ? [0, 1] : sub([1, 1], t), TT = SB.filter((k) => /T$/.test(k)), OO = SB.filter((k) => /O$/.test(k));
+    if (!qs[0]) yoq(SB, "Фарзлар ва бобонинг улушидан кейин ҳеч нарса қолмади.");
+    else if (!TT.length || !OO.length) { bol(SB, qs); SB.forEach((k) => put(k, "asaba", "Бобонинг улушидан кейин қолгани" + (SB.length > 1 ? ": эркакка икки ҳисса." : "."))); }
+    else if (h.opaT === 1 && !h.akaT && cmp(qs, [1, 2]) > 0) { u.opaT = [1, 2]; put("opaT", "asaba", "Ёлғиз туғишган сингил: бободан кейин бутун молнинг ярмигача олади.", "yr"); bol(OO, sub(qs, [1, 2])); OO.forEach((k) => put(k, "asaba", "Туғишган сингил ярмини олгач, ортиб қолгани.")); jd.uz = 1; }
+    else { bol(TT, qs); TT.forEach((k) => put(k, "asaba", "Бобонинг улушидан кейин қолганининг ҳаммаси: ота бирларга берилмайди.")); yoq(OO, "Ҳисобга кирди, бобонинг улушини камайтирди, лекин ўзига ҳеч нарса тегмади: қолганини туғишганлар олади."); }
+    jd.qs = qs;
+  }
+  let jami = 1; for (const k in u) jami = lcm(jami, u[k][1]);
+  rows.forEach((x) => { const y = u[x.k] || [0, 1]; x.bir = y[0] * jami / y[1]; x.s = x.bir * x.n; });
+  return { h, rows, G: [], asl, sum: S, tur, base: S, qolgan: 0, zarb: 1, kas: [], jami, res: ["bobo", ...SB], rd: null, jd };
+}
+function hisob(h0, zd) { const r = hisobA(h0); return zd && r && hisobZ(r) || r; }
+function hisobA(h0) {
   const h = {}; for (const k of VRK) { const n = Math.floor(+h0[k] || 0); if (n > 0) h[k] = Math.min(n, VR[k][3]); }
   if (h.er && h.xotin) delete h.xotin;
   const has = (...a) => a.find((k) => h[k]), R = {}, steps = [];
