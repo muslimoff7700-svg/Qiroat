@@ -1,0 +1,155 @@
+/* Мерос ҳисоблагичи (ҳанафий мазҳаби, «Сирожийя» бўйича). Интерфейсга боғлиқ эмас: node да ҳам ишлайди (tools/siroj.js синайди).
+   hisob({ er: 1, qiz: 2, ona: 1 }) → { rows, asl, sum, tur, base, zarb, jami, steps }.
+   Бобо масаласида асосий қавл — Абу Ҳанифаники: бобо ака-ука ва опа-сингилларни тўсади. */
+"use strict";
+/* k: [ўзбекча, арабча бирлик, арабча жамъ, кўпи билан, жинси (1 эркак, 0 аёл)] */
+const VR = {
+  er: ["эр", "زَوْجٌ", "", 1, 1],
+  xotin: ["хотин", "زَوْجَةٌ", "زَوْجَاتٍ", 4, 0],
+  ugil: ["ўғил", "ابْنٌ", "أَبْنَاءٍ", 9, 1],
+  qiz: ["қиз", "بِنْتٌ", "بَنَاتٍ", 9, 0],
+  nevaU: ["ўғилнинг ўғли", "ابْنُ ابْنٍ", "أَبْنَاءِ ابْنٍ", 9, 1],
+  nevaQ: ["ўғилнинг қизи", "بِنْتُ ابْنٍ", "بَنَاتِ ابْنٍ", 9, 0],
+  ota: ["ота", "أَبٌ", "", 1, 1],
+  ona: ["она", "أُمٌّ", "", 1, 0],
+  bobo: ["бобо (отанинг отаси)", "جَدٌّ", "", 1, 1],
+  buviO: ["буви (онанинг онаси)", "أُمُّ أُمٍّ", "", 1, 0],
+  buviT: ["буви (отанинг онаси)", "أُمُّ أَبٍ", "", 1, 0],
+  akaT: ["туғишган ака-ука", "أَخٌ لِأَبٍ وَأُمٍّ", "إِخْوَةٍ لِأَبٍ وَأُمٍّ", 9, 1],
+  opaT: ["туғишган опа-сингил", "أُخْتٌ لِأَبٍ وَأُمٍّ", "أَخَوَاتٍ لِأَبٍ وَأُمٍّ", 9, 0],
+  akaO: ["ота бир ака-ука", "أَخٌ لِأَبٍ", "إِخْوَةٍ لِأَبٍ", 9, 1],
+  opaO: ["ота бир опа-сингил", "أُخْتٌ لِأَبٍ", "أَخَوَاتٍ لِأَبٍ", 9, 0],
+  akaM: ["она бир ака-ука", "أَخٌ لِأُمٍّ", "إِخْوَةٍ لِأُمٍّ", 9, 1],
+  opaM: ["она бир опа-сингил", "أُخْتٌ لِأُمٍّ", "أَخَوَاتٍ لِأُمٍّ", 9, 0],
+  jiyanT: ["туғишган ака-уканинг ўғли", "ابْنُ أَخٍ لِأَبٍ وَأُمٍّ", "أَبْنَاءِ أَخٍ لِأَبٍ وَأُمٍّ", 9, 1],
+  jiyanO: ["ота бир ака-уканинг ўғли", "ابْنُ أَخٍ لِأَبٍ", "أَبْنَاءِ أَخٍ لِأَبٍ", 9, 1],
+  amakiT: ["амаки (отанинг туғишгани)", "عَمٌّ لِأَبٍ وَأُمٍّ", "أَعْمَامٍ لِأَبٍ وَأُمٍّ", 9, 1],
+  amakiO: ["амаки (отанинг ота бир укаси)", "عَمٌّ لِأَبٍ", "أَعْمَامٍ لِأَبٍ", 9, 1],
+  amakivT: ["амакининг ўғли (туғишган)", "ابْنُ عَمٍّ لِأَبٍ وَأُمٍّ", "أَبْنَاءِ عَمٍّ لِأَبٍ وَأُمٍّ", 9, 1],
+  amakivO: ["амакининг ўғли (ота бир)", "ابْنُ عَمٍّ لِأَبٍ", "أَبْنَاءِ عَمٍّ لِأَبٍ", 9, 1]
+};
+const VRK = Object.keys(VR);
+const gcd = (a, b) => b ? gcd(b, a % b) : a, lcm = (a, b) => a / gcd(a, b) * b;
+/* Каср: [сурат, махраж] */
+const fr = (a, b) => { const g = gcd(a, b); return [a / g, b / g]; };
+const fadd = (x, y) => fr(x[0] * y[1] + y[0] * x[1], x[1] * y[1]);
+
+function hisob(h0) {
+  const h = {}; for (const k of VRK) { const n = Math.floor(+h0[k] || 0); if (n > 0) h[k] = Math.min(n, VR[k][3]); }
+  if (h.er && h.xotin) delete h.xotin;
+  const has = (...a) => a.find((k) => h[k]), R = {}, steps = [];
+  const ks = VRK.filter((k) => h[k]);
+  if (!ks.length) return null;
+  const set = (k, st, f, why, by) => { R[k] = { k, n: h[k], st, f: f || null, why, by: by || null }; };
+  const far = has("ugil", "qiz", "nevaU", "nevaQ"), farU = has("ugil", "nevaU"), farQ = !farU && has("qiz", "nevaQ");
+  const sib = ["akaT", "opaT", "akaO", "opaO", "akaM", "opaM"].reduce((s, k) => s + (h[k] || 0), 0);
+  /* «Ғайри билан асаба» бўлган опа-сингил: кейингиларни ака-укадек тўсади */
+  const usul = has("ugil", "nevaU", "ota", "bobo");
+  const opaTm = h.opaT && !h.akaT && farQ && !usul, opaOm = h.opaO && !h.akaO && !h.akaT && !h.opaT && farQ && !usul;
+  /* Асабалар навбати: бориларининг биринчиси қолганини олади */
+  const NV = ["ugil", "nevaU", "ota", "bobo", "akaT", "opaTm", "akaO", "opaOm", "jiyanT", "jiyanO", "amakiT", "amakiO", "amakivT", "amakivO"];
+  const bor = (x) => x === "opaTm" ? opaTm : x === "opaOm" ? opaOm : h[x], asaba = NV.find(bor), nk = (x) => x.replace(/m$/, "");
+  const before = (k) => { const i = NV.indexOf(k); const x = NV.slice(0, i).find(bor); return x ? nk(x) : null; };
+  const nom = (k) => VR[k][0];
+  const mah = (k, by, why) => set(k, "mahjub", null, why || `Уни ${nom(by)} тўсади.`, by);
+
+  if (h.er) set("er", "fard", far ? [1, 4] : [1, 2], far ? "Марҳуманинг фарзанди (ёки ўғлининг фарзанди) бор: эрга чорак." : "Марҳуманинг фарзанди йўқ: эрга ярим.");
+  if (h.xotin) set("xotin", "fard", far ? [1, 8] : [1, 4], (far ? "Марҳумнинг фарзанди (ёки ўғлининг фарзанди) бор: хотинга саккиздан бир." : "Марҳумнинг фарзанди йўқ: хотинга чорак.") + (h.xotin > 1 ? " Хотинлар шу улушни тенг бўлишади." : ""));
+  if (h.ugil) set("ugil", "asaba", null, h.qiz ? "Ўғил ўзи билан қизни ҳам асаба қилади: ўғилга икки қизнинг улуши." : "Ўғил — энг яқин асаба: қолганини олади.");
+  if (h.qiz) h.ugil ? set("qiz", "asaba", null, "Ўғил билан асаба бўлди: ўғилга икки ҳисса, қизга бир ҳисса.") : set("qiz", "fard", h.qiz > 1 ? [2, 3] : [1, 2], h.qiz > 1 ? "Ўғил йўқ, қизлар икки ва ундан ортиқ: учдан икки." : "Ўғил йўқ, қиз битта: ярим.");
+  if (h.nevaU) h.ugil ? mah("nevaU", "ugil") : set("nevaU", "asaba", null, h.nevaQ ? "Ўғил йўқ: ўғилнинг ўғли унинг ўрнида, ўзи билан ўғилнинг қизини ҳам асаба қилади." : "Ўғил йўқ: ўғилнинг ўғли унинг ўрнида асаба.");
+  if (h.nevaQ) {
+    if (h.ugil) mah("nevaQ", "ugil");
+    else if (h.nevaU) set("nevaQ", "asaba", null, h.qiz > 1 ? "Икки қиз туфайли тўсилар эди, лекин ўғилнинг ўғли уни асаба қилади." : "Ўғилнинг ўғли билан асаба бўлди.");
+    else if (h.qiz > 1) mah("nevaQ", "qiz", "Қизлар икки ва ундан ортиқ: учдан иккини тўлиқ олишди, ўғилнинг қизига ҳеч нарса қолмайди.");
+    else if (h.qiz) set("nevaQ", "fard", [1, 6], "Битта қиз билан: учдан иккини тўлдириш учун олтидан бир.");
+    else set("nevaQ", "fard", h.nevaQ > 1 ? [2, 3] : [1, 2], h.nevaQ > 1 ? "Қиз йўқ: ўғилнинг қизлари унинг ўрнида, икки ва ундан ортиғига учдан икки." : "Қиз йўқ: ўғилнинг қизи унинг ўрнида, биттасига ярим.");
+  }
+  const ota = (k) => farU ? set(k, "fard", [1, 6], "Ўғил (ёки ўғилнинг ўғли) бор: фақат олтидан бир.")
+    : farQ ? set(k, "fardasaba", [1, 6], "Фақат қиз (ёки ўғилнинг қизи) бор: олтидан бир ва яна қолгани (асаба).")
+    : set(k, "asaba", null, "Фарзанд йўқ: фақат асаба, қолганининг ҳаммасини олади.");
+  if (h.ota) ota("ota");
+  if (h.bobo) h.ota ? mah("bobo", "ota") : ota("bobo");
+  if (h.ona) {
+    const jz = has("er", "xotin");
+    if (far) set("ona", "fard", [1, 6], "Фарзанд (ёки ўғилнинг фарзанди) бор: онага олтидан бир.");
+    else if (sib > 1) set("ona", "fard", [1, 6], "Ака-ука, опа-сингиллар икки ва ундан ортиқ (ўзлари тўсилган бўлса ҳам): онага олтидан бир.");
+    else if (jz && h.ota) { set("ona", "fard", h.er ? [1, 6] : [1, 4], `Ота билан ${nom(jz)} бор: ${nom(jz)}нинг улушидан кейин қолганининг учдан бири.`); R.ona.bq = 1; }
+    else set("ona", "fard", [1, 3], "Фарзанд ҳам, икки ака-ука ёки опа-сингил ҳам йўқ: онага учдан бир." + (jz && h.bobo ? " Ота ўрнида бобо турса, учдан бири бутун молдан олинади." : ""));
+  }
+  const bv = ["buviO", "buviT"].filter((k) => h[k]);
+  if (bv.length) {
+    if (h.ona) bv.forEach((k) => mah(k, "ona", "Она бор: буви ҳеч нарса олмайди."));
+    else {
+      if (h.buviT && h.ota) mah("buviT", "ota", "Отанинг онасини ота тўсади.");
+      const q = bv.filter((k) => !R[k]);
+      q.forEach((k) => { set(k, "fard", [1, 6], q.length > 1 ? "Бувиларга ҳаммасига битта олтидан бир: иккаласи тенг бўлишади." : "Бувига олтидан бир."); R[k].gr = "buvi"; });
+    }
+  }
+  const T = ["akaM", "opaM"].filter((k) => h[k]);
+  if (T.length) {
+    const by = far || has("ota", "bobo"), nT = T.reduce((s, k) => s + h[k], 0);
+    T.forEach((k) => { if (by) return mah(k, by, `Она бирларни ${nom(by)} тўсади.`);
+      set(k, "fard", nT > 1 ? [1, 3] : [1, 6], nT > 1 ? "Она бирлар икки ва ундан ортиқ: ҳаммасига учдан бир, эркак ва аёл тенг олади." : "Она бир биттагина: олтидан бир."); R[k].gr = "onabir"; });
+  }
+  const kim = (k) => { const b = before(k); return b && b !== k ? b : null; };
+  if (h.akaT) { const b = kim("akaT"); b ? mah("akaT", b) : set("akaT", "asaba", null, h.opaT ? "Асаба, туғишган опа-сингилни ҳам асаба қилади: эркакка икки ҳисса." : "Асаба: қолганини олади."); }
+  if (h.opaT) {
+    if (usul) mah("opaT", usul);
+    else if (h.akaT) set("opaT", "asaba", null, "Туғишган ака-ука билан асаба бўлди.");
+    else if (opaTm) set("opaT", "asaba", null, "Қиз (ёки ўғилнинг қизи) билан бирга: «ғайри билан асаба», қолганини олади.");
+    else set("opaT", "fard", h.opaT > 1 ? [2, 3] : [1, 2], h.opaT > 1 ? "Икки ва ундан ортиқ: учдан икки." : "Биттагина: ярим.");
+  }
+  if (h.akaO) { const b = kim("akaO"); b ? mah("akaO", b, b === "opaT" ? "Туғишган опа-сингил қиз билан асаба бўлиб, уни тўсади." : null) : set("akaO", "asaba", null, h.opaO ? "Асаба, ота бир опа-сингилни ҳам асаба қилади: эркакка икки ҳисса." : "Асаба: қолганини олади."); }
+  if (h.opaO) {
+    const b = usul || (h.akaT ? "akaT" : opaTm ? "opaT" : null);
+    if (b) mah("opaO", b, b === "opaT" ? "Туғишган опа-сингил қиз билан асаба бўлиб, уни тўсади." : null);
+    else if (h.akaO) set("opaO", "asaba", null, h.opaT > 1 ? "Икки туғишган опа-сингил туфайли тўсилар эди, лекин ота бир ака-ука уни асаба қилади." : "Ота бир ака-ука билан асаба бўлди.");
+    else if (opaOm) set("opaO", "asaba", null, "Қиз (ёки ўғилнинг қизи) билан бирга: «ғайри билан асаба», қолганини олади.");
+    else if (h.opaT > 1) mah("opaO", "opaT", "Туғишган опа-сингиллар икки ва ундан ортиқ: учдан иккини тўлиқ олишди.");
+    else if (h.opaT) set("opaO", "fard", [1, 6], "Битта туғишган опа-сингил билан: учдан иккини тўлдириш учун олтидан бир.");
+    else set("opaO", "fard", h.opaO > 1 ? [2, 3] : [1, 2], h.opaO > 1 ? "Туғишган опа-сингил йўқ: икки ва ундан ортиғига учдан икки." : "Туғишган опа-сингил йўқ: биттасига ярим.");
+  }
+  for (const k of NV.slice(NV.indexOf("jiyanT"))) if (h[k]) { const b = before(k); b ? mah(k, b) : set(k, "asaba", null, "Энг яқин асаба шу: қолганини олади."); }
+
+  /* Гуруҳлар: улушни бирга бўлишадиганлар (хотинлар, қизлар, ўғил + қиз, бувилар, она бирлар) */
+  const rows = ks.map((k) => R[k]), G = [];
+  const gq = (id, f) => G.find((g) => g.id === id) || (G.push({ id, f, ks: [], s: 0 }), G[G.length - 1]);
+  rows.forEach((r) => { if (r.st === "fard" || r.st === "fardasaba") gq(r.gr || r.k, r.f).ks.push(r.k); });
+  const res = rows.filter((r) => r.st === "asaba" || r.st === "fardasaba").map((r) => r.k);
+  const F = G.slice(), heads = (k) => h[k] * (VR[k][4] ? 2 : 1);
+  const akr = (g) => g.asb && g.ks.length > 1 ? g.ks.reduce((s, k) => s + heads(k), 0) : g.ks.reduce((s, k) => s + h[k], 0);
+  let asl, tur = "odil", sum, base, qolgan = 0;
+  if (!F.length) { const g = { id: "asaba", ks: res, asb: 1, s: 0 }; G.push(g); asl = akr(g); g.s = asl; sum = asl; base = asl; }
+  else {
+    asl = F.reduce((m, g) => lcm(m, g.f[1]), 1);
+    F.forEach((g) => { g.s = asl / g.f[1] * g.f[0]; });
+    sum = F.reduce((s, g) => s + g.s, 0); base = asl; qolgan = asl - sum;
+    if (sum > asl) { tur = "avl"; base = sum; }
+    else if (res.length) { const fa = rows.find((r) => r.st === "fardasaba"); if (fa) { const g = G.find((x) => x.id === fa.k); g.fs = g.s; g.as = qolgan; g.s += qolgan; } else G.push({ id: "asaba", ks: res, asb: 1, s: qolgan }); }
+    else if (sum < asl) {
+      tur = "radd";
+      const j = F.find((g) => g.id === "er" || g.id === "xotin"), B = F.filter((g) => g !== j);
+      if (!B.length) { tur = "raddsiz"; } /* фақат эр ёки хотин: қолгани эгасиз */
+      else if (!j) { if (B.length === 1) { base = akr(B[0]); B[0].s = base; } else { base = sum; } }
+      else {
+        const m = j.f[1], r = m - j.f[0];
+        if (B.length === 1) { base = m; j.s = j.f[0]; B[0].s = r; }
+        else { const g0 = B.reduce((d, g) => gcd(d, g.s), 0); B.forEach((g) => { g.s /= g0; }); const q = B.reduce((s, g) => s + g.s, 0);
+          if (r % q === 0) { base = m; j.s = j.f[0]; B.forEach((g) => { g.s *= r / q; }); }
+          else { base = m * q; j.s = j.f[0] * q; B.forEach((g) => { g.s *= r; }); } }
+      }
+    }
+  }
+  /* Тасҳиҳ: улуши бош сонига бўлинмаган гуруҳлар */
+  let zarb = 1; const kas = [];
+  G.forEach((g) => { g.bosh = akr(g); if (g.s % g.bosh) { const d = gcd(g.s, g.bosh); g.k = g.bosh / d; kas.push(g); zarb = lcm(zarb, g.k); } });
+  const jami = base * zarb;
+  rows.forEach((r) => { r.s = 0; r.bir = 0; });
+  G.forEach((g) => { g.S = g.s * zarb; const b = g.S / g.bosh;
+    g.ks.forEach((k) => { const w = g.asb && g.ks.length > 1 && VR[k][4] ? 2 : 1; R[k].bir = b * w; R[k].s = b * w * h[k]; }); });
+  return { h, rows, G, asl, sum, tur, base, qolgan, zarb, kas, jami, res };
+}
+/* Ёзув: "er, qiz 2, ona" → { er: 1, qiz: 2, ona: 1 } */
+const VP = (s) => Object.fromEntries(s.split(",").map((x) => x.trim().split(/\s+/)).map(([k, n]) => { if (!VR[k]) throw new Error("номаълум меросхўр: " + k); return [k, +(n || 1)]; }));
+if (typeof module !== "undefined") module.exports = { VR, VRK, hisob, VP, gcd, lcm, fr, fadd };
