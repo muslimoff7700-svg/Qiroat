@@ -14035,7 +14035,7 @@ const UNX = {
     { at: "863:17:3", h: NT($u(), $r()), go: ["nahv",18],
       uz: $u(),
       ru: $r(), k: ["u_alla_lugha"] },
-    { at: "863:20:21", h: NT($u(), $r()), go: ["nahv", 18], k: ["u_tadmin_ala", "iv_tadmin"],
+    { at: "863:20:21", h: NT($u(), $r()), go: ["nahv", 18], k: ["u_tadmin_ala", "iv_tadmin", "iv_tadmin_fd"],
       uz: $u(),
       ru: $r() }
   ],
