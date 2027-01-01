@@ -38,9 +38,9 @@ Object.assign(B,{
 
  q3:([a,b,c,d,e,f,g,h])=>{head('Алиф лом ва танвин');ttl3('Алиф лом билан ва алиф ломсиз',300,at(a,'баъзан'));
   const P1=[[420,b,d,'Накра','ноаниқ исм','қандайдир бир китоб',NV,'қандайдир','накра','ноаниқ'],[840,c,e,'Маърифа','аниқ исм','маълум бўлган ўша китоб',GD,'сизга','маърифа','аниқ']].map(([y,A,U,n,s,m,col,k1,k2,k3])=>{
-   st(rr(60,y,960,390,col),A.st-.2,A.st+.6,{hand:1});const x=sent(A.t,y+6,125,A.st,A.st+1.2);bx(x.e,x.w[1],U.st+.2,col);const yb=rc(x.e).y+rc(x.e).h;
+   st(rr(60,y,960,390,col),A.st-.2,A.st+.6,{hand:1});const x=sent(A.t,y+18,125,A.st,A.st+1.2);bx(x.e,x.w[1],U.st+.2,col,.02,.9,26);const yb=rc(x.e).y+rc(x.e).h-8;
    fade(T(m,540,yb-4,42,{col:BR}),at(U,k1));fade(T(n,730,yb+60,56,{col,css:AP}),at(U,k2)-.1);fade(T(s,330,yb+66,44,{col:GR}),at(U,k3));return x});
-  const t=at(f,'қўш ҳаракат');rang(P1[0].w[1],t,JR);oxr(P1[0].w[1],t,JR);
+  const t=at(f,'қўш ҳаракат');rang(P1[0].w[1],t,JR);{const l=rc(P1[0].w[1].querySelector('.lc'));st(circ(l.cx-2,l.y+l.h*.5-28,40,30,JR,4),t,t+.5,{hand:1})}
   const y=1262,l=T(`كِتَاب<span class=x>ٌ</span>`,790,y,135,{c:'a'}),r=T(`<span class=x style="color:${GD}">الْ</span>كِتَابُ`,290,y,135,{c:'a'});l.innerHTML=words('كِتَابٌ');
   wr(l,at(f,'Алиф лом келса')-.6,at(f,'Алиф лом келса')+.1);rang(l,at(f,'Алиф лом келса'),JR);wr(r,at(f,'танвин тушади')-.3,at(f,'танвин тушади')+.6);arr(620,y+150,470,y+150,0,at(f,'танвин тушади'));
   const q=at(f,'Иккаласи');fade(T(`<span style="font-family:Am;font-size:1.4em;line-height:.8;color:${GD}">الـ</span> ва танвин бирга келмайди`,540,y+262,48,{col:NV}),q);
