@@ -5,6 +5,8 @@ from ovoz_uz import S,ZB,fn,P,say
 SR=44100;FPS=25
 import os,re
 B=json.load(open(P+'tanlov.json'));os.makedirs(P+'chiqish',exist_ok=True);Z=ZB
+from sekin import sekin,qosh
+TZ=json.load(open(P+'tezlik.json')) if os.path.exists(P+'tezlik.json') else None;QS=(TZ or {}).get('qosh',{})
 def wt(t,al):
     # экрандаги матннинг ҳар ҳарфи учун вақт: сўзма-сўз мослаш (ўқитилган матн охири бошқача ёзилган)
     a=''.join(al['characters']);c=al['character_start_times_seconds'];src=[(m.start(),m.end()) for m in re.finditer(r'\S+',a)];dst=[(m.start(),m.end()) for m in re.finditer(r'\S+',t)]
@@ -33,7 +35,9 @@ def load(j):
     a=array.array('h',r);W=441;loud=[i for i in range(0,len(a)-W,W) if max(map(abs,a[i:i+W]))>450]
     i0=max(0,loud[0]-int(.05*SR));i1=min(len(a),loud[-1]+int(.12*SR));c=al['character_start_times_seconds']
     ok=''.join(al['characters']).replace(' ','')==say(t).replace(' ','');c=c if say(t)==t else wt(t,al)
-    return j,(a[i0:i1],[round(max(0,x-i0/SR),3) for x in c] if ok else None)
+    a=a[i0:i1];c=[round(max(0,x-i0/SR),3) for x in c] if ok else None
+    if TZ and c: a,c,F=sekin(a,c,t,SR,TZ['max'],TZ['gap'])
+    return j,(a,c)
 J={(k,t) for _,k,t,_ in S}
 with ThreadPoolExecutor(4) as ex: C=dict(ex.map(load,J))
 print('мос келмади',[t[:30] for (k,t),v in C.items() if v[1] is None])
@@ -42,7 +46,9 @@ for i,(s,k,t,p) in enumerate(S):
     if i+1==len(S): p=3
     elif S[i+1][0]!=s: p=max(p,1.3)
     if s in(1,Z) and i+1<len(S) and S[i+1][0]==s: p=.45 if s==1 else .7
-    a,c=C[(k,t)];d=len(a)/SR;mn=1.9 if k=='A' else 0;st=len(pcm)/SR;tot=round(max(d+p,mn)*FPS)/FPS
+    a,c=C[(k,t)]
+    if QS and k=='U' and c: a,c=qosh(a,c,t,SR,{int(x.split(':')[1]):y for x,y in QS.items() if x.startswith(f'{i}:') and x[-1]!='e'})
+    p+=QS.get(f'{i}:e',0);d=len(a)/SR;mn=1.9 if k=='A' else 0;st=len(pcm)/SR;tot=round(max(d+p,mn)*FPS)/FPS
     ev.append(dict(s=s,k=k,t=t,st=round(st,3),d=round(d,3),e=round(st+tot,3),c=c));pcm.extend(a);pcm.extend([0]*(round(tot*SR)-len(a)))
 json.dump(ev,open(P+'chiqish/vaqt.json','w'),ensure_ascii=False)
 def at(e,s): i=e['t'].index(s);return e['st']+(e['c'][i] if e['c'] else e['d']*i/len(e['t']))

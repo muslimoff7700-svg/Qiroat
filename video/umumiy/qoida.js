@@ -29,13 +29,16 @@ function reja(s){const C=[];for(const i of IT){if(i.nh||i.dep)continue;const e=i
   if(i.type!=='fade'||e instanceof SVGElement||e.classList.contains('pill')||e.classList.contains('box'))continue;const x=e.textContent.trim();if(!x)continue;
   const iw=e.classList.contains('iw');if(!iw&&e.offsetHeight>parseFloat(getComputedStyle(e).fontSize)*4.2)continue;
   i.type='write';i.rtl=!/[а-яёўқғҳ0-9]/i.test(x);C.push([i,iw?.32:Math.min(.8,Math.max(.3,x.length*.03))])}
- C.sort((a,b)=>a[0].t0-b[0].t0);let c=-9;const D=new Map;s.q=C.map(([i,L])=>{const t=Math.max(i.t0,c),k=t-i.t0,d=Math.max(.14,L*(k>1?.35:k>.4?.6:1));D.set(i,t+d-i.t1);i.t0=t;i.t1=c=t+d;return i});
+ // табиий тезлик: матн сонияда кўпи билан 950 px, чизиқ 2800 px; кейинги ёзувга бориш вақти ҳам ҳисобда. Улгурмаса, тезлашмайди: танаффус қўшилади (umumiy/tanaffus.js)
+ C.sort((a,b)=>a[0].t0-b[0].t0);let c=-9,E=null;s.q=C.map(([i,L])=>{const S=i.type==='stroke';let A,Z;if(S){const l=i.el._L,p=i.el.getPointAtLength(0),q=i.el.getPointAtLength(l);A=[p.x,p.y];Z=[q.x,q.y];L=Math.max(L,Math.min(1,l/2800))}
+   else{const r=i.r=rc(i.el);A=[i.rtl?r.x+r.w:r.x,r.y+r.h*.6];Z=[i.rtl?r.x:r.x+r.w,A[1]];L=Math.max(L,i.el.classList.contains('iw')?.25:.3,r.w/950)}
+   i.t_=i.t0;const y=E?Math.min(.3,.05+Math.hypot(A[0]-E[0],A[1]-E[1])/3200):0;i.t0=Math.max(i.t0,c+y);i.y_=y;i.t1=c=i.t0+L;E=Z;return i});
  for(const i of IT)if(i.dep){const d=i.dep.t1-i.t0;i.t0+=d;i.t1+=d}
  s.kech=Math.max(0,c-s.b)}
 function qolda(s,t){const Q=s.q,P0=(i,p)=>{if(i.type==='stroke'){const q=i.el.getPointAtLength(i.el._L*ez(p));return[q.x,q.y]}const r=i.r||(i.r=rc(i.el));return[i.rtl?r.x+r.w*(1-p):r.x+r.w*p,r.y+r.h*(.58+.1*Math.sin(p*r.w/26))]};
  const mx_=(a,b,p)=>{p=ez(cl(p));return[a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p]};let k=-1;while(k+1<Q.length&&Q[k+1].t0<=t)k++;
  const ol=k>0&&Q[k].t0-Q[k-1].t1<.9?P0(Q[k-1],1):TQ;let p;const i=Q[k],n=Q[k+1];
  if(i&&t<=i.t1){const d=i.t1-i.t0,g=k>0?Q[k].t0-Q[k-1].t1:9;p=P0(i,(t-i.t0)/d);if(k===0&&i.t0-s.a<.35||i.t0<s.a+.05)p=mx_(TQ,p,(t-Math.max(i.t0,s.a))/.3);else if(g<.12)p=mx_(ol,p,(t-i.t0)/Math.min(.22,d*.6))}
- else{const a=i?i.t1:s.a,A=i?P0(i,1):TQ,b=n?n.t0:s.b,g=b-a;if(n&&i&&g<.9)p=mx_(A,P0(n,0),1-(b-t)/Math.min(g,.35));
+ else{const a=i?i.t1:s.a,A=i?P0(i,1):TQ,b=n?n.t0:s.b,g=b-a;if(n&&i&&g<.9)p=mx_(A,P0(n,0),1-(b-t)/Math.min(g,.42));
   else{p=mx_(A,TQ,(t-a)/Math.min(.45,g/2));if(n&&b-t<Math.min(.4,g/2))p=mx_(TQ,P0(n,0),1-(b-t)/Math.min(.4,g/2))}}
  const o=s.b-t;if(o<.3&&!(i&&t<=i.t1))p=mx_(TQ,p,o/.3);return[p[0],p[1],0]}

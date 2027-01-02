@@ -80,7 +80,7 @@ Object.assign(B,{
   const y=yb+190;irq({t:'الرَّدْهَةَ: ظَرْفُ مَكَانٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، مُتَعَلِّقٌ بِالْفِعْلِ قَبْلَهُ'},y,300,NS_,n-.2);
   fade(T('қаерга? → даҳлизга',540,y+318,46,{col:NS_}),q);const A=rc(s.w[1]),F=rc(s.w[0]);arr(A.cx,E.y+22,F.cx,E.y+22,-70,f+.3,GD,1);fade(T('«кир» феълига боғланган',540,y+388,42,{col:GD}),f+.4);const j=at(o,'Уни мафъулун');fade(T('Мафъулун биҳ дейиш ҳам жоиз',540,y+462,42,{col:GR}),j)},
 
- qs:([a,u],s)=>{head('Ўзингизни синанг');const x=sent(a.t,330,175,a.st,a.st+Math.max(1,a.d)),E=rc(x.e),yb=E.y+E.h;fade(T(s.uz,540,yb+80,54,{col:BR}),u.st);const t=u.st+u.d,R=u.e-3.4;
+ qs:([a,u],s)=>{head('Ўзингизни синанг');const x=sent(a.t,330,175,a.st,a.st+Math.max(1,a.d)),E=rc(x.e),yb=E.y+E.h;fade(T(s.uz,540,yb+80,54,{col:BR}),u.st);const t=u.st+u.d,R=t+4.8;
   wr(T(s.q,540,yb+230,66,{css:AP}),at(u,s.k),at(u,s.k)+.8,{rtl:0});out(dots('Ўйланг',t,R,yb+420),R);s.L.forEach(([w,l,c,r],i)=>{const z=R+.1+i*.35,A=rc(x.w[w]),Z=rc(x.w[r||w]);st(rr(Z.x-6,E.y+E.h*.12,A.x+A.w-Z.x+12,E.h*.8,c,4),z,z+.5,{hand:1});fade(T(l,Math.min(930,(Z.x+A.x+A.w)/2),yb+8,42,{col:c}),z+.2);if(c===NS_)rang(x.w[w],z+.3,c)});
   if(s.I)irq({t:s.I},yb+400,s.H||330,s.c,R+.3);if(s.J)s.J.forEach(([h,c],i)=>fade(T(h,540,yb+420+i*110,52,{col:c}),R+.7+i*.4))},
 
