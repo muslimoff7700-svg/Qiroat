@@ -7,15 +7,15 @@ const col=(e,c,t,k)=>e.querySelectorAll('.'+c).forEach(z=>add('gold',z,t,t+.35,{
 const pill=(s,x,y,sz,bg,t,o={})=>add('pop',T(s,x,y,sz,{c:'pill',css:`background:${bg};color:#fff;`,...o}),t,t+.4);
 const strike=(e,t)=>{const r=rc(e);st(P(`M${r.x-8} ${r.y+r.h*.72}L${r.x+r.w+8} ${r.y+r.h*.42}`,'#c0392b',7),t,t+.35)};
 Object.assign(B,{
- q1:([a,u])=>{const bg=document.createElement('div');bg.style.cssText='position:absolute;inset:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 38%,#17407a,#081a36 72%)';$('st').append(bg);
-  const [q,j]=a.t.split(' – '),x=at(a,'عَبْدُ');wr(T(words(q),540,330,128,{c:'a',col:WH}),-.6,x-.9);fade(T('Синфда ким китоб ўқияпти?',540,590,50,{col:'#c9d6ea'}),a.st+.6);
-  const w=T(words(j),540,720,240,{c:'a',col:GG});wr(w,x-.1,x+.9);const r=rc(w),m=at(u,'мубтадоми'),f=at(u,'фоил'),d=at(u,'Жавоби');const k=at(u,'битта исм');st(circ(540,r.y+r.h/2+6,r.w/2+50,150,GG,6),k,k+.6);
-  add('pop',T('Мубтадоми?',780,1230,70,{col:'#9fd0ff',css:AP}),m,m+.35);add('pop',T('Фоилми?',290,1230,70,{col:'#ff9d8a',css:AP}),f,f+.35);
-  add('pop',T('🔐',540,1350,150,{css:'line-height:1.2;'}),d,d+.4);add('pop',T('Жавоби — шу дарсда!',540,1580,58,{c:'pill',css:`background:${GG};color:#081a36;`}),d+.3,d+.7)},
+ q1:([u])=>{const bg=document.createElement('div');bg.style.cssText='position:absolute;inset:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 38%,#17407a,#081a36 72%)';$('st').append(bg);
+  wr(T('Қуръонда',540,210,104,{css:AP,col:GG}),-.5,.7,{rtl:0});fade(T('гап бошида келган амр феъли',540,360,56,{col:WH}),at(u,'гап бошида'));fade(T('сулосий мужаррадда',540,440,52,{col:'#9fd0ff'}),at(u,'сулосий'));
+  const w=T(`<span class=pf>ا</span>قْرَأْ`,500,520,330,{c:'a',col:WH}),x=at(u,'амр');wr(w,x,x+.9);const q=at(u,'қандай'),l=rc(w.querySelector('.pf'));col(w,'pf',q,GG);st(circ(l.cx,l.y+l.h*.52,l.w/2+46,170,GG,7),q,q+.5);add('pop',T('؟',905,600,170,{c:'a',col:'#ff9d8a'}),q+.3,q+.7);
+  fade(T('қандай ҳаракат билан ўқилади?',540,1140,58,{col:WH}),q+.4);[[830,'اُ','замма'],[540,'اَ','фатҳа'],[250,'اِ','касра']].forEach(([X,a,n],i)=>{const t=at(u,'ҳаракат')+.3+i*.3;ar(a,X,1215,150,t,{raw:1,col:GG});fade(T(n,X,1478,42,{col:'#c9d6ea'}),t+.15)});
+  const d=at(u,'Жавоби');add('pop',T('🔐 Жавоби — шу дарсда!',540,1590,58,{c:'pill',css:`background:${GG};color:#081a36;`}),d+.1,d+.5)},
 
  q2:([u])=>{head('Нимани ўрганамиз');ttl3('Матнда 24 та гап бор',300,u.st);const nw=[5,10,11,13,14,15,16,17,18,20],y0=430,t1=at(u,'фақат янгиларини');
-  for(let i=1;i<=24;i++){const c=(i-1)%6,r=Math.floor((i-1)/6),x=75+c*158,y=y0+r*128,N=nw.includes(i),b=rr(x,y,138,108,GR,3);fade(b,u.st+.2+i*.03);const e=T(i,x+69,y+20,50,{col:GR});fade(e,u.st+.2+i*.03);
-   if(N){const t=t1+nw.indexOf(i)*.07;const g=document.createElement('div');g.className='box';g.style.cssText=`left:${x}px;top:${y}px;width:138px;height:108px;background:${GG}aa`;$('st').prepend(g);fade(g,t);st(rr(x,y,138,108,GD,5),t,t+.3);add('gold',e,t,t+.3,{col:NV,from:GR})}}
+  for(let i=1;i<=24;i++){const c=(i-1)%6,r=Math.floor((i-1)/6),x=75+c*158,y=y0+r*128,N=nw.includes(i),b=rr(x,y,138,108,GR,3);fade(b,u.st+.2+i*.03,{nh:1});const e=T(i,x+69,y+20,50,{col:GR});fade(e,u.st+.2+i*.03,{nh:1});
+   if(N){const t=t1+nw.indexOf(i)*.07;const g=document.createElement('div');g.className='box';g.style.cssText=`left:${x}px;top:${y}px;width:138px;height:108px;background:${GG}aa`;$('st').prepend(g);fade(g,t);st(rr(x,y,138,108,GD,5),t,t+.3,{nh:1});add('gold',e,t,t+.3,{col:NV,from:GR})}}
   fade(T(`<span style="color:${GD}">■</span> 10 та гапда янгилик бор`,540,y0+530,46,{col:BR}),t1+.8);
   [['Аввал','Феълни туслаймиз: 14 сийға',NV],['буйруқ','Буйруқ феъли ясаймиз',GD],['кейин','Янги таркибларни эъроб қиламиз',GN]].forEach(([k,s,c],i)=>{const t=at(u,k),y=y0+650+i*165;st(rr(60,y,960,140,c),t,t+.7,{hand:1});fade(T(`${i+1}. ${s}`,540,y+36,50,{col:c,mx:900}),t+.3)})},
 
@@ -39,9 +39,9 @@ Object.assign(B,{
   cl_(`«у аёл ёзади» = «сен ёзасан»: маъносидан ажратамиз`,g+.2,{col:'#c0392b'})},
 
  q4:([u1,a1,u2,u3,a2])=>{head('Буйруқ феъли ясаш');ttl3('Мухотабдан амр ясаймиз',285,u1.st);
-  const R=[[u1,'Мухотаб','«сен ёзасан»','[تَ]كْتُبُ',NV,at(u1,'мухотабдан'),a1.st],[u2,'1-қадам','бошидаги ҳарф тушади','كْتُبُ',GD,at(u2,'Биринчи'),at(u2,'олиб')],[u2,'2-қадам','охирига сукун','كْتُب{ْ}',GD,at(u2,'Иккинчи'),at(u2,'сукун')],[u3,'3-қадам','бошига ҳамзаи васл','[اُ]كْ<تُ>بْ',GN,at(u3,'Учинчи қадам'),a2.st]];const E=[];
+  const R=[[u1,'Мухотаб','«сен ёзасан»','[تَ]كْتُبُ',NV,at(u1,'мухотабдан'),a1.st],[u2,'1-қадам','музореъ ҳарфи туширилади','كْتُبُ',GD,at(u2,'Биринчи'),at(u2,'туширилади')],[u2,'2-қадам','охирига сукун','كْتُب{ْ}',GD,at(u2,'Иккинчи'),at(u2,'сукун')],[u3,'3-қадам','бошига ҳамзаи васл','[اُ]كْ<تُ>بْ',GN,at(u3,'Учинчи қадам'),a2.st]];const E=[];
   R.forEach(([,n,s,f,c,t,tw],i)=>{const y=400+i*232;st(rr(60,y,960,200,c),t,t+.7,{hand:1});fade(T(n,290,y+38,50,{col:c,css:AP}),t+.3);fade(T(s,290,y+112,36,{col:BR,mx:430}),t+.5);const e=T(sg(f),765,y-16,132,{c:'a',mx:470});wr(e,tw,tw+.8);E.push(e);if(i)arr(765,y-34,765,y+2,0,t,GR)});
-  strike(E[0].querySelector('.pf'),at(u2,'олиб')-.2);col(E[2],'sf',at(u2,'сукун')+.6,JR);const k=at(u2,'Энди сўз');const r=rc(E[2]);const w=fade(T('сокин ҳарф билан бошланди: ўқиб бўлмайди ❌',540,1345,42,{col:'#c0392b'}),k);out(w,u3.st-.1);
+  strike(E[0].querySelector('.pf'),at(u2,'туширилади')-.2);col(E[2],'sf',at(u2,'сукун')+.6,JR);const k=at(u2,'Энди сўз');const r=rc(E[2]);const w=fade(T('сокин ҳарф билан бошланди: ўқиб бўлмайди ❌',540,1345,42,{col:'#c0392b'}),k);out(w,u3.st-.1);
   const q=at(u3,'бошига алиф'),g=T(AS('اُ',GN,1),765,1096+34,120,{col:GN});fade(g,q);out(g,a2.st-.35);
   const y=1350,z=at(u3,'Учинчи ҳарфда'),f=at(u3,'Фатҳа');fade(T('Учинчи ҳарфга қаранг:',540,y,48,{col:NV,css:AP}),z);
   [[z+.4,560,AS('ـُ',JR,2.2),AS('اُ',GN,1.9),'замма','замма'],[f,80,AS('ـَ ـِ',JR,2.2),AS('اِ',GN,1.9),'фатҳа, касра','касра']].forEach(([t,x,a,b,n,m])=>{st(rr(x,y+84,440,250,NV),t,t+.6,{hand:1});fade(T(a,x+325,y+104,46),t+.2);fade(T(n,x+315,y+248,34,{col:JR,mx:210}),t+.2);fade(T('←',x+205,y+150,64,{col:GR}),t+.5);fade(T(b,x+110,y+110,46),t+.6);fade(T(m,x+110,y+248,34,{col:GN}),t+.6)});
@@ -50,6 +50,13 @@ Object.assign(B,{
  q4b:([a,b])=>{head('Буйруқ феъли ясаш');ttl3('Учинчи ҳарф ҳал қилади',300,a.st-.2);
   [[a,430,'Учинчи ҳарф заммали — алиф ҳам замма',[['[اُ]دْ<خُ>لْ','кир','اُدْخُلْ'],['[اُ]قْ<عُ>دْ','ўтир','اُقْعُدْ']],NV],[b,1060,'Учинчи ҳарф фатҳали — алиф касра',[['[اِ]قْ<رَ>أْ','ўқи','اِقْرَأْ'],['[اِ]فْ<هَ>مْ','тушун','اِفْهَمْ']],GD]].forEach(([A,y,s,W,c])=>{st(rr(60,y,960,560,c),A.st-.1,A.st+.8);fade(T(s,540,y+30,44,{col:c,mx:900}),A.st);
    W.forEach(([f,m,w],i)=>{const t=at(A,w),e=T(sg(f),i?300:780,y+110,170,{c:'a',mx:430});wr(e,t,t+.7);col(e,'pf',t+.7,GN);col(e,'k3',t+.7,JR);const r=rc(e.querySelector('.k3'));st(circ(r.cx,r.y+r.h*.5,r.w/2+26,100,JR),t+.75,t+1.2,{hand:1});fade(T(m,i?300:780,y+455,50,{col:BR}),t+.5)})})},
+
+ q4s:([u])=>{head('Сир очилди 🔓');ttl3('Қуръонда ҳам шундай',290,at(u,'Қуръонда'));fade(T('сулосий мужаррад — асли уч ҳарфли феъл',540,400,40,{col:GR}),at(u,'сулосий'));
+  const k=at(u,'учинчи'),z=at(u,'Замма'),f=at(u,'Фатҳа ёки'),n=at(u,'Фатҳа билан');
+  [[560,NV,'[اُ]دْ<خُ>لْ','кир','3-ҳарф замма','алиф замма билан',z,'замма билан ўқилади'],[80,GD,'[اِ]قْ<رَ>أْ','ўқи','3-ҳарф фатҳа ёки касра','алиф касра билан',f,'касра билан']].forEach(([x,c,w,m,a,b,t,q],i)=>{st(rr(x,500,440,800,c),at(u,'гап бошида')+i*.4,at(u,'гап бошида')+.5+i*.4);
+   const e=T(sg(w),x+220,540,190,{c:'a',mx:400}),s=at(u,'алиф билан')+i*.5;wr(e,s,s+.6);fade(T(m,x+220,880,50,{col:BR}),s+.6);const r=rc(e.querySelector('.k3'));col(e,'k3',k+i*.4,JR);st(circ(r.cx,r.y+r.h*.5,r.w/2+26,110,JR),k+i*.4,k+.4+i*.4);
+   fade(T(a,x+220,1000,42,{col:JR,mx:400}),t);fade(T('↓',x+220,1060,60,{col:GR}),t+.3);const y=i?at(u,'касра билан'):at(u,'билан ўқилади');col(e,'pf',y,GN);fade(T(b,x+220,1150,46,{col:GN,mx:400}),y)});
+  st(rr(160,1370,760,170,'#c0392b'),n,n+.5);fade(T(`${AS('اَ','#c0392b',1.9)} Фатҳа билан ўқилмайди`,540,1408,50,{col:'#c0392b',mx:720}),n+.4)},
 
  q4c:([u,a,b])=>{head('Буйруқ феъли ясаш');ttl3('Мухотаб → амр: олти шакл',285,u.st);fade(T('Мухотаб',790,392,44,{col:NV}),u.st+.2);fade(T('Амр',290,392,44,{col:GN}),at(u,'амрники'));
   const M=['[تَ]كْتُبُ','[تَ]كْتُبَا{نِ}','[تَ]كْتُبُو{نَ}','[تَ]كْتُبِي{نَ}','[تَ]كْتُبَا{نِ}','[تَ]كْتُبْ{نَ}'],W=[...a.t.split('، ').map(w=>[a,w]),...b.t.split('، ').map(w=>[b,w])],UZ=['ёз','иккингиз<br>ёзинг','ёзинглар','ёз','иккингиз<br>ёзинг','ёзинглар'],t0=at(u,'нун тушади'),q=at(u,'фақат');
@@ -111,10 +118,10 @@ Object.assign(B,{
   const k=at(u,'«Ким»'),m=at(u,'мубтадо'),h=at(u,'Кейинги');bx(x.e,x.w[0],k,RF);lb(x.w[0],m,'мубтадо',RF,yb+2,42);const r=rc(x.w[1]),l=rc(x.w[4]);st(rr(l.x-4,E.y+E.h*.12,r.x+r.w-l.x+8,E.h*.8,GD,4),h,h+.9,{hand:1});fade(T('хабар: феълли жумла',(l.x+r.x+r.w)/2,yb+2,42,{col:GD}),at(u,'хабари'));
   const y=yb+345;irq({t:'مَنْ: اِسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَالْجُمْلَةُ الْفِعْلِيَّةُ بَعْدَهُ خَبَرُهُ'},y,300,RF,k+.2);irq(i,y+360,430,GD);rang(x.w[1],i.st,RF)},
 
- q9c:([u,o,p])=>{head('Сир очилди 🔓');const w=T(words('عَبْدُ اللهِ'),540,260,190,{c:'a',col:GD});wr(w,u.st-.1,u.st+.8);const k=at(u,'икки хил');pill('Икки хил эъроби бор',540,560,54,NV,k);
+ q9c:([u,o,p])=>{head('Қисқа жавобнинг икки эъроби');const w=T(words('عَبْدُ اللهِ'),540,260,190,{c:'a',col:GD});wr(w,u.st-.1,u.st+.8);const k=at(u,'икки хил');pill('Икки хил эъроби бор',540,560,54,NV,k);
   const S=(y,A,n,ttl,c,W,L,I,t1)=>{st(rr(60,y,960,560,c),A.st-.1,A.st+.9,{hand:1});fade(T(`${n}. ${ttl}`,n>1?225:210,y+18,n>1?48:54,{col:c,css:AP}),A.st+.1);const s=T(words(W).replace(/\(/g,'').replace(/\)/g,''),n>1?670:580,y+56,145,{c:'a',mx:880}),e=[...s.querySelectorAll('.wd')],E=rc(s);const g=e[I];g.style.color=GR;fade(s,A.st+.5);add('fade',g,t1,t1+.35);const G=rc(g);dash(G.x-10,E.y+E.h*.14,G.w+20,E.h*.76,t1,GR);return{e,E,G}};
   const a=S(680,o,1,'Фоил',RF,'يَقْرَأُ عَبْدُ اللهِ',0,0,at(o,'тушиб')),ya=a.E.y+a.E.h;fade(T('тушиб қолган феъл',a.G.cx,ya-4,36,{col:GR,mx:360}),at(o,'тушиб')+.2);const f=at(o,'«Абдуллоҳ»'),r=rc(a.e[1]);fade(T('фоил',r.cx-60,ya-4,42,{col:RF}),at(o,'фоили'));add('gold',a.e[1].querySelector('.lc'),at(o,'замма'),at(o,'замма')+.3,{col:JR});arr(a.G.cx-20,a.E.y+28,r.cx,a.E.y+28,-50,at(o,'фоили'),RF,1);
-  fade(T('فَاعِلٌ لِفِعْلٍ مَحْذُوفٍ تَقْدِيرُهُ يَقْرَأُ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَهُوَ مُضَافٌ',540,ya+52,47,{c:'a',wrap:900,css:'line-height:1.6;text-wrap:balance;',col:RF}),at(o,'Марфуъ'));
+  const ir='فَاعِلٌ لِفِعْلٍ مَحْذُوفٍ تَقْدِيرُهُ يَقْرَأُ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَهُوَ مُضَافٌ'.split(' ');T(ir.map(z=>`<span class=iw>${z}</span>`).join(' '),540,ya+52,47,{c:'a',wrap:900,css:'line-height:1.6;text-wrap:balance;',col:RF}).querySelectorAll('.iw').forEach((z,i)=>fade(z,at(o,'фоили')+.5+i*.3));
   const b=S(1260,p,2,'Мубтадо',GN,'عَبْدُ اللهِ يَقْرَأُ',0,2,at(p,'хабари')),yb=b.E.y+b.E.h,r2=rc(b.e[0]);fade(T('мубтадо',r2.cx-60,yb-4,42,{col:GN}),p.st+.6);fade(T('тушган хабар',b.G.cx,yb-4,36,{col:GR}),at(p,'хабари')+.2);const s=at(p,'Савол');
   fade(T(`савол исм билан: ${AS('مَنْ',JR,1.5)}`,540,yb+62,44,{col:BR}),s);fade(T(`жавоб ҳам исм билан: ${AS('عَبْدُ اللهِ',GN,1.5)}`,540,yb+140,44,{col:BR}),at(p,'жавоб ҳам'))},
 
@@ -148,7 +155,7 @@ Object.assign(B,{
 });
 init=function(ev){EV=ev;let w='';for(let i=0;i<4;i++){w+=`<path d="M430 ${-10-i*9}C640 ${40+i*10} 800 ${40-i*6} 1100 ${190+i*16}"/><path d="M-10 ${1712+i*10}C260 ${1660+i*12} 420 ${1850-i*8} 800 ${1935+i*6}"/>`}$('bg').innerHTML=w;
  const S=(s)=>ev.filter(e=>e.s===s),A=(f,v,o={})=>v.length&&SC.push({f,v,...o,a:v[0].st,b:v[v.length-1].e}),C=(s,...L)=>{const v=S(s);let i=0;if(v.length)for(const[f,n,o]of L){A(f,v.slice(i,i+n),o);i+=n}};
- C(1,['q1',2]);C(2,['q2',1]);C(3,['q3',11]);C(4,['q4',5],['q4b',2],['q4c',3],['q4d',3]);
+ C(1,['q1',1]);C(2,['q2',1]);C(3,['q3',11]);C(4,['q4',5],['q4b',2],['q4s',1],['q4c',3],['q4d',3]);
  C(5,['q5',3],['qs',2,{uz:'Хонага кир.',q:'Ўзингиз эъроб қилинг',k:'Буни',L:[[0,'феъл',GD],[1,'зарфи макон',NS_]],c:NS_,I:'الْحُجْرَةَ: ظَرْفُ مَكَانٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، مُتَعَلِّقٌ بِالْفِعْلِ قَبْلَهُ'}]);
  C(6,['q6',3],['q6b',2]);C(7,['q7',3]);C(8,['q8',3]);
  C(9,['q9',1],['q9b',3],['q9c',3],['qs',2,{uz:'Ким дарсни ёдлаяпти?',q:'Мубтадо ва хабарини топинг',k:'Мубтадо',L:[[0,'мубтадо',RF],[1,'хабар',GD,2]],J:[[`мубтадо: ${AS('مَنْ',RF)}`,RF],[`хабар: ${AS('يَحْفَظُ الدَّرْسَ',GD)} — феълли жумла`,GD]]}]);
