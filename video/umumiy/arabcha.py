@@ -23,12 +23,13 @@ def BL(t):   # ўқитиладиган бўлаклар; эъробнинг о�
 T=list(dict.fromkeys(t for _,k,t,_ in SC if k=='A' and not all(x in N for x in QS(t))));U=list(dict.fromkeys(y for t in T for x in QS(t) if x not in N for y in BL(x)))
 def tay(u):   # ўқитиладиган матнлар
   b=u.rstrip(':').replace('هَذَا','هَٰذَا').replace('هَذِهِ','هَٰذِهِ');p='،' if b[-1]=='،' else '';b=b.rstrip('،')
-  if b in O.AMR: return [b+'.']   # чўзилса, «хузий», «ҳотий» (муаннас) бўлиб кетади
+  if b.rstrip('.') in O.AMR: return [b.rstrip('.')+'.']   # чўзилса, «хузий», «ҳотий» (муаннас) бўлиб кетади
   if b=='اللهِ': return ['أَللَّاهِي.','اَللّٰهِي.','أَللَّٰهِي.']
   if 'أَيْنَ عَبْدُ اللهِ' in b: return ['أَيْنَ عَبْدُ اللَّاهِي؟','أَيْنَ عَبْدُ اللّٰهِي؟']
   if 'اللهِ' in b: return ['عَبْدُ اللهِ.','عَبْدُ اللَّٰهِ.','عَبْدُ اللّٰهِي.','عَبْدُ ٱللَّٰهِ.','عَبْدُ اللَّاهِي.','عَبْدُ الله.','عَبْدُاللهِ.']
   if b.endswith('صِ'): b=b.replace('صَاصِ','صَآصِ');return [b[:-1]+'ِي.']+([] if 'آ' in b else [b[:-1]+'ِيي.'])   # قَلَمُ الرَّصَاصِ: «صَاصِي» да охирги касра эшитилмайди, «صِيي» да чўзилади; фойдаланувчи «الرَّصَآصِي» (27-уруғ) ни танлаган
   if b.startswith('ال'): b='اَ'+b[1:]
+  b=re.sub(r'([َُِ])ّ([.؟]?)$',r'ّ\1\2',b)   # الْكُرْسِيِّ: охирги ҳаракат ташдиддан кейин турсин, акс ҳолда full() уни чўзмайди
   f=O.full(re.sub('ٌّ([.؟]?)$',r'ُّنْ\1',b)+('' if b[-1] in '.؟' else '.'))
   if b.startswith('فِي الْمَدْرَسَةِ'): return [f,'فِي الْمَدْرَسَةِ.','فِي الْمَدْرَسَتِ.','فِلْمَدْرَسَتِي.']
   if b.startswith('التِّلْمِيذُ يَقْرَأُ الدَّرْسَ'.replace('ال','اَل',1)): return [f,'أَ'+f[2:],'أَتِّلْمِيذُ يَقْرَأُ الدَّرْسَا.','أَتِّلْمِيذُ يَقْرَأُ الدَّرْسَ.']
@@ -57,8 +58,9 @@ def olch(a):
   g=lambda x:(F.get_value_at_time(1,x),F.get_value_at_time(2,x))
   vo=[y for y in np.arange(b,e,.005) if p.get_value_at_time(y)>0];e0=e;e=vo[-1] if vo and e-vo[-1]<.15 else e
   nz=band(f)>-21   # бурун товушидан кейинги «у»: F1 ва F2 қўшилиб кетади, спектрдан ажратилади
-  c=u.rstrip('.؟:،');k={'ُ':'u','َ':'a','ِ':'i','ا':'a','ي':'i'}.get(c[-1],'n') if not c.endswith('ًا') else 'n';o=0
-  if k!='n':   # охирги ҳаракатнинг ҳақиқий узунлиги, мс
+  c=u.rstrip('.؟:،');c=c[:-1] if c[-1]=='ّ' else c;k='s' if c[-1]=='ْ' else 'u' if c.endswith('ُوا') else {'ُ':'u','َ':'a','ِ':'i','ا':'a','ي':'i'}.get(c[-1],'n') if not c.endswith('ًا') else 'n';o=0
+  if k=='s': o=100   # сукун билан тугаган амр (اُكْتُبْ): охирида унли йўқ, ўлчанмайди
+  elif k!='n':   # охирги ҳаракатнинг ҳақиқий узунлиги, мс
     mis=0;y=e
     while y>b and mis<4:
       f1,f2=g(y);ok=f1==f1 and f2==f2 and {'u':f1<540 and (f2<1300 or (nz and f2>1900 and f1>320)),'i':f1<480 and f2>1750,'a':f1>430}[k] and I.get_value(y)>mx-26 and p.get_value_at_time(y)>0
@@ -74,7 +76,7 @@ def olch(a):
   r['bosh']=tuple(int(np.median(q)) for q in zip(*h)) if h else (0,0)
   n=len(r['U']);j=r['jarima']*min(1,7/max(n,1))   # узун бўлакда ҳарф вақтлари силжийди: ички ўлчов хатоси охирги ҳаракатни босиб кетмасин
   if u[-1]=='،': j-=min(4,max(0,r['oxir']+1))*.8+min(4,max(0,r['ohang']))*.6   # гап давом этади: оҳанг тушиши шарт эмас
-  L=(60,130) if u.rstrip(':') in O.AMR else (80,190) if k!='n' else (60,170)
+  L=(60,130) if u.rstrip(':.') in O.AMR else (80,190) if k!='n' else (60,170)
   j+=max(0,L[0]-o)/12+max(0,o-L[1])/40
   if u.startswith('ال'): j+=max(0,430-r['bosh'][0])/40+max(0,r['bosh'][1]-1850)/100
   if 'الله' in u:
@@ -128,7 +130,8 @@ if __name__=='__main__':
   U=list(dict.fromkeys(y for t in T for x in QS(t) if x not in N for y in BL(x)));TY={u:TY[u.rstrip('.')] for u in U if u.rstrip('.') in TY}
   TB={k:v for k,v in TB.items() if k not in TY};U=[u for u in U if u not in TY]
   J=[(u,t,s) for u in U if u not in TB for t in (tay(u) if 'الله' not in u or 'أَيْنَ' in u or u[-1]==':' else ['عَبْدُ اللَّاهِي.','عَبْدُ اللّٰهِي.']) for s in range(1,(30 if len(tay(u))==1 else 16)+1 if u in W else 9 if len(tay(u))>1 else 13)]
-  J=list(dict.fromkeys(J))
+  J=list(dict.fromkeys(J));NT=int(os.environ.get('NT','0'))   # NT=4 — ҳар ибора жами 4 марта ўқитилади (бир нечта ёзуви бўлса, ўртада тақсимланади)
+  if NT: J=[j for u in dict.fromkeys(j[0] for j in J) for j in sorted((j for j in J if j[0]==u),key=lambda j:j[2])[:NT]]
   if H: print('тайёр бўлак',list(TY),'\nянги',[u for u in U if u not in TB],'\nкредит ≈',round(SARF*(sum(len(t) for _,t,_ in J)+sum(len(TB[u][0]) for u in U if u in TB))));sys.exit()
   with ThreadPoolExecutor(4) as e: R=[x for x in e.map(g,J) if x[1]]
   with ProcessPoolExecutor(4) as e: Q=[x for x in e.map(me,R) if x[1]]
