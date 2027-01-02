@@ -110,13 +110,29 @@ def qosh(q,tan=.45,ora=' – '):   # савол ва жавоб: орасида 
   return {'audio_base64':base64.b64encode(b).decode(),'alignment':{'characters':C,K:A,E:B}}
 def sozla(al):   # «فِلْمَدْرَسَتِي» → «فِي الْمَدْرَسَتِي»: экрандаги матн билан сўзлар сони бир хил бўлсин
   i=''.join(al['characters']).index('فِلْ')+2;t=al[K][i];al['characters'][i:i]=list('ي ا');al[K][i:i]=[t]*3;al[E][i:i]=[t]*3
+def tayyor():   # олдинги дарсларда ёзилгани: {ибора: файл}; кредит кетмайди. Яхлит қатор ва алоҳида ўқитилган битта бўлак (янги дарс устун)
+  import glob;o={}
+  for f in sorted(glob.glob(os.path.dirname(os.path.abspath(__file__))+'/../dars-*/tanlov.json')):
+    d=os.path.dirname(f)+'/'
+    if os.path.realpath(d)!=os.path.realpath(P): o.update({k.rstrip('.'):d+'ovoz/'+v for k,v in json.load(open(f)).items()})
+  return o
+SARF=.45   # eleven_v4: битта белгига кредит (луғат ёзувидан ўлчанган)
 if __name__=='__main__':
-  os.makedirs(O.X,exist_ok=True)
-  W=sys.argv[1].split('|') if len(sys.argv)>1 else [];J=[(u,t,s) for u in U if u not in TB for t in (tay(u) if 'الله' not in u or 'أَيْنَ' in u or u[-1]==':' else ['عَبْدُ اللَّاهِي.','عَبْدُ اللّٰهِي.']) for s in range(1,(30 if len(tay(u))==1 else 16)+1 if u in W else 9 if len(tay(u))>1 else 13)]
+  import shutil;os.makedirs(O.X,exist_ok=True);H=os.environ.get('HISOB')   # HISOB=1 — ёздирмайди, фақат сарфини чиқаради
+  W=sys.argv[1].split('|') if len(sys.argv)>1 else [];TY={k:v for k,v in tayyor().items() if k not in [w.rstrip('.') for w in W]}
+  for x in dict.fromkeys(x for t in T for x in QS(t) if x not in N):   # яхлит қатор тайёр бўлса, файли кўчирилади
+    f=TY.get(x.rstrip('.'))
+    if f:
+      print('тайёр',x[:60]);N[x]=os.path.basename(f)
+      if not H: os.makedirs(P+'ovoz',exist_ok=True);shutil.copy(f,P+'ovoz/')
+  U=list(dict.fromkeys(y for t in T for x in QS(t) if x not in N for y in BL(x)));TY={u:TY[u.rstrip('.')] for u in U if u.rstrip('.') in TY}
+  TB={k:v for k,v in TB.items() if k not in TY};U=[u for u in U if u not in TY]
+  J=[(u,t,s) for u in U if u not in TB for t in (tay(u) if 'الله' not in u or 'أَيْنَ' in u or u[-1]==':' else ['عَبْدُ اللَّاهِي.','عَبْدُ اللّٰهِي.']) for s in range(1,(30 if len(tay(u))==1 else 16)+1 if u in W else 9 if len(tay(u))>1 else 13)]
   J=list(dict.fromkeys(J))
+  if H: print('тайёр бўлак',list(TY),'\nянги',[u for u in U if u not in TB],'\nкредит ≈',round(SARF*(sum(len(t) for _,t,_ in J)+sum(len(TB[u][0]) for u in U if u in TB))));sys.exit()
   with ThreadPoolExecutor(4) as e: R=[x for x in e.map(g,J) if x[1]]
   with ProcessPoolExecutor(4) as e: Q=[x for x in e.map(me,R) if x[1]]
-  print(len(J),len(Q));D={u:[(*TB[u],g0((u,*TB[u]))[1],0)] for u in U if u in TB}
+  print(len(J),len(Q));D={u:[(*TB[u],g0((u,*TB[u]))[1],0)] for u in U if u in TB};D.update({u:[('',0,f,0)] for u,f in TY.items()})
   for u in U:
     if u in TB: continue
     q=[x for x in Q if x[0][0][0]==u];md=np.median([x[1]['uzun'] for x in q])

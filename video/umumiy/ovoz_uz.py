@@ -1,4 +1,4 @@
-import re,json,os,subprocess,hashlib,base64,time,sys
+import re,json,os,subprocess,hashlib,base64,time,sys,glob,shutil
 from concurrent.futures import ThreadPoolExecutor
 # Сценарийни ўқийди (S) ва «Д:» қаторларини Davronbek овозида ёзади. DARS=dars-01 python3 ovoz_uz.py
 P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..',os.environ.get('DARS','dars-01'),'');VO={'U':('agoC45V78njTIxYzwmSb','uz')}
@@ -111,6 +111,7 @@ def ula(f1,c1,f2,c2,chiq,txt,tan=.3):
 def one(j):
     k,t=j;f=fn(k,t)
     if os.path.exists(f): return 0
+    for g in glob.glob(os.path.join(P,'..','dars-*','ovoz',os.path.basename(f))): shutil.copy(g,f);print('тайёр',t[:50]);return 0   # айнан шу гап олдинги дарсда ёзилган
     if say(t)==t: return yoz(k,t,f)
     V=[];c=0
     for n in range(1+URUG,BET+1+URUG):
@@ -130,4 +131,6 @@ def yoz(k,t,f,seed=None):
 if __name__=="__main__":
     os.makedirs(P+'ovoz',exist_ok=True);J=list(dict.fromkeys((k,t) for _,k,t,_ in S if k=='U'))
     print(len(J),sum(len(t) for _,t in J),flush=True)
+    if os.environ.get('HISOB'):   # ёздирмайди, фақат сарфини чиқаради (битта белгига .45 кредит; «ı» ли гап BET мартагача ўқитилади)
+        Y=[t for k,t in J if not glob.glob(os.path.join(P,'..','dars-*','ovoz',os.path.basename(fn(k,t))))];a=.45*sum(len(say(t)) for t in Y);print('янги',len(Y),'кредит ≈',round(a),'–',round(.45*sum(len(say(t))*(BET if say(t)!=t else 1) for t in Y)));sys.exit()
     with ThreadPoolExecutor(int(os.environ.get('OQIM','3'))) as ex: print('сарфланди',sum(ex.map(one,J)))
