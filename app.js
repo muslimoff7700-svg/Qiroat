@@ -273,7 +273,9 @@ function stageOf(wz) {
   return STAGES.find((s) => s.k === base + (zaid ? "d" : "m"));
 }
 const PUN = new Set([".", "؟", "–", "،", "!", "||", ":"]);
-function tok(t, n, A) { if (PUN.has(t)) return { p: t }; let [w, d, i, tq, ph, tk, ra] = t.split("|"); const j = w.endsWith("+"); if (j) w = w.slice(0, -1); w = w.replace(/\+/g, ""); /* «بِ+مَا»: ичидаги «+» кўринмасин */ return { w, d, i, tq, ph, tk, j, ra, A }; }
+/* эъроби «q_hj» деб ёзилган ҳарфи жар: мабнийлик белгиси сўзнинг ўзидан */
+const HJK = { "فِي": "sk", "مِنْ": "sk", "عَنْ": "sk", "إِلَى": "sk", "عَلَى": "sk", "حَتَّى": "sk", "بِ": "ks", "لِ": "ks", "كَ": "ft", "مِنَ": "skf", "مِنِ": "skk", "عَنِ": "skk" };
+function tok(t, n, A) { if (PUN.has(t)) return { p: t }; let [w, d, i, tq, ph, tk, ra] = t.split("|"); const j = w.endsWith("+"); if (j) w = w.slice(0, -1); w = w.replace(/\+/g, ""); /* «بِ+مَا»: ичидаги «+» кўринмасин */ if (i === "q_hj" && HJK[w]) i += "_" + HJK[w]; return { w, d, i, tq, ph, tk, j, ra, A }; }
 function joinTokens(arr, fn) { let h = ""; arr.forEach((t, k) => { if (t.p) { h += t.p === "–" ? " – " : t.p === "||" ? '<span class="hs" aria-hidden="true"></span>' : esc(t.p); return; } if (k > 0 && arr[k - 1].p !== "–" && !arr[k - 1].j) h += " "; h += fn(t, k); }); return h; }
 /* Ҳаракатни аста-секин камайтириш: «Мабдаъул қироат» 1-қисм 1-дарсидан 2-қисм 30-дарсигача.
    [қисм, дан, гача, босқич]; 2-қисм 30-дарсдан бошлаб — ҳаракатсиз (янги сўзлар ҳаракатли қолади). */
@@ -343,7 +345,8 @@ function irobOnly(t) { const n = pronSuf(t); if (!n) return null; const cs = clu
   return cs.map((x, i) => x.b + (i === j ? x.m.join("") : x.m.filter((m) => m === SHD).join(""))).join(""); }
 function caseOf(t) { const x = IR[t.i]; if (!x || (!x.mu && !(x.nm && pronSuf(t))) || x.r === "mudari") return null; return x.cs || CASE[x.r] || null; }
 const showCases = (l) => lpart(l) < CASE_TO.part || (lpart(l) === CASE_TO.part && l.id <= CASE_TO.n);
-const fill = (s, tq, tk) => (/^\(.*\)$/.test(tq || "") ? s.replace(/\(\{tq\}\)/g, "{tq}") : s).replace(/\{tq\}/g, (tq || "هُوَ").replace(/[¹²³⁴]/g, "")).replace(/\{tk\}/g, (tk || "…").replace(/_/g, " "));
+/* қавссиз ёзилган «لِـ{tq}»، «بِـ{tq}»، «حَالٌ مِنْ {tq}» да сўз қавсга олинади: «لِـ(كَلْبٌ)» */
+const fill = (s, tq, tk) => (/^\(.*\)[¹²³⁴]?$/.test(tq || "") ? s.replace(/\(\{tq\}\)/g, "{tq}") : tq ? s.replace(/([لب]ِ?ـِ?|(?:^|[^\u0621-\u0652])مِنْ )\{tq\}(?!\))/g, "$1({tq})") : s).replace(/\{tq\}/g, (tq || "هُوَ").replace(/[¹²³⁴]/g, "")).replace(/\{tk\}/g, (tk || "…").replace(/_/g, " "));
 /* arMix + **қора ёзув** */
 /* ۞сифат маъмул۩ — 18 ҳолатдаги аҳсан мисол, тоифа рангида; белгилар араб блокидан, шунинг учун гап бўлинмайди ва сўз тартиби бузилмайди */
 /* «…: زَيْدٌ قَامَ أَبُوهُ. كَانَ нинг хабари…» — арабча билан тугаган гапдан кейинги гап ҳам арабча бошланса, иккаласи ёнма-ён туриб, ўнгдан битта гапдек
