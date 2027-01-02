@@ -374,31 +374,74 @@ const SHZ = (() => {
 /* Калитнинг (VR ёки занжир) энг кўп сони ва жинси */
 const limK = (k) => VR[k] ? VR[k][3] : /^[ot>]+$/.test(k) ? 1 : 10, jinK = (k) => VR[k] ? VR[k][4] : +arE(k.split(">").pop());
 /* MNS(h, [{ w: вафот этган киши id, r: { id: унга ким бўлади ("" — меросхўр эмас) }, y: { калит: янги меросхўрлар } }], zd, ayol — биринчи марҳум аёл, ra — унинг завил арҳоми { занжир: сони }, yu — Абу Юсуф қавли, бўлмаса Муҳаммадники)
+   q (BRG дан): ch тахоруж, sp қўшимча одамлар (ҳомила, бедарак), x хунсо [эркак, аёл], yum — улуши йўқ марҳум ташлаб кетилади.
    r ва y да ҳам занжир бўлади. Завил арҳом фақат эр-хотиндан бошқа меросхўр бўлмаса олади: D.A — ARH жавоби; бор бўлса, D.zt.
    id — «1.ugil.2». r да ёзилмагани SHJ дан тахмин қилинади. → { o: одамлар [{ id, k, m, s, rel, v нечанчи марҳум }], T, U эгасиз, e, d: [{ m, w, jn жинси, nz улуши бор тириклар, tir қолган тириклар, g: { id: ким бўлади }, r, q қўлида, N, g0, z, v, T, e хато: kim|sor|yoq|kop|katta, ek }] } */
-function MNS(h, l, zd, ayol, ra, yu) {
-  const uz = (k) => !VR[k] || VR[k][5], ej = (k) => k === "er" || k === "xotin";
+function MNS(h, l, zd, ayol, ra, yu, q) {
+  q = q || {}; const uz = (k) => !VR[k] || VR[k][5], ej = (k) => k === "er" || k === "xotin", XU = q.x ? ["e", "a"] : [""];
   const o = [], d = [], jin = {}; let T = 1, U = 0;
-  const taxmin = (w, p, J) => { for (const m in w.rel) if (p.rel[m]) { let k = (J[w.rel[m]] || {})[p.rel[m]]; if (!k) { if (uz(w.rel[m]) || uz(p.rel[m])) return "?"; continue; } if (k.endsWith("^")) { if (!jin[m]) continue; k = k.slice(0, -1); } if (k.includes("|")) k = k.split("|")[jin[m] ? 0 : 1]; if (k.endsWith("*")) k = o.filter((y) => y.rel[m] === "xotin").length > 1 ? "?" : k.slice(0, -1); return k; } return ""; };
+  const taxmin = (w, p, J) => { for (const m in w.rel) if (p.rel[m]) { let k = (J[w.rel[m]] || {})[p.rel[m]]; if (!k) { if (uz(w.rel[m]) || uz(p.rel[m])) return "?"; continue; } if (k.endsWith("^")) { if (!jin[m]) continue; k = k.slice(0, -1); } if (k.includes("|")) k = k.split("|")[jin[m] ? 0 : 1]; if (k.endsWith("*")) k = o.filter((y) => y.rel && y.rel[m] === "xotin").length > 1 ? "?" : k.slice(0, -1); return k; } return ""; };
+  /* Хунсонинг эркак ёки аёл ҳоли: қариндошлиги ҳар бирида ўзиники */
+  const hol = (p, v) => p.rx ? { id: p.id + v, k: p.xk[v], m: p.m, s: p.s, tg: "x", xv: v, rel: p.rx[v], asl: p } : p;
   for (const [i, x] of [null, ...l].entries()) {
-    const m = i + 1, tir = o.filter((p) => !p.v), w = i ? tir.find((p) => p.id === x.w && p.s) : null, D = { m, w: w && { ...w }, nz: tir.filter((p) => p.s).map((p) => ({ ...p })), tir: tir.filter((p) => p !== w).map((p) => ({ ...p })), g: {}, T0: T };
-    d.push(D); if (i && !w) { D.e = "kim"; break; }
+    const m = i + 1, tir = o.filter((p) => !p.v), w0 = i ? tir.find((p) => p.id === x.w) : null, w = w0 && w0.s ? w0 : null, D = { m, w: w && { ...w }, nz: tir.filter((p) => p.s && !p.tg).map((p) => ({ ...p })), tir: tir.filter((p) => p !== w0).flatMap((p) => p.rx ? XU.map((v) => hol(p, v)) : [{ ...p }]), g: {}, T0: T };
+    d.push(D); if (i && !w) { if (q.yum) { D.yum = 1; if (w0) w0.v = m; continue; } D.e = "kim"; break; }
     jin[m] = D.jn = i ? jinK(w.k) : ayol || h.er ? 0 : 1;
-    const c = {}, old = [], y = {}, za = [], yo = (k) => k === (D.jn ? "er" : "xotin"), qo = (p, k) => { c[k] = (c[k] || 0) + 1; old.push([p, k]); }, ay = (p) => x.r ? x.r[p.id] : null;
-    if (i) for (const p of tir) if (p !== w) { const a = ay(p), k = D.g[p.id] = a != null ? a : taxmin(w, p, SHJ); if (k && k !== "?" && !yo(k)) VR[k] ? qo(p, k) : za.push([p, k]); }
-    const yn = i ? x.y || {} : { ...h, ...ra }, yq = (k) => { y[k] = yn[k]; c[k] = (c[k] || 0) + yn[k]; }, zy = Object.keys(yn).filter((k) => !VR[k] && yn[k] > 0); for (const k of VRA) if (yn[k] > 0 && !(i && yo(k))) yq(k);
-    /* Завил арҳом: эр-хотиндан бошқа меросхўр бўлмаса */
-    if (Object.keys(c).some((k) => !ej(k))) D.zt = za.length + zy.length > 0;
-    else if (!Object.values(D.g).includes("?")) { if (i) for (const p of tir) if (p !== w && !D.g[p.id] && ay(p) == null) { const k = D.g[p.id] = taxmin(w, p, SHZ); if (k && k !== "?") za.push([p, k]); } za.forEach((z) => qo(...z)); zy.forEach(yq); }
-    D.c = c; D.ek = Object.keys(c).find((k) => c[k] > limK(k));
-    if (D.ek) D.e = "kop"; else if (Object.values(D.g).includes("?")) D.e = "sor"; else if (!Object.keys(c).length) D.e = "yoq"; if (D.e) break;
-    if (Object.keys(c).some((k) => !VR[k])) { const R = D.A = ARH(Object.entries(c).map(([k, n]) => `${k} ${n}`).join(", ")), Y = yu ? R.y : R.m, ro = (k, n, bir) => ({ k, n, bir, s: bir * n }); D.r = { jami: Y.N, tur: "arhom", rows: [...(R.j ? [ro(R.j, R.jn, Y.j)] : []), ...R.x.map((z) => ro(z.p[0].join(">"), z.n, Y.b[z.id]))] }; }
-    const r = D.r = D.r || hisob(c, zd), N = D.N = r.jami, q = D.q = w ? w.s : 0, g = D.g0 = w ? gcd(q, N) : 1, z = D.z = w ? N / g : 1, v = D.v = w ? q / g : 1, bir = Object.fromEntries(r.rows.map((a) => [a.k, a.bir])), T1 = w ? T * z : N;
+    const yn = i ? x.y || {} : { ...h, ...ra }, yo = (k) => k === (D.jn ? "er" : "xotin"), ay = (p) => x.r ? x.r[p.id] : null;
+    /* Бир ҳолдаги меросхўрлар ва ечими (хунсо бўлса, икки марта) */
+    const qur = (v) => {
+      const Q = { v, c: {}, old: [], y: {} }, c = Q.c, za = [], qo = (p, k) => { c[k] = (c[k] || 0) + 1; Q.old.push([p, k]); }, ls = tir.filter((p) => p !== w).map((p) => hol(p, v));
+      if (i) for (const p of ls) { const a = ay(p), k = D.g[p.id] = a != null ? a : taxmin(w, p, SHJ); if (k && k !== "?" && !yo(k)) VR[k] ? qo(p, k) : za.push([p, k]); }
+      else { for (const z of q.sp || []) qo({ ...z, m, s: 0, rel: {} }, z.k); if (q.x) { const z = { tg: "x", xv: v }, k = q.x[v === "e" ? 0 : 1]; VR[k] ? qo(z, k) : za.push([z, k]); } }
+      const yq = (k) => { Q.y[k] = yn[k]; c[k] = (c[k] || 0) + yn[k]; }, zy = Object.keys(yn).filter((k) => !VR[k] && yn[k] > 0); for (const k of VRA) if (yn[k] > 0 && !(i && yo(k))) yq(k);
+      const sor = () => ls.some((p) => D.g[p.id] === "?");
+      /* Завил арҳом: эр-хотиндан бошқа меросхўр бўлмаса */
+      if (Object.keys(c).some((k) => !ej(k))) { if (za.length + zy.length) Q.zt = true; }
+      else if (!sor()) { if (i) for (const p of ls) if (!D.g[p.id] && ay(p) == null) { const k = D.g[p.id] = taxmin(w, p, SHZ); if (k && k !== "?") za.push([p, k]); } za.forEach((z) => qo(...z)); zy.forEach(yq); }
+      Q.ek = Object.keys(c).find((k) => c[k] > limK(k)); Q.e = Q.ek ? "kop" : sor() ? "sor" : !Object.keys(c).length ? "yoq" : null; if (Q.e) return Q;
+      if (Object.keys(c).some((k) => !VR[k])) { const R = Q.A = ARH(Object.entries(c).map(([k, n]) => `${k} ${n}`).join(", ")), Y = yu ? R.y : R.m, ro = (k, n, bir) => ({ k, n, bir, s: bir * n }); Q.r = { jami: Y.N, tur: "arhom", rows: [...(R.j ? [ro(R.j, R.jn, Y.j)] : []), ...R.x.map((z) => ro(z.p[0].join(">"), z.n, Y.b[z.id]))] }; }
+      else Q.r = hisob(c, zd);
+      Q.bir = Object.fromEntries(Q.r.rows.map((a) => [a.k, a.bir])); const xp = Q.old.find(([p]) => p.tg === "x"); Q.xk = xp && xp[1]; Q.xu = xp ? fr(Q.bir[xp[1]], Q.r.jami) : [0, 1];
+      Q.ul = JSON.stringify([...Q.old.filter(([p]) => p.tg !== "x").map(([p, k]) => [p.id, k]), ...Object.keys(Q.y).map((k) => ["", k])].map(([a, k]) => [a, k, fr(Q.bir[k], Q.r.jami)]).sort());
+      return Q;
+    };
+    const QS = XU.map(qur), bad = QS.find((Q) => Q.e); let Q = bad || QS[0];
+    if (!bad && QS[1]) { const [A, B] = QS, f = A.xu[0] * B.xu[1] - B.xu[0] * A.xu[1]; if (f > 0) Q = B; if (A.xk || B.xk) D.xq = { e: A.xu, a: B.xu, v: Q.v, teng: f === 0, fq: f === 0 && A.ul !== B.ul }; }
+    D.c = Q.c; D.ek = Q.ek; D.zt = !!Q.zt;
+    if (Q.e === "yoq" && !i && q.yum) { D.yum = 1; T = D.T = U = 1; continue; } /* бу тақдирда ҳеч ким йўқ */
+    if (Q.e) { D.e = Q.e; break; }
+    D.A = Q.A; const r = D.r = Q.r, bir = Q.bir, N = D.N = r.jami, qo = D.q = w ? w.s : 0, g = D.g0 = w ? gcd(qo, N) : 1, z = D.z = w ? N / g : 1, v = D.v = w ? qo / g : 1, T1 = w ? T * z : N;
     if (!Number.isSafeInteger(T1 * 10)) { D.e = "katta"; break; }
     T = D.T = T1; U *= z; o.forEach((p) => { p.s *= z; }); if (w) { w.v = m; w.s = 0; }
-    old.forEach(([p, k]) => { p.s += bir[k] * v; p.rel[m] = k; }); for (const k in y) for (let j = 1; j <= y[k]; j++) o.push({ id: `${m}.${k}.${j}`, k, m, s: bir[k] * v, rel: { [m]: k } });
+    for (const [p, k] of Q.old) if (p.asl) { p.asl.s += bir[k] * v; } else if (i) { p.s += bir[k] * v; p.rel[m] = k; } else if (p.tg !== "x") o.push({ ...p, s: bir[k], rel: { [m]: k } });
+    if (!i && q.x) o.push({ id: `1.${q.x[0]}.x`, k: q.x[0], m, tg: "x", s: Q.xk ? bir[Q.xk] : 0, xk: { e: q.x[0], a: q.x[1] }, rx: { e: { 1: q.x[0] }, a: { 1: q.x[1] } } });
+    if (i && q.x) for (const P of QS) for (const [p, k] of P.old) if (p.asl) p.rel[m] = k;
+    for (const k in Q.y) for (let j = 1; j <= Q.y[k]; j++) o.push({ id: `${m}.${k}.${j}`, k, m, s: bir[k] * v, rel: { [m]: k } });
     U += (N - r.rows.reduce((s, a) => s + a.s, 0)) * v;
+    /* Тахоруж: чиққанларнинг саҳми айирилади, улар тирик қолади (кейинги марҳумга меросхўр бўлиши мумкин) */
+    if (!i && q.ch) { let c = 0; o.forEach((p) => { if (!p.tg && +p.id.split(".")[2] <= (q.ch[p.k] || 0)) { c += p.s; p.s = 0; p.tx = 1; } }); D.ch = fr(c, N); D.chN = c; T = D.T = N - c; if (!T) { D.bosh = 1; T = D.T = U = 1; } }
   }
   return { o, d, T, U, e: d[d.length - 1].e || null };
 }
-if (typeof module !== "undefined") module.exports = { VR, VRA, VRK, hisob, VP, MP, MUN, ARH, TQD, THJ, EHT, MNS, SHJ, SHZ, limK, jinK, gcd, lcm, fr, fadd };
+/* Бир нечта алоҳида ҳолат бирга. q: { ch: тахоруж { калит: сони }, h: ҳомила [ўғил, қиз | null], m: бедарак калити (h да ҳам саналган), x: хунсо [эркак, аёл (занжир ҳам)], l: муносаха, zd, ayol, yu }.
+   Ҳомила (u ўғил, q қиз, o ўлик) ва бедарак (t тирик, l ўлик) ҳолларининг ҳар бири MNS билан алоҳида ечилади, хунсога ҳар масалада ками. Ҳар кишига ҳамма ҳолнинг энг ками (j), қолгани тўхтатилади (mav).
+   → { sc: [{ h, m, R }], T, x: [{ id, k, m, tg, v: ҳар ҳолда, j }], q: ҳомила ва бедарак [{ id, k, tg, v }], U: ҳар ҳолда эгасиз, mav, e, o, d — MNS даги каби, ҳамма ҳолнинг йиғиндиси (танлов саҳифаси учун) } */
+function BRG(h, q) {
+  const h1 = { ...h }, l = q.l || [], sc = []; if (q.m && !--h1[q.m]) delete h1[q.m];
+  const ch = {}; for (const k in q.ch || {}) if (h1[k] && q.ch[k] > 0) ch[k] = Math.min(h1[k], q.ch[k]);
+  for (const a of q.h ? ["u", "q", "o"] : [""]) for (const b of q.m ? ["t", "l"] : [""]) {
+    const sp = [], hk = a === "u" ? q.h[0] : a === "q" ? q.h[1] : null; if (hk) sp.push({ id: `1.${hk}.h`, k: hk, tg: "h" }); if (b === "t") sp.push({ id: `1.${q.m}.m`, k: q.m, tg: "m" });
+    sc.push({ h: a, m: b, R: MNS(h1, l, q.zd, q.ayol || h.er, null, q.yu, { ch: q.ch ? ch : null, sp, x: q.x, yum: 1 }) });
+  }
+  const uni = (ls) => { const o = new Map(); ls.flat().forEach((p) => { const a = o.get(p.id); if (!a) o.set(p.id, { ...p }); else { a.s = Math.max(a.s, p.s); if (p.v) a.v = p.v; } }); return [...o.values()]; }, d = []; let e = null;
+  for (let i = 0; i <= l.length && !e; i++) {
+    const ds = sc.map((z) => z.R.d[i]), bor = ds.filter((D) => !D.yum), x = l[i - 1], nz = uni(ds.map((D) => D.nz)), w = i ? nz.find((p) => p.id === x.w) || null : null, E = bor.find((D) => D.e);
+    d.push({ ...(E || bor.find((D) => D.r) || ds[0]), w, nz, tir: uni(bor.map((D) => D.tir)), g: Object.assign({}, ...ds.map((D) => D.g)), zt: bor.some((D) => D.zt), A: (bor.find((D) => D.A) || {}).A, e: e = i && !w ? "kim" : E ? E.e : null });
+  }
+  const o = uni(sc.map((z) => z.R.o)); if (e) return { sc, o, d, e };
+  const T = sc.reduce((a, z) => a && Number.isSafeInteger(lcm(a, z.R.T) * 10) ? lcm(a, z.R.T) : 0, 1); if (!T) { d[d.length - 1].e = "katta"; return { sc, o, d, e: "katta" }; }
+  const ul = (id) => sc.map(({ R }) => { const p = R.o.find((y) => y.id === id); return p ? p.s * T / R.T : 0; }), all = o.filter((p) => !p.v).map((p) => ({ id: p.id, k: p.k, m: p.m, tg: p.tg, tx: p.tx, v: ul(p.id) }));
+  const x = all.filter((p) => p.tg !== "h" && p.tg !== "m").map((p) => ({ ...p, j: Math.min(...p.v) }));
+  return { sc, o, d, e, T, x, q: all.filter((p) => p.tg === "h" || p.tg === "m"), U: sc.map(({ R }) => R.U * T / R.T), mav: T - x.reduce((s, p) => s + p.j, 0) };
+}
+if (typeof module !== "undefined") module.exports = { VR, VRA, VRK, hisob, VP, MP, MUN, ARH, TQD, THJ, EHT, MNS, BRG, SHJ, SHZ, limK, jinK, gcd, lcm, fr, fadd };
