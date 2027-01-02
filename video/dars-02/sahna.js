@@ -48,18 +48,18 @@ Object.assign(B,{
   fade(T(`Атоқли от ҳам маърифа: <span style="font-family:Am;font-size:1.5em;font-weight:400;line-height:.8">فَرِيدٌ، عُثْمَانُ</span>`,540,y+365,42,{col:BR}),at(h,'«Фарид'))},
 
  q4:([a,b,c,d,e,f,g,h,i])=>{head('Изофа');ttl3('Изофа: икки исм, битта маъно',300,at(a,'изофани'));
-  const s=sent(b.t,370,155,b.st,b.st+1.6),yb=rc(s.e).y+rc(s.e).h,p=at(c,'музоф,')-.2,q=at(c,'музофун')-.2;fade(T('Бу — муаллимнинг столи',540,yb+122,46,{col:BR}),c.st);
-  bx(s.e,s.w[1],p,NV);lb(s.w[1],p+.3,'музоф',NV,yb+4,44);lb(s.w[1],at(c,'қаралмиш'),'қаралмиш',GR,yb+60,36);
-  bx(s.e,s.w[2],q,GD);lb(s.w[2],q+.3,'музофун илайҳ',GD,yb+4,44,330);lb(s.w[2],at(c,'қаратқич'),'қаратқич',GR,yb+60,36);
-  const y=yb+200,t1=at(d,'Биринчиси'),t2=at(d,'Иккинчиси');st(rr(60,y,960,200,NV),d.st,d.st+.8,{hand:1});const X=(z)=>`<span style="font-family:Am;font-weight:400;font-size:1.3em;line-height:.8;color:${JR}">${z}</span>`;
+  const s=sent(b.t,396,138,b.st,b.st+1.6),yb=rc(s.e).y+rc(s.e).h,p=at(c,'музоф,')-.2,q=at(c,'музофун')-.2;fade(T('Бу — муаллимнинг столи',540,yb+130,46,{col:BR}),c.st);
+  bx(s.e,s.w[1],p,NV,0,1.06,0,18);lb(s.w[1],p+.3,'музоф',NV,yb+18,44);lb(s.w[1],at(c,'қаралмиш'),'қаралмиш',GR,yb+72,36);
+  bx(s.e,s.w[2],q,GD,0,1.06,28,18);lb(s.w[2],q+.3,'музофун илайҳ',GD,yb+18,44,330);lb(s.w[2],at(c,'қаратқич'),'қаратқич',GR,yb+72,36);
+  const y=yb+206,t1=at(d,'Биринчиси'),t2=at(d,'Иккинчиси');st(rr(60,y,960,200,NV),d.st,d.st+.8,{hand:1});const X=(z)=>`<span style="font-family:Am;font-weight:400;font-size:1.3em;line-height:.8;color:${JR}">${z}</span>`;
   fade(T(`1. Музоф ${X('الـ')} ҳам, танвин ҳам олмайди`,540,y+24,44,{mx:900}),t1);fade(T('2. Охири гапдаги ўрнига қараб ўзгаради',540,y+112,44,{mx:900}),t2);
-  const R=[[y+215,e,f,'хабар','рафъ',RF,'хабар'],[y+482,g,h,'мафъулун биҳ','насб',NS_,'мафъулун']].map(([Y,A,U,n,hl,col,k])=>{const x=sent(A.t,Y,118,A.st,A.st+1.3),t=at(U,k)-.1,z=rc(x.e);bx(x.e,x.w[1],t,col);rang(x.w[1],t+.4,col);fade(T(`${n} → ${hl}`,540,z.y+z.h-14,42,{col}),t+.3);return x});
-  const z=at(i,'доим');R.forEach((x,j)=>{const t=at(i,'касра')-.3+j*.3;rang(x.w[2],t,JR);oxr(x.w[2],t,JR,66)});add('pop',T('Музофун илайҳ доим жаррда 🔒',540,y+768,46,{c:'pill',css:`background:${JR};color:#fff;`}),z,z+.4)},
+  const R=[[y+215,e,f,'хабар','рафъ',RF,'хабар'],[y+482,g,h,'мафъулун биҳ','насб',NS_,'мафъулун']].map(([Y,A,U,n,hl,col,k])=>{const x=sent(A.t,Y,118,A.st,A.st+1.3),t=at(U,k)-.1,z=rc(x.e);bx(x.e,x.w[1],t,col,.06,.92,0,20);rang(x.w[1],t+.4,col);fade(T(`${n} → ${hl}`,540,z.y+z.h-6,42,{col}),t+.3);return x});
+  const z=at(i,'доим');R.forEach((x,j)=>{const t=at(i,'касра')-.3+j*.3;rang(x.w[2],t,JR);const l=rc(x.w[2].querySelector('.lc'));st(circ(l.cx-(j?0:19),l.y+l.h*.5+(j?96:115),32,21,JR,4),t,t+.5,{hand:1})});add('pop',T('Музофун илайҳ доим жаррда 🔒',540,y+768,46,{c:'pill',css:`background:${JR};color:#fff;`}),z,z+.4)},
 
  q5:([a,b,c])=>{head('Изофа турлари');const t=T('الْإِضَافَةُ',540,280,130,{c:'a'});wr(t,a.st+.1,a.st+1);const yb=rc(t).y+rc(t).h,p=at(a,'маънавий')-.1,q=at(a,'лафзий')-.1;
   arr(600,yb-20,760,yb+66,0,p-.3,NV);arr(480,yb-20,320,yb+66,0,q-.3,GR);
-  const y=yb+80;card(560,y,440,240,NV,p,'Маънавий',{sz:56});fade(T('مَعْنَوِيَّةٌ',780,y+88,80,{c:'a'}),p+.4);
-  dash(80,y,440,240,q);fade(T('Лафзий',300,y+20,56,{col:GR,css:AP}),q+.3);fade(T('لَفْظِيَّةٌ',300,y+88,80,{c:'a',col:GR}),q+.4);
+  const y=yb+80;card(560,y,440,240,NV,p,'Маънавий',{sz:56});fade(T('مَعْنَوِيَّةٌ',780,y+78,80,{c:'a'}),p+.4);
+  dash(80,y,440,240,q);fade(T('Лафзий',300,y+20,56,{col:GR,css:AP}),q+.3);fade(T('لَفْظِيَّةٌ',300,y+78,80,{c:'a',col:GR}),q+.4);
   const k=at(a,'Биз кўрганимиз');add('pop',T('шу дарсда',925,y-30,34,{c:'pill',top:1,css:`background:${GD};color:#fff;`}),k,k+.4);
   const u=at(a,'«стол»'),m=at(a,'«муаллимнинг'),Y=y+285;fade(T('стол',780,Y,56,{css:AP}),u);fade(T('қайси стол? ❓',780,Y+76,42,{col:GR}),at(a,'қайси'));arr(660,Y+70,520,Y+70,0,m-.3);
   fade(T('муаллимнинг столи',285,Y,48,{css:AP,col:GD,mx:420}),m);fade(T('маълум ✓',285,Y+76,42,{col:NS_}),at(a,'маълум бўлади'));
