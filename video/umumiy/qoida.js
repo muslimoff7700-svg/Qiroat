@@ -16,9 +16,9 @@ const card=(x,y,w,h,col,t,n,o={})=>{st(rr(x,y,w,h,col),t,t+.8,{hand:1});return n
 const irq=(a,y,H,col,t0=a.st-.15)=>{const k=a.t.indexOf(': '),w=a.t.slice(0,k);let p=k+2;
  const h=`<span style="color:${col};font-weight:700" class=iw data-p=0>${w}:</span> `+a.t.slice(k+2).replace(/\.$/,'').split(' ').map(z=>{const q=`<span class=iw data-p=${p}>${z}</span>`;p+=z.length+1;return q}).join(' ');
  const bg=document.createElement('div');bg.className='box';bg.style.cssText=`left:60px;top:${y}px;width:960px;height:${H}px;background:#dfe4e0aa`;$('st').prepend(bg);fade(bg,t0);st(rr(60,y,960,H,col),t0,t0+.6);
- fade(T('الإعراب',870,y-32,38,{c:'pill',top:1,css:`color:#fff;font-family:Tj;background:${col};`}),t0+.1);
+ fade(T('الإعراب',870,y-46,36,{c:'pill',top:1,css:`color:#fff;font-family:Tj;background:${col};`}),t0+.1);
  let sz=58,X;for(;;){X=T(h,540,y,sz,{c:'a',wrap:900,css:'line-height:1.65;text-wrap:balance;'});if(X.offsetHeight<=H-34||sz<34)break;X.remove();sz-=2}
- X.style.top=y+Math.max(18,(H-X.offsetHeight)/2+4)+'px';X.querySelectorAll('.iw').forEach((e,i)=>fade(e,a.c?a.st+a.c[+e.dataset.p]-.12:t0+.3+i*.13));return X};
+ X.style.top=y+Math.max(20,(H-X.offsetHeight)/2+10)+'px';X.querySelectorAll('.iw').forEach((e,i)=>fade(e,a.c?a.st+a.c[+e.dataset.p]-.12:t0+.3+i*.13));return X};
 // овозсиз ёзиладиган сўз ёки ибора (мисол ёнида)
 const ar=(s,x,y,sz,t,o={})=>fade(T(o.raw?s:words(s),x,y,sz,{c:'a',...o}),t);
 const AS=(z,col=NV,sz=1.5)=>`<span style="font-family:Am;font-weight:400;font-size:${sz}em;line-height:.8;color:${col}">${z}</span>`;
