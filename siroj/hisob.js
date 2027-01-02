@@ -373,74 +373,90 @@ const SHZ = (() => {
 })();
 /* Калитнинг (VR ёки занжир) энг кўп сони ва жинси */
 const limK = (k) => VR[k] ? VR[k][3] : /^[ot>]+$/.test(k) ? 1 : 10, jinK = (k) => VR[k] ? VR[k][4] : +arE(k.split(">").pop());
-/* MNS(h, [{ w: вафот этган киши id, r: { id: унга ким бўлади ("" — меросхўр эмас) }, y: { калит: янги меросхўрлар } }], zd, ayol — биринчи марҳум аёл, ra — унинг завил арҳоми { занжир: сони }, yu — Абу Юсуф қавли, бўлмаса Муҳаммадники)
-   q (BRG дан): ch тахоруж, sp қўшимча одамлар (ҳомила, бедарак), x хунсо [эркак, аёл], yum — улуши йўқ марҳум ташлаб кетилади.
-   r ва y да ҳам занжир бўлади. Завил арҳом фақат эр-хотиндан бошқа меросхўр бўлмаса олади: D.A — ARH жавоби; бор бўлса, D.zt.
-   id — «1.ugil.2». r да ёзилмагани SHJ дан тахмин қилинади. → { o: одамлар [{ id, k, m, s, rel, v нечанчи марҳум }], T, U эгасиз, e, d: [{ m, w, jn жинси, nz улуши бор тириклар, tir қолган тириклар, g: { id: ким бўлади }, r, q қўлида, N, g0, z, v, T, e хато: kim|sor|yoq|kop|katta, ek }] } */
+/* MNS(h, [{ w: вафот этган киши id, r: { id: унга ким бўлади ("" — меросхўр эмас) }, y: { калит: янги меросхўрлар }, sp, x }], zd, ayol — биринчи марҳум аёл, ra — унинг завил арҳоми { занжир (икки йўллиси «a=b»): сони }, yu — Абу Юсуф қавли, бўлмаса Муҳаммадники)
+   → { o: одамлар [{ id: "1.ugil.2", k, m: қайси марҳумдан кирди, s саҳм, v вафот этган навбати, rel: { марҳум: қариндошлиги } }], d: ҳар марҳум, T, U эгасиз саҳм, e }. d[i]: w (вафот этган), nz (кимлигини танлаш мумкин), tir (бошқа тириклар), g (улар унга ким, "?" — номаълум), c, r, N ўз масаласи, q қўлидаги, g0 муштарак, z кўпайтма, v бир саҳмга, T0 → T, A (завил арҳом ечими).
+   e: "kim" — вафот этгани танланмаган, "sor" — кимлиги номаълум, "yoq" — меросхўри йўқ, "kop" — сони кўп (ek), "katta" — сон жуда катта.
+   q (BRG дан): ch тахоруж, sp қўшимча одамлар (ҳомила, бедарак), x хунсолар [[эркак, аёл, сони]], juft икки томондан қариндошлар [[a, b]] (иккинчиси битта одамга жамланади), yum — улуши йўқ марҳум ташлаб кетилади. l[i].sp ва l[i].x — кейинги марҳумнинг ўзиники.
+   Хунсолар: бир турдагиси — битта гуруҳ (xg). Ҳаммаси аёл деб олинади («الخَناثى إناث», «Мабсут» 30/95, Ҳиндия 6/458), эркаклиги камроқ берган гуруҳ эркак деб олинади («Ҳидоя» 4/548); ўзгариш қолмагунча такрорланади. */
 function MNS(h, l, zd, ayol, ra, yu, q) {
-  q = q || {}; const uz = (k) => !VR[k] || VR[k][5], ej = (k) => k === "er" || k === "xotin", XU = q.x ? ["e", "a"] : [""];
+  q = q || {}; const uz = (k) => !VR[k] || VR[k][5], ej = (k) => k === "er" || k === "xotin", bir1 = (k) => k.split("=")[0], kam = (a, b) => a[0] * b[1] < b[0] * a[1];
   const o = [], d = [], jin = {}; let T = 1, U = 0;
   const taxmin = (w, p, J) => { for (const m in w.rel) if (p.rel[m]) { let k = (J[w.rel[m]] || {})[p.rel[m]]; if (!k) { if (uz(w.rel[m]) || uz(p.rel[m])) return "?"; continue; } if (k.endsWith("^")) { if (!jin[m]) continue; k = k.slice(0, -1); } if (k.includes("|")) k = k.split("|")[jin[m] ? 0 : 1]; if (k.endsWith("*")) k = o.filter((y) => y.rel && y.rel[m] === "xotin").length > 1 ? "?" : k.slice(0, -1); return k; } return ""; };
   /* Хунсонинг эркак ёки аёл ҳоли: қариндошлиги ҳар бирида ўзиники */
-  const hol = (p, v) => p.rx ? { id: p.id + v, k: p.xk[v], m: p.m, s: p.s, tg: "x", xv: v, rel: p.rx[v], asl: p } : p;
+  const hol = (p, v) => p.rx ? { id: p.id + v, k: p.xk[v], m: p.m, s: p.s, tg: "x", xg: p.xg, xv: v, rel: p.rx[v], asl: p } : p;
   for (const [i, x] of [null, ...l].entries()) {
-    const m = i + 1, tir = o.filter((p) => !p.v), w0 = i ? tir.find((p) => p.id === x.w) : null, w = w0 && w0.s ? w0 : null, D = { m, w: w && { ...w }, nz: tir.filter((p) => p.s && !p.tg).map((p) => ({ ...p })), tir: tir.filter((p) => p !== w0).flatMap((p) => p.rx ? XU.map((v) => hol(p, v)) : [{ ...p }]), g: {}, T0: T };
+    const m = i + 1, tir = o.filter((p) => !p.v), w0 = i ? tir.find((p) => p.id === x.w) : null, w = w0 && w0.s ? w0 : null, D = { m, w: w && { ...w }, nz: tir.filter((p) => p.s && !p.tg).map((p) => ({ ...p })), tir: tir.filter((p) => p !== w0).flatMap((p) => p.rx ? ["e", "a"].map((v) => hol(p, v)) : [{ ...p }]), g: {}, T0: T };
     d.push(D); if (i && !w) { if (q.yum) { D.yum = 1; if (w0) w0.v = m; continue; } D.e = "kim"; break; }
     jin[m] = D.jn = i ? jinK(w.k) : ayol || h.er ? 0 : 1;
-    const yn = i ? x.y || {} : { ...h, ...ra }, yo = (k) => k === (D.jn ? "er" : "xotin"), ay = (p) => x.r ? x.r[p.id] : null;
-    /* Бир ҳолдаги меросхўрлар ва ечими (хунсо бўлса, икки марта) */
-    const qur = (v) => {
-      const Q = { v, c: {}, old: [], y: {} }, c = Q.c, za = [], qo = (p, k) => { c[k] = (c[k] || 0) + 1; Q.old.push([p, k]); }, ls = tir.filter((p) => p !== w).map((p) => hol(p, v));
-      if (i) for (const p of ls) { const a = ay(p), k = D.g[p.id] = a != null ? a : taxmin(w, p, SHJ); if (k && k !== "?" && !yo(k)) VR[k] ? qo(p, k) : za.push([p, k]); }
-      else { for (const z of q.sp || []) qo({ ...z, m, s: 0, rel: {} }, z.k); if (q.x) { const z = { tg: "x", xv: v }, k = q.x[v === "e" ? 0 : 1]; VR[k] ? qo(z, k) : za.push([z, k]); } }
+    const yn = i ? x.y || {} : { ...h, ...ra }, yo = (k) => k === (D.jn ? "er" : "xotin"), ay = (p) => x.r ? x.r[p.id] : null, ysp = (i ? x : q).sp || [], yx = (i ? x : q).x || [], xo = {};
+    const gr = [...new Set([...tir.filter((p) => p.rx && p !== w).map((p) => p.xg), ...yx.map((z) => `${m}.${z[0]}`)])];
+    /* st — ҳар хунсо гуруҳининг ҳоли. Шу ҳолдаги меросхўрлар ва ечими */
+    const qur = (st) => {
+      const kl = gr.map((g) => st[g]).join(""); if (xo[kl]) return xo[kl];
+      const Q = xo[kl] = { c: {}, old: [], y: {} }, c = Q.c, za = [], qo = (p, k) => { c[k] = (c[k] || 0) + 1; Q.old.push([p, k]); }, qz = (p, k) => { if (k) VR[k] ? qo(p, k) : za.push([p, k]); }, ls = tir.filter((p) => p !== w).map((p) => hol(p, st[p.xg]));
+      if (i) for (const p of ls) { const a = ay(p), k = D.g[p.id] = a != null ? a : taxmin(w, p, SHJ); if (k !== "?" && !yo(k)) qz(p, k); }
+      for (const z of ysp) qz({ ...z, m, s: 0, rel: {}, yn: 1 }, z.k); for (const z of yx) { const g = `${m}.${z[0]}`; for (let j = 0; j < z[2]; j++) qz({ tg: "x", xg: g, xn: 1 }, z[st[g] === "e" ? 0 : 1]); }
       const yq = (k) => { Q.y[k] = yn[k]; c[k] = (c[k] || 0) + yn[k]; }, zy = Object.keys(yn).filter((k) => !VR[k] && yn[k] > 0); for (const k of VRA) if (yn[k] > 0 && !(i && yo(k))) yq(k);
       const sor = () => ls.some((p) => D.g[p.id] === "?");
       /* Завил арҳом: эр-хотиндан бошқа меросхўр бўлмаса */
-      if (Object.keys(c).some((k) => !ej(k))) { if (za.length + zy.length) Q.zt = true; }
+      if (Object.keys(c).some((k) => !ej(k))) { if (za.length + zy.length) { Q.zt = true; Q.tq = [za, zy]; } }
       else if (!sor()) { if (i) for (const p of ls) if (!D.g[p.id] && ay(p) == null) { const k = D.g[p.id] = taxmin(w, p, SHZ); if (k && k !== "?") za.push([p, k]); } za.forEach((z) => qo(...z)); zy.forEach(yq); }
       Q.ek = Object.keys(c).find((k) => c[k] > limK(k)); Q.e = Q.ek ? "kop" : sor() ? "sor" : !Object.keys(c).length ? "yoq" : null; if (Q.e) return Q;
-      if (Object.keys(c).some((k) => !VR[k])) { const R = Q.A = ARH(Object.entries(c).map(([k, n]) => `${k} ${n}`).join(", ")), Y = yu ? R.y : R.m, ro = (k, n, bir) => ({ k, n, bir, s: bir * n }); Q.r = { jami: Y.N, tur: "arhom", rows: [...(R.j ? [ro(R.j, R.jn, Y.j)] : []), ...R.x.map((z) => ro(z.p[0].join(">"), z.n, Y.b[z.id]))] }; }
+      if (Object.keys(c).some((k) => !VR[k])) { const R = Q.A = ARH(Object.entries(c).map(([k, n]) => `${k} ${n}`).join(", ")), Y = yu ? R.y : R.m, ro = (k, n, bir) => ({ k, n, bir, s: bir * n }); Q.r = { jami: Y.N, tur: "arhom", rows: [...(R.j ? [ro(R.j, R.jn, Y.j)] : []), ...R.x.map((z) => ro(z.p.map((u) => u.join(">")).join("="), z.n, Y.b[z.id]))] }; }
       else Q.r = hisob(c, zd);
-      Q.bir = Object.fromEntries(Q.r.rows.map((a) => [a.k, a.bir])); const xp = Q.old.find(([p]) => p.tg === "x"); Q.xk = xp && xp[1]; Q.xu = xp ? fr(Q.bir[xp[1]], Q.r.jami) : [0, 1];
-      Q.ul = JSON.stringify([...Q.old.filter(([p]) => p.tg !== "x").map(([p, k]) => [p.id, k]), ...Object.keys(Q.y).map((k) => ["", k])].map(([a, k]) => [a, k, fr(Q.bir[k], Q.r.jami)]).sort());
+      Q.bir = Object.fromEntries(Q.r.rows.map((a) => [a.k, a.bir])); const ul = (p, k) => fr(Q.bir[k], Q.r.jami);
+      Q.xu = {}; for (const g of gr) { const b = Q.old.filter(([p]) => p.xg === g); Q.xu[g] = b.reduce((s, z) => fadd(s, ul(...z)), [0, 1]); }
+      Q.ul = (g) => JSON.stringify([...Q.old.filter(([p]) => p.xg !== g).map(([p, k]) => [p.asl ? p.asl.id : p.id || p.xg, ul(p, k)]), ...Object.keys(Q.y).map((k) => [k, ul(0, k)])].sort());
       return Q;
     };
-    const QS = XU.map(qur), bad = QS.find((Q) => Q.e); let Q = bad || QS[0];
-    if (!bad && QS[1]) { const [A, B] = QS, f = A.xu[0] * B.xu[1] - B.xu[0] * A.xu[1]; if (f > 0) Q = B; if (A.xk || B.xk) D.xq = { e: A.xu, a: B.xu, v: Q.v, teng: f === 0, fq: f === 0 && A.ul !== B.ul }; }
+    const hm = (v) => Object.fromEntries(gr.map((g) => [g, v])), st = hm("a"); let bad = gr.length ? [qur(hm("e")), qur(st)].find((Q) => Q.e === "sor") : null, oz = gr.length > 0;
+    for (let n = 0; oz && !bad && n < 2 * gr.length + 2; n++) { oz = false; for (const g of gr) { const A = qur({ ...st, [g]: "e" }), B = qur({ ...st, [g]: "a" }); bad = [A, B].find((Q) => Q.e); if (bad) break; const v = kam(A.xu[g], B.xu[g]) ? "e" : kam(B.xu[g], A.xu[g]) ? "a" : st[g]; /* баробар бўлса, ҳоли ўзгармайди */ if (v !== st[g]) { st[g] = v; oz = true; } } }
+    /* Баробар гуруҳ — аёл, агар шунда бошқа гуруҳларнинг ками ўзгариб қолмаса */
+    if (!bad && !oz) for (const g of gr) if (st[g] === "e") { const s2 = { ...st, [g]: "a" }; if (gr.every((x) => { const A = qur({ ...s2, [x]: "e" }), B = qur({ ...s2, [x]: "a" }); return !A.e && !B.e && !(s2[x] === "e" ? kam(B.xu[x], A.xu[x]) : kam(A.xu[x], B.xu[x])); })) st[g] = "a"; }
+    const Q = bad || qur(st); if (!bad && !Q.e && gr.length) { D.xd = oz; D.xq = gr.map((g) => { const A = qur({ ...st, [g]: "e" }), B = qur({ ...st, [g]: "a" }), a = A.xu[g], b = B.xu[g], t = !kam(a, b) && !kam(b, a), [gm, k] = g.split("."); return A.e || B.e || ![A, B].some((z) => z.old.some(([p]) => p.xg === g)) ? null : { g, m: +gm, k, n: Math.max(...[A, B].map((z) => z.old.filter(([p]) => p.xg === g).length)), e: a, a: b, v: st[g], teng: t, fq: t && A.ul(g) !== B.ul(g) }; }).filter(Boolean); }
     D.c = Q.c; D.ek = Q.ek; D.zt = !!Q.zt;
-    if (Q.e === "yoq" && !i && q.yum) { D.yum = 1; T = D.T = U = 1; continue; } /* бу тақдирда ҳеч ким йўқ */
+    if (Q.e === "yoq" && q.yum) { D.yum = i ? 2 : 1; if (i) { U += w.s; w.s = 0; w.v = m; } else T = D.T = U = 1; continue; } /* бу ҳолда меросхўр йўқ: улуши эгасиз */
     if (Q.e) { D.e = Q.e; break; }
     D.A = Q.A; const r = D.r = Q.r, bir = Q.bir, N = D.N = r.jami, qo = D.q = w ? w.s : 0, g = D.g0 = w ? gcd(qo, N) : 1, z = D.z = w ? N / g : 1, v = D.v = w ? qo / g : 1, T1 = w ? T * z : N;
     if (!Number.isSafeInteger(T1 * 10)) { D.e = "katta"; break; }
     T = D.T = T1; U *= z; o.forEach((p) => { p.s *= z; }); if (w) { w.v = m; w.s = 0; }
-    for (const [p, k] of Q.old) if (p.asl) { p.asl.s += bir[k] * v; } else if (i) { p.s += bir[k] * v; p.rel[m] = k; } else if (p.tg !== "x") o.push({ ...p, s: bir[k], rel: { [m]: k } });
-    if (!i && q.x) o.push({ id: `1.${q.x[0]}.x`, k: q.x[0], m, tg: "x", s: Q.xk ? bir[Q.xk] : 0, xk: { e: q.x[0], a: q.x[1] }, rx: { e: { 1: q.x[0] }, a: { 1: q.x[1] } } });
-    if (i && q.x) for (const P of QS) for (const [p, k] of P.old) if (p.asl) p.rel[m] = k;
-    for (const k in Q.y) for (let j = 1; j <= Q.y[k]; j++) o.push({ id: `${m}.${k}.${j}`, k, m, s: bir[k] * v, rel: { [m]: k } });
+    for (const P of Object.values(xo)) for (const [p, k] of P.old) if (p.asl) p.rel[m] = k;
+    for (const [p, k] of Q.old) if (p.asl) p.asl.s += bir[k] * v; else if (p.yn) { const { yn: _, ...u } = p; o.push({ ...u, s: bir[k] * v, rel: { [m]: bir1(k) } }); } else if (!p.xn) { p.s += bir[k] * v; p.rel[m] = bir1(k); }
+    for (const e of yx) { const xg = `${m}.${e[0]}`, k = e[st[xg] === "e" ? 0 : 1]; for (let j = 1; j <= e[2]; j++) o.push({ id: `${xg}.x${j > 1 ? j : ""}`, k: e[0], m, tg: "x", xg, s: k && Q.old.some(([p]) => p.xg === xg) ? bir[k] * v : 0, xk: { e: e[0], a: e[1] }, rx: { e: { [m]: e[0] }, a: { [m]: e[1] } } }); }
+    for (const k in Q.y) for (let j = 1; j <= Q.y[k]; j++) o.push({ id: `${m}.${k}.${j}`, k, m, s: bir[k] * v, rel: { [m]: bir1(k) } });
+    /* Тўсилган завил арҳом ҳам рўйхатда қолади (улуши 0): бошқа ҳолда ёки кейинги марҳумдан мерос олиши мумкин */
+    if (q.yum && Q.tq) { for (const [p, k] of Q.tq[0]) if (p.yn) { const { yn: _, ...u } = p; o.push({ ...u, s: 0, rel: { [m]: bir1(k) } }); } else if (!p.tg) p.rel[m] = bir1(k); for (const k of Q.tq[1]) for (let j = 1; j <= yn[k]; j++) o.push({ id: `${m}.${k}.${j}`, k, m, s: 0, rel: { [m]: bir1(k) } }); }
     U += (N - r.rows.reduce((s, a) => s + a.s, 0)) * v;
+    /* Икки томондан қариндош: иккинчи қаторидаги улуши ўзига қўшилади (гуруҳнинг охирги кишиси) */
+    if (!i) { const oxr = (k) => o.filter((p) => p.k === k && !p.tg && !p.jf && !p.jo).pop(); for (const [a, b] of q.juft || []) { const A = oxr(a), B = oxr(b); if (A) { A.jf = b; if (B) { A.s += B.s; B.jo = 1; } } } for (let j = o.length; j--;) if (o[j].jo) o.splice(j, 1); }
     /* Тахоруж: чиққанларнинг саҳми айирилади, улар тирик қолади (кейинги марҳумга меросхўр бўлиши мумкин) */
     if (!i && q.ch) { let c = 0; o.forEach((p) => { if (!p.tg && +p.id.split(".")[2] <= (q.ch[p.k] || 0)) { c += p.s; p.s = 0; p.tx = 1; } }); D.ch = fr(c, N); D.chN = c; T = D.T = N - c; if (!T) { D.bosh = 1; T = D.T = U = 1; } }
   }
   return { o, d, T, U, e: d[d.length - 1].e || null };
 }
-/* Бир нечта алоҳида ҳолат бирга. q: { ch: тахоруж { калит: сони }, h: ҳомила [ўғил, қиз | null], m: бедарак калити (h да ҳам саналган), x: хунсо [эркак, аёл (занжир ҳам)], l: муносаха, zd, ayol, yu }.
-   Ҳомила (u ўғил, q қиз, o ўлик) ва бедарак (t тирик, l ўлик) ҳолларининг ҳар бири MNS билан алоҳида ечилади, хунсога ҳар масалада ками. Ҳар кишига ҳамма ҳолнинг энг ками (j), қолгани тўхтатилади (mav).
-   → { sc: [{ h, m, R }], T, x: [{ id, k, m, tg, v: ҳар ҳолда, j }], q: ҳомила ва бедарак [{ id, k, tg, v }], U: ҳар ҳолда эгасиз, mav, e, o, d — MNS даги каби, ҳамма ҳолнинг йиғиндиси (танлов саҳифаси учун) } */
+/* Алоҳида ҳолатлар бирга ва бир нечтадан. q: { ch: тахоруж { калит: сони }, h: ҳомила [[ўғил, қиз, нечта бола]], m: бедарак { калит: сони } (h ёки ra да ҳам саналган), x: хунсо [[эркак, аёл, сони]], l: муносаха [{ w, r, y, h, m, x — ўша марҳумнинг ўзиники }], zd, ayol, yu, ra, juft }.
+   Ҳар ҳомила (ўғил, қиз, ўлик) ва ҳар гуруҳ бедарак (нечтаси тирик) ҳолларининг кўпайтмаси (HOL тагача) MNS билан алоҳида ечилади, хунсога ҳар масалада ками. Ҳар кишига ҳамма ҳолнинг энг ками (j), қолгани тўхтатилади (mav).
+   → { sc: [{ h: [{ t "h"|"m", m, k, n, u, q, o | tir }], R }], T, x: [{ id, k, m, tg, v: ҳар ҳолда, j }], q: ҳомила ва бедарак [{ id, k, tg, v }], U: ҳар ҳолда эгасиз, mav, e, o, d — MNS даги каби, ҳамма ҳолнинг йиғиндиси (танлов саҳифаси учун) } */
+const HOL = 96;
 function BRG(h, q) {
-  const h1 = { ...h }, l = q.l || [], sc = []; if (q.m && !--h1[q.m]) delete h1[q.m];
-  const ch = {}; for (const k in q.ch || {}) if (h1[k] && q.ch[k] > 0) ch[k] = Math.min(h1[k], q.ch[k]);
-  for (const a of q.h ? ["u", "q", "o"] : [""]) for (const b of q.m ? ["t", "l"] : [""]) {
-    const sp = [], hk = a === "u" ? q.h[0] : a === "q" ? q.h[1] : null; if (hk) sp.push({ id: `1.${hk}.h`, k: hk, tg: "h" }); if (b === "t") sp.push({ id: `1.${q.m}.m`, k: q.m, tg: "m" });
-    sc.push({ h: a, m: b, R: MNS(h1, l, q.zd, q.ayol || h.er, null, q.yu, { ch: q.ch ? ch : null, sp, x: q.x, yum: 1 }) });
-  }
+  const l = q.l || [], uz = [], id = (m, k, t, j) => `${m}.${k}.${t}${j ? j + 1 : ""}`;
+  [q, ...l].forEach((z, i) => { const m = i + 1; for (const [a, b, n] of z.h || []) { const w = []; for (let u = n; u >= 0; u--) for (let g = n - u; g >= 0; g--) w.push({ t: "h", m, k: a, kq: b, n, u, q: g, o: n - u - g }); uz.push(w); }
+    for (const k in z.m || {}) if (z.m[k] > 0) uz.push(Array.from({ length: z.m[k] + 1 }, (_, j) => ({ t: "m", m, k, n: z.m[k], tir: z.m[k] - j }))); });
+  if (uz.reduce((s, w) => s * w.length, 1) > HOL) return { sc: [], o: [], d: [{ m: 1, e: "hol", nz: [], tir: [], g: {} }], e: "hol" };
+  const ayr = (b, m) => { const c = { ...b }; for (const k in m || {}) if (c[k] && !((c[k] -= m[k]) > 0)) delete c[k]; return c; };
+  const h1 = ayr(h, q.m), ra = ayr(q.ra, q.m), ch = {}; for (const k in q.ch || {}) { const n = h1[k] || ra[k]; if (n && q.ch[k] > 0) ch[k] = Math.min(n, q.ch[k]); }
+  const sc = uz.reduce((s, w) => s.flatMap((a) => w.map((b) => [...a, b])), [[]]).map((hl) => {
+    const sp = (m) => hl.filter((z) => z.m === m).flatMap((z) => z.t === "m" ? Array.from({ length: z.tir }, (_, j) => ({ id: id(m, z.k, "m", j), k: z.k, tg: "m" })) : [...Array.from({ length: z.u }, (_, j) => ({ id: id(m, z.k, "h", j), k: z.k, tg: "h" })), ...(z.kq ? Array.from({ length: z.q }, (_, j) => ({ id: id(m, z.kq, "h", j), k: z.kq, tg: "h" })) : [])]);
+    return { h: hl, R: MNS(h1, l.map((z, i) => ({ ...z, y: ayr(z.y, z.m), sp: sp(i + 2) })), q.zd, q.ayol || h.er, ra, q.yu, { ch: q.ch ? ch : null, sp: sp(1), x: q.x, juft: q.juft, yum: 1 }) };
+  });
   const uni = (ls) => { const o = new Map(); ls.flat().forEach((p) => { const a = o.get(p.id); if (!a) o.set(p.id, { ...p }); else { a.s = Math.max(a.s, p.s); if (p.v) a.v = p.v; } }); return [...o.values()]; }, d = []; let e = null;
   for (let i = 0; i <= l.length && !e; i++) {
-    const ds = sc.map((z) => z.R.d[i]), bor = ds.filter((D) => !D.yum), x = l[i - 1], nz = uni(ds.map((D) => D.nz)), w = i ? nz.find((p) => p.id === x.w) || null : null, E = bor.find((D) => D.e);
-    d.push({ ...(E || bor.find((D) => D.r) || ds[0]), w, nz, tir: uni(bor.map((D) => D.tir)), g: Object.assign({}, ...ds.map((D) => D.g)), zt: bor.some((D) => D.zt), A: (bor.find((D) => D.A) || {}).A, e: e = i && !w ? "kim" : E ? E.e : null });
+    const ds = sc.map((z) => z.R.d[i]), bor = ds.filter((D) => !D.yum), x = l[i - 1], nz = uni(ds.map((D) => D.nz)), w = i ? nz.find((p) => p.id === x.w) || null : null, E = bor.find((D) => D.e), b2 = ds.filter((D) => D.yum !== 1);
+    d.push({ ...(E || bor.find((D) => D.r) || b2[0] || ds[0]), w, nz, tir: uni(b2.map((D) => D.tir)), g: Object.assign({}, ...ds.map((D) => D.g)), zt: bor.some((D) => D.zt), A: (bor.find((D) => D.A) || {}).A, e: e = i && !w ? "kim" : E ? E.e : i && b2.length && !bor.length ? "yoq" : null });
   }
   const o = uni(sc.map((z) => z.R.o)); if (e) return { sc, o, d, e };
   const T = sc.reduce((a, z) => a && Number.isSafeInteger(lcm(a, z.R.T) * 10) ? lcm(a, z.R.T) : 0, 1); if (!T) { d[d.length - 1].e = "katta"; return { sc, o, d, e: "katta" }; }
-  const ul = (id) => sc.map(({ R }) => { const p = R.o.find((y) => y.id === id); return p ? p.s * T / R.T : 0; }), all = o.filter((p) => !p.v).map((p) => ({ id: p.id, k: p.k, m: p.m, tg: p.tg, tx: p.tx, v: ul(p.id) }));
+  const ul = (id) => sc.map(({ R }) => { const p = R.o.find((y) => y.id === id); return p ? p.s * T / R.T : 0; }), all = o.filter((p) => !p.v).map((p) => ({ id: p.id, k: p.k, m: p.m, tg: p.tg, tx: p.tx, jf: p.jf, v: ul(p.id) }));
   const x = all.filter((p) => p.tg !== "h" && p.tg !== "m").map((p) => ({ ...p, j: Math.min(...p.v) }));
   return { sc, o, d, e, T, x, q: all.filter((p) => p.tg === "h" || p.tg === "m"), U: sc.map(({ R }) => R.U * T / R.T), mav: T - x.reduce((s, p) => s + p.j, 0) };
 }
