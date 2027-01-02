@@ -47,9 +47,10 @@ for i,(s,k,t,p) in enumerate(S):
     elif S[i+1][0]!=s: p=max(p,1.3)
     if s in(1,Z) and i+1<len(S) and S[i+1][0]==s: p=.45 if s==1 else .7
     a,c=C[(k,t)]
-    if QS and k=='U' and c: a,c=qosh(a,c,t,SR,{int(x.split(':')[1]):y for x,y in QS.items() if x.startswith(f'{i}:') and x[-1]!='e'})
+    o=round(QS.get(f'{i}:b',0)*FPS)/FPS;pcm.extend([0]*round(o*SR))   # саҳна бошида сарлавҳа ёзилгунча
+    if QS and c: a,c=qosh(a,c,t,SR,{int(x.split(':')[1]):y for x,y in QS.items() if x.startswith(f'{i}:') and x[-1] not in 'be'})
     p+=QS.get(f'{i}:e',0);d=len(a)/SR;mn=1.9 if k=='A' else 0;st=len(pcm)/SR;tot=round(max(d+p,mn)*FPS)/FPS
-    ev.append(dict(s=s,k=k,t=t,st=round(st,3),d=round(d,3),e=round(st+tot,3),c=c));pcm.extend(a);pcm.extend([0]*(round(tot*SR)-len(a)))
+    ev.append(dict(s=s,k=k,t=t,st=round(st,3),d=round(d,3),e=round(st+tot,3),c=c,**({'o':o} if o else {})));pcm.extend(a);pcm.extend([0]*(round(tot*SR)-len(a)))
 json.dump(ev,open(P+'chiqish/vaqt.json','w'),ensure_ascii=False)
 def at(e,s): i=e['t'].index(s);return e['st']+(e['c'][i] if e['c'] else e['d']*i/len(e['t']))
 def bell(t,f,v=.13,dur=1.1):

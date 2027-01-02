@@ -3,7 +3,8 @@
 # "qosh" ни umumiy/tanaffus.js ўзи ёзади: қўл ёзиб улгуриши учун
 import re,array
 V='аеёиоуэюяў';SON=r'[.?!]»?\s+(?=[«А-ЯЁЎҚҒҲ])'
-def chok(t): return [m.end() for m in re.finditer(SON,t)]   # янги гап бошланадиган ўринлар
+AR=r'(،| –) (?=\S)'   # арабча рўйхат ва савол-жавоб
+def chok(t): return [m.end() for m in re.finditer(SON if re.search('[а-яё]',t,re.I) else AR,t)]   # янги гап бошланадиган ўринлар
 def sekin(a,c,t,SR,mx,gap):
     if not mx and not gap: return a,c,1   # овоз ўз ҳолида
     mx=mx or 99
