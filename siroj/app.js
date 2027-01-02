@@ -541,19 +541,105 @@ function yechim(r, pul) {
 const mas = () => top_("Масалалар") + `<main class="wrap">${V.mz ? solver() : V.sn ? sonV() : V.mu ? munV() : V.rh ? arhV() : V.tq ? tqV() : `<p class="mut" style="margin-top:16px">${L("Ҳар сафар янги масала тузилади, жавобни илова ўзи ҳисоблаб текширади. Тугамайди.")}</p>${Object.entries(TURK).map(([k, t]) => { const s = S.ms[k]; return `<button class="lrow" style="grid-template-columns:minmax(0,1fr) auto" data-a="mzt" data-k="${k}"><span>${L(t.uz)}<small>${L(t.i)}</small></span><span class="pc">${s ? `${s[0]} / ${s[1]}` : ""}</span></button>`; }).join("")}`}</main>` + nav();
 const GUR = [["Эр-хотин", ["er", "xotin"]], ["Фарзандлар", ["ugil", "qiz", "nevaU", "nevaQ"]], ["Ота-она, бобо, буви", ["ota", "ona", "bobo", "buviO", "buviT"]], ["Ака-ука, опа-сингил", ["akaT", "opaT", "akaO", "opaO", "akaM", "opaM"]], ["Узоқроқ асабалар", ["jiyanT", "jiyanO", "amakiT", "amakiO", "amakivT", "amakivO"]]];
 const PUL = [["mol", "Бутун мол"], ["kafan", "Кафан ва дафн"], ["qarz", "Қарзлари"], ["vas", "Васияти"]];
+/* «1,5» → 1.5; «1.000.000», «1 000 000», «1,000,000» ва «1.500» → минглик ажратгичи; «0,125» → каср */
+function pulN(t) {
+  t = String(t || "").replace(/[^\d.,]/g, ""); const b = t.match(/[.,]/g) || [], o = Math.max(t.lastIndexOf("."), t.lastIndexOf(","));
+  if (!b.length) return +t || 0;
+  const ikki = new Set(b).size > 1, kasr = ikki ? b.filter((x) => x === t[o]).length === 1 : b.length === 1 && !/^[1-9]\d{0,2}[.,]\d{3}$/.test(t);
+  return +(kasr ? t.slice(0, o).replace(/[.,]/g, "") + "." + t.slice(o + 1) : t.replace(/[.,]/g, "")) || 0;
+}
 function pulH() { /* тўрт ҳақ тартиби билан */
-  const p = (k) => Math.max(0, +S.pul[k] || 0), mol = p("mol"); if (!mol) return null;
+  const p = (k) => pulN(S.pul[k]), mol = p("mol"); if (!mol) return null;
   const a = Math.max(0, mol - p("kafan")), qz = Math.min(a, p("qarz")), b = a - qz, v = Math.min(p("vas"), b / 3);
   return { mol, b, qz, v, q: b - v, kam: p("qarz") - qz, ort: p("vas") - v };
 }
 function hisV() {
   const r = hisob(S.m, S.zd), P = pulH();
-  return top_("Ҳисоблагич") + `<main class="wrap"><p class="mut" style="margin-top:16px">${L("Марҳумдан қолганларни белгиланг: ҳисоб дарров чиқади. Ҳанафий мазҳаби бўйича; «озод қилган хожа» ҳисобга кирмайди, завил арҳом масалалари эса «Масалалар» бўлимида.")}</p>
+  return top_("Ҳисоблагич") + `<main class="wrap"><p class="mut" style="margin-top:16px">${L("Марҳумдан қолганларни белгиланг: ҳисоб дарров чиқади. Ҳанафий мазҳаби бўйича; «озод қилган хожа» ҳисобга кирмайди, завил арҳом эса «Масалалар» бўлимида. Марҳумни ўлдирган ва дини бошқа қариндошни белгиламанг: улар мерос олмайди ва ҳеч кимни тўсмайди.")}</p>
 ${GUR.map(([t, ks], i) => `<details${i < 4 || ks.some((k) => S.m[k]) ? " open" : ""}><summary>${L(t)}</summary>${ks.map((k) => `<div class="ct"><span>${esc(L(VR[k][0]))}${ar(VR[k][1])}</span><span class="pm"><button data-a="pm" data-k="${k}" data-n="-1" aria-label="−">−</button><i class="${S.m[k] ? "" : "z"}">${S.m[k] || 0}</i><button data-a="pm" data-k="${k}" data-n="1" aria-label="+">+</button></span></div>`).join("")}</details>`).join("")}
 <details${P ? " open" : ""}><summary>${L("Мол миқдори (ихтиёрий)")}</summary>${PUL.map(([k, t]) => `<label class="fl"><span>${L(t)}</span><input class="in" inputmode="decimal" data-p="${k}" value="${esc(S.pul[k] || "")}" autocomplete="off"></label>`).join("")}<div style="height:12px"></div></details>
+${r ? `<details data-o="hl"${S.hl ? " open" : ""}><summary>${L("Алоҳида ҳолат борми?")}</summary>${hlV(r)}</details>` : ""}
 <section class="qd" id="jv">${hisJ(r, P)}</section>${r ? `<div class="acts"><button class="btn sec" data-a="toz">${L("Тозалаш")}</button></div>` : ""}</main>` + nav();
 }
-const hisJ = (r, P) => `${P ? `<p>${L("Меросхўрларга қолгани")}: <b>${son(P.q)}</b>${P.kam > 0 ? `<br><span class="red">${L("Қарзга мол етмади")}: ${son(P.kam)}</span>` : ""}${P.ort > 0.005 ? `<br><span class="mut">${L("Васият қолганнинг учдан биридан ошди")}: ${son(P.v)} ${L("берилади, ортиғига меросхўрлар рухсати керак")}.</span>` : ""}</p>` : ""}${r && hisob(S.m, 1).jd ? `<p style="margin-top:14px">${L("Бобо ва ака-укалар ҳақида имомлар ихтилоф қилган (9-боб). Кимнинг қавли бўйича?")}</p>${segb("zd", S.zd ? "1" : "0", [["0", "Абу Ҳанифа"], ["1", "Абу Юсуф, Муҳаммад"]])}` : ""}${r ? `<h3>${L("Тақсимот")}</h3>${yechim(r, P ? P.q : null)}` : ""}`;
+const hisJ = (r, P) => hisJ0(r, P) + (!r ? "" : S.hl ? hlJ(r, P) : `<h3>${L("Тақсимот")}</h3>${yechim(r, P ? P.q : null)}`);
+const hisJ0 = (r, P) => `${!P && PUL.some(([k]) => pulN(S.pul[k])) ? `<p class="red">${L("Аввал «Бутун мол» катагини тўлдиринг.")}</p>` : ""}${P ? `<p>${L("Меросхўрларга қолгани")}: <b>${son(P.q)}</b>${P.kam > 0 ? `<br><span class="red">${L("Қарзга мол етмади")}: ${son(P.kam)}</span>` : ""}${P.ort > 0.005 ? `<br><span class="mut">${L("Васият қолганнинг учдан биридан ошди")}: ${son(P.v)} ${L("берилади, ортиғига меросхўрлар рухсати керак")}.</span>` : ""}</p>` : ""}${r && hisob(S.m, 1).jd ? `<p style="margin-top:14px">${L("Бобо ва ака-укалар ҳақида имомлар ихтилоф қилган (9-боб). Кимнинг қавли бўйича?")}</p>${segb("zd", S.zd ? "1" : "0", [["0", "Абу Ҳанифа"], ["1", "Абу Юсуф, Муҳаммад"]])}` : ""}`;
+/* ================= Ҳисоблагичдаги алоҳида ҳолатлар =================
+   S.hl: "t" тахоруж, "h" ҳомила, "m" мафқуд, "u" муносаха. S.hc — чиққанлар { калит: сони }, S.pul.cq — уларга берилгани; S.hh — ҳомила кимники; S.hm — ким бедарак;
+   S.hu — кейинги марҳумлар [{ w, r, y }] (MNS), S.ha — биринчи марҳум аёл. Ҳисоби hisob.js да: THJ, EHT, MNS */
+const HLT = [["", "Йўқ"], ["t", "Келишиб чиқди"], ["h", "Ҳомила бор"], ["m", "Бедарак кетган"], ["u", "Яна бири вафот этди"]];
+const HLD = { h: 91, m: 94, u: 63 }; /* қоидаси қайси дарсда */
+/* Ҳомила: [ўғил туғилса, қиз туғилса, рўйхатда ким бўлиши шарт] */
+const HMQ = { ugil: ["ugil", "qiz", "xotin"], nevaU: ["nevaU", "nevaQ"], akaT: ["akaT", "opaT", "ona"], akaO: ["akaO", "opaO"], akaM: ["akaM", "opaM", "ona"], jiyanT: ["jiyanT", null] };
+const chip = (a, k, t, on) => `<button class="chip" data-a="${a}" data-k="${k}" aria-pressed="${on}">${esc(L(t))}</button>`;
+const pmq = (a, k, n, x = "") => `<span class="pm"><button data-a="${a}" data-k="${k}" data-n="-1"${x} aria-label="−">−</button><i class="${n ? "" : "z"}">${n || 0}</i><button data-a="${a}" data-k="${k}" data-n="1"${x} aria-label="+">+</button></span>`;
+const hmqs = () => Object.keys(HMQ).filter((k) => !HMQ[k][2] || S.m[HMQ[k][2]]);
+const hlDars = (id) => `<button class="lrow" data-a="les" data-id="${id}"><span class="n">${id}</span><span>${L(DR(id).uz)}<small>${L("Қоидаси дарсда")}</small></span><span></span></button>`;
+/* Танлов қисми */
+function hlV(r) {
+  let h = `<div class="chips">${HLT.map(([k, t]) => chip("hl", k, t, (S.hl || "") === k)).join("")}</div>`;
+  if (S.hl === "t") h += `<p>${L("Ким бир нарса эвазига меросдан воз кечди? Уни юқоридаги рўйхатдан ўчирманг.")}</p>${r.rows.filter((x) => x.s).map((x) => `<div class="ct"><span>${esc(L(nomi(x)))}</span>${pmq("hc", x.k, Math.min(x.n, (S.hc || {})[x.k] || 0))}</div>`).join("")}<label class="fl"><span>${L("Унга тарикадан берилгани (қиймати)")}</span><input class="in" inputmode="decimal" data-p="cq" value="${esc(S.pul.cq || "")}" autocomplete="off"></label><div style="height:12px"></div>`;
+  if (S.hl === "h") h += `<p>${L("Ким ҳомиладор?")}</p><div class="chips">${hmqs().map((k) => chip("hh", k, TQH[k][0], S.hh === k)).join("")}</div><p class="mut">${L("Марҳумнинг хотини ёки онаси ҳомиладор бўлса, аввал уни юқорида белгиланг.")}</p>`;
+  if (S.hl === "m") h += `<p>${L("Белгиланганлардан қайси бири бедарак? Бир гуруҳдан битта киши ҳисобланади.")}</p><div class="chips">${r.rows.map((x) => chip("hm", x.k, VR[x.k][0] + (x.n > 1 ? " (биттаси)" : ""), S.hm === x.k)).join("")}</div>`;
+  if (S.hl === "u") h += huV();
+  return h;
+}
+const huM = () => MNS(S.m, S.hu || [], S.zd, S.ha);
+const huN = (R, p) => { const a = p.id.split("."); return `${a[0]}‑марҳумнинг ${EGA[a[1]]}${R.o.filter((y) => y.m === p.m && y.k === p.k).length > 1 ? ` (${a[2]})` : ""}`; };
+function huV() {
+  const R = huM(), l = S.hu || [];
+  let h = `<p>${L("Мол бўлинмасдан туриб меросхўрлардан бири ҳам вафот этган бўлса, унинг улуши ўз меросхўрларига ўтади.")}</p>`;
+  if (!S.m.er && !S.m.xotin) h += `<p>${L("Биринчи марҳум ким эди?")}</p>${segb("ha", S.ha ? "1" : "0", [["0", "Эркак"], ["1", "Аёл"]])}`;
+  l.forEach((x, j) => { const D = R.d[j + 1]; if (!D) return; const Y = x.y || {}, i = j + 1;
+    h += `<h3 style="margin-top:18px">${i + 1}-${L("марҳум")}</h3><select class="in" data-hw="${j}" aria-label="${L("Ким вафот этди?")}"><option value="">${L("Ким вафот этди?")}</option>${D.nz.map((p) => `<option value="${p.id}"${D.w && D.w.id === p.id ? " selected" : ""}>${esc(L(huN(R, p)))}</option>`).join("")}</select>`;
+    if (!D.w) return;
+    const ks = (e) => VRK.filter((k) => k !== (D.jn ? "er" : "xotin") && (e == null || VR[k][4] === e));
+    if (D.tir.length) h += `<p style="margin-top:14px"><b>${L("Аввалги меросхўрлар унга ким бўлади?")}</b> ${L("Илова оддий оилага қараб ёзиб қўйган, ҳар бирини текширинг.")}</p>${D.tir.map((p) => { const g = D.g[p.id] || ""; return `<label class="fl hrl"><span>${esc(L(huN(R, p)))}</span><select class="in${g === "?" ? " no" : ""}" data-hr="${j}" data-id="${p.id}">${g === "?" ? `<option value="?" selected>${L("танланг")}</option>` : ""}<option value=""${g ? "" : " selected"}>${L("меросхўр эмас")}</option>${ks(VR[p.k][4]).map((k) => `<option value="${k}"${g === k ? " selected" : ""}>${esc(L(VR[k][0]))}</option>`).join("")}</select></label>`; }).join("")}`;
+    h += `<details data-o="hy${j}"${Object.keys(Y).length || D.e === "yoq" ? " open" : ""}><summary>${L("Унинг бошқа меросхўрлари")}</summary>${ks().map((k) => `<div class="ct"><span>${esc(L(VR[k][0]))}</span>${pmq("hy", k, Y[k], ` data-j="${j}"`)}</div>`).join("")}</details>`;
+  });
+  const D = R.d[R.d.length - 1], ol = R.o.filter((p) => p.s).length;
+  return h + `<div class="acts">${l.length ? `<button class="btn sec" data-a="hu" data-n="-1">${L("Охиргисини олиб ташлаш")}</button>` : ""}${!D.e && ol && l.length < 6 ? `<button class="btn sec" data-a="hu" data-n="1">${L(l.length ? "Яна бири вафот этган" : "Вафот этганни қўшиш")}</button>` : ""}</div>`;
+}
+/* Жавоб қисми */
+const hlT = (h, rw) => `<div class="tw"><table><thead><tr>${h.map((x, i) => `<th${i ? ' class="num"' : ""}>${L(x)}</th>`).join("")}</tr></thead><tbody>${rw.map((x) => `<tr>${x.map((y, i) => x.t ? `<th${i ? ' class="num"' : ""}>${y}</th>` : `<td${i ? ' class="num"' : ""}>${y}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const jamR = (...x) => Object.assign([L("Жами"), ...x], { t: 1 }), stpH = (o) => `<ol class="stp">${o.map((x) => `<li>${mx(x)}</li>`).join("")}</ol>`, hech = (x) => `<p class="mut">${L(x)}</p>`;
+const hlJ = (r, P) => ({ t: thJ, h: ehJ, m: ehJ, u: muJ })[S.hl](r, P ? P.q : null);
+const hlOd = (r, pul, t) => `<details><summary>${L(t)}</summary>${yechim(r, pul)}</details>`;
+function thJ(r, pul) {
+  const c = S.hc || {}, t = THJ(S.m, c, S.zd), ch = t.x.filter((x) => x.c && x.bir), l = t.x.filter((x) => x.n && x.bir), cq = pulN(S.pul.cq), N = (k, n) => esc(L(nomi({ k, n })));
+  if (!ch.length) return hech("Келишиб чиққан кишини белгиланг.") + `<h3>${L("Тақсимот")}</h3>${yechim(r, pul)}`;
+  if (!l.length) return hech("Ҳамма чиқиб кетса, молни оладиган қолмайди: камида битта меросхўр қолсин.");
+  if (r.tur === "raddsiz") return hech("Фақат эр ёки хотин қолган: улар билан келишув бу ерда ҳисобланмайди.");
+  const ko = pul != null && cq > pul, q = pul == null || ko ? null : pul - cq, g = l.reduce((a, x) => gcd(a, x.bir), t.q);
+  return `<h3>${L("Тахоруждан кейинги тақсимот")}</h3>${ko ? `<p class="red">${L("Берилгани меросхўрларга қолган молдан кўп.")}</p>` : ""}${hlT(["Ким", "Улуши", "Саҳм", ...(q != null ? ["Мол"] : [])], [...l.map((x) => [N(x.k, x.n) + (x.n > 1 ? `<br><small class="mut">${L("ҳар бирига")} ${x.bir}${q != null ? " · " + son(q * x.bir / t.q) : ""}</small>` : ""), fr(x.n * x.bir, t.q).join("/").replace("1/1", "1"), x.n * x.bir, ...(q != null ? [son(q * x.n * x.bir / t.q)] : [])]), jamR("", t.q, ...(q != null ? [son(q)] : []))])}${stpH([
+    `**Масала ҳаммаси билан ечилади:** ${r.jami} саҳм. Чиққан кишини «йўқ» деб ечиш хато: бошқаларнинг улуши ўзгариб кетади.`,
+    `**Чиққаннинг саҳми айирилади:** ${ch.map((x) => `${nomi({ k: x.k, n: x.c })} ${x.c * x.bir}`).join(", ")}. ${r.jami} − ${t.c} = **${t.q}**.${g > 1 ? ` Қисқаси ${t.q / g}: ҳаммаси ${g} га бўлинади.` : ""}`,
+    q != null ? `**Қолган мол қолган саҳмга:** ${cq ? `${son(pul)} − ${son(cq)} = ${son(q)}; ` : ""}${son(q)} : ${t.q} = ${son(q / t.q)} бир саҳмга.` : `**Қолган мол ${t.q} саҳмга бўлинади.**`])}${hech("Келишув ҳамманинг розилиги билан бўлади. Бу ҳисоб — чиққан кишига тариканинг ўзидан берилганда.")}${hlOd(r, pul, "Ҳеч ким чиқмаганда")}${hlDars(44)}`;
+}
+function ehJ(r, pul) {
+  const H = S.hl === "h", k = H ? S.hh : S.hm; if (H ? !hmqs().includes(k) : !S.m[k]) return hech(H ? "Ҳомила кимники эканини танланг." : "Бедарак кетган кишини танланг.") + `<h3>${L("Тақсимот")}</h3>${yechim(r, pul)}`;
+  const h = { ...S.m }; let qs, nm;
+  if (H) { const [a, b] = HMQ[k]; qs = [{ [a]: 1 }, b ? { [b]: 1 } : {}, {}]; nm = ["Ўғил туғилса", "Қиз туғилса", "Ўлик туғилса"]; } else { if (!--h[k]) delete h[k]; qs = [{ [k]: 1 }, {}]; nm = ["Тирик экани билинса", "Ўлимига ҳукм қилинса"]; }
+  const E = EHT(h, qs, S.zd); if (E.e) return hech(`Рўйхатда «${VR[E.e][0]}» сони энг кўпига етган, яна бирини қўшиб бўлмайди.`);
+  const pl = (x) => pul != null ? son(pul * x / E.T) : "", N = (x) => esc(L(nomi(x))), har = (x, v) => x.n > 1 ? `<br><small class="mut">${L("ҳар бирига")} ${v}${pul != null ? " · " + pl(v) : ""}</small>` : "", kim = H ? "ҳомила" : "бедарак " + VR[k][0];
+  const sm = (v) => pul != null ? `${v} саҳм (${pl(v)})` : `${v} саҳм`, yn = E.x.filter((x) => !x.j && x.v.some(Boolean));
+  const ust = nm.map((t, i) => { const o = E.x.filter((x) => x.d[i]).map((x) => `${VR[x.k][0]}${x.n > 1 ? " (ҳар бири)" : ""} яна ${sm(x.d[i])}`), q = E.q[i], eg = E.R[i] ? E.mav - E.x.reduce((s, x) => s + x.d[i] * x.n, 0) - q.u : E.mav;
+    if (q.k && q.u) o.unshift(`${H ? "туғилган " : "топилган "}${VR[q.k][0]} ${sm(q.u)}`); if (eg) o.push(`${sm(eg)} эгасиз: завил арҳом ёки байтулмолга`); return `**${t}:** ${o.length ? o.join("; ") : "қўшимча йўқ"}.`; });
+  return `<h3>${L("Ҳозир берилади")}</h3>${hlT(["Ким", "Саҳм", ...(pul != null ? ["Мол"] : [])], [...E.x.map((x) => [N(x) + har(x, x.j), x.j ? x.j * x.n : "—", ...(pul != null ? [x.j ? pl(x.j * x.n) : "—"] : [])]), [`<b class="red">${L("Сақлаб турилади")}</b>`, E.mav, ...(pul != null ? [pl(E.mav)] : [])], jamR(E.T, ...(pul != null ? [son(pul)] : []))])}${E.mav ? "" : `<p>${esc(L(`Бу ерда ${kim} ҳеч кимнинг улушини ўзгартирмайди: мол ҳозироқ тўлиқ бўлинади.`))}</p>`}${yn.length ? `<p class="mut">${esc(L(`${yn.map((x) => VR[x.k][0]).join(", ")}: бирор ҳолда меросдан қуруқ қолиши мумкин, шунинг учун ҳозир берилмайди.`))}</p>` : ""}
+<h3 style="margin-top:18px">${L("Маълум бўлгач")}</h3>${stpH(ust)}
+<h3 style="margin-top:18px">${L("Қандай чиқди?")}</h3>${stpH([`**Ҳар ҳол алоҳида ечилди:** ${nm.map((t, i) => `${t.toLowerCase()} ${E.N[i]} дан`).join(", ")}. Умумий сон **${E.T}**.`, `**Ҳар бирига энг ками:** ${E.x.map((x) => `${VR[x.k][0]}${x.n > 1 ? " (биттасига)" : ""} ${[...new Set(x.v)].join(" ёки ")}${new Set(x.v).size > 1 ? `, берилади ${x.j}` : ""}`).join("; ")}.`])}${hech(H ? "Битта бола деб ҳисобланди (фатво шундай). Эгизак туғилса, болаларни рўйхатга ёзиб, қайта ҳисобланг." : "Мол қози ҳукмигача шундай туради. Бир нечта киши бедарак бўлса, бу ҳисоб етмайди.")}${nm.map((t, i) => E.R[i] ? hlOd(E.R[i], pul, t) : "").join("")}${hlDars(H ? HLD.h : HLD.m)}`;
+}
+const MUE = { kim: "Ким вафот этганини танланг.", sor: "Қизил катакдагиларни танланг: улар марҳумга ким бўлади?", yoq: "унинг меросхўрларини белгиланг.", katta: "Саҳмлар сони жуда катта чиқди, давомини ҳисоблаб бўлмайди." };
+function muJ(r, pul) {
+  const R = huM(), l = S.hu || [], ok = R.d.filter((D) => D.r), n = ok.length, X = R.d[R.d.length - 1];
+  if (!l.length) return hech("Кейин вафот этган кишини қўшинг.") + `<h3>${L("Тақсимот")}</h3>${yechim(r, pul)}`;
+  if (R.e) return `<p class="red">${esc(L(R.e === "kop" ? `${X.m}-марҳум: «${VR[X.ek][0]}» сони ${VR[X.ek][3]} дан ошмайди, танловни текширинг.` : `${X.m}-марҳум: ${MUE[R.e][0].toLowerCase() + MUE[R.e].slice(1)}`))}</p>`;
+  const g = R.o.filter((p) => p.s).reduce((a, p) => gcd(a, p.s), gcd(R.T, R.U)), T = R.T / g, G = [];
+  R.o.filter((p) => p.s).forEach((p) => { const z = G.find((y) => y.m === p.m && y.k === p.k && y.s === p.s); z ? z.l.push(p) : G.push({ m: p.m, k: p.k, s: p.s, l: [p] }); });
+  const gn = (z) => z.l.length > 1 ? `${z.m}‑марҳумнинг ${z.l.length === R.o.filter((y) => y.m === z.m && y.k === z.k).length ? z.l.length + " та " + EGA[z.k] : `${EGA[z.k]} (${z.l.map((p) => p.id.split(".")[2]).join(", ")})`}` : huN(R, z.l[0]), c = z => z.s * z.l.length / g;
+  const qd = ok.map((D, i) => { const ls = D.r.rows.filter((x) => x.s).map((x) => `${nomi(x)} ${x.s}`).join(", "); return !i ? `**1-марҳум:** масала ${D.N} дан: ${ls}.` : `**${D.m}-марҳум** (${huN(R, D.w)}): қўлида ${D.q} саҳм, ўз масаласи ${D.N} дан: ${ls}. ${D.z === 1 ? `${D.q} : ${D.N} = ${D.v}, қолдиқсиз. Жами **${D.T}** лигича қолади` : D.g0 > 1 ? `Мувофақа, ${D.g0} га бўлинади: ${D.T0} × ${D.z} = **${D.T}**` : `Мубояна: ${D.T0} × ${D.N} = **${D.T}**`}.`; });
+  if (g > 1) qd.push(`**Ихтисор:** ҳамма саҳмлар ${g} га бўлинади, шунинг учун ${R.T} ўрнига **${T}** ёзилди.`);
+  return `<h3>${L("Тирикларнинг улуши")}</h3>${hlT(["Ким", "Саҳм", ...(pul != null ? ["Мол"] : [])], [...G.map((z) => [esc(L(gn(z))) + (z.l.length > 1 ? `<br><small class="mut">${L("ҳар бирига")} ${z.s / g}${pul != null ? " · " + son(pul * z.s / R.T) : ""}</small>` : ""), c(z), ...(pul != null ? [son(pul * c(z) / T)] : [])]), ...(R.U ? [[L("эгасиз: завил арҳом ёки байтулмолга"), R.U / g, ...(pul != null ? [son(pul * R.U / R.T)] : [])]] : []), jamR(T, ...(pul != null ? [son(pul)] : []))])}${stpH(qd)}${hech("Бу — фақат биринчи марҳумдан қолган мол. Кейингиларнинг ўз моли, қарзи ва васияти алоҳида ҳисобланади.")}${ok.map((D, i) => hlOd(D.r, null, `${i + 1}-марҳумнинг масаласи`)).join("")}${hlDars(HLD.u)}`;
+}
 function stV() {
   const q = DL.filter((d) => S.d[d.id] && S.d[d.id].q != null), o = DL.filter((d) => S.d[d.id] && S.d[d.id].o).length, m = Object.values(S.ms).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
   const a = Object.entries(S.az), k = a.filter((x) => x[1] < 0);
@@ -572,6 +658,11 @@ function draw() {
   app.innerHTML = { home, kir, qid, syn, xat, les, mas, his: hisV, st: stV, set: setV }[V.v]();
   if (tgV("6.1")) try { TG.BackButton.show(); } catch (e) {}
   sanoq(V.v === "les" ? "dars-" + V.id : V.v === "home" ? "" : V.v);
+}
+/* Ҳисоблагич қайта чизилганда очиқ пардалар ва варақ ўрни жойида қолади */
+function qch() {
+  const nom = (x) => x.dataset.o || x.querySelector("summary").textContent, op = Object.fromEntries([...document.querySelectorAll("details")].map((x) => [nom(x), x.open])), y = scrollY; save(); draw();
+  document.querySelectorAll("details").forEach((x) => { if (nom(x) in op) x.open = op[nom(x)]; }); scrollTo(0, y);
 }
 const A = {
   bor: (b) => { go({ v: b.dataset.k, qs: "" }); if (b.dataset.k === "qid") $("#qs").focus(); },
@@ -619,8 +710,12 @@ const A = {
   mzk: () => { const M = V.mz; if (M.st + 1 < M.b.length) { M.st++; M.ok = null; M.uok = 1; } else M.end = 1; draw(); const q = [...document.querySelectorAll(".qq,.qd h3")].pop(); if (q) q.scrollIntoView({ block: "center" }); },
   mzn: () => { const M = V.mz; if (M.tur) mzT(M.tur); else mzL((M.i + 1) % M.l.length); },
   mzx: () => { V.mz = null; if (V.v === "mas") BK.pop(); draw(); scrollTo(0, 0); },
-  pm: (b) => { const k = b.dataset.k, n = Math.max(0, Math.min(VR[k][3], (S.m[k] || 0) + +b.dataset.n)); if (n) S.m[k] = n; else delete S.m[k]; if (n && k === "er") delete S.m.xotin; if (n && k === "xotin") delete S.m.er; save(); const op = [...document.querySelectorAll("details")].map((x) => x.open); draw(); document.querySelectorAll("details").forEach((x, i) => { if (i < op.length) x.open = op[i]; }); },
-  toz: () => { S.m = {}; S.pul = {}; save(); draw(); scrollTo(0, 0); }
+  pm: (b) => { const k = b.dataset.k, n = Math.max(0, Math.min(VR[k][3], (S.m[k] || 0) + +b.dataset.n)); if (n) S.m[k] = n; else delete S.m[k]; if (n && k === "er") delete S.m.xotin; if (n && k === "xotin") delete S.m.er; qch(); },
+  hl: (b) => { S.hl = b.dataset.k; if (S.hl === "u" && !(S.hu || []).length) S.hu = [{}]; if (S.hl === "h" && !hmqs().includes(S.hh)) S.hh = hmqs()[0]; qch(); }, hh: (b) => { S.hh = b.dataset.k; qch(); }, hm: (b) => { S.hm = b.dataset.k; qch(); }, ha: (b) => { S.ha = +b.dataset.k; qch(); },
+  hc: (b) => { const k = b.dataset.k, c = S.hc = S.hc || {}, n = Math.max(0, Math.min(S.m[k], Math.min(S.m[k], c[k] || 0) + +b.dataset.n)); if (n) c[k] = n; else delete c[k]; qch(); },
+  hu: (b) => { S.hu = S.hu || []; document.querySelectorAll("[data-o^=hy]").forEach((x) => { x.open = false; }); if (+b.dataset.n > 0) S.hu.push({}); else S.hu.pop(); qch(); },
+  hy: (b) => { const k = b.dataset.k, x = S.hu[b.dataset.j], y = x.y = x.y || {}, n = Math.max(0, Math.min(VR[k][3], (y[k] || 0) + +b.dataset.n)); if (n) y[k] = n; else delete y[k]; qch(); },
+  toz: () => { S.m = {}; S.pul = {}; S.hl = ""; S.hc = {}; S.hu = []; S.hh = S.hm = ""; S.ha = 0; save(); draw(); scrollTo(0, 0); }
 };
 const mzT = (k) => { const [r, o] = rasm(k); mzNew(r, TURK[k].b, { tur: k, nom: TURK[k].uz, ...o }); draw(); scrollTo(0, 0); };
 function mzL(i) { const d = DR(V.id), l = mms(d), b = d.masalaB || "u"; mzNew(hisob(l[i].h, d.zayd), b, { l, i, t: l[i].t, pul: l[i].pul, bl: l[i].bl, ch: l[i].ch, nom: L("Масала"), sn: `${i + 1} / ${l.length}` }); draw(); scrollTo(0, 0); }
@@ -636,7 +731,12 @@ document.addEventListener("input", (e) => {
   if (t.dataset.u) { V.mu.f[t.dataset.u] = t.value = t.value.replace(/\D/g, ""); $("#tk").disabled = !mutol(V.mu); }
   if (t.dataset.rh) { V.rh.f[t.dataset.rh] = t.value = t.value.replace(/\D/g, ""); $("#tk").disabled = !rhTol(V.rh); }
   if (t.dataset.tq) { V.tq.f[t.dataset.tq] = t.value = t.value.replace(/\D/g, ""); $("#tk").disabled = !tqTol(V.tq); }
-  if (t.dataset.p) { S.pul[t.dataset.p] = t.value.replace(/[^\d.]/g, ""); save(); $("#jv").innerHTML = hisJ(hisob(S.m, S.zd), pulH()); }
+  if (t.dataset.p) { S.pul[t.dataset.p] = t.value.replace(/[^\d.,]/g, ""); save(); $("#jv").innerHTML = hisJ(hisob(S.m, S.zd), pulH()); }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target, d = t.dataset;
+  if (d.hw) { S.hu[d.hw] = t.value ? { w: t.value } : {}; S.hu.length = +d.hw + 1; qch(); }
+  if (d.hr) { const x = S.hu[d.hr]; (x.r = x.r || {})[d.id] = t.value; qch(); }
 });
 /* Саноқ (Яндекс Метрика) — «Қироат» даги каби kofiya/sanoq.html орқали, фақат тоза йўл кетади: /Qiroat/siroj/<бўлим> */
 const sanoq = (() => {
