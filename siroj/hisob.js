@@ -273,18 +273,19 @@ function ARH(txt) {
   if (!x.length) err("қариндош йўқ");
   /* Келишилган саралаш: тоифа, даража, ворис фарзанди, 4-тоифада томон ичидаги куч */
   const on = () => x.filter((y) => !y.no), out = (f, no) => { const l = on(), b = l.filter((y) => !f(y)); if (b.length && b.length < l.length) b.forEach((y) => { y.no = no; }); };
-  const sn = Math.min(...x.map((y) => y.s)), len = (y) => y.p[0].length, KU = { T: 0, O: 1, M: 2 }, ku = (q) => KU[AR1.exec(q[0])[2]], best = (y) => Math.min(...y.p.map(ku));
+  const sn = Math.min(...x.map((y) => y.s)), len = (y) => y.p[0].length, KU = { T: 0, O: 1, M: 2 }, ku = (q) => KU[AR1.exec(q[0])[2]];
   out((y) => y.s === sn, "sinf"); const d = Math.min(...on().map(len)); out((y) => len(y) === d, "daraja");
   const ota = (q) => q.slice(0, -1); /* занжирдаги бевосита ота ё она меросхўрми? */
-  const vor = (y) => y.p.some((q) => { const r = ota(q), z = r.slice(1); if (sn === 1) return r.slice(0, -1).every((k) => k === "u"); if (sn === 2) return false; const m = AR1.exec(q[0]); return r.length > 0 && ["aka", "amaki"].includes(m[1]) && m[2] !== "M" && z.every((k) => k === "u"); });
+  const vq = (q) => { const r = ota(q), z = r.slice(1); if (sn === 1) return r.slice(0, -1).every((k) => k === "u"); if (sn === 2) return false; const m = AR1.exec(q[0]); return r.length > 0 && ["aka", "amaki"].includes(m[1]) && m[2] !== "M" && z.every((k) => k === "u"); }, vor = (y) => y.p.some(vq);
   const tom = (q) => q[0] === "t" || /^am/.test(q[0]) ? "t" : "o"; /* ота томонми, она томонми (2- ва 4-тоифа) */
   if (sn === 1 || (sn === 3 && d > 2)) out(vor, "voris");
   let tr = sn === 2 || sn === 4 ? ["t", "o"].filter((z) => on().some((y) => y.p.some((q) => tom(q) === z))) : ["t"];
-  if (sn === 4) for (const z of tr) { const l = on().filter((y) => tom(y.p[0]) === z), k = Math.min(...l.map(best)); l.forEach((y) => { if (best(y) > k) y.no = "kuch"; });
-    const v = l.filter((y) => !y.no && vor(y)); if (d > 1 && v.length) l.forEach((y) => { if (!y.no && !vor(y)) y.no = "asaba"; }); }
+  /* 4-тоифа: ҳар томон ичида куч, кейин асабанинг фарзанди. Икки томондан қариндошнинг ҳар йўли алоҳида қаралади (pn — тўсилган йўллари) */
+  if (sn === 4) for (const z of tr) { const l = on().flatMap((y) => y.p.filter((q) => tom(q) === z).map((q) => ({ y, q }))), tos = (w, no) => { const y = w.y; (y.pn = y.pn || []).push(w.q); if (y.pn.length === y.p.length) y.no = no; w.x = 1; };
+    const k = Math.min(...l.map((w) => ku(w.q))); l.forEach((w) => { if (ku(w.q) > k) tos(w, "kuch"); }); const v = l.filter((w) => !w.x && vq(w.q)); if (d > 1 && v.length) l.forEach((w) => { if (!w.x && !vq(w.q)) tos(w, "asaba"); }); }
   const jf = j ? (j === "er" ? [1, 2] : [1, 4]) : null, R0 = jf ? fr(jf[1] - jf[0], jf[1]) : [1, 1], mul = (f, p, q) => fr(f[0] * p, f[1] * q);
   const ish = (yu) => {
-    const u = {}, q = [], add = (i, f) => { u[i] = u[i] ? fadd(u[i], f) : f; }, L = on().flatMap((y) => y.p.map((p) => ({ y, n: y.n, p }))), S = (l) => l.reduce((s, z) => s + z.n, 0);
+    const u = {}, q = [], add = (i, f) => { u[i] = u[i] ? fadd(u[i], f) : f; }, L = on().flatMap((y) => y.p.filter((p) => !(y.pn || []).includes(p)).map((p) => ({ y, n: y.n, p }))), S = (l) => l.reduce((s, z) => s + z.n, 0);
     /* l — бир тоифа (гуруҳ), A — улуши, k — қайси бўғиндан қаралади */
     const bol = (l, A, k) => { const M = l.filter((z) => arE(z.p[k])), F = l.filter((z) => !arE(z.p[k])), end = k === d - 1;
       if (!end && (!M.length || !F.length)) return bol(l, A, k + 1);
